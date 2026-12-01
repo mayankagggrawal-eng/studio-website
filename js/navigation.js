@@ -200,7 +200,7 @@
 // English, Hindi and Marathi pages use PJAX.
 
 const supportedLanguagePage =
-    /^\/(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
+    /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
 
 if (
     targetURL.origin !== window.location.origin ||
@@ -480,7 +480,7 @@ if (typeof window.studioResumeMusic === "function") {
 
 
    const supportedLanguagePage =
-    /^\/(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
+    /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
 
 if (
     targetURL.origin !== window.location.origin ||
