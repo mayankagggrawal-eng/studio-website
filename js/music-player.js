@@ -28,7 +28,7 @@
         );
 
         window.studioAudio.loop = true;
-        window.studioAudio.volume = 0.55;
+        window.studioAudio.volume = 0.75;
         window.studioAudio.preload = "auto";
 
     }
