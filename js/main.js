@@ -444,23 +444,8 @@ document.addEventListener("click", function (event) {
 
 
 /* ===============================
-   PREMIUM LOADER
+   PREMIUM LOADER — OPTIMIZED
 ================================ */
-
-window.addEventListener("load", function () {
-
-    setTimeout(function () {
-
-        const loader = document.getElementById("loader");
-
-        if (loader) {
-            loader.classList.add("hide");
-        }
-
-    }, 3000);
-
-});
-
 
 /* ===============================
    CONTENT PROTECTION

@@ -17,6 +17,7 @@
 
   <link rel="icon" type="image/webp" href="../../assets/logo/logo.webp">
 
+<link rel="preload" as="image" href="../../assets/hero/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="../../css/style.css">
 
 <link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/" />
@@ -31,25 +32,248 @@
 
 <body class="marathi-page">
 
-<!-- Premium Loader -->
+<!-- CINEMATIC CAMERA TO LOGO LOADER -->
 
 <div id="loader">
 
     <div class="loader-content">
 
-        <img src="../../assets/logo/logos.png" alt="New Pratibha Digital Studio">
+        <div class="loader-visual">
+<svg
+    class="loader-camera"
+    viewBox="0 0 360 270"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+>
 
-        <h2>NEW PRATIBHA DIGITAL STUDIO</h2>
+<defs>
+
+    <!-- CHAMPAGNE GOLD -->
+    <linearGradient id="haloGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#805515"/>
+        <stop offset="20%" stop-color="#D4A52C"/>
+        <stop offset="42%" stop-color="#FFF0AE"/>
+        <stop offset="55%" stop-color="#FFFFFF"/>
+        <stop offset="72%" stop-color="#E5B83F"/>
+        <stop offset="100%" stop-color="#805515"/>
+    </linearGradient>
+
+    <!-- BLACK CHROME -->
+    <linearGradient id="cameraChrome" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#29251C"/>
+        <stop offset="45%" stop-color="#080808"/>
+        <stop offset="100%" stop-color="#302510"/>
+    </linearGradient>
+
+    <!-- GOLDEN REFLECTION -->
+    <linearGradient id="haloShine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#FFF7D6"/>
+        <stop offset="55%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- LENS DARK GLASS -->
+    <radialGradient id="lensGlass">
+        <stop offset="0%" stop-color="#17130A"/>
+        <stop offset="70%" stop-color="#080808"/>
+        <stop offset="100%" stop-color="#241A08"/>
+    </radialGradient>
+
+    <!-- GOLD GLOW -->
+    <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+
+</defs>
+
+
+<!-- =================================
+     CAMERA BODY
+================================= -->
+
+<path
+    class="halo-draw halo-body"
+    fill="url(#cameraChrome)"
+    stroke="url(#haloGold)"
+    stroke-width="3.5"
+    d="
+    M48 75
+    L92 75
+    L112 43
+    Q118 34 132 34
+    L228 34
+    Q242 34 248 43
+    L268 75
+    L312 75
+    Q330 75 330 93
+    L330 218
+    Q330 236 312 236
+    L48 236
+    Q30 236 30 218
+    L30 93
+    Q30 75 48 75 Z
+    "
+/>
+
+
+<!-- CAMERA INNER EDGE -->
+
+<path
+    class="halo-draw halo-detail"
+    d="
+    M42 91
+    L42 215
+    Q42 226 54 226
+    L306 226
+    Q318 226 318 215
+    L318 91
+    "
+/>
+
+
+<!-- =================================
+     VIEWFINDER
+================================= -->
+
+<path
+    class="halo-draw halo-viewfinder"
+    fill="url(#cameraChrome)"
+    d="
+    M112 43
+    L112 27
+    Q112 15 126 15
+    L234 15
+    Q248 15 248 27
+    L248 43
+    "
+/>
+
+
+<!-- SHUTTER BUTTON -->
+
+<rect
+    class="halo-draw halo-detail"
+    x="278"
+    y="49"
+    width="25"
+    height="9"
+    rx="4"
+    fill="url(#cameraChrome)"
+/>
+
+
+<!-- =================================
+     LENS OUTER HOUSING
+================================= -->
+
+<circle
+    class="halo-draw halo-outer"
+    cx="180"
+    cy="135"
+    r="108"
+    fill="url(#cameraChrome)"
+    stroke-width="4"
+/>
+
+
+<!-- SECOND METALLIC RING -->
+
+<circle
+    class="halo-draw halo-secondary"
+    cx="180"
+    cy="135"
+    r="103"
+    stroke-width="1.5"
+/>
+
+
+<!-- =================================
+     LENS GLASS
+================================= -->
+
+<circle
+    class="halo-draw halo-inner"
+    cx="180"
+    cy="135"
+    r="97"
+    fill="url(#lensGlass)"
+    stroke-width="3"
+/>
+
+
+<!-- APERTURE MECHANISM: 6 BLADES -->
+
+<g class="halo-aperture">
+
+    <path class="aperture-blade"
+        d="M180 48 Q222 59 240 92 L215 105 Q199 77 180 48 Z"/>
+
+    <path class="aperture-blade"
+        d="M267 135 Q255 177 222 195 L209 170 Q238 154 267 135 Z"/>
+
+    <path class="aperture-blade"
+        d="M180 222 Q138 211 120 178 L145 165 Q161 193 180 222 Z"/>
+
+    <path class="aperture-blade"
+        d="M93 135 Q105 93 138 75 L151 100 Q122 116 93 135 Z"/>
+
+    <path class="aperture-blade"
+        d="M230 75 Q260 104 264 140 L235 137 Q231 108 230 75 Z"/>
+
+    <path class="aperture-blade"
+        d="M130 195 Q100 166 96 130 L125 133 Q129 162 130 195 Z"/>
+
+</g>
+
+
+
+
+<!-- =================================
+     CINEMATIC LIGHT SWEEP
+================================= -->
+
+<path
+    class="halo-light"
+    d="M180 27 A108 108 0 0 1 288 135"
+/>
+
+
+<!-- SMALL GOLDEN REFLECTION POINTS -->
+
+<circle class="halo-spark" cx="180" cy="27" r="2"/>
+<circle class="halo-spark" cx="288" cy="135" r="2"/>
+<circle class="halo-spark" cx="72" cy="135" r="2"/>
+
+</svg>
+
+            <img
+                class="loader-original-logo"
+                src="../../assets/logo/logos.png"
+                alt="New Pratibha Digital Studio Logo"
+            >
+
+        </div>
+
+        <h2 class="loader-studio-name">
+            NEW PRATIBHA DIGITAL STUDIO
+        </h2>
+
+        <div class="loader-line"></div>
 
         <p class="loader-tagline">
             तुमच्या आठवणी कायम सुंदर जपतो
         </p>
 
-        <div class="loader-line"></div>
-
     </div>
 
 </div>
+
+
 
 <!-- Header -->
 
@@ -1015,6 +1239,7 @@
 
 <script src="../../js/main.js"></script>
 <script src="../../js/music-player.js" defer></script>
+<script src="../../js/js/page-loader.js"></script>
 
 
 </body>

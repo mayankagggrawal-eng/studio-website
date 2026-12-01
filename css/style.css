@@ -83,72 +83,106 @@ img {
   user-select: none;
   -webkit-user-drag: none;
 }
-
-/* ----- Language Selection Page ----- */
-.language-page {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.language-box{
-    opacity:0;
-    visibility:hidden;
-    transform:translateY(20px);
-    transition:all .5s ease;
+/* ==================================================
+   LANGUAGE SELECTION PAGE
+================================================== */
+.language-page
+ {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
-.language-box.show{
-    opacity:1;
-    visibility:visible;
-    transform:translateY(0);
-}
+
+/* LANGUAGE BOX */
 
 .language-box {
-  width: 90%;
-  max-width: 500px;
-  padding: 40px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(15px);
-  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
-  border-radius: 25px;
-  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 25%, transparent);
+    width: 90%;
+    max-width: 500px;
+    padding: 40px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+    border-radius: 25px;
+
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 25%, transparent);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+
+    /* FIRST VISIT: 3 SECONDS */
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
 }
 
+/* LANGUAGE BOX SHOW ANIMATION */
+
+.language-box.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* BACK NAVIGATION: 1.5 SECONDS */
+
+body.back-navigation .language-box {
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s ease;
+}
+
+/* HEADING */
+
 .language-box h3 {
-  color: var(--gold);
-  font-size: 24px;
-  margin-bottom: 20px;
+    color: var(--gold);
+    font-size: 24px;
+    margin-bottom: 20px;
 }
 
 .language-box h1 {
-  font-size: 42px;
-  margin-bottom: 15px;
+    font-size: 42px;
+    margin-bottom: 15px;
 }
+
+/* DESCRIPTION */
 
 .language-box p {
-  color: var(--gray);
-  margin-bottom: 25px;
-  font-size: 18px;
+    color: var(--gray);
+    margin-bottom: 25px;
+    font-size: 18px;
 }
 
+/* LANGUAGE BUTTONS */
+
 .language-box button {
-  width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold), var(--gold-light));
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.4s;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.4s;
 }
 
 .language-box button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 70%, transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 /* ----- Header & Navigation ----- */
@@ -3614,4 +3648,627 @@ canvas {
     .portfolio-item img {
         transition-duration: 0.01ms !important;
     }
+}
+
+/* ==========================================================
+   NEW PRATIBHA DIGITAL STUDIO
+   CINEMATIC GOLDEN HALO PRO — ANIMATION ENGINE
+========================================================== */
+
+
+/* ==========================================================
+   CAMERA BASE
+========================================================== */
+
+.loader-camera {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+
+    opacity: 1;
+
+    transform: scale(1);
+
+   
+    will-change: opacity, transform;
+}
+
+
+/* ==========================================================
+   METALLIC DRAWING ENGINE
+========================================================== */
+
+.halo-draw {
+
+    fill: none;
+
+    stroke: url(#haloGold);
+
+    stroke-width: 2.5;
+
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+
+    filter:
+        drop-shadow(0 0 3px rgba(212,175,55,0.45));
+
+}
+
+
+/* ==========================================================
+   CAMERA BODY
+========================================================== */
+
+.halo-body {
+
+    fill: url(#cameraChrome);
+
+    fill-opacity: 0;
+
+    stroke-width: 3.5;
+
+    animation:
+        premiumBodyDraw 1.2s cubic-bezier(0.65,0,0.35,1) 0.15s forwards;
+
+}
+
+
+@keyframes premiumBodyDraw {
+
+    0% {
+        stroke-dashoffset: 1600;
+        fill-opacity: 0;
+        stroke-width: 2;
+    }
+
+    75% {
+        fill-opacity: 0;
+        stroke-width: 3.5;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+        stroke-width: 3.5;
+    }
+
+}
+
+
+/* ==========================================================
+   CAMERA DETAILS
+========================================================== */
+
+.halo-detail {
+
+    stroke-width: 2;
+
+    animation:
+        premiumDetailDraw 0.75s ease 0.8s forwards;
+
+}
+
+
+@keyframes premiumDetailDraw {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* VIEWFINDER */
+
+.halo-viewfinder {
+
+    fill: url(#cameraChrome);
+
+    fill-opacity: 0;
+
+    stroke-width: 3;
+
+    animation:
+        premiumViewfinder 0.75s ease 0.65s forwards;
+
+}
+
+
+@keyframes premiumViewfinder {
+
+    0% {
+        stroke-dashoffset: 1600;
+        fill-opacity: 0;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+    }
+
+}
+
+
+/* ==========================================================
+   LENS METALLIC HOUSING
+========================================================== */
+
+.halo-outer {
+
+    fill: url(#cameraChrome);
+
+    fill-opacity: 0;
+
+    stroke-width: 4;
+
+    filter:
+        drop-shadow(0 0 5px rgba(212,175,55,0.5));
+
+    animation:
+        premiumLensOuter 0.9s cubic-bezier(0.16,1,0.3,1) 1.15s forwards;
+
+}
+
+
+@keyframes premiumLensOuter {
+
+    0% {
+        stroke-dashoffset: 1600;
+        fill-opacity: 0;
+        transform: scale(0.82);
+        transform-origin: 180px 135px;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+        transform: scale(1);
+        transform-origin: 180px 135px;
+    }
+
+}
+
+
+/* SECONDARY RING */
+
+.halo-secondary {
+
+    fill: none;
+
+    stroke: url(#haloShine);
+
+    stroke-width: 1.5;
+
+    stroke-dasharray: 1600;
+    stroke-dashoffset: 1600;
+
+    animation:
+        premiumSecondaryRing 0.8s ease 1.4s forwards;
+
+}
+
+
+@keyframes premiumSecondaryRing {
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+
+/* ==========================================================
+   LENS GLASS
+========================================================== */
+
+.halo-inner {
+
+    fill: url(#lensGlass);
+
+    fill-opacity: 0;
+
+    stroke-width: 3;
+
+    animation:
+        premiumGlassReveal 0.85s ease 1.45s forwards;
+
+}
+
+
+@keyframes premiumGlassReveal {
+
+    0% {
+        stroke-dashoffset: 1600;
+        fill-opacity: 0;
+        transform: scale(0.88);
+        transform-origin: 180px 135px;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+        transform: scale(1);
+        transform-origin: 180px 135px;
+    }
+
+}
+
+
+/* ==========================================================
+   APERTURE BLADES
+========================================================== */
+
+.halo-aperture {
+
+    opacity: 0;
+
+    transform-origin: 180px 135px;
+
+    animation:
+        apertureAssembly 0.8s cubic-bezier(0.16,1,0.3,1) 1.75s forwards;
+
+}
+
+
+.aperture-blade {
+
+    fill: rgba(212,175,55,0.09);
+
+    stroke: url(#haloGold);
+
+    stroke-width: 1.4;
+
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 3px rgba(212,175,55,0.3));
+
+}
+
+
+@keyframes apertureAssembly {
+
+    0% {
+        opacity: 0;
+        transform: rotate(-35deg) scale(0.65);
+    }
+
+    100% {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+
+}
+
+
+/* ==========================================================
+   GOLDEN HALO ORBITS
+========================================================== */
+
+.halo-orbit {
+
+    fill: none;
+
+    stroke: url(#haloGold);
+
+    stroke-width: 2;
+
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+
+    filter:
+        drop-shadow(0 0 4px rgba(212,175,55,0.55));
+
+}
+
+
+.orbit-one {
+
+    animation:
+        premiumOrbitDraw 1.1s ease 1.65s forwards;
+
+}
+
+
+.orbit-two {
+
+    animation:
+        premiumOrbitDraw 1.1s ease 1.85s forwards;
+
+}
+
+
+@keyframes premiumOrbitDraw {
+
+    0% {
+        stroke-dashoffset: 1200;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0.75;
+    }
+
+}
+
+
+/* ==========================================================
+   CINEMATIC GOLDEN LIGHT SWEEP
+========================================================== */
+
+.halo-light {
+
+    fill: none;
+
+    stroke: url(#haloShine);
+
+    stroke-width: 5;
+
+    stroke-linecap: round;
+
+    stroke-dasharray: 90 650;
+    stroke-dashoffset: 740;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 7px #D4AF37)
+        drop-shadow(0 0 14px rgba(255,220,140,0.6));
+
+    animation:
+        premiumLightSweep 1s ease-in-out 2.2s forwards;
+
+}
+
+
+@keyframes premiumLightSweep {
+
+    0% {
+        stroke-dashoffset: 740;
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        stroke-dashoffset: 0;
+        opacity: 0;
+    }
+
+}
+
+
+/* ==========================================================
+   GOLDEN SPARKS
+========================================================== */
+
+.halo-spark {
+
+    fill: #FFF0B0;
+
+    opacity: 0;
+
+    filter:
+        drop-shadow(0 0 5px #D4AF37);
+
+    animation:
+        premiumSpark 0.65s ease 2.25s forwards;
+
+}
+
+
+@keyframes premiumSpark {
+
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    45% {
+        opacity: 1;
+        transform: scale(2);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+}
+
+
+/* ==========================================================
+   CAMERA EXIT
+========================================================== */
+
+@keyframes premiumCameraExit {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.045);
+        filter: brightness(1.8);
+    }
+
+}
+
+
+/* ==========================================================
+   ORIGINAL LOGO — EXACT CENTER REVEAL
+========================================================== */
+
+.loader-original-logo {
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    z-index: 5;
+
+    width: 140px;
+    height: auto;
+
+    max-height: 150px;
+
+    object-fit: contain;
+
+    opacity: 0;
+
+    transform: translate(-50%,-50%) scale(0.72);
+
+    clip-path: circle(0% at 50% 50%);
+
+    animation:
+        premiumLogoReveal 0.85s cubic-bezier(0.16,1,0.3,1) 2.85s forwards;
+
+    will-change: opacity, transform;
+
+}
+
+
+@keyframes premiumLogoReveal {
+
+    0% {
+        opacity: 0;
+        transform: translate(-50%,-50%) scale(0.72);
+        clip-path: circle(0% at 50% 50%);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1.045);
+        clip-path: circle(75% at 50% 50%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate(-50%,-50%) scale(1);
+        clip-path: circle(75% at 50% 50%);
+    }
+
+}
+
+
+/* ==========================================================
+   DESKTOP
+========================================================== */
+
+@media (min-width: 1024px) {
+
+    .loader-original-logo {
+        width: 155px;
+        max-height: 165px;
+    }
+
+}
+
+
+/* ==========================================================
+   MOBILE
+========================================================== */
+
+@media (max-width: 768px) {
+
+    .loader-original-logo {
+        width: 120px;
+        max-height: 135px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .loader-original-logo {
+        width: 108px;
+        max-height: 120px;
+    }
+
+}
+
+
+/* ==========================================================
+   REDUCED MOTION
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .loader-camera,
+    .halo-draw,
+    .halo-aperture,
+    .halo-light,
+    .halo-spark,
+    .loader-original-logo {
+
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+
+    }
+
+    .loader-camera {
+        opacity: 0;
+    }
+
+    .loader-original-logo {
+        opacity: 1;
+        clip-path: none;
+        transform: translate(-50%,-50%);
+    }
+
+}
+
+/* ==========================================
+   GOLDEN HALO — CAMERA SIZE UPGRADE
+========================================== */
+
+.loader-visual {
+    position: relative;
+    width: 330px;
+    height: 248px;
+    margin: 0 auto;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .loader-visual {
+        width: 260px;
+        height: 195px;
+    }
+
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+
+    .loader-visual {
+        width: 230px;
+        height: 173px;
+    }
+
 }
