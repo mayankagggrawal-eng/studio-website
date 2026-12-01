@@ -1109,7 +1109,7 @@ body.back-navigation .language-box {
   gap: 20px;
   width: max-content;
   will-change: transform;
-  animation: scrollLeft 40s linear infinite;
+  /* Continuous movement is controlled by main.js to avoid competing transforms. */
 }
 
 /* Pause Auto Scroll on Hover */
@@ -1997,6 +1997,14 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 
     background-attachment:fixed;
 
+}
+
+@media (max-width: 768px) {
+    .wedding-top,
+    .pre-wedding-top,
+    .events-top {
+        background-attachment: scroll;
+    }
 }
 
 .wedding-hero {
