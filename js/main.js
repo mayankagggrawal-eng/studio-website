@@ -269,9 +269,11 @@ function openGallery(key) {
         if (track && !track.dataset.pjaxSliderBound) {
 
             let position = 0;
-            const speed = 1;
+            const duration = 40000;
+            const distance = track.scrollWidth / 2;
             let paused = false;
             let animationFrame;
+            let lastFrameTime = 0;
 
             track.addEventListener("mouseenter", function () {
                 paused = true;
@@ -281,7 +283,7 @@ function openGallery(key) {
                 paused = false;
             });
 
-            function animateSlider() {
+            function animateSlider(timestamp) {
 
                 if (!document.body.contains(track)) {
 
@@ -290,18 +292,25 @@ function openGallery(key) {
 
                 }
 
-                if (!paused) {
+                if (!lastFrameTime) {
+                    lastFrameTime = timestamp;
+                }
 
-                    position += speed;
+                if (!paused && distance > 0) {
 
-                    if (position >= track.scrollWidth / 2) {
-                        position = 0;
+                    const elapsed = Math.min(timestamp - lastFrameTime, 100);
+
+                    position += (distance / duration) * elapsed;
+
+                    if (position >= distance) {
+                        position %= distance;
                     }
 
                     track.style.transform = `translateX(-${position}px)`;
 
                 }
 
+                lastFrameTime = timestamp;
                 animationFrame = requestAnimationFrame(animateSlider);
 
             }
