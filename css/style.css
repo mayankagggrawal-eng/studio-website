@@ -1980,24 +1980,13 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
    WEDDING HERO
 ========================================================== */
 
-.wedding-top{
-
-    position:relative;
-
-    background:url("../assets/services/wedding/s.webp")
-    center center/cover no-repeat;
-
-    background-attachment:fixed;
-
-}
+.wedding-top,
 .pre-wedding-top{
 
     position:relative;
 
-    background:url("../assets/services/pre-wedding/p.webp")
-    center center/cover no-repeat;
-
-    background-attachment:fixed;
+    /* Keep hero photography confined to the hero section. */
+    background:none;
 
 }
 
@@ -2021,7 +2010,8 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
     }
 }
 
-.wedding-hero {
+ .wedding-hero {
+  background: url("../assets/services/wedding/s.webp") center center / cover no-repeat;
   position: relative;
   width: 100%;
   height: 100vh;
@@ -2496,7 +2486,8 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
 .gallery-card:hover::before {
   left: 130%;
 }
-.pre-wedding-hero {
+ .pre-wedding-hero {
+  background: url("../assets/services/pre-wedding/p.webp") center center / cover no-repeat;
   position: relative;
   width: 100%;
   height: 100vh;
