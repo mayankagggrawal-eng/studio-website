@@ -1981,13 +1981,14 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 ========================================================== */
 
 .wedding-top{
-    position:relative;
-}
 
-.wedding-hero{
+    position:relative;
+
     background:url("../assets/services/wedding/s.webp")
     center center/cover no-repeat;
-    background-attachment:scroll;
+
+    background-attachment:fixed;
+
 }
 .pre-wedding-top{
 
