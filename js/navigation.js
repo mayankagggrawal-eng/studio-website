@@ -255,7 +255,10 @@ if (
                         targetElement.scrollIntoView();
                     }
                 } else {
-                    window.scrollTo(0, 0);
+                    window.scrollTo(
+                        0,
+                        addHistory ? 0 : (history.state?.scrollY || 0)
+                    );
                 }
 
                 return;
@@ -532,6 +535,17 @@ if (
             targetURL.search === currentPageURL.search &&
             targetURL.hash
         ) {
+
+            // Save the current scroll position before the browser creates
+            // the next same-page hash history entry.
+            history.replaceState(
+                {
+                    ...history.state,
+                    scrollY: window.scrollY
+                },
+                "",
+                window.location.href
+            );
 
             return;
 
