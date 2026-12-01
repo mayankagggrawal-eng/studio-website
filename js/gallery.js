@@ -287,11 +287,34 @@
             }
 
             if (event.key === "Escape") {
+                event.preventDefault();
                 closeLightbox();
             } else if (event.key === "ArrowRight") {
+                event.preventDefault();
                 nextImage();
             } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
                 prevImage();
+            } else if (event.key === "Tab") {
+                const focusable = Array.from(
+                    lightbox.querySelectorAll("button:not([disabled])")
+                );
+
+                if (!focusable.length) {
+                    event.preventDefault();
+                    return;
+                }
+
+                const first = focusable[0];
+                const last = focusable[focusable.length - 1];
+
+                if (event.shiftKey && document.activeElement === first) {
+                    event.preventDefault();
+                    last.focus();
+                } else if (!event.shiftKey && document.activeElement === last) {
+                    event.preventDefault();
+                    first.focus();
+                }
             }
 
         });
