@@ -5,9 +5,9 @@
 function changeLanguage(lang) {
 
     const routes = {
-        en: "pages/en/home.html",
-        hi: "pages/hi/home.html",
-        mr: "pages/mr/home.html"
+        en: "/pages/en/home.html",
+        hi: "/pages/hi/home.html",
+        mr: "/pages/mr/home.html"
     };
 
     if (routes[lang]) {
