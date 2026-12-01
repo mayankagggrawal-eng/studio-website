@@ -57,7 +57,7 @@
     }
 
     function waitForVisibleBackgrounds() {
-        const elements = document.querySelectorAll("body *");
+        const elements = document.querySelectorAll(".hero, .wedding-top, .pre-wedding-top, .events-top");
         const promises = [];
 
         elements.forEach(element => {
