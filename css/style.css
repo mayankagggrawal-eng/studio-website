@@ -1758,7 +1758,7 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
   text-align: center;
 }
 
-.loader-content img {
+.loader-content img:not(.loader-original-logo) {
   width: 110px;
   margin-bottom: 18px;
   animation: logoFloat 3.0s ease-in-out infinite;
@@ -4157,12 +4157,13 @@ canvas {
 
     z-index: 5;
 
-    width: 140px;
-    height: auto;
-
-    max-height: 150px;
+    width: 150px;
+    height: 150px;
+    max-width: 46%;
+    max-height: 100%;
 
     object-fit: contain;
+    object-position: center;
 
     opacity: 0;
 
@@ -4208,8 +4209,8 @@ canvas {
 @media (min-width: 1024px) {
 
     .loader-original-logo {
-        width: 155px;
-        max-height: 165px;
+        width: 150px;
+        height: 150px;
     }
 
 }
@@ -4222,8 +4223,8 @@ canvas {
 @media (max-width: 768px) {
 
     .loader-original-logo {
-        width: 120px;
-        max-height: 135px;
+        width: 112px;
+        height: 112px;
     }
 
 }
@@ -4234,8 +4235,8 @@ canvas {
 @media (max-width: 380px) {
 
     .loader-original-logo {
-        width: 108px;
-        max-height: 120px;
+        width: 100px;
+        height: 100px;
     }
 
 }
