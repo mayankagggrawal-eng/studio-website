@@ -62,6 +62,13 @@ function sendWhatsApp() {
         return;
     }
 
+    const phoneDigits = phone.replace(/\D/g, "");
+
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+        alert("Please enter a valid phone number.");
+        return;
+    }
+
     const text = encodeURIComponent(
 `📸 NEW SHOOT BOOKING
 
@@ -73,6 +80,18 @@ function sendWhatsApp() {
 📝 Details: ${message || "N/A"}`
     );
 
+    // Record a lead event without sending any personal form values to analytics.
+    if (typeof window.gtag === "function") {
+        try {
+            window.gtag("event", "generate_lead", {
+                method: "WhatsApp",
+                shoot_type: eventType
+            });
+        } catch (error) {
+            console.warn("Analytics event could not be recorded:", error);
+        }
+    }
+
     window.open(
         `https://wa.me/919834532026?text=${text}`,
         "_blank",
@@ -80,6 +99,38 @@ function sendWhatsApp() {
     );
 
 }
+
+
+
+
+/* ===============================
+   CONTACT LINK CONVERSION TRACKING
+================================ */
+
+document.addEventListener("click", function (event) {
+
+    const link = event.target.closest(
+        'a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me/"]'
+    );
+
+    if (!link || typeof window.gtag !== "function") return;
+
+    const href = link.getAttribute("href") || "";
+    const method = href.startsWith("tel:")
+        ? "Phone"
+        : href.startsWith("mailto:")
+            ? "Email"
+            : "WhatsApp";
+
+    try {
+        window.gtag("event", "contact_click", {
+            method: method
+        });
+    } catch (error) {
+        console.warn("Contact click could not be recorded:", error);
+    }
+
+});
 
 
 /* ===============================
