@@ -275,11 +275,13 @@ function openGallery(key) {
             let animationFrame;
             let lastFrameTime = 0;
 
-            track.addEventListener("mouseenter", function () {
+            const portfolioSection = track.closest(".portfolio") || track;
+
+            portfolioSection.addEventListener("mouseenter", function () {
                 paused = true;
             });
 
-            track.addEventListener("mouseleave", function () {
+            portfolioSection.addEventListener("mouseleave", function () {
                 paused = false;
             });
 
