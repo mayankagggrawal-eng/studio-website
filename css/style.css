@@ -4171,7 +4171,7 @@ canvas {
     clip-path: circle(0% at 50% 50%);
 
     animation:
-        premiumLogoReveal 0.85s cubic-bezier(0.16,1,0.3,1) 2.85s forwards;
+        premiumLogoReveal 0.85s cubic-bezier(0.16,1,0.3,1) 2.2s forwards;
 
     will-change: opacity, transform;
 
