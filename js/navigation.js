@@ -336,9 +336,17 @@ if (
             );
 
 
-            // Initialize destination gallery.
+            // Initialize only when the destination is a data-driven service gallery.
+
+            const hasGalleryData = newDocument.querySelector(
+                'script[src*="weddingData.js"], ' +
+                'script[src*="prewedding.js"], ' +
+                'script[src*="eventsData.js"], ' +
+                'script[src*="album.js"]'
+            );
 
             if (
+                hasGalleryData &&
                 typeof window.initServiceGallery === "function"
             ) {
 
