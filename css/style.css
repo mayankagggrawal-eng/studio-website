@@ -1112,10 +1112,8 @@ body.back-navigation .language-box {
   /* Continuous movement is controlled by main.js to avoid competing transforms. */
 }
 
-/* Pause Auto Scroll on Hover */
-.portfolio:hover .portfolio-track {
-  animation-play-state: paused;
-}
+/* Portfolio motion is controlled continuously by main.js.
+   Pointer, hover and touch interaction never pause the track. */
 
 .portfolio-item {
   min-width: 280px;
@@ -1214,9 +1212,7 @@ color: var(--accent);  font-size: 30px;
 
 
 
-.portfolio:hover .portfolio-track {
-  animation-play-state: running;
-}
+
 
 /* ----- Testimonials ----- */
 
@@ -1988,6 +1984,16 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 
 }
 
+/* Wedding category backdrop: image-led like pre-wedding and events. */
+.wedding-top .gallery-categories {
+    background-image: url("../assets/services/wedding/cover.webp");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
 .events-top{
 
     position:relative;
@@ -2002,7 +2008,8 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 @media (max-width: 768px) {
     .wedding-top,
     .pre-wedding-top,
-    .events-top {
+    .events-top,
+    .wedding-top .gallery-categories {
         background-attachment: scroll;
     }
 }
