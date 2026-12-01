@@ -14,30 +14,30 @@ const galleries = {
     wedding: {
         title: "Wedding Photography",
         images: [
-            "../../assets/services/wedding/hero.jpg",
-            "../../assets/services/wedding/1.jpg",
-            "../../assets/services/wedding/2.jpg",
-            "../../assets/services/wedding/3.jpg"
+            "../../assets/services/wedding/cover.webp",
+            "../../assets/services/wedding/01.webp",
+            "../../assets/services/wedding/s.webp",
+            "../../assets/services/wedding/bride/A (1).webp"
         ]
     },
 
     prewedding: {
         title: "Pre-Wedding Shoot",
         images: [
-            "../../assets/services/Pre-Wedding/hero.jpg",
-            "../../assets/services/Pre-Wedding/1.jpg",
-            "../../assets/services/Pre-Wedding/2.jpg",
-            "../../assets/services/Pre-Wedding/3.jpg"
+            "../../assets/services/pre-wedding/cover.webp",
+            "../../assets/services/pre-wedding/01.webp",
+            "../../assets/services/pre-wedding/Engagement/A (1).webp",
+            "../../assets/services/pre-wedding/Portraits/A (1).webp"
         ]
     },
 
     events: {
         title: "Event Coverage",
         images: [
-            "../../assets/services/Event/hero.jpg",
-            "../../assets/services/Event/1.jpg",
-            "../../assets/services/Event/2.jpg",
-            "../../assets/services/Event/3.jpg"
+            "../../assets/services/events/cover.webp",
+            "../../assets/services/events/01.webp",
+            "../../assets/services/events/IMG1.webp",
+            "../../assets/services/events/meternity/01 (1).webp"
         ]
     }
 
