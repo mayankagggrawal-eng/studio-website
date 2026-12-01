@@ -221,8 +221,8 @@ if (
 }
 
 
-        // Handle same-page navigation.
-
+        // Handle same-page navigation without fetching and rebuilding the page.
+        // Native anchor clicks are also tracked by the hashchange listener below.
         if (
             targetURL.pathname === currentPageURL.pathname &&
             targetURL.search === currentPageURL.search
@@ -230,18 +230,35 @@ if (
 
             if (targetURL.hash !== currentPageURL.hash) {
 
+                if (addHistory) {
+                    history.pushState(
+                        { ...history.state, scrollY: window.scrollY },
+                        "",
+                        targetURL.href
+                    );
+                }
+
                 currentPageURL = targetURL;
 
                 if (targetURL.hash) {
+                    let targetElement = null;
 
-                    document.querySelector(targetURL.hash)
-                        ?.scrollIntoView();
+                    try {
+                        targetElement = document.querySelector(
+                            decodeURIComponent(targetURL.hash)
+                        );
+                    } catch (error) {
+                        console.warn("Invalid navigation hash:", targetURL.hash);
+                    }
 
+                    if (targetElement) {
+                        targetElement.scrollIntoView();
+                    }
                 } else {
-
                     window.scrollTo(0, 0);
-
                 }
+
+                return;
 
             } else if (!forceNavigation) {
 
@@ -532,6 +549,12 @@ if (
     /* ==========================================
        BROWSER BACK AND FORWARD SUPPORT
     ========================================== */
+
+    // Keep the internal URL tracker synchronized with native in-page anchors.
+    window.addEventListener("hashchange", function () {
+        currentPageURL = new URL(window.location.href);
+    });
+
 
     window.addEventListener("popstate", function () {
 
