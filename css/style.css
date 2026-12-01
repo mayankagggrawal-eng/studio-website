@@ -2354,7 +2354,7 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
   color: var(--text);
   font-family: inherit;
   font-size: 40px;
-  line-height: 1;
+  line-height: inherit;
   cursor: pointer;
   user-select: none;
 }
