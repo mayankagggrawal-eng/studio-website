@@ -261,6 +261,22 @@
 
         });
 
+        // Allow gallery tiles to open with Enter or Space.
+        document.addEventListener("keydown", function (event) {
+            if (event.key !== "Enter" && event.key !== " ") return;
+
+            const item = event.target.closest(".gallery-item");
+            if (!item) return;
+
+            event.preventDefault();
+
+            const index = Number(item.dataset.index);
+            if (!Number.isInteger(index) || index < 0 || index >= currentImages.length) return;
+
+            currentIndex = index;
+            openLightbox();
+        });
+
         // Keyboard controls for a more accessible gallery experience.
         document.addEventListener("keydown", function (event) {
 
