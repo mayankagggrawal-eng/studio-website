@@ -46,7 +46,7 @@
         );
 
         window.studioAudio.loop = true;
-        window.studioAudio.volume = 0.75;
+        window.studioAudio.volume = 0.50;
         // Do not download the soundtrack while music is switched off.
         // Playback will trigger loading when the visitor presses the music button.
         window.studioAudio.preload = "none";
