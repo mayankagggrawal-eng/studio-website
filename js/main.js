@@ -271,19 +271,8 @@ function openGallery(key) {
             let position = 0;
             const duration = 40000;
             const distance = track.scrollWidth / 2;
-            let paused = false;
             let animationFrame;
             let lastFrameTime = 0;
-
-            const portfolioSection = track.closest(".portfolio") || track;
-
-            portfolioSection.addEventListener("mouseenter", function () {
-                paused = true;
-            });
-
-            portfolioSection.addEventListener("mouseleave", function () {
-                paused = false;
-            });
 
             function animateSlider(timestamp) {
 
@@ -298,7 +287,7 @@ function openGallery(key) {
                     lastFrameTime = timestamp;
                 }
 
-                if (!paused && distance > 0) {
+                if (distance > 0) {
 
                     const elapsed = Math.min(timestamp - lastFrameTime, 100);
 
@@ -459,76 +448,62 @@ document.addEventListener("click", function (event) {
 ================================ */
 
 /* ===============================
-   CONTENT PROTECTION
+   CONTENT PROTECTION — DETERRENCE
 ================================ */
 
 (function () {
 
+    if (window.studioContentProtectionBound) return;
+    window.studioContentProtectionBound = true;
 
-    // Disable Right Click
+    const isEditable = function (target) {
+        return !!target.closest(
+            "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
+        );
+    };
 
     document.addEventListener("contextmenu", function (event) {
-        event.preventDefault();
-    });
-
-
-    // Disable Drag
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
     document.addEventListener("dragstart", function (event) {
-        event.preventDefault();
-    });
-
-
-    // Disable Drop
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
     document.addEventListener("drop", function (event) {
-        event.preventDefault();
-    });
-
-
-    // Disable Copy
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
     document.addEventListener("copy", function (event) {
-        event.preventDefault();
-    });
-
-
-    // Disable Cut
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
     document.addEventListener("cut", function (event) {
-        event.preventDefault();
-    });
-
-
-    // Disable Selection
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
     document.addEventListener("selectstart", function (event) {
-        event.preventDefault();
-    });
+        if (!isEditable(event.target)) event.preventDefault();
+    }, true);
 
-
-    // Disable Keyboard Shortcuts
-
+    // Common browser and DevTools shortcuts: deterrence only, not real security.
     document.addEventListener("keydown", function (event) {
+        const key = (event.key || "").toLowerCase();
+        const modifier = event.ctrlKey || event.metaKey;
+        const devtoolsCombo = modifier && event.shiftKey &&
+            ["i", "j", "c", "k"].includes(key);
+        const viewSourceCombo = modifier && !event.shiftKey && key === "u";
+        const commonActionCombo = modifier && !event.shiftKey &&
+            ["a", "c", "x", "s", "p"].includes(key);
 
-        const key = event.key.toLowerCase();
-
-        if (
-            event.ctrlKey &&
-            ["a", "c", "x", "s", "u", "p"].includes(key)
-        ) {
+        if (key === "f12" || devtoolsCombo || viewSourceCombo || commonActionCombo) {
             event.preventDefault();
+            event.stopPropagation();
         }
-
-        if (key === "f12") {
-            event.preventDefault();
-        }
-
-    });
-
+    }, true);
 
 })();
-
+ 
 
 /* ===============================
    INITIAL PAGE SETUP
