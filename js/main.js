@@ -150,13 +150,13 @@ function openGallery(key) {
         lightbox.style.display = "none";
     });
 
-    lightbox.addEventListener("click", (event) => {
+    lightbox.onclick = (event) => {
 
         if (event.target === lightbox) {
             lightbox.style.display = "none";
         }
 
-    });
+    };
 
 }
 
