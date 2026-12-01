@@ -491,7 +491,7 @@ document.addEventListener("click", function (event) {
         const key = (event.key || "").toLowerCase();
         const modifier = event.ctrlKey || event.metaKey;
         const devtoolsCombo = modifier && event.shiftKey &&
-            ["i", "j", "c", "k"].includes(key);
+            ["i", "j", "c", "k", "m", "p", "s"].includes(key);
         const viewSourceCombo = modifier && !event.shiftKey && key === "u";
         const commonActionCombo = modifier && !event.shiftKey &&
             ["a", "c", "x", "s", "p"].includes(key);
