@@ -2001,16 +2001,6 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 
 }
 
-/* Wedding category backdrop: image-led like pre-wedding and events. */
-.wedding-top .gallery-categories {
-    background-image: url("../assets/services/wedding/cover.webp");
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-
 .events-top{
 
     position:relative;
