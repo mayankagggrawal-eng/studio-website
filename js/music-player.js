@@ -9,6 +9,24 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Storage can be unavailable in strict privacy modes or restricted contexts.
+    // Treat it as optional persistence so the player never breaks page scripts.
+    function readStorage(key) {
+        try {
+            return window.localStorage.getItem(key);
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeStorage(key, value) {
+        try {
+            window.localStorage.setItem(key, value);
+        } catch (error) {
+            // Audio playback remains usable even when persistence is blocked.
+        }
+    }
+
     // Prevent duplicate initialization.
     if (window.studioMusicControllerInitialized) {
         return;
@@ -49,7 +67,7 @@
             audio.currentTime > 0
         ) {
 
-            localStorage.setItem(
+            writeStorage(
                 TIME_KEY,
                 String(audio.currentTime)
             );
@@ -70,7 +88,7 @@
         }
 
         const savedTime =
-            Number(localStorage.getItem(TIME_KEY)) || 0;
+            Number(readStorage(TIME_KEY)) || 0;
 
         if (
             savedTime > 0 &&
@@ -150,7 +168,7 @@
             restoreMusicTime();
             await audio.play();
 
-            localStorage.setItem(
+            writeStorage(
                 STORAGE_KEY,
                 "on"
             );
@@ -186,7 +204,7 @@
         // Do not reset currentTime.
         // Do not delete TIME_KEY.
 
-        localStorage.setItem(
+        writeStorage(
             STORAGE_KEY,
             "off"
         );
@@ -280,7 +298,7 @@
     ========================================== */
 
     if (
-        localStorage.getItem(STORAGE_KEY) === "on"
+        readStorage(STORAGE_KEY) === "on"
     ) {
 
         // Restore position and attempt playback.
@@ -300,7 +318,7 @@
     ========================================== */
 window.studioResumeMusic = async function () {
 
-    if (localStorage.getItem(STORAGE_KEY) !== "on") {
+    if (readStorage(STORAGE_KEY) !== "on") {
         updateMusicButton();
         return;
     }
