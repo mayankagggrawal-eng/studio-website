@@ -77,6 +77,23 @@ body {
   background: var(--black);
   color: var(--white);
   font-family: "Segoe UI", sans-serif;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Keep form entry and accessibility controls usable. */
+input,
+textarea,
+select,
+[contenteditable="true"],
+[contenteditable=""],
+[role="textbox"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
 }
 
 img {
