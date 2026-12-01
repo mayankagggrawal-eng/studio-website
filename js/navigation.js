@@ -92,6 +92,16 @@
         }
 
 
+        // Keep language alternates in sync during PJAX navigation.
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
+            link.remove();
+        });
+
+        newDocument.querySelectorAll('link[rel="alternate"][hreflang]').forEach(link => {
+            document.head.appendChild(link.cloneNode(true));
+        });
+
+
         // Update meta description.
 
         const newDescription = newDocument.querySelector(
