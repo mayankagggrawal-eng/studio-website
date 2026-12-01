@@ -246,6 +246,39 @@
             }
 
         });
+        // Close the lightbox when the backdrop is clicked.
+        document.addEventListener("click", function (event) {
+
+            const lightbox = document.getElementById("gallery-lightbox");
+
+            if (
+                lightbox &&
+                event.target === lightbox &&
+                lightbox.classList.contains("active")
+            ) {
+                closeLightbox();
+            }
+
+        });
+
+        // Keyboard controls for a more accessible gallery experience.
+        document.addEventListener("keydown", function (event) {
+
+            const lightbox = document.getElementById("gallery-lightbox");
+
+            if (!lightbox || !lightbox.classList.contains("active")) {
+                return;
+            }
+
+            if (event.key === "Escape") {
+                closeLightbox();
+            } else if (event.key === "ArrowRight") {
+                nextImage();
+            } else if (event.key === "ArrowLeft") {
+                prevImage();
+            }
+
+        });
 
         galleryInitialized = true;
 
