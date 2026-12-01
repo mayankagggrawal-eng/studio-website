@@ -193,7 +193,10 @@ function openGallery(key) {
            SCROLL REVEAL
         ================================ */
 
-        if (!revealObserver) {
+        // Reuse one observer, but release detached page sections after PJAX swaps.
+        if (revealObserver) {
+            revealObserver.disconnect();
+        } else if ("IntersectionObserver" in window) {
 
             revealObserver = new IntersectionObserver(
                 function (entries) {
@@ -202,6 +205,7 @@ function openGallery(key) {
 
                         if (entry.isIntersecting) {
                             entry.target.classList.add("active");
+                            revealObserver.unobserve(entry.target);
                         }
 
                     });
@@ -222,13 +226,14 @@ function openGallery(key) {
 
             section.classList.add("reveal");
 
-            if (!section.dataset.pjaxRevealBound) {
-
+            if (revealObserver) {
                 revealObserver.observe(section);
-
-                section.dataset.pjaxRevealBound = "true";
-
+            } else {
+                // Older browsers without IntersectionObserver must not leave content hidden.
+                section.classList.add("active");
             }
+
+            section.dataset.pjaxRevealBound = "true";
 
         });
 
