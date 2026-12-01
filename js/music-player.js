@@ -29,7 +29,9 @@
 
         window.studioAudio.loop = true;
         window.studioAudio.volume = 0.75;
-        window.studioAudio.preload = "auto";
+        // Do not download the soundtrack while music is switched off.
+        // Playback will trigger loading when the visitor presses the music button.
+        window.studioAudio.preload = "none";
 
     }
 
