@@ -1,96 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-
-
-
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://studio-website-d42.pages.dev/en/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/en/wedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/en/prewedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/en/events.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/hi/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/hi/wedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/hi/prewedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://studio-website-d42.pages.dev/hi/events.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/mr/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/en/wedding.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/wedding.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/hi/wedding.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/wedding.html" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/mr/wedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/wedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/wedding.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/en/prewedding.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/hi/prewedding.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/mr/prewedding.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/prewedding.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/prewedding.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/en/events.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/events.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/events.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/events.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/events.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/hi/events.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/events.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/events.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/events.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/events.html" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/mr/events.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/events.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/events.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/events.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/events.html" />
   </url>
 
-    <url>
+  <url>
     <loc>https://studio-website-d42.pages.dev/en/album.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/album.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/album.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/album.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/album.html" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/hi/album.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/album.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/album.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/album.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/album.html" />
   </url>
 
   <url>
     <loc>https://studio-website-d42.pages.dev/mr/album.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/album.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/album.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/album.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/album.html" />
   </url>
-
 </urlset>
