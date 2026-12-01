@@ -61,20 +61,10 @@
        RESTORE PREVIOUS PLAYBACK POSITION
     ========================================== */
 
-    async function restoreMusicTime() {
+    function restoreMusicTime() {
 
-        if (audio.readyState < 1) {
-
-            await new Promise(resolve => {
-
-                audio.addEventListener(
-                    "loadedmetadata",
-                    resolve,
-                    { once: true }
-                );
-
-            });
-
+        if (audio.readyState < 1 || audio.currentTime > 0) {
+            return;
         }
 
         const savedTime =
@@ -85,13 +75,15 @@
             Number.isFinite(audio.duration) &&
             audio.duration > 0
         ) {
-
-            audio.currentTime =
-                savedTime % audio.duration;
-
+            audio.currentTime = savedTime % audio.duration;
         }
 
     }
+
+    // Restore as soon as metadata is available. Do not await this
+    // inside the click handler, so browser user activation is preserved.
+    audio.addEventListener("loadedmetadata", restoreMusicTime, { once: true });
+    restoreMusicTime();
 
 
     /* ==========================================
@@ -152,13 +144,8 @@
 
         try {
 
-            // Restore saved position before playing
-            // if this is a newly created audio instance.
-
-            if (audio.currentTime === 0) {
-                await restoreMusicTime();
-            }
-
+            // Start playback directly within the user gesture.
+            restoreMusicTime();
             await audio.play();
 
             localStorage.setItem(
