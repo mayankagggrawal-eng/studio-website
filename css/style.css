@@ -1817,7 +1817,7 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 =========================== */
 
 @media (min-width: 1024px) {
-  .loader-content img {
+  .loader-content img:not(.loader-original-logo) {
     width: 140px;
   }
 
@@ -1831,7 +1831,7 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
 }
 
 @media (max-width: 768px) {
-  .loader-content img {
+  .loader-content img:not(.loader-original-logo) {
     width: 90px;
   }
 
