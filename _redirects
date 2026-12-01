@@ -1,0 +1,9 @@
+/en /pages/en/home.html 200
+/en/ /pages/en/home.html 200
+/en/* /pages/en/:splat 200
+/hi /pages/hi/home.html 200
+/hi/ /pages/hi/home.html 200
+/hi/* /pages/hi/:splat 200
+/mr /pages/mr/home.html 200
+/mr/ /pages/mr/home.html 200
+/mr/* /pages/mr/:splat 200
