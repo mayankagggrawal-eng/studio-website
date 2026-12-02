@@ -5059,3 +5059,56 @@ canvas {
 #loader #camera-stage.is-camera-drawing .loader-camera * {
   animation-play-state: running !important;
 }
+
+
+/* ==========================================================
+   NPD CAMERA LENS — CHAMPAGNE GOLD PETAL BURST
+   Petals emerge from the lens after the camera is assembled.
+========================================================== */
+#loader .npd-petal-burst {
+  position:absolute;
+  inset:0;
+  z-index:3;
+  overflow:visible;
+  pointer-events:none;
+}
+#loader .npd-petal-burst span {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:11px;
+  height:21px;
+  border-radius:90% 12% 90% 12%;
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.18) rotate(var(--angle));
+  transform-origin:center;
+  background:linear-gradient(145deg,#fff4c9 0%,#e9c46d 42%,#a87524 100%);
+  box-shadow:0 0 9px rgba(232,190,104,.42);
+  animation:npdPetalLaunch 1.05s cubic-bezier(.16,.72,.22,1) 2.55s both;
+}
+#loader .npd-petal-burst span:nth-child(even) {
+  width:8px;
+  height:16px;
+  background:linear-gradient(145deg,#fff9df 0%,#d9ad55 55%,#8e6424 100%);
+}
+@keyframes npdPetalLaunch {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-50%) scale(.12) rotate(var(--angle));
+  }
+  18% {
+    opacity:1;
+    transform:translate(-50%,-50%) scale(1.05) rotate(calc(var(--angle) + 35deg));
+  }
+  72% {
+    opacity:.92;
+    transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.9) rotate(calc(var(--angle) + 145deg));
+  }
+  100% {
+    opacity:0;
+    transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.48) rotate(calc(var(--angle) + 220deg));
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  #loader .npd-petal-burst { display:none!important; }
+}
