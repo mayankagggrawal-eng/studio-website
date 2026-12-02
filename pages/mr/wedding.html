@@ -16,11 +16,13 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">मुख्य मजकुराकडे जा</a>
 
 <!-- =========================
      लग्न हिरो सेक्शन
 ========================== -->
 
+<main id="main-content" tabindex="-1">
 <div class="wedding-top">
   <section class="wedding-hero">
     <div class="hero-overlay"></div>
@@ -47,10 +49,10 @@
    
 
 
- <button class="category-btn" data-filter="Bride Portraits">👰 नवरीचे फोटो </button>
-    <button class="category-btn" data-filter="Groom Portraits">🤵 नवरदेवाचे फोटो</button>
-    <button class="category-btn" data-filter="Couple Portraits">❤️ नवरी-नवरदेवाचे पोर्ट्रेट</button>
-    <button class="category-btn" data-filter="Wedding Ceremony">💍 लग्न समारंभाचे फोटो</button>
+ <button type="button" class="category-btn" data-filter="Bride Portraits" aria-pressed="false">👰 नवरीचे फोटो </button>
+    <button type="button" class="category-btn" data-filter="Groom Portraits" aria-pressed="false">🤵 नवरदेवाचे फोटो</button>
+    <button type="button" class="category-btn" data-filter="Couple Portraits" aria-pressed="false">❤️ नवरी-नवरदेवाचे पोर्ट्रेट</button>
+    <button type="button" class="category-btn" data-filter="Wedding Ceremony" aria-pressed="false">💍 लग्न समारंभाचे फोटो</button>
 
 
 
@@ -69,6 +71,8 @@
 <section class="wedding-gallery">
   <div class="gallery-grid"></div>
 </section>
+
+</main>
 
 <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true"></div>
 
