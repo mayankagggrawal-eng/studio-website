@@ -149,6 +149,7 @@
 
 
 <body class="english-page">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- ==================================================
      CINEMATIC CAMERA TO LOGO LOADER
@@ -377,7 +378,7 @@
 
 
 
-    <nav class="navbar" aria-label="Main Navigation">
+    <nav id="primary-navigation" class="navbar" aria-label="Main Navigation">
 
     <a href="#home">Home</a>
 
@@ -413,7 +414,8 @@
          role="button"
          tabindex="0"
          aria-label="Open navigation menu"
-         aria-expanded="false">
+         aria-expanded="false"
+         aria-controls="primary-navigation">
 
         <span></span>
         <span></span>
@@ -426,6 +428,7 @@
 <!-- ======================
      GALLERY SECTION
 ====================== -->
+<main id="main-content" tabindex="-1">
 <section class="gallery-section">
   <div class="gallery-header">
     <h1>Gallery</h1>
@@ -950,15 +953,15 @@
     <div class="booking-box">
       <div class="input-group">
         <input type="text" id="name" required>
-        <label>Your Name</label>
+        <label for="name">Your Name</label>
       </div>
       <div class="input-group">
         <input type="tel" id="phone" inputmode="tel" autocomplete="tel" required>
-        <label>Phone Number</label>
+        <label for="phone">Phone Number</label>
       </div>
       <div class="input-group">
         
-        <select id="event" required>
+        <select id="event" aria-label="Select shoot type" required>
           <option value="">Select Shoot Type</option>
           <option>Wedding Photography</option>
           <option>Pre-Wedding Shoot</option>
@@ -972,17 +975,17 @@
       </div>
       <div class="input-group">
         <input type="text" id="location" required>
-        <label>Event Location</label>
+        <label for="location">Event Location</label>
       </div>
       <div class="input-group">
         <input type="text" id="message">
-        <label>Additional Details</label>
+        <label for="message">Additional Details</label>
       </div>
 
 
       <div class="input-group">
         <input type="date" id="date" required>
-        <label class="date-label">Events--Date</label>
+        <label for="date" class="date-label">Events--Date</label>
       </div>
 
 
@@ -1031,7 +1034,9 @@
   </section>
 
   <!-- Footer -->
-  <footer class="footer">
+  </main>
+
+<footer class="footer">
     <div class="footer-container">
       <div class="footer-column">
         <h3>New Pratibha Digital Studio</h3>
