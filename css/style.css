@@ -3894,3 +3894,106 @@ canvas {
     letter-spacing: .1em;
   }
 }
+
+
+/* ==========================================================
+   CINEMATIC BLACKOUT -> CENTERED BRAND / GOLD LOADING ORBIT
+========================================================== */
+#loader,
+#camera-stage {
+  background: #000 !important;
+}
+
+.camera-vignette,
+.camera-floor-glow,
+.lens-flare,
+.sequence-status {
+  display: none !important;
+}
+
+.brand-lockup {
+  top: 50% !important;
+  left: 50% !important;
+  width: min(92vw, 620px) !important;
+  gap: 0 !important;
+  transform: translate(-50%, calc(-50% + 18px)) !important;
+  opacity: 0;
+  filter: blur(9px);
+  transition: opacity .9s ease, transform .9s cubic-bezier(.18,.75,.2,1), filter .9s ease;
+}
+
+.brand-lockup.reveal {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%) !important;
+}
+
+.brand-lockup img.brand-logo {
+  width: clamp(66px, 9vw, 104px) !important;
+  height: clamp(66px, 9vw, 104px) !important;
+  margin: 0 0 20px !important;
+  object-fit: contain;
+  filter: none !important;
+}
+
+.brand-name {
+  color: #e8dfca !important;
+  font-size: clamp(11px, 1.55vw, 16px) !important;
+  letter-spacing: clamp(.12em, .32vw, .25em) !important;
+  line-height: 1.65 !important;
+}
+
+.brand-rule {
+  display: none !important;
+}
+
+.brand-tagline {
+  margin-top: 7px;
+  color: rgba(235,229,216,.72) !important;
+  font-size: clamp(8px, .9vw, 10px) !important;
+  letter-spacing: .22em !important;
+}
+
+/* Thin rotating gold loading ring, directly beneath the brand text. */
+.brand-lockup::after {
+  content: "";
+  display: block;
+  width: 29px;
+  height: 29px;
+  margin-top: 27px;
+  border: 1px solid rgba(198,164,91,.20);
+  border-top-color: #c9a866;
+  border-right-color: rgba(201,168,102,.72);
+  border-radius: 50%;
+  animation: npdBrandOrbit 1.05s linear infinite;
+}
+
+@keyframes npdBrandOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 520px) {
+  .brand-lockup { width: 94vw !important; }
+  .brand-lockup img.brand-logo {
+    width: 76px !important;
+    height: 76px !important;
+    margin-bottom: 17px !important;
+  }
+  .brand-name {
+    font-size: 10px !important;
+    letter-spacing: .12em !important;
+  }
+  .brand-tagline {
+    font-size: 8px !important;
+    letter-spacing: .13em !important;
+  }
+  .brand-lockup::after {
+    width: 26px;
+    height: 26px;
+    margin-top: 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-lockup::after { animation: none; }
+}
