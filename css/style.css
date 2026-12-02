@@ -5012,3 +5012,15 @@ canvas {
 #loader #camera-stage.is-camera-drawing .loader-camera * {
   animation-play-state: running !important;
 }
+
+
+/* CAMERA EXIT — smooth pull-back after the drawing finishes */
+#loader #camera-stage.is-camera-exiting .loader-camera {
+  opacity: 0 !important;
+  transform: scale(0.12) !important;
+  transform-origin: 50% 50% !important;
+  transition:
+    transform 950ms cubic-bezier(.22,.72,.18,1),
+    opacity 950ms ease !important;
+  will-change: transform, opacity;
+}
