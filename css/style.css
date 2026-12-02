@@ -4300,3 +4300,118 @@ canvas {
   .brand-lockup.logo-sequence .brand-name,
   .brand-lockup.logo-sequence .brand-tagline { opacity:1 !important; }
 }
+
+/* ==========================================================
+   DEC 2026 — CLEAN GOLD SURFACE REVEAL (FINAL OVERRIDE)
+   Plain black stage; original logo only; no camera / circle / badge.
+========================================================== */
+#loader,
+#loader #camera-stage,
+#loader .logo-reveal-stage {
+  background:#000 !important;
+}
+#loader #camera-stage {
+  position:absolute !important;
+  inset:0 !important;
+  overflow:hidden !important;
+}
+#loader #camera-scene {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:2 !important;
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  opacity:1 !important;
+  pointer-events:none !important;
+  transition:opacity .42s ease !important;
+}
+#loader .brand-lockup,
+#loader .brand-lockup.logo-sequence,
+#loader .brand-lockup.logo-sequence.reveal {
+  position:absolute !important;
+  z-index:3 !important;
+  top:50% !important;
+  left:50% !important;
+  width:min(92vw,720px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:0 !important;
+  transform:translate(-50%,-50%) !important;
+  opacity:1 !important;
+  filter:none !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  animation:none !important;
+}
+#loader .brand-lockup img.brand-logo,
+#loader .brand-lockup.logo-sequence img.brand-logo,
+#loader .brand-lockup.logo-sequence.reveal img.brand-logo {
+  display:block !important;
+  width:min(76vw,430px) !important;
+  height:auto !important;
+  max-width:100% !important;
+  max-height:44vh !important;
+  object-fit:contain !important;
+  margin:0 0 18px !important;
+  opacity:0 !important;
+  filter:none !important;
+  clip-path:none !important;
+  animation:none !important;
+  transition:opacity .4s ease,filter .4s ease !important;
+}
+#loader .brand-lockup.logo-sequence.reveal img.brand-logo {
+  opacity:1 !important;
+  filter:drop-shadow(0 0 18px rgba(218,181,94,.22)) !important;
+}
+#loader .brand-lockup .brand-name,
+#loader .brand-lockup .brand-tagline {
+  opacity:0 !important;
+  transform:translateY(7px) !important;
+  animation:none !important;
+  transition:opacity .45s ease,transform .45s ease !important;
+  text-align:center !important;
+}
+#loader .brand-lockup.logo-sequence.reveal .brand-name,
+#loader .brand-lockup.logo-sequence.reveal .brand-tagline {
+  opacity:1 !important;
+  transform:translateY(0) !important;
+}
+#loader .brand-lockup .brand-name {
+  margin:0 !important;
+  color:#e9dfca !important;
+  font-size:clamp(10px,1.3vw,15px) !important;
+  letter-spacing:.2em !important;
+}
+#loader .brand-lockup .brand-tagline {
+  margin-top:8px !important;
+  color:rgba(235,229,216,.78) !important;
+  font-size:clamp(8px,.9vw,10px) !important;
+  letter-spacing:.15em !important;
+}
+#loader .brand-lockup .brand-rule,
+#loader .brand-lockup::after { display:none !important; content:none !important; }
+@media(max-width:520px) {
+  #loader .brand-lockup { width:94vw !important; }
+  #loader .brand-lockup img.brand-logo {
+    width:min(86vw,360px) !important;
+    max-height:38vh !important;
+    margin-bottom:15px !important;
+  }
+  #loader .brand-lockup .brand-name { font-size:9px !important; letter-spacing:.13em !important; }
+  #loader .brand-lockup .brand-tagline { font-size:8px !important; letter-spacing:.1em !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #loader #camera-scene { display:none !important; }
+  #loader .brand-lockup img.brand-logo,
+  #loader .brand-lockup .brand-name,
+  #loader .brand-lockup .brand-tagline {
+    opacity:1 !important; transition:none !important; animation:none !important;
+  }
+}
