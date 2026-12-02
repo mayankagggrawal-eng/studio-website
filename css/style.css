@@ -5165,3 +5165,74 @@ canvas {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================
+   ACCESSIBILITY IMPROVEMENTS — NO VISUAL LAYOUT CHANGE
+========================================================== */
+.gallery-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+}
+
+.gallery-item:focus-visible,
+.category-btn:focus-visible,
+.menu-toggle:focus-visible,
+.music-toggle:focus-visible,
+.hero-btn:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold, #D4AF37);
+  outline-offset: 4px;
+}
+
+.gallery-lightbox[aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.gallery-lightbox.active[aria-hidden="false"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gallery-lightbox .close-btn,
+.gallery-lightbox .prev-btn,
+.gallery-lightbox .next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.gallery-sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
