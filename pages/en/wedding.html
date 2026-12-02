@@ -15,11 +15,13 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- =========================
      Wedding Hero
 ========================== -->
 
+<main id="main-content" tabindex="-1">
 <div class="wedding-top">
   <section class="wedding-hero">
     <div class="hero-overlay"></div>
@@ -42,10 +44,10 @@
 <section class="gallery-categories" id="gallery">
   <h2 class="section-title">Wedding Categories</h2>   
   <div class="category-grid">
-    <button class="category-btn" data-filter="Bride Portraits">👰 Bride Portraits</button>
-    <button class="category-btn" data-filter="Groom Portraits">🤵 Groom Portraits</button>
-    <button class="category-btn" data-filter="Couple Portraits">❤️ Couple Portraits</button>
-    <button class="category-btn" data-filter="Wedding Ceremony">💍 Wedding Ceremony</button>
+    <button type="button" class="category-btn" data-filter="Bride Portraits" aria-pressed="false">👰 Bride Portraits</button>
+    <button type="button" class="category-btn" data-filter="Groom Portraits" aria-pressed="false">🤵 Groom Portraits</button>
+    <button type="button" class="category-btn" data-filter="Couple Portraits" aria-pressed="false">❤️ Couple Portraits</button>
+    <button type="button" class="category-btn" data-filter="Wedding Ceremony" aria-pressed="false">💍 Wedding Ceremony</button>
   </div>
  
 
@@ -73,6 +75,8 @@
 
 </div>
 <!-- Gallery Lightbox -->
+</main>
+
 <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true"></div>
 
 
