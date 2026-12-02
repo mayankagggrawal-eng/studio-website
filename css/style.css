@@ -5236,3 +5236,24 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Skip navigation: hidden until keyboard focus, without changing the visual design. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100000;
+  padding: 12px 18px;
+  background: var(--gold, #D4AF37);
+  color: #000;
+  font-weight: 700;
+  border-radius: 6px;
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+#main-content:focus {
+  outline: none;
+}
