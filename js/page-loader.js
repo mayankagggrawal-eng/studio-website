@@ -157,6 +157,7 @@
         loaderHidden = false;
         loader.style.display = "";
         loader.classList.remove("hide");
+        window.__npdLoaderComplete = false;
         loaderSequence = createLoaderSequence();
 
         requestAnimationFrame(() => {
