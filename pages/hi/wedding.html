@@ -16,11 +16,13 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 
 <!-- =========================
      Wedding Hero
 ========================== -->
 
+<main id="main-content" tabindex="-1">
 <div class="wedding-top">
   <section class="wedding-hero">
     <div class="hero-overlay"></div>
@@ -49,10 +51,10 @@
 
 
 
- <button class="category-btn" data-filter="Bride Portraits">👰 दुल्हन की फोटो</button>
-    <button class="category-btn" data-filter="Groom Portraits">🤵 दूल्हे की फोटो</button>
-    <button class="category-btn" data-filter="Couple Portraits">❤️ दूल्हा दुल्हन पोर्ट्रेट</button>
-    <button class="category-btn" data-filter="Wedding Ceremony">💍 शादी समारोह</button>
+ <button type="button" class="category-btn" data-filter="Bride Portraits" aria-pressed="false">👰 दुल्हन की फोटो</button>
+    <button type="button" class="category-btn" data-filter="Groom Portraits" aria-pressed="false">🤵 दूल्हे की फोटो</button>
+    <button type="button" class="category-btn" data-filter="Couple Portraits" aria-pressed="false">❤️ दूल्हा दुल्हन पोर्ट्रेट</button>
+    <button type="button" class="category-btn" data-filter="Wedding Ceremony" aria-pressed="false">💍 शादी समारोह</button>
 
 
 
@@ -76,6 +78,8 @@
     </div>
 
 </section>
+
+</main>
 
 <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true"></div>
 
