@@ -52,8 +52,31 @@
     cameraTimer = window.setTimeout(beginCameraExit, CAMERA_DRAW_DURATION);
   }
   function restartSequence() {
-    clearTimers(); completed = false; window.__npdLoaderComplete = false;
-    stage.classList.remove("is-camera-drawing","is-shutter-pressed","is-shutter-fired","is-camera-exiting","is-playing");
+    clearTimers();
+    completed = false;
+    window.__npdLoaderComplete = false;
+
+    // CSS SVG animations retain their finished timeline in a BFCache restore.
+    // Reset each camera part before restarting so the drawing plays from frame 0.
+    const cameraParts = stage.querySelectorAll(".loader-camera *");
+    cameraParts.forEach(part => {
+      part.style.animation = "none";
+    });
+
+    stage.classList.remove(
+      "is-camera-drawing",
+      "is-shutter-pressed",
+      "is-shutter-fired",
+      "is-camera-exiting",
+      "is-playing"
+    );
+
+    void stage.offsetWidth;
+
+    cameraParts.forEach(part => {
+      part.style.removeProperty("animation");
+    });
+
     void stage.offsetWidth;
     beginSequence();
   }
