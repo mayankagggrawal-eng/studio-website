@@ -30,6 +30,8 @@
   }
 
   function fallback() {
+    window.__npdLoaderFallback = true;
+    window.dispatchEvent(new Event("npd-loader-fallback"));
     canvas.style.opacity = "0";
     window.setTimeout(() => {
       brand.classList.add("reveal");
@@ -472,7 +474,7 @@
       scene.add(dust);
 
       const lensPivot = new THREE.Vector3(-0.34, -0.12, 1.43);
-      const rigRotation = new THREE.Euler(0.045, -0.16, 0);
+      const rigRotation = new THREE.Euler(0.045, 0.334, 0);
       cameraRig.rotation.copy(rigRotation);
       let baseScale = 1;
       let pivotWorld = new THREE.Vector3();
@@ -533,7 +535,7 @@
         const heroProgress = smooth((elapsed - 3.35) / 2.1);
         const zoomStarted = elapsed >= 6.05;
         if (!zoomStarted) {
-          cameraRig.rotation.y = -0.16 + Math.sin(elapsed * 0.72) * 0.11 * heroProgress;
+          cameraRig.rotation.y = 0.24 - Math.sin(elapsed * 0.72) * 0.10 * heroProgress;
           cameraRig.rotation.x = 0.045 + Math.sin(elapsed * 0.52) * 0.018 * heroProgress;
           cameraRig.position.set(
             Math.sin(elapsed * 0.55) * 0.055 * heroProgress,
