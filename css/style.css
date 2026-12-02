@@ -4515,6 +4515,8 @@ canvas {
   text-align:center;color:rgba(208,183,132,.4);font:9px/1.5 "Segoe UI",sans-serif;
   letter-spacing:.32em;opacity:0;}
 .npd-intro-stage.is-playing .npd-emblem{animation:npdEmblemIn 1.35s cubic-bezier(.18,.72,.2,1) .28s forwards;}
+/* Remove the logo entrance wait when it is revealed with the camera exit. */
+.npd-intro-stage.is-camera-exiting.is-playing .npd-emblem{animation-delay:0s;}
 .npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep 1.15s ease-out .92s both;}
 .npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.35s forwards;}
 .npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out 1.62s forwards;}
