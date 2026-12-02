@@ -547,47 +547,46 @@ document.addEventListener("click", function (event) {
 /* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
 /* ===============================
-   MEDIA PROTECTION — ACCESSIBLE
-   Protect image assets without blocking text selection,
-   text copying, form paste, keyboard navigation or shortcuts.
+   SITE CONTENT PROTECTION
+   Deterrence only; browser/devtools/screenshots can still capture content.
 ================================ */
 
-/* Prevent the browser's image-specific context menu only.
-   Text links, page text and form controls retain their normal menus. */
+// Disable context menus across the page.
 document.addEventListener("contextmenu", function (event) {
-    if (event.target.closest("img, video, canvas")) {
-        event.preventDefault();
-    }
+    event.preventDefault();
 });
 
-/* Prevent dragging image/media assets out of the page.
-   Native links and selectable text are not affected. */
+// Prevent copying, cutting and pasting through page events.
+["copy", "cut", "paste"].forEach(function (type) {
+    document.addEventListener(type, function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }, true);
+});
+
+// Prevent dragging page content and media.
 document.addEventListener("dragstart", function (event) {
-    if (event.target.closest("img, video, canvas")) {
+    event.preventDefault();
+});
+
+// Block common browser copy/paste/save/view-source/print/devtools shortcuts.
+// Navigation and accessibility keys (Tab, Enter, Space, arrows, Escape) remain available.
+document.addEventListener("keydown", function (event) {
+    const key = (event.key || "").toLowerCase();
+    const mod = event.ctrlKey || event.metaKey;
+
+    if (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) {
         event.preventDefault();
-    }
-});
-
-/* If a browser exposes a selected image in a copy operation,
-   block that media copy while leaving ordinary text copy available. */
-document.addEventListener("copy", function (event) {
-    const selection = window.getSelection();
-    if (!selection || selection.isCollapsed) return;
-
-    let containsMedia = false;
-    for (let i = 0; i < selection.rangeCount; i++) {
-        const fragment = selection.getRangeAt(i).cloneContents();
-        if (fragment.querySelector && fragment.querySelector("img, video, canvas")) {
-            containsMedia = true;
-            break;
-        }
+        event.stopPropagation();
+        return;
     }
 
-    if (containsMedia) event.preventDefault();
-});
-
-/* Text selection, copying, context menus and browser shortcuts remain available
-   so visitors can use assistive technology and standard browser features. */
+    if (event.key === "F12" ||
+        (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key))) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+}, true);
 
 /* ===============================
    INITIAL PAGE SETUP
