@@ -5066,8 +5066,8 @@ canvas {
 }
 @keyframes npdPhysicalShutterPress {
   0%   { transform: translateY(0) scaleY(1); }
-  32%  { transform: translateY(3.5px) scaleY(.58); }
-  62%  { transform: translateY(3.5px) scaleY(.58); }
+  24%  { transform: translateY(2px) scaleY(.84); }
+  76%  { transform: translateY(2px) scaleY(.84); }
   100% { transform: translateY(0) scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
