@@ -533,7 +533,7 @@
 
         // A slow, controlled product turn after the assembly locks together.
         const heroProgress = smooth((elapsed - 3.35) / 2.1);
-        const zoomStarted = elapsed >= 6.05;
+        const zoomStarted = elapsed >= 5.75;
         if (!zoomStarted) {
           cameraRig.rotation.y = 0.24 - Math.sin(elapsed * 0.72) * 0.10 * heroProgress;
           cameraRig.rotation.x = 0.045 + Math.sin(elapsed * 0.52) * 0.018 * heroProgress;
@@ -544,7 +544,7 @@
           );
         } else {
           cameraRig.rotation.copy(rigRotation);
-          const zoom = easeOut((elapsed - 6.05) / 1.32);
+          const zoom = easeOut((elapsed - 5.75) / 1.25);
           const scale = baseScale * (1 + zoom * 20);
           const scaledPivot = lensPivot.clone().multiplyScalar(scale).applyEuler(rigRotation);
           cameraRig.scale.setScalar(scale);
@@ -552,7 +552,7 @@
         }
 
         // The lens reaches the viewer; the 3D stage clears completely to black.
-        if (elapsed >= 7.42 && !canvasFaded) {
+        if (elapsed >= 7.02 && !canvasFaded) {
           canvasFaded = true;
           canvas.style.opacity = "0";
         }
@@ -563,8 +563,8 @@
           brand.classList.add("reveal");
         }
 
-        orbitGroup.rotation.z = elapsed < 6.05 ? elapsed * 0.045 : 0;
-        dust.rotation.y = elapsed < 6.05 ? elapsed * 0.012 : 0;
+        orbitGroup.rotation.z = elapsed < 5.75 ? elapsed * 0.045 : 0;
+        dust.rotation.y = elapsed < 5.75 ? elapsed * 0.012 : 0;
 
         renderer.render(scene, camera);
 
