@@ -136,11 +136,17 @@
             String(enabled)
         );
 
+        const language = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+        const musicLabels = {
+            en: { on: "Background music enabled", off: "Play background music" },
+            hi: { on: "बैकग्राउंड संगीत चालू है", off: "बैकग्राउंड संगीत चलाएँ" },
+            mr: { on: "पार्श्वसंगीत सुरू आहे", off: "पार्श्वसंगीत सुरू करा" }
+        };
+        const localizedLabels = musicLabels[language] || musicLabels.en;
+
         button.setAttribute(
             "aria-label",
-            enabled
-                ? "Background music enabled"
-                : "Play background music"
+            enabled ? localizedLabels.on : localizedLabels.off
         );
 
         if (label) {
