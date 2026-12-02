@@ -2404,7 +2404,8 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
   text-align: center;
 }
 
-.gallery-header h1{
+.gallery-header h1,
+.gallery-header h2{
 
     font-size:48px;
 
