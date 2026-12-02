@@ -42,7 +42,7 @@
     if (completed) return;
 
     // Start the A-logo reveal at the exact moment the camera begins exiting.
-    stage.classList.add("is-camera-exiting", "is-playing");
+    stage.classList.add("is-shutter-fired", "is-camera-exiting", "is-playing");
 
     cameraTimer = window.setTimeout(() => {
       stage.classList.remove("is-camera-drawing");
