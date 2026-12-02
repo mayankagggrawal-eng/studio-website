@@ -266,12 +266,15 @@
         "visibilitychange",
         function () {
 
-            if (
-                document.visibilityState === "hidden"
-            ) {
-
+            if (document.visibilityState === "hidden") {
                 saveMusicTime();
+                return;
+            }
 
+            // Mobile browsers may suspend media while the tab is backgrounded.
+            // Resume only if the visitor's saved preference is still ON.
+            if (readStorage(STORAGE_KEY) === "on") {
+                window.studioResumeMusic();
             }
 
         }
@@ -357,6 +360,12 @@ window.addEventListener("popstate", function () {
         function () {
 
             updateMusicButton();
+
+            // Re-check playback after browser Back/Forward or BFCache restoration.
+            // The saved OFF state always takes precedence over automatic resume.
+            if (readStorage(STORAGE_KEY) === "on") {
+                window.studioResumeMusic();
+            }
 
         }
     );
