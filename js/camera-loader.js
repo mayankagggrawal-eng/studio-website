@@ -1,222 +1,591 @@
+/* ==========================================================
+   NEW PRATIBHA DIGITAL STUDIO
+   REAL-TIME 3D CINEMATIC CAMERA LOADER
+   Three.js / WebGL — shared by all language entry pages.
+========================================================== */
 (() => {
   "use strict";
+
   const canvas = document.querySelector("#camera-scene");
   const stage = document.querySelector("#camera-stage");
   const brand = document.querySelector(".brand-lockup");
-  const status = document.querySelector("#sequence-status");
-  if (!canvas || !stage || !brand || !status) return;
-  const ctx = canvas.getContext("2d", { alpha: true });
-  if (!ctx) { brand.classList.add("reveal"); return; }
 
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W=0,H=0,DPR=1,raf=0,start=0,revealed=false;
-  const DURATION=6.2;
-  const clamp=v=>Math.max(0,Math.min(1,v));
-  const ease=v=>{v=clamp(v);return 1-Math.pow(1-v,3);};
-  const smooth=v=>{v=clamp(v);return v*v*(3-2*v);};
+  if (!canvas || !stage || !brand) return;
 
-  function resize(){
-    W=Math.max(1,innerWidth); H=Math.max(1,innerHeight);
-    DPR=Math.min(devicePixelRatio||1,1.5);
-    canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
-    canvas.style.width=W+"px"; canvas.style.height=H+"px";
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-  }
-  resize(); addEventListener("resize",resize,{passive:true});
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let renderer = null;
+  let raf = 0;
+  let disposed = false;
+  let completed = false;
 
-  function roundRect(x,y,w,h,r){
-    r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);
-    ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
-    ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
-  }
-  function gradientRect(x,y,w,h,r,stops){
-    const g=ctx.createLinearGradient(x,y,x+w*.12,y+h);
-    stops.forEach(s=>g.addColorStop(s[0],s[1]));
-    ctx.fillStyle=g;roundRect(x,y,w,h,r);ctx.fill();
-  }
-  function screw(x,y,r=2){
-    const g=ctx.createRadialGradient(x-r*.3,y-r*.4,.2,x,y,r);
-    g.addColorStop(0,"#d8d0bf");g.addColorStop(.4,"#77736c");g.addColorStop(1,"#111315");
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="rgba(0,0,0,.85)";ctx.lineWidth=.7;
-    ctx.beginPath();ctx.moveTo(x-r*.5,y);ctx.lineTo(x+r*.5,y);ctx.stroke();
-  }
-  function drawGlass(cx,cy,r){
-    // Single uninterrupted optical element: no aperture blades or inner moving parts.
-    const g=ctx.createRadialGradient(cx-r*.34,cy-r*.42,r*.03,cx,cy,r);
-    g.addColorStop(0,"#b5c3c5");g.addColorStop(.12,"#526a77");
-    g.addColorStop(.29,"#1d3443");g.addColorStop(.55,"#0b1924");
-    g.addColorStop(.82,"#030a11");g.addColorStop(1,"#000306");
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
-    // Broad, restrained studio reflections on the glass surface.
-    ctx.save();ctx.beginPath();ctx.arc(cx,cy,r-1,0,Math.PI*2);ctx.clip();
-    ctx.save();ctx.translate(cx,cy);ctx.rotate(-.62);
-    const sheen=ctx.createLinearGradient(-r,-r,r,r);
-    sheen.addColorStop(0,"rgba(255,255,255,0)");
-    sheen.addColorStop(.34,"rgba(225,239,239,.02)");
-    sheen.addColorStop(.47,"rgba(225,239,239,.38)");
-    sheen.addColorStop(.53,"rgba(178,207,217,.10)");
-    sheen.addColorStop(1,"rgba(255,255,255,0)");
-    ctx.fillStyle=sheen;ctx.fillRect(-r*1.5,-r*1.5,r*3,r*3);
-    ctx.restore();
-    const arc=ctx.createRadialGradient(cx-r*.35,cy-r*.4,1,cx-r*.2,cy-r*.2,r*.72);
-    arc.addColorStop(0,"rgba(255,255,255,.16)");arc.addColorStop(1,"rgba(255,255,255,0)");
-    ctx.fillStyle=arc;ctx.fillRect(cx-r,cy-r,r*2,r*2);
-    ctx.restore();
-    ctx.strokeStyle="rgba(224,235,232,.42)";ctx.lineWidth=Math.max(1,r*.012);
-    ctx.beginPath();ctx.ellipse(cx-r*.18,cy-r*.2,r*.67,r*.22,-.62,Math.PI,Math.PI*1.9);ctx.stroke();
-    ctx.strokeStyle="rgba(0,0,0,.9)";ctx.lineWidth=Math.max(2,r*.035);
-    ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
-  }
-  function drawLens(cx,cy,r){
-    const rings=[
-      [1.10,"#050607","#77736b","#080a0c"],
-      [.96,"#080a0c","#42474a","#080a0c"],
-      [.82,"#030507","#8b8980","#080a0c"],
-      [.70,"#090c0f","#333b40","#020405"]
-    ];
-    rings.forEach((q,i)=>{
-      const g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
-      g.addColorStop(0,q[1]);g.addColorStop(.24,q[2]);g.addColorStop(.52,q[3]);g.addColorStop(.8,"#55534d");g.addColorStop(1,"#050607");
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,r*q[0],0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle=i%2?"rgba(220,215,201,.58)":"rgba(0,0,0,.95)";
-      ctx.lineWidth=Math.max(1,r*.014);ctx.stroke();
-    });
-    // Fine mechanical grip grooves, with no printed numbers or lettering.
-    for(let i=0;i<96;i++){
-      const a=i*Math.PI*2/96;
-      ctx.strokeStyle=i%4===0?"rgba(211,199,174,.62)":"rgba(0,0,0,.78)";
-      ctx.lineWidth=i%4===0?1.1:.7;
-      ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*r*1.01,cy+Math.sin(a)*r*1.01);
-      ctx.lineTo(cx+Math.cos(a)*r*1.055,cy+Math.sin(a)*r*1.055);ctx.stroke();
-    }
-    drawGlass(cx,cy,r*.66);
-    ctx.strokeStyle="rgba(230,221,204,.34)";ctx.lineWidth=Math.max(1,r*.008);
-    ctx.beginPath();ctx.arc(cx,cy,r*1.12,-.5,1.15);ctx.stroke();
-  }
-
-  function drawCamera(cx,cy,s,t){
-    const assembly=ease(t/1.5),detail=ease((t-.45)/.9);
-    const x=cx-240,y=cy-128;
-    ctx.save();ctx.translate(cx,cy);ctx.scale(s,s);ctx.translate(-cx,-cy);
-    // Ground contact shadow.
-    ctx.save();ctx.globalAlpha=.42;ctx.filter="blur(17px)";
-    const sh=ctx.createRadialGradient(cx,cy+150,5,cx,cy+150,250);
-    sh.addColorStop(0,"rgba(0,0,0,.9)");sh.addColorStop(1,"rgba(0,0,0,0)");
-    ctx.fillStyle=sh;ctx.beginPath();ctx.ellipse(cx,cy+150,250,32,0,0,Math.PI*2);ctx.fill();ctx.restore();
-
-    // Main chassis, sliding into its final assembled position.
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,(1-assembly)*62);
-    ctx.beginPath();ctx.moveTo(x+30,y+45);ctx.quadraticCurveTo(x+30,y+22,x+58,y+22);
-    ctx.lineTo(x+158,y+22);ctx.lineTo(x+184,y-3);ctx.quadraticCurveTo(x+197,y-17,x+222,y-17);
-    ctx.lineTo(x+305,y-17);ctx.quadraticCurveTo(x+325,y-17,x+338,y+5);
-    ctx.lineTo(x+358,y+22);ctx.lineTo(x+423,y+22);ctx.quadraticCurveTo(x+451,y+22,x+451,y+50);
-    ctx.lineTo(x+451,y+219);ctx.quadraticCurveTo(x+451,y+249,x+421,y+249);
-    ctx.lineTo(x+57,y+249);ctx.quadraticCurveTo(x+27,y+249,x+27,y+220);ctx.closePath();
-    const body=ctx.createLinearGradient(x,y,x+470,y+270);
-    body.addColorStop(0,"#8b8d8e");body.addColorStop(.08,"#44484b");body.addColorStop(.2,"#171b1e");body.addColorStop(.42,"#080b0e");
-    body.addColorStop(.66,"#252a2e");body.addColorStop(.84,"#090c0f");body.addColorStop(.94,"#55595a");body.addColorStop(1,"#171a1c");
-    ctx.fillStyle=body;ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=24;ctx.shadowOffsetY=14;ctx.fill();
-    ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.strokeStyle="rgba(210,214,214,.78)";ctx.lineWidth=1.7;ctx.stroke();
-    ctx.strokeStyle="rgba(235,240,240,.28)";ctx.lineWidth=1.2;
-    ctx.beginPath();ctx.moveTo(x+48,y+33);ctx.lineTo(x+158,y+33);ctx.lineTo(x+185,y+7);
-    ctx.quadraticCurveTo(x+197,y-5,x+218,y-5);ctx.lineTo(x+303,y-5);
-    ctx.quadraticCurveTo(x+320,y-5,x+333,y+17);ctx.lineTo(x+430,y+34);ctx.stroke();
-
-    // Top plate and viewfinder assemble from above.
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,-(1-assembly)*125);ctx.rotate(-(1-assembly)*.09);
-    gradientRect(x+181,y-24,142,19,5,[[0,"#0c0e10"],[.25,"#89857b"],[.5,"#24272a"],[1,"#090a0b"]]);
-    ctx.strokeStyle="rgba(221,210,187,.7)";roundRect(x+181,y-24,142,19,5);ctx.stroke();
-    gradientRect(x+220,y-51,72,29,6,[[0,"#777b7c"],[.2,"#202326"],[.72,"#090b0d"],[1,"#414344"]]);
-    roundRect(x+220,y-51,72,29,6);ctx.strokeStyle="rgba(215,205,184,.55)";ctx.stroke();
-    roundRect(x+232,y-45,48,15,3);ctx.fillStyle="#050709";ctx.fill();
-    ctx.strokeStyle="rgba(190,183,167,.4)";ctx.stroke();ctx.restore();
-
-    // Grip module assembles from the right.
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate((1-assembly)*145,0);ctx.rotate((1-assembly)*.055);
-    const gx=x+365,gy=y+57,gw=72,gh=177;
-    const gg=ctx.createLinearGradient(gx,gy,gx+gw,gy+gh);
-    gg.addColorStop(0,"#3c4042");gg.addColorStop(.35,"#171a1c");gg.addColorStop(1,"#070809");
-    ctx.fillStyle=gg;roundRect(gx,gy,gw,gh,17);ctx.fill();
-    ctx.strokeStyle="rgba(198,188,165,.28)";ctx.stroke();
-    ctx.save();roundRect(gx+5,gy+9,gw-10,gh-18,11);ctx.clip();
-    for(let i=0;i<24;i++){const yy=gy+13+i*(gh-26)/23;ctx.strokeStyle=i%2?"rgba(0,0,0,.65)":"rgba(220,220,210,.12)";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(gx+8,yy);ctx.lineTo(gx+gw-8,yy-1);ctx.stroke();}
-    ctx.restore();ctx.restore();
-
-    // Controls and tactile details fade in after the main assembly.
-    ctx.globalAlpha=detail;
-    function dial(dx,dy,r){
-      const g=ctx.createLinearGradient(dx-r,dy-r,dx+r,dy+r);
-      g.addColorStop(0,"#b5b0a5");g.addColorStop(.22,"#282c2f");g.addColorStop(.58,"#080a0c");g.addColorStop(.84,"#68645b");g.addColorStop(1,"#101214");
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(dx,dy,r,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle="rgba(226,215,192,.58)";ctx.lineWidth=1;ctx.stroke();
-      for(let k=0;k<24;k++){const a=k*Math.PI/12;ctx.strokeStyle=k%6===0?"#c8bda6":"rgba(225,225,220,.3)";ctx.lineWidth=k%6===0?1.2:.7;ctx.beginPath();ctx.moveTo(dx+Math.cos(a)*(r-2),dy+Math.sin(a)*(r-2));ctx.lineTo(dx+Math.cos(a)*(r-5),dy+Math.sin(a)*(r-5));ctx.stroke();}
-      ctx.fillStyle="#0b0d0f";ctx.beginPath();ctx.arc(dx,dy,r*.42,0,Math.PI*2);ctx.fill();
-    }
-    dial(x+346,y+10,18);dial(x+397,y+9,14);
-    function button(bx,by,r){const g=ctx.createRadialGradient(bx-r*.3,by-r*.35,1,bx,by,r);g.addColorStop(0,"#b8b2a6");g.addColorStop(.3,"#333638");g.addColorStop(1,"#080a0b");ctx.fillStyle=g;ctx.beginPath();ctx.arc(bx,by,r,0,Math.PI*2);ctx.fill();ctx.strokeStyle="rgba(222,211,190,.55)";ctx.stroke();}
-    button(x+342,y+42,8);button(x+333,y+68,5);button(x+350,y+68,5);button(x+76,y+215,6);button(x+96,y+215,6);
-    roundRect(x+54,y+72,94,128,9);const inset=ctx.createLinearGradient(x+54,y+72,x+148,y+200);inset.addColorStop(0,"#292d30");inset.addColorStop(.5,"#111416");inset.addColorStop(1,"#07090a");ctx.fillStyle=inset;ctx.fill();ctx.strokeStyle="rgba(197,185,162,.25)";ctx.stroke();
-    for(let i=0;i<7;i++){ctx.strokeStyle="rgba(230,220,200,.08)";ctx.beginPath();ctx.moveTo(x+65,y+86+i*15);ctx.lineTo(x+137,y+86+i*15);ctx.stroke();}
-
-    // Lens mount arrives from the front and locks onto the body.
-    const lx=cx+48,ly=cy+18,lr=111;
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,(1-assembly)*185);ctx.rotate((1-assembly)*.035);
-    const mount=ctx.createRadialGradient(lx-20,ly-28,12,lx,ly,lr+28);
-    mount.addColorStop(0,"#88847a");mount.addColorStop(.28,"#171a1c");mount.addColorStop(.72,"#050708");mount.addColorStop(1,"#777064");
-    ctx.fillStyle=mount;ctx.beginPath();ctx.arc(lx,ly,lr+27,0,Math.PI*2);ctx.fill();
-    ctx.strokeStyle="rgba(219,211,193,.8)";ctx.lineWidth=2;ctx.stroke();
-    ctx.strokeStyle="rgba(0,0,0,.95)";ctx.lineWidth=5;ctx.beginPath();ctx.arc(lx,ly,lr+20,0,Math.PI*2);ctx.stroke();
-    for(let i=0;i<8;i++){const a=i*Math.PI/4;screw(lx+Math.cos(a)*(lr+19),ly+Math.sin(a)*(lr+19),2.4);}
-    drawLens(lx,ly,lr);ctx.restore();
-
-    // Fine body seams and fasteners; all printed camera labels are intentionally omitted.
-    [[x+48,y+51],[x+151,y+48],[x+348,y+48],[x+435,y+55],[x+48,y+220],[x+351,y+225],[x+433,y+220]].forEach(p=>screw(p[0],p[1],2.1));
-    ctx.strokeStyle="rgba(216,207,188,.25)";ctx.lineWidth=1;
-    ctx.beginPath();ctx.moveTo(x+158,y+50);ctx.lineTo(x+158,y+230);ctx.moveTo(x+355,y+48);ctx.lineTo(x+355,y+232);ctx.stroke();
-    ctx.restore();
-    ctx.restore();
-  }
-
-  function render(now){
-    if(!start)start=now;
-    const t=(now-start)/1000,mobile=W<680,cx=W/2,cy=H*(mobile?.40:.405);
-    const scale=Math.min(W/(mobile?590:850),H/650)*(mobile?.96:1);
-    const zoom=ease((t-2.65)/1.75);
-    ctx.clearRect(0,0,W,H);
-    // Lens-centred push-in: the camera fills the entire frame, then dissolves to pure black.
-    if(t<4.72){
-      const lensX=cx+48*scale, lensY=cy+18*scale;
-      const z=1+zoom*15.5;
-      const fade=1-smooth((t-4.05)/.62);
-      ctx.save();
-      ctx.translate(lensX,lensY);
-      ctx.scale(z,z);
-      ctx.translate(-lensX,-lensY);
-      ctx.globalAlpha=fade;
-      drawCamera(cx,cy,scale,t);
-      ctx.restore();
-    }
-    // Camera has fully disappeared before the centered brand lockup appears.
-    if(t>=4.68&&!revealed){
-      revealed=true;
+  function finishSequence(revealImmediately = false) {
+    if (completed) return;
+    completed = true;
+    if (revealImmediately) {
+      canvas.style.opacity = "0";
       brand.classList.add("reveal");
-      status.textContent="NEW PRATIBHA DIGITAL STUDIO";
     }
-    if(t>=5.35)status.textContent="CAPTURING TIMELESS MEMORIES";
-    if(t<DURATION)raf=requestAnimationFrame(render);
-    else{
-      brand.classList.add("reveal");
-      status.textContent="CAPTURING TIMELESS MEMORIES";
-      ctx.clearRect(0,0,W,H);
-    }
+    window.__npdLoaderComplete = true;
+    window.dispatchEvent(new Event("npd-loader-complete"));
   }
-  if(reduced){
-    brand.classList.add("reveal");
-    status.textContent="CAPTURING TIMELESS MEMORIES";
+
+  function fallback() {
+    canvas.style.opacity = "0";
+    window.setTimeout(() => {
+      brand.classList.add("reveal");
+      window.setTimeout(() => finishSequence(false), 950);
+    }, 350);
+  }
+
+  if (reduceMotion) {
+    fallback();
     return;
   }
-  raf=requestAnimationFrame(render);
-  addEventListener("pagehide",()=>cancelAnimationFrame(raf),{once:true});
+
+  (async () => {
+    try {
+      const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js");
+      if (disposed) return;
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x000000);
+      scene.fog = new THREE.Fog(0x000000, 12, 34);
+
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      const rendererOptions = {
+        canvas,
+        alpha: false,
+        antialias: true,
+        powerPreference: "high-performance"
+      };
+
+      renderer = new THREE.WebGLRenderer(rendererOptions);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.2;
+
+      const gold = new THREE.MeshStandardMaterial({
+        color: 0xa8874c, metalness: 0.82, roughness: 0.27
+      });
+      const titanium = new THREE.MeshStandardMaterial({
+        color: 0x72777d, metalness: 0.86, roughness: 0.24
+      });
+      const graphite = new THREE.MeshPhysicalMaterial({
+        color: 0x171a1e, metalness: 0.78, roughness: 0.3,
+        clearcoat: 0.55, clearcoatRoughness: 0.25
+      });
+      const blackCeramic = new THREE.MeshPhysicalMaterial({
+        color: 0x080a0d, metalness: 0.42, roughness: 0.24,
+        clearcoat: 0.85, clearcoatRoughness: 0.18
+      });
+      const rubber = new THREE.MeshStandardMaterial({
+        color: 0x090a0c, metalness: 0.05, roughness: 0.82
+      });
+      const darkGlass = new THREE.MeshPhysicalMaterial({
+        color: 0x101b27, metalness: 0.14, roughness: 0.055,
+        clearcoat: 1, clearcoatRoughness: 0.025,
+        reflectivity: 1, ior: 1.48
+      });
+      const softGold = new THREE.MeshBasicMaterial({
+        color: 0x806337, transparent: true, opacity: 0.32
+      });
+
+      scene.add(new THREE.HemisphereLight(0xb8c5d5, 0x090909, 1.65));
+      scene.add(new THREE.AmbientLight(0x626a76, 0.55));
+
+      const keyLight = new THREE.DirectionalLight(0xffe6bd, 4.0);
+      keyLight.position.set(-4.5, 5.5, 7);
+      scene.add(keyLight);
+
+      const coolFill = new THREE.DirectionalLight(0x9eb9d8, 2.5);
+      coolFill.position.set(5, 1.5, 5);
+      scene.add(coolFill);
+
+      const rimLight = new THREE.DirectionalLight(0xd6b16d, 3.2);
+      rimLight.position.set(-1.5, 4, -5);
+      scene.add(rimLight);
+
+      const sideLight = new THREE.PointLight(0x7f9ab8, 18, 18, 2);
+      sideLight.position.set(5, -1.2, -1);
+      scene.add(sideLight);
+
+      const warmEdge = new THREE.PointLight(0xc79b53, 12, 14, 2);
+      warmEdge.position.set(-4, -1, 3);
+      scene.add(warmEdge);
+
+      function roundedBox(width, height, depth, radius, material, bevel = 0.06) {
+        const shape = new THREE.Shape();
+        const x = -width / 2;
+        const y = -height / 2;
+        const r = Math.min(radius, width / 2, height / 2);
+
+        shape.moveTo(x + r, y);
+        shape.lineTo(x + width - r, y);
+        shape.quadraticCurveTo(x + width, y, x + width, y + r);
+        shape.lineTo(x + width, y + height - r);
+        shape.quadraticCurveTo(x + width, y + height, x + width - r, y + height);
+        shape.lineTo(x + r, y + height);
+        shape.quadraticCurveTo(x, y + height, x, y + height - r);
+        shape.lineTo(x, y + r);
+        shape.quadraticCurveTo(x, y, x + r, y);
+
+        const b = Math.max(0.015, Math.min(bevel, depth * 0.22));
+        const geometry = new THREE.ExtrudeGeometry(shape, {
+          depth: Math.max(0.04, depth - b * 2),
+          bevelEnabled: true,
+          bevelSegments: 5,
+          steps: 1,
+          bevelSize: b,
+          bevelThickness: b,
+          curveSegments: 10
+        });
+        geometry.translate(0, 0, -depth / 2 + b);
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
+        return mesh;
+      }
+
+      function cylinderZ(radius, depth, material, segments = 72) {
+        const mesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, depth, segments, 1, false),
+          material
+        );
+        mesh.rotation.x = Math.PI / 2;
+        return mesh;
+      }
+
+      function torusZ(radius, tube, material, segments = 88) {
+        return new THREE.Mesh(
+          new THREE.TorusGeometry(radius, tube, 10, segments),
+          material
+        );
+      }
+
+      function addScrew(parent, x, y, z) {
+        const screw = cylinderZ(0.037, 0.025, titanium, 24);
+        screw.position.set(x, y, z);
+        parent.add(screw);
+        const slot = new THREE.Mesh(
+          new THREE.BoxGeometry(0.035, 0.006, 0.004),
+          rubber
+        );
+        slot.position.set(x, y, z + 0.015);
+        parent.add(slot);
+      }
+
+      const cameraRig = new THREE.Group();
+      scene.add(cameraRig);
+
+      const animatedParts = [];
+      function part(finalPosition, startOffset, startRotation, build, delay, duration) {
+        const group = new THREE.Group();
+        group.position.set(
+          finalPosition[0] + startOffset[0],
+          finalPosition[1] + startOffset[1],
+          finalPosition[2] + startOffset[2]
+        );
+        group.rotation.set(startRotation[0], startRotation[1], startRotation[2]);
+        build(group);
+        cameraRig.add(group);
+        animatedParts.push({
+          group,
+          final: new THREE.Vector3(...finalPosition),
+          offset: new THREE.Vector3(...startOffset),
+          rotation: new THREE.Euler(0, 0, 0),
+          startRotation: new THREE.Euler(...startRotation),
+          delay,
+          duration
+        });
+        return group;
+      }
+
+      // Main magnesium-alloy chassis.
+      part([0, 0, 0], [-3.6, 0.1, -0.35], [0.04, -0.32, -0.08], group => {
+        group.add(roundedBox(3.72, 2.22, 1.06, 0.28, graphite, 0.10));
+        const front = roundedBox(3.57, 2.08, 0.075, 0.25, blackCeramic, 0.025);
+        front.position.z = 0.545;
+        group.add(front);
+
+        const rear = roundedBox(3.56, 2.04, 0.07, 0.24, graphite, 0.02);
+        rear.position.z = -0.545;
+        group.add(rear);
+
+        // Precision seams and restrained fasteners.
+        const seam = new THREE.Mesh(
+          new THREE.BoxGeometry(3.18, 0.012, 0.012),
+          titanium
+        );
+        seam.position.set(0, -0.84, 0.596);
+        group.add(seam);
+
+        [[-1.55,0.82],[1.55,0.82],[-1.55,-0.82],[1.55,-0.82]].forEach(p => {
+          addScrew(group, p[0], p[1], 0.604);
+        });
+
+        const lowerPlate = roundedBox(2.9, 0.14, 0.045, 0.05, titanium, 0.012);
+        lowerPlate.position.set(0, -1.12, 0.08);
+        group.add(lowerPlate);
+
+        // A quiet, tactile front grip texture.
+        for (let i = 0; i < 8; i++) {
+          const groove = new THREE.Mesh(
+            new THREE.BoxGeometry(0.34, 0.018, 0.012),
+            rubber
+          );
+          groove.position.set(1.36, 0.55 - i * 0.155, 0.607);
+          group.add(groove);
+        }
+
+        // Small AF-assist glass window; no branding or printed marks.
+        const assist = new THREE.Mesh(
+          new THREE.BoxGeometry(0.14, 0.09, 0.028),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x18212b, metalness: 0.22, roughness: 0.08,
+            clearcoat: 1
+          })
+        );
+        assist.position.set(1.18, 0.58, 0.61);
+        group.add(assist);
+
+        // Shoulder lugs.
+        [-1.67, 1.67].forEach(x => {
+          const lug = roundedBox(0.18, 0.24, 0.17, 0.055, titanium, 0.025);
+          lug.position.set(x, 0.76, -0.02);
+          group.add(lug);
+          const hole = cylinderZ(0.055, 0.19, rubber, 32);
+          hole.position.set(x, 0.77, 0.01);
+          group.add(hole);
+        });
+      }, 0.05, 1.75);
+
+      // Upper magnesium deck, assembled from above.
+      part([0, 1.08, -0.02], [0.1, 2.2, -0.25], [0.12, 0.1, -0.04], group => {
+        group.add(roundedBox(3.42, 0.25, 0.98, 0.12, titanium, 0.055));
+        const top = roundedBox(3.28, 0.11, 0.82, 0.08, graphite, 0.025);
+        top.position.y = 0.125;
+        group.add(top);
+
+        const hotShoeBase = roundedBox(0.72, 0.08, 0.46, 0.035, blackCeramic, 0.018);
+        hotShoeBase.position.set(-0.16, 0.19, -0.04);
+        group.add(hotShoeBase);
+        const hotShoeRail = new THREE.Mesh(
+          new THREE.BoxGeometry(0.52, 0.035, 0.27),
+          titanium
+        );
+        hotShoeRail.position.set(-0.16, 0.245, -0.04);
+        group.add(hotShoeRail);
+      }, 0.72, 1.28);
+
+      // Viewfinder prism — a separate machined component.
+      part([-0.97, 1.32, -0.02], [-0.1, 2.0, -0.45], [0.12, 0.3, 0.08], group => {
+        group.add(roundedBox(0.92, 0.48, 0.78, 0.15, graphite, 0.08));
+        const eyecup = roundedBox(0.68, 0.29, 0.18, 0.09, rubber, 0.04);
+        eyecup.position.z = -0.43;
+        group.add(eyecup);
+        const glass = roundedBox(0.39, 0.20, 0.025, 0.045, darkGlass, 0.008);
+        glass.position.set(0, 0.01, -0.535);
+        group.add(glass);
+        const trim = roundedBox(0.98, 0.045, 0.8, 0.02, titanium, 0.01);
+        trim.position.y = -0.225;
+        group.add(trim);
+      }, 1.05, 1.32);
+
+      // Contoured rubber handgrip, entering from camera-right.
+      part([1.43, -0.02, 0.16], [2.4, -0.05, 0.65], [0.08, 0.35, 0.12], group => {
+        group.add(roundedBox(0.78, 1.82, 1.05, 0.25, rubber, 0.12));
+        const cap = roundedBox(0.67, 1.65, 0.08, 0.20, blackCeramic, 0.025);
+        cap.position.z = 0.53;
+        group.add(cap);
+        for (let i = 0; i < 9; i++) {
+          const groove = new THREE.Mesh(
+            new THREE.BoxGeometry(0.48, 0.018, 0.012),
+            graphite
+          );
+          groove.position.set(-0.02, 0.60 - i * 0.145, 0.59);
+          group.add(groove);
+        }
+        const sidePanel = roundedBox(0.08, 1.18, 0.36, 0.035, graphite, 0.018);
+        sidePanel.position.set(0.39, -0.02, -0.06);
+        group.add(sidePanel);
+      }, 1.55, 1.15);
+
+      // Short, substantial lens barrel with one uninterrupted optical front surface.
+      part([-0.34, -0.12, 0.54], [0.05, 0.1, 3.4], [0.18, -0.14, 0.08], group => {
+        const mount = cylinderZ(0.91, 0.17, titanium);
+        mount.position.z = 0.04;
+        group.add(mount);
+
+        const mountInner = cylinderZ(0.83, 0.11, blackCeramic);
+        mountInner.position.z = 0.145;
+        group.add(mountInner);
+
+        const barrel = cylinderZ(0.78, 0.54, graphite);
+        barrel.position.z = 0.43;
+        group.add(barrel);
+
+        const rearRing = torusZ(0.785, 0.045, blackCeramic);
+        rearRing.position.z = 0.19;
+        group.add(rearRing);
+
+        const focusRing = cylinderZ(0.795, 0.16, rubber);
+        focusRing.position.z = 0.55;
+        group.add(focusRing);
+
+        const focusTrimA = torusZ(0.80, 0.027, titanium);
+        focusTrimA.position.z = 0.47;
+        group.add(focusTrimA);
+
+        const focusTrimB = torusZ(0.80, 0.022, gold);
+        focusTrimB.position.z = 0.65;
+        group.add(focusTrimB);
+
+        const frontBarrel = cylinderZ(0.735, 0.22, blackCeramic);
+        frontBarrel.position.z = 0.75;
+        group.add(frontBarrel);
+
+        const frontRim = torusZ(0.70, 0.038, titanium);
+        frontRim.position.z = 0.875;
+        group.add(frontRim);
+
+        const innerRim = torusZ(0.655, 0.014, gold);
+        innerRim.position.z = 0.886;
+        group.add(innerRim);
+
+        // A single, clean optical-glass disk. No blades or moving inner elements.
+        const glass = new THREE.Mesh(
+          new THREE.CircleGeometry(0.655, 112),
+          darkGlass
+        );
+        glass.position.z = 0.89;
+        group.add(glass);
+
+        const glassCore = new THREE.Mesh(
+          new THREE.CircleGeometry(0.53, 96),
+          new THREE.MeshPhysicalMaterial({
+            color: 0x0a1724, metalness: 0.06, roughness: 0.045,
+            clearcoat: 1, clearcoatRoughness: 0.018,
+            transparent: false
+          })
+        );
+        glassCore.position.z = 0.892;
+        group.add(glassCore);
+      }, 1.88, 1.55);
+
+      // Top dials and shutter release.
+      part([0, 1.26, 0.08], [0.0, 1.35, 0.2], [0.28, 0.1, -0.15], group => {
+        const dialA = new THREE.Group();
+        dialA.position.set(-1.05, 0.13, 0.10);
+        const baseA = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.255, 0.255, 0.16, 48),
+          blackCeramic
+        );
+        dialA.add(baseA);
+        const ringA = new THREE.Mesh(
+          new THREE.TorusGeometry(0.225, 0.023, 8, 48),
+          titanium
+        );
+        ringA.rotation.x = Math.PI / 2;
+        dialA.add(ringA);
+        group.add(dialA);
+
+        const dialB = new THREE.Group();
+        dialB.position.set(0.48, 0.14, -0.03);
+        const baseB = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.19, 0.19, 0.14, 40),
+          graphite
+        );
+        dialB.add(baseB);
+        const ringB = new THREE.Mesh(
+          new THREE.TorusGeometry(0.165, 0.018, 8, 40),
+          gold
+        );
+        ringB.rotation.x = Math.PI / 2;
+        dialB.add(ringB);
+        group.add(dialB);
+
+        const shutter = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.13, 0.16, 0.12, 40),
+          titanium
+        );
+        shutter.position.set(1.28, 0.16, 0.12);
+        group.add(shutter);
+
+        const shutterTop = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.105, 0.105, 0.035, 40),
+          blackCeramic
+        );
+        shutterTop.position.set(1.28, 0.235, 0.12);
+        group.add(shutterTop);
+
+        const powerLever = new THREE.Mesh(
+          new THREE.BoxGeometry(0.28, 0.025, 0.045),
+          gold
+        );
+        powerLever.position.set(1.28, 0.29, 0.12);
+        group.add(powerLever);
+      }, 2.35, 0.95);
+
+      // A thin, restrained orbital detail behind the camera.
+      const orbitGroup = new THREE.Group();
+      scene.add(orbitGroup);
+      const orbitOne = new THREE.Mesh(
+        new THREE.TorusGeometry(3.05, 0.006, 5, 180),
+        softGold
+      );
+      orbitOne.rotation.set(0.18, 0.12, -0.18);
+      orbitGroup.add(orbitOne);
+
+      const orbitTwo = new THREE.Mesh(
+        new THREE.TorusGeometry(3.42, 0.0035, 5, 180),
+        new THREE.MeshBasicMaterial({
+          color: 0x4c5360, transparent: true, opacity: 0.32
+        })
+      );
+      orbitTwo.rotation.set(0.25, -0.25, 0.36);
+      orbitGroup.add(orbitTwo);
+
+      // Sparse studio dust, deliberately subtle rather than decorative sparkle.
+      const dustCount = 110;
+      const dustPositions = new Float32Array(dustCount * 3);
+      let seed = 71829;
+      const random = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+      for (let i = 0; i < dustCount; i++) {
+        dustPositions[i * 3] = (random() - 0.5) * 13;
+        dustPositions[i * 3 + 1] = (random() - 0.5) * 8;
+        dustPositions[i * 3 + 2] = -2.8 - random() * 7;
+      }
+      const dustGeometry = new THREE.BufferGeometry();
+      dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
+      const dust = new THREE.Points(
+        dustGeometry,
+        new THREE.PointsMaterial({
+          color: 0x9b8155, size: 0.018, transparent: true,
+          opacity: 0.28, sizeAttenuation: true
+        })
+      );
+      scene.add(dust);
+
+      const lensPivot = new THREE.Vector3(-0.34, -0.12, 1.43);
+      const rigRotation = new THREE.Euler(0.045, -0.16, 0);
+      cameraRig.rotation.copy(rigRotation);
+      let baseScale = 1;
+      let pivotWorld = new THREE.Vector3();
+
+      function resize() {
+        const width = Math.max(1, window.innerWidth);
+        const height = Math.max(1, window.innerHeight);
+        const aspect = width / height;
+        baseScale = aspect < 0.72 ? 0.66 : aspect < 1 ? 0.82 : 1;
+        camera.aspect = aspect;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(width, height, false);
+        cameraRig.scale.setScalar(baseScale);
+        pivotWorld.copy(lensPivot).multiplyScalar(baseScale).applyEuler(rigRotation);
+        camera.position.set(
+          pivotWorld.x + 4.4,
+          pivotWorld.y + 2.6,
+          pivotWorld.z + 8.4
+        );
+        camera.lookAt(pivotWorld);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+
+      const clamp = value => Math.max(0, Math.min(1, value));
+      const smooth = value => {
+        const v = clamp(value);
+        return v * v * (3 - 2 * v);
+      };
+      const easeOut = value => {
+        const v = clamp(value);
+        return 1 - Math.pow(1 - v, 3);
+      };
+
+      const startTime = performance.now();
+      const brandAt = 7.82;
+      const completeAt = 9.0;
+      let brandShown = false;
+      let canvasFaded = false;
+
+      function animate(now) {
+        if (disposed) return;
+        const elapsed = (now - startTime) / 1000;
+
+        // Each precision component docks into its final machined position.
+        animatedParts.forEach(item => {
+          const progress = easeOut((elapsed - item.delay) / item.duration);
+          item.group.position.copy(item.final).addScaledVector(item.offset, 1 - progress);
+          item.group.rotation.set(
+            item.startRotation.x * (1 - progress),
+            item.startRotation.y * (1 - progress),
+            item.startRotation.z * (1 - progress)
+          );
+        });
+
+        // A slow, controlled product turn after the assembly locks together.
+        const heroProgress = smooth((elapsed - 3.35) / 2.1);
+        const zoomStarted = elapsed >= 6.05;
+        if (!zoomStarted) {
+          cameraRig.rotation.y = -0.16 + Math.sin(elapsed * 0.72) * 0.11 * heroProgress;
+          cameraRig.rotation.x = 0.045 + Math.sin(elapsed * 0.52) * 0.018 * heroProgress;
+          cameraRig.position.set(
+            Math.sin(elapsed * 0.55) * 0.055 * heroProgress,
+            Math.sin(elapsed * 0.8) * 0.035 * heroProgress,
+            0
+          );
+        } else {
+          cameraRig.rotation.copy(rigRotation);
+          const zoom = easeOut((elapsed - 6.05) / 1.32);
+          const scale = baseScale * (1 + zoom * 20);
+          const scaledPivot = lensPivot.clone().multiplyScalar(scale).applyEuler(rigRotation);
+          cameraRig.scale.setScalar(scale);
+          cameraRig.position.copy(pivotWorld).sub(scaledPivot);
+        }
+
+        // The lens reaches the viewer; the 3D stage clears completely to black.
+        if (elapsed >= 7.42 && !canvasFaded) {
+          canvasFaded = true;
+          canvas.style.opacity = "0";
+        }
+
+        // The studio mark is revealed only after the camera has vanished.
+        if (elapsed >= brandAt && !brandShown) {
+          brandShown = true;
+          brand.classList.add("reveal");
+        }
+
+        orbitGroup.rotation.z = elapsed < 6.05 ? elapsed * 0.045 : 0;
+        dust.rotation.y = elapsed < 6.05 ? elapsed * 0.012 : 0;
+
+        renderer.render(scene, camera);
+
+        if (elapsed >= completeAt) {
+          finishSequence(false);
+          return;
+        }
+        raf = window.requestAnimationFrame(animate);
+      }
+
+      canvas.style.opacity = "1";
+      raf = window.requestAnimationFrame(animate);
+
+      window.addEventListener("pagehide", () => {
+        disposed = true;
+        if (raf) cancelAnimationFrame(raf);
+        window.removeEventListener("resize", resize);
+        renderer?.dispose();
+      }, { once: true });
+
+    } catch (error) {
+      console.warn("NPD 3D loader fallback:", error);
+      fallback();
+    }
+  })();
 })();
