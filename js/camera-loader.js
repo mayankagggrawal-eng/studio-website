@@ -53,6 +53,52 @@
       scene.background = new THREE.Color(0x000000);
       scene.fog = new THREE.Fog(0x000000, 12, 34);
 
+      // Locally generated softbox environment: gives the metal and front glass real reflections.
+      function createStudioEnvironment() {
+        const environmentCanvas = document.createElement("canvas");
+        environmentCanvas.width = 1024;
+        environmentCanvas.height = 512;
+        const context = environmentCanvas.getContext("2d");
+
+        const gradient = context.createLinearGradient(0, 0, 0, 512);
+        gradient.addColorStop(0, "#a3a9ae");
+        gradient.addColorStop(0.28, "#535b62");
+        gradient.addColorStop(0.62, "#20262c");
+        gradient.addColorStop(1, "#080b0e");
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, 1024, 512);
+
+        function softbox(x, y, w, h, color, blur) {
+          context.save();
+          context.shadowColor = color;
+          context.shadowBlur = blur;
+          context.fillStyle = color;
+          context.fillRect(x, y, w, h);
+          context.restore();
+        }
+
+        softbox(104, 58, 118, 310, "rgba(255,249,236,.76)", 44);
+        softbox(420, 42, 176, 72, "rgba(255,255,255,.72)", 42);
+        softbox(780, 84, 72, 286, "rgba(206,224,239,.55)", 36);
+        softbox(540, 350, 260, 24, "rgba(222,188,128,.3)", 28);
+
+        const centreGlow = context.createRadialGradient(512, 224, 8, 512, 224, 410);
+        centreGlow.addColorStop(0, "rgba(255,255,255,.16)");
+        centreGlow.addColorStop(1, "rgba(255,255,255,0)");
+        context.fillStyle = centreGlow;
+        context.fillRect(0, 0, 1024, 512);
+
+        const environment = new THREE.CanvasTexture(environmentCanvas);
+        environment.mapping = THREE.EquirectangularReflectionMapping;
+        environment.colorSpace = THREE.SRGBColorSpace;
+        environment.needsUpdate = true;
+        scene.environment = environment;
+        scene.environmentIntensity = 0.92;
+        return environment;
+      }
+
+      const studioEnvironment = createStudioEnvironment();
+
       const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
       const rendererOptions = {
         canvas,
@@ -75,11 +121,11 @@
         color: 0x72777d, metalness: 0.86, roughness: 0.24
       });
       const graphite = new THREE.MeshPhysicalMaterial({
-        color: 0x171a1e, metalness: 0.78, roughness: 0.3,
+        color: 0x171a1e, metalness: 0.78, roughness: 0.3, envMapIntensity: 1.3,
         clearcoat: 0.55, clearcoatRoughness: 0.25
       });
       const blackCeramic = new THREE.MeshPhysicalMaterial({
-        color: 0x080a0d, metalness: 0.42, roughness: 0.24,
+        color: 0x080a0d, metalness: 0.42, roughness: 0.24, envMapIntensity: 1.25,
         clearcoat: 0.85, clearcoatRoughness: 0.18
       });
       const rubber = new THREE.MeshStandardMaterial({
@@ -88,7 +134,7 @@
       const darkGlass = new THREE.MeshPhysicalMaterial({
         color: 0x101b27, metalness: 0.14, roughness: 0.055,
         clearcoat: 1, clearcoatRoughness: 0.025,
-        reflectivity: 1, ior: 1.48
+        envMapIntensity: 2.0, reflectivity: 1, ior: 1.48
       });
       const softGold = new THREE.MeshBasicMaterial({
         color: 0x806337, transparent: true, opacity: 0.32
@@ -364,16 +410,6 @@
         glass.position.z = 0.89;
         group.add(glass);
 
-        const glassCore = new THREE.Mesh(
-          new THREE.CircleGeometry(0.53, 96),
-          new THREE.MeshPhysicalMaterial({
-            color: 0x0a1724, metalness: 0.06, roughness: 0.045,
-            clearcoat: 1, clearcoatRoughness: 0.018,
-            transparent: false
-          })
-        );
-        glassCore.position.z = 0.892;
-        group.add(glassCore);
       }, 1.88, 1.55);
 
       // Top dials and shutter release.
@@ -511,8 +547,8 @@
       };
 
       const startTime = performance.now();
-      const brandAt = 7.82;
-      const completeAt = 9.0;
+      const brandAt = 6.24;
+      const completeAt = 7.20;
       let brandShown = false;
       let canvasFaded = false;
 
@@ -532,8 +568,8 @@
         });
 
         // A slow, controlled product turn after the assembly locks together.
-        const heroProgress = smooth((elapsed - 3.35) / 2.1);
-        const zoomStarted = elapsed >= 5.75;
+        const heroProgress = smooth((elapsed - 2.82) / 1.45);
+        const zoomStarted = elapsed >= 4.18;
         if (!zoomStarted) {
           cameraRig.rotation.y = 0.24 - Math.sin(elapsed * 0.72) * 0.10 * heroProgress;
           cameraRig.rotation.x = 0.045 + Math.sin(elapsed * 0.52) * 0.018 * heroProgress;
@@ -544,7 +580,7 @@
           );
         } else {
           cameraRig.rotation.copy(rigRotation);
-          const zoom = easeOut((elapsed - 5.75) / 1.25);
+          const zoom = easeOut((elapsed - 4.18) / 1.28);
           const scale = baseScale * (1 + zoom * 20);
           const scaledPivot = lensPivot.clone().multiplyScalar(scale).applyEuler(rigRotation);
           cameraRig.scale.setScalar(scale);
@@ -552,7 +588,7 @@
         }
 
         // The lens reaches the viewer; the 3D stage clears completely to black.
-        if (elapsed >= 7.02 && !canvasFaded) {
+        if (elapsed >= 5.48 && !canvasFaded) {
           canvasFaded = true;
           canvas.style.opacity = "0";
         }
@@ -563,8 +599,8 @@
           brand.classList.add("reveal");
         }
 
-        orbitGroup.rotation.z = elapsed < 5.75 ? elapsed * 0.045 : 0;
-        dust.rotation.y = elapsed < 5.75 ? elapsed * 0.012 : 0;
+        orbitGroup.rotation.z = elapsed < 4.18 ? elapsed * 0.045 : 0;
+        dust.rotation.y = elapsed < 4.18 ? elapsed * 0.012 : 0;
 
         renderer.render(scene, camera);
 
