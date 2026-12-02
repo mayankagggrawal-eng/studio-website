@@ -5014,13 +5014,13 @@ canvas {
 }
 
 
-/* CAMERA EXIT — smooth pull-back after the drawing finishes */
+/* CAMERA EXIT — full-screen cinematic zoom-in while fading out */
 #loader #camera-stage.is-camera-exiting .loader-camera {
   opacity: 0 !important;
-  transform: scale(1.7) !important;
+  transform: scale(8) !important;
   transform-origin: 50% 50% !important;
   transition:
-    transform 950ms cubic-bezier(.22,.72,.18,1),
-    opacity 950ms ease !important;
+    transform 1100ms cubic-bezier(.16,.78,.22,1),
+    opacity 1100ms ease !important;
   will-change: transform, opacity;
 }
