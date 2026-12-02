@@ -1,34 +1,169 @@
 /* ==========================================================
    NEW PRATIBHA DIGITAL STUDIO
-   FIVE-SECOND GOLD LOGO REVEAL — NO CAMERA ASSEMBLY
+   OPEN GOLD LOGO REVEAL — NO CAMERA ASSEMBLY / NO BADGE
+   5-second sequence; original logo artwork is not altered.
 ========================================================== */
 (() => {
   "use strict";
-  const canvas = document.querySelector("#camera-scene");
+
+  const canvas = document.getElementById("camera-scene");
+  const stage = document.getElementById("camera-stage");
   const brand = document.querySelector(".brand-lockup");
-  if (!brand) return;
+  const logo = brand && brand.querySelector(".brand-logo");
+  if (!canvas || !stage || !brand || !logo) return;
 
-  if (canvas) {
-    canvas.style.display = "none";
-    canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d", { alpha: true });
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = reduced ? 900 : 4800;
+  let width = 0, height = 0, dpr = 1, points = [], imageReady = false;
+  let raf = 0, startTime = 0, finished = false;
+
+  function resize() {
+    const rect = stage.getBoundingClientRect();
+    width = Math.max(1, rect.width);
+    height = Math.max(1, rect.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    buildContour();
   }
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = () => {
-    brand.classList.add("logo-sequence");
-    if (reduceMotion) brand.classList.add("reveal");
-    else {
-      window.setTimeout(() => brand.classList.add("reveal"), 4200);
+  function logoRect() {
+    const r = logo.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+  }
+
+  function buildContour() {
+    points = [];
+    if (!imageReady || reduced) return;
+    const sample = document.createElement("canvas");
+    const size = 180;
+    sample.width = size;
+    sample.height = size;
+    const sc = sample.getContext("2d", { willReadFrequently: true });
+    sc.drawImage(logo, 0, 0, size, size);
+    const data = sc.getImageData(0, 0, size, size).data;
+    const bright = (x, y) => {
+      if (x < 0 || y < 0 || x >= size || y >= size) return false;
+      const i = (y * size + x) * 4;
+      return data[i + 3] > 30 && (data[i] + data[i + 1] + data[i + 2]) / 3 > 58;
+    };
+    let cx = 0, cy = 0, count = 0;
+    for (let y = 1; y < size - 1; y += 1) {
+      for (let x = 1; x < size - 1; x += 1) {
+        if (!bright(x, y)) continue;
+        if (!bright(x - 1, y) || !bright(x + 1, y) || !bright(x, y - 1) || !bright(x, y + 1)) {
+          points.push({ x, y });
+          cx += x; cy += y; count++;
+        }
+      }
     }
-    window.setTimeout(() => {
-      window.__npdLoaderComplete = true;
-      window.dispatchEvent(new Event("npd-loader-complete"));
-    }, 5000);
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", start, { once: true });
-  } else {
-    start();
+    if (!count) return;
+    cx /= count; cy /= count;
+    points.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
+    // Keep the original artwork untouched; this is only a light-trace sampling map.
   }
+
+  function draw(progress, now) {
+    ctx.clearRect(0, 0, width, height);
+    const r = logoRect();
+    if (!imageReady || !r.w || !r.h) return;
+
+    const reveal = Math.max(0, Math.min(1, (progress - 0.58) / 0.25));
+    if (reveal > 0) {
+      ctx.save();
+      ctx.globalAlpha = reveal;
+      ctx.shadowColor = "rgba(232,190,94,.48)";
+      ctx.shadowBlur = 22;
+      ctx.drawImage(logo, r.x, r.y, r.w, r.h);
+      ctx.restore();
+    }
+
+    if (points.length && progress < 0.88) {
+      const trace = Math.min(1, progress / 0.72);
+      const total = Math.floor(points.length * trace);
+      const sx = r.w / 180, sy = r.h / 180;
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "rgba(255,248,220,.95)";
+      ctx.shadowColor = "rgba(255,190,74,.95)";
+      ctx.shadowBlur = 13;
+      ctx.lineWidth = 1.35;
+      ctx.beginPath();
+      for (let i = 0; i < total; i++) {
+        const p = points[i];
+        const x = r.x + p.x * sx, y = r.y + p.y * sy;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (progress > 0.58 && progress < 0.96) {
+      const sweep = (progress - 0.58) / 0.38;
+      const x = r.x - r.w * 0.7 + (r.w * 2.4 * sweep);
+      const grad = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
+      grad.addColorStop(0, "rgba(255,255,255,0)");
+      grad.addColorStop(.5, "rgba(255,245,210,.75)");
+      grad.addColorStop(1, "rgba(255,255,255,0)");
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      ctx.fillStyle = grad;
+      ctx.fillRect(x - 26, r.y - 20, 52, r.h + 40);
+      ctx.restore();
+    }
+
+    if (progress > 0.18 && progress < 0.82) {
+      const pulse = .08 + .13 * (0.5 + 0.5 * Math.sin(now / 190));
+      const glow = ctx.createRadialGradient(r.x + r.w/2, r.y + r.h/2, 2, r.x + r.w/2, r.y + r.h/2, r.w * 1.2);
+      glow.addColorStop(0, "rgba(230,178,75," + pulse + ")");
+      glow.addColorStop(1, "rgba(230,178,75,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+    }
+  }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    brand.classList.add("reveal");
+    canvas.style.opacity = "0";
+    window.__npdLoaderComplete = true;
+    window.dispatchEvent(new Event("npd-loader-complete"));
+  }
+
+  function frame(now) {
+    if (!startTime) startTime = now;
+    const elapsed = now - startTime;
+    const p = Math.min(1, elapsed / duration);
+    draw(p, now);
+    if (p < 1) raf = requestAnimationFrame(frame);
+    else finish();
+  }
+
+  function start() {
+    resize();
+    if (reduced) {
+      brand.classList.add("reveal");
+      finish();
+      return;
+    }
+    brand.classList.add("logo-sequence");
+    raf = requestAnimationFrame(frame);
+  }
+
+  logo.addEventListener("load", () => { imageReady = true; resize(); }, { once: true });
+  if (logo.complete && logo.naturalWidth) imageReady = true;
+
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
+  else window.addEventListener("resize", resize, { passive: true });
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  else start();
 })();
