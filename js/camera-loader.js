@@ -43,7 +43,7 @@
 
     // Physically depress the SVG shutter before the flash and camera exit.
     stage.classList.add("is-shutter-pressed");
-    cameraTimer = window.setTimeout(startCameraExit, 430);
+    cameraTimer = window.setTimeout(startCameraExit, 850);
   }
 
   function startCameraExit() {
