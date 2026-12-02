@@ -3827,3 +3827,24 @@ canvas {
   .brand-lockup { transition: none; }
   .lens-flare { display: none; }
 }
+
+
+/* ==========================================================
+   CAMERA LOADER — PREMIUM OPTICAL STAGE REFINEMENT
+   One identical visual treatment for every language entry page.
+========================================================== */
+#loader,
+#camera-stage {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(37, 35, 30, .34) 0%, rgba(10, 11, 12, .34) 42%, #000 78%),
+    #000;
+}
+#camera-scene { image-rendering: auto; }
+.camera-vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 25%, rgba(0,0,0,.28) 65%, #000 115%),
+    linear-gradient(180deg, rgba(0,0,0,.10), transparent 28%, transparent 76%, rgba(0,0,0,.28));
+}
+.brand-lockup { top: 76%; text-shadow: 0 2px 18px rgba(0,0,0,.95); }
+.brand-lockup img.brand-logo { filter: drop-shadow(0 0 18px rgba(218,181,94,.34)); }
+@media (max-width: 700px) { .brand-lockup { top: 74%; } }
