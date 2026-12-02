@@ -4124,3 +4124,74 @@ canvas {
   }
   .brand-lockup::after { animation: none; }
 }
+
+
+/* ==========================================================
+   FIVE-SECOND GOLD LOGO REVEAL — CAMERA ASSEMBLY REMOVED
+========================================================== */
+.brand-lockup.logo-sequence {
+  opacity: 1 !important;
+  filter: none !important;
+  animation: npdLogoSilhouette 5s ease both;
+}
+.brand-lockup.logo-sequence img.brand-logo {
+  width: min(76vw, 430px) !important;
+  height: auto !important;
+  max-height: 56vh;
+  object-fit: contain;
+  margin: 0 0 12px !important;
+  animation: npdGoldTrace 5s ease both;
+}
+.brand-lockup.logo-sequence .brand-name,
+.brand-lockup.logo-sequence .brand-rule,
+.brand-lockup.logo-sequence .brand-tagline {
+  opacity: 0;
+  animation: npdBrandTextReveal 5s ease both;
+}
+.brand-lockup.logo-sequence .brand-name { animation-delay: 0s; }
+.brand-lockup.logo-sequence .brand-rule { animation-delay: .12s; }
+.brand-lockup.logo-sequence .brand-tagline { animation-delay: .22s; }
+.brand-lockup.logo-sequence::after {
+  opacity: 0;
+  animation: npdFinalSpark 5s ease both;
+}
+@keyframes npdLogoSilhouette {
+  0%, 10% { opacity: 0; }
+  14%, 28% { opacity: 1; }
+  100% { opacity: 1; }
+}
+@keyframes npdGoldTrace {
+  0% { opacity: 0; filter: brightness(0) sepia(1) saturate(1.8) hue-rotate(5deg); clip-path: inset(100% 0 0 0); }
+  14% { opacity: 1; filter: brightness(.22) sepia(1) saturate(1.8) hue-rotate(5deg); clip-path: inset(0 0 0 0); }
+  40% { filter: brightness(.7) sepia(.7) saturate(1.5); }
+  64% { filter: brightness(1.35) sepia(.25) saturate(1.25); }
+  82%, 100% { opacity: 1; filter: none; clip-path: inset(0 0 0 0); }
+}
+@keyframes npdBrandTextReveal {
+  0%, 63% { opacity: 0; transform: translateY(8px); }
+  78%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes npdFinalSpark {
+  0%, 82% { opacity: 0; }
+  88% { opacity: .9; }
+  94%, 100% { opacity: .15; }
+}
+@media (max-width: 520px) {
+  .brand-lockup.logo-sequence img.brand-logo {
+    width: min(88vw, 360px) !important;
+    max-height: 48vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-lockup.logo-sequence,
+  .brand-lockup.logo-sequence img.brand-logo,
+  .brand-lockup.logo-sequence .brand-name,
+  .brand-lockup.logo-sequence .brand-rule,
+  .brand-lockup.logo-sequence .brand-tagline,
+  .brand-lockup.logo-sequence::after { animation: none !important; }
+  .brand-lockup.logo-sequence,
+  .brand-lockup.logo-sequence .brand-name,
+  .brand-lockup.logo-sequence .brand-rule,
+  .brand-lockup.logo-sequence .brand-tagline { opacity: 1 !important; }
+  .brand-lockup.logo-sequence img.brand-logo { filter: none !important; clip-path: none !important; opacity: 1 !important; }
+}
