@@ -16,7 +16,9 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 
+<main id="main-content" tabindex="-1">
 <div class="events-top">
   <section class="event-hero">
     <div class="hero-overlay"></div>
@@ -38,7 +40,7 @@
     <h2 class="section-title">इवेंट गैलरी</h2>
     <div class="category-grid">
      
-      <button class="category-btn" data-filter="Maternity Shoot">🤰🏻 मैटरनिटी शूट</button>
+      <button type="button" class="category-btn" data-filter="Maternity Shoot" aria-pressed="false">🤰🏻 मैटरनिटी शूट</button>
     </div>
   </section>
 </div>
@@ -47,6 +49,8 @@
 <section class="Events-gallery">
   <div class="gallery-grid"></div>
 </section>
+
+</main>
 
 <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true"></div>
 
