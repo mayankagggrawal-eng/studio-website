@@ -17,14 +17,7 @@
   <link rel="icon" type="image/webp" href="/assets/logo/logo.webp">
 
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ88F62QZF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-NJ88F62QZF');
-</script>
+<script src="/js/analytics.js" defer></script>
 
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d69dfb49720f42e0bce8b9879f2e6fd9"}'></script>
 
@@ -254,9 +247,9 @@
     <h3>॥ श्री गणेशाय नमः ॥</h3>
     <h1>New Pratibha Digital Studio</h1>
     <p>Select Your Language</p>
-    <button type="button" onclick="changeLanguage('en')" aria-label="Open English site">English</button>
-    <button type="button" onclick="changeLanguage('hi')" aria-label="Open हिन्दी site">हिन्दी</button>
-<button type="button" onclick="changeLanguage('mr')" aria-label="Open मराठी site">मराठी</button>
+    <button type="button" data-language="en" aria-label="Open English site">English</button>
+    <button type="button" data-language="hi" aria-label="Open हिन्दी site">हिन्दी</button>
+<button type="button" data-language="mr" aria-label="Open मराठी site">मराठी</button>
   </div>
 
   <script src="/js/language.js"></script>
