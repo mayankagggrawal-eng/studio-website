@@ -5044,3 +5044,18 @@ canvas {
 @media (max-width: 380px) {
   #loader .loader-visual { width: 230px; height: 173px; }
 }
+
+
+/* Hold the exact original camera animation until the loader sequence starts. */
+#loader #camera-stage:not(.is-camera-drawing) .loader-camera {
+  opacity: 0 !important;
+}
+#loader #camera-stage:not(.is-camera-drawing) .loader-camera * {
+  animation-play-state: paused !important;
+}
+#loader #camera-stage.is-camera-drawing .loader-camera {
+  opacity: 1 !important;
+}
+#loader #camera-stage.is-camera-drawing .loader-camera * {
+  animation-play-state: running !important;
+}
