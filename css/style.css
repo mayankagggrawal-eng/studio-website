@@ -3997,3 +3997,130 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   .brand-lockup::after { animation: none; }
 }
+
+
+/* ==========================================================
+   NPD — REAL-TIME 3D CAMERA LOADER / FINAL PRESENTATION
+========================================================== */
+#loader,
+#camera-stage {
+  background: #000 !important;
+}
+
+#camera-scene {
+  display: block;
+  opacity: 1;
+  transition: opacity .72s ease;
+  will-change: opacity;
+}
+
+.camera-vignette,
+.camera-floor-glow,
+.lens-flare,
+.sequence-status {
+  display: none !important;
+}
+
+.brand-lockup,
+.brand-lockup.reveal {
+  top: 50% !important;
+  left: 50% !important;
+  width: min(92vw, 620px) !important;
+  gap: 0 !important;
+  text-shadow: none !important;
+}
+
+.brand-lockup {
+  opacity: 0;
+  filter: blur(8px);
+  transform: translate(-50%, calc(-50% + 15px)) !important;
+  transition: opacity .9s ease, transform .9s cubic-bezier(.18,.75,.2,1), filter .9s ease;
+}
+
+.brand-lockup.reveal {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate(-50%, -50%) !important;
+}
+
+.brand-lockup img.brand-logo {
+  width: clamp(70px, 8vw, 100px) !important;
+  height: clamp(70px, 8vw, 100px) !important;
+  margin: 0 0 20px !important;
+  object-fit: contain;
+  filter: none !important;
+}
+
+.brand-name {
+  color: #e9dfca !important;
+  font-size: clamp(11px, 1.5vw, 16px) !important;
+  letter-spacing: clamp(.12em, .3vw, .24em) !important;
+  line-height: 1.65 !important;
+}
+
+.brand-rule {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+.brand-tagline {
+  margin-top: 7px !important;
+  color: rgba(235,229,216,.74) !important;
+  font-size: clamp(8px, .9vw, 10px) !important;
+  letter-spacing: .2em !important;
+  line-height: 1.5 !important;
+}
+
+/* Fine gold orbit beneath the tagline; it appears with the brand lockup. */
+.brand-lockup::after {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-top: 26px;
+  border: 1px solid rgba(198,164,91,.2);
+  border-top-color: #d0ae6a;
+  border-right-color: rgba(208,174,106,.78);
+  border-radius: 50%;
+  animation: npdBrandOrbit 1.05s linear infinite;
+}
+
+@keyframes npdBrandOrbit {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 700px) {
+  .brand-lockup {
+    width: 94vw !important;
+  }
+  .brand-lockup img.brand-logo {
+    width: 76px !important;
+    height: 76px !important;
+    margin-bottom: 17px !important;
+  }
+  .brand-name {
+    font-size: 10px !important;
+    letter-spacing: .12em !important;
+  }
+  .brand-tagline {
+    font-size: 8px !important;
+    letter-spacing: .12em !important;
+  }
+  .brand-lockup::after {
+    width: 26px;
+    height: 26px;
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #camera-scene { display: none !important; }
+  .brand-lockup,
+  .brand-lockup.reveal {
+    opacity: 1;
+    filter: none;
+    transform: translate(-50%, -50%) !important;
+    transition: none;
+  }
+  .brand-lockup::after { animation: none; }
+}
