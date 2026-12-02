@@ -4518,9 +4518,9 @@ canvas {
 /* Remove the logo entrance wait when it is revealed with the camera exit. */
 .npd-intro-stage.is-camera-exiting.is-playing .npd-emblem{animation-delay:0s;}
 .npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep 1.15s ease-out .92s both;}
-.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.35s forwards;}
-.npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out 1.62s forwards;}
-.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 1.9s forwards;}
+.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.85s forwards;}
+.npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out .9s forwards;}
+.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 2.45s forwards;}
 .npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 2.4s ease-out .35s both;}
 .npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .8s ease-out 2.15s forwards;}
 @keyframes npdAtmosphere{0%{opacity:0;transform:scale(.72)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.72;transform:scale(1)}}
@@ -5081,15 +5081,15 @@ canvas {
 
 
 
-/* LOADER BRAND RULE — reveal only the existing straight horizontal line. */
+/* LOADER BRAND RULE — draw the existing straight horizontal line after logo reveal. */
 #loader .npd-gold-rule {
-  width: 0 !important;
+  width: 0;
   height: 1px;
   opacity: 0;
-  transform: none !important;
+  transform: none;
 }
 #loader #camera-stage.is-playing .npd-gold-rule {
-  animation: npdHorizontalRuleDraw 850ms ease-out 1.62s forwards !important;
+  animation: npdHorizontalRuleDraw 850ms ease-out .9s forwards !important;
 }
 @keyframes npdHorizontalRuleDraw {
   0%   { width: 0; opacity: 0; }
