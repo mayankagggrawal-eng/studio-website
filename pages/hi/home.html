@@ -32,6 +32,7 @@
 </head>
 
 <body class="hindi-page">
+<a class="skip-link" href="#main-content">मुख्य सामग्री पर जाएँ</a>
 
 <!-- CINEMATIC CAMERA TO LOGO LOADER -->
 
@@ -315,7 +316,8 @@
          role="button"
          tabindex="0"
          aria-label="नेविगेशन मेनू खोलें"
-         aria-expanded="false">
+         aria-expanded="false"
+         aria-controls="primary-navigation">
 
         <span></span>
         <span></span>
@@ -327,6 +329,7 @@
 
 <!-- Gallery -->
 
+<main id="main-content" tabindex="-1">
 <section class="gallery-section">
 
     <div class="gallery-header">
@@ -1263,12 +1266,12 @@ FAQ
 
         <div class="input-group">
             <input type="text" id="name" required>
-            <label>आपका नाम</label>
+        <label for="name">आपका नाम</label>
         </div>
 
         <div class="input-group">
             <input type="tel" id="phone" inputmode="tel" autocomplete="tel" required>
-            <label>मोबाइल नंबर</label>
+        <label for="phone">मोबाइल नंबर</label>
         </div>
 
         <div class="input-group">
@@ -1277,7 +1280,7 @@ FAQ
                 शूट का प्रकार
             </label>
 
-            <select id="event" required>
+            <select id="event" aria-label="शूट का प्रकार चुनें" required>
 
                 <option value="">शूट का प्रकार चुनें</option>
 
@@ -1304,24 +1307,21 @@ FAQ
         <div class="input-group">
 
             <input type="text" id="location" required>
-
-            <label>कार्यक्रम का स्थान</label>
+        <label for="location">कार्यक्रम का स्थान</label>
 
         </div>
 
         <div class="input-group">
 
             <input type="text" id="message">
-
-            <label>अतिरिक्त जानकारी</label>
+        <label for="message">अतिरिक्त जानकारी</label>
 
         </div>
 
         <div class="input-group">
 
             <input type="date" id="date" required>
-
-            <label class="date-label">
+        <label for="date" class="date-label">
 
                 कार्यक्रम की तारीख
 
@@ -1452,6 +1452,8 @@ title="न्यू प्रतिभा डिजिटल स्टूडि�
 </section>
 
 <!-- Footer -->
+
+</main>
 
 <footer class="footer">
 
