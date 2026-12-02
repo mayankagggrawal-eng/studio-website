@@ -54,13 +54,7 @@
   <meta name="google-site-verification" content="Df6am6bOkMplzydMDD-Y7Up6oYjT7uX9tt-uSETNwSk">
 
   <!-- Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NJ88F62QZF"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-NJ88F62QZF');
-  </script>
+  <script src="../../js/analytics.js" defer></script>
 
   <!-- Cloudflare Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
@@ -416,7 +410,6 @@
     <div class="menu-overlay"></div>
 
     <div class="menu-toggle"
-         onclick="toggleMenu()"
          role="button"
          tabindex="0"
          aria-label="Open navigation menu"
@@ -994,7 +987,7 @@
 
 
 
-      <button type="button" onclick="sendWhatsApp()" class="hero-btn">Submit on WhatsApp</button>
+      <button type="button" data-action="send-whatsapp" class="hero-btn">Submit on WhatsApp</button>
     </div>
   </section>
 
