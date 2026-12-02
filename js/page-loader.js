@@ -8,8 +8,8 @@
     "use strict";
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 1500 : 9300;
-    const MAXIMUM_LOADER_WAIT = 16000;
+    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 1500 : 7600;
+    const MAXIMUM_LOADER_WAIT = 14000;
 
     const startTime = performance.now();
     const loader = document.getElementById("loader");
