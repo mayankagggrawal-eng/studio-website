@@ -163,24 +163,219 @@
   <div id="camera-stage" class="npd-intro-stage">
     <div class="npd-atmosphere" aria-hidden="true"></div>
     <div class="npd-light-sweep" aria-hidden="true"></div>
-    <svg class="npd-camera-art" viewBox="0 0 520 340" role="img" aria-label="Golden line drawing of a professional camera" xmlns="http://www.w3.org/2000/svg">
-      <g fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path class="npd-camera-line line-1" pathLength="1" d="M92 112 H166 L190 78 H296 L321 112 H406 Q430 112 430 136 V260 Q430 282 408 282 H112 Q90 282 90 260 V134 Q90 112 112 112 Z"/>
-        <path class="npd-camera-line line-2" pathLength="1" d="M190 78 L202 58 H286 L299 78 M211 58 V48 H276 V58"/>
-        <path class="npd-camera-line line-3" pathLength="1" d="M111 132 H151 M369 132 H407 M112 260 H408"/>
-        <path class="npd-camera-line line-4" pathLength="1" d="M171 112 V95 H188 M322 112 V95 H339"/>
-        <circle class="npd-camera-line line-5" pathLength="1" cx="260" cy="196" r="75"/>
-        <circle class="npd-camera-line line-6" pathLength="1" cx="260" cy="196" r="59"/>
-        <circle class="npd-camera-line line-7" pathLength="1" cx="260" cy="196" r="43"/>
-        <path class="npd-camera-line line-8" pathLength="1" d="M239 157 Q260 145 281 157 M239 235 Q260 247 281 235 M221 176 Q209 196 221 216 M299 176 Q311 196 299 216"/>
-        <path class="npd-camera-line line-9" pathLength="1" d="M123 151 H153 V168 H123 Z M367 151 H397 V168 H367 Z"/>
-        <path class="npd-camera-line line-10" pathLength="1" d="M348 94 H373 V106 H348 Z M137 94 H157 V106 H137 Z"/>
-        <path class="npd-camera-line line-11" pathLength="1" d="M179 282 V292 H341 V282 M198 292 V301 H322 V292"/>
-        <path class="npd-camera-line line-12" pathLength="1" d="M260 48 V36 M252 36 H268 M430 181 H442 V216 H430"/>
-        <path class="npd-camera-line line-13" pathLength="1" d="M112 122 Q124 116 136 122 M384 122 Q396 116 408 122"/>
-      </g>
-      <path class="npd-camera-glint" d="M260 121 L260 132 M254 126.5 H266" fill="none" stroke="#f5dfa6" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <div class="loader-visual">
+<svg
+    class="loader-camera"
+    viewBox="0 0 360 270"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+>
+
+<defs>
+
+    <!-- CHAMPAGNE GOLD -->
+    <linearGradient id="haloGold" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#805515"/>
+        <stop offset="20%" stop-color="#D4A52C"/>
+        <stop offset="42%" stop-color="#FFF0AE"/>
+        <stop offset="55%" stop-color="#FFFFFF"/>
+        <stop offset="72%" stop-color="#E5B83F"/>
+        <stop offset="100%" stop-color="#805515"/>
+    </linearGradient>
+
+    <!-- BLACK CHROME -->
+    <linearGradient id="cameraChrome" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#29251C"/>
+        <stop offset="45%" stop-color="#080808"/>
+        <stop offset="100%" stop-color="#302510"/>
+    </linearGradient>
+
+    <!-- GOLDEN REFLECTION -->
+    <linearGradient id="haloShine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0"/>
+        <stop offset="45%" stop-color="#FFF7D6"/>
+        <stop offset="55%" stop-color="#FFFFFF"/>
+        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- LENS DARK GLASS -->
+    <radialGradient id="lensGlass">
+        <stop offset="0%" stop-color="#17130A"/>
+        <stop offset="70%" stop-color="#080808"/>
+        <stop offset="100%" stop-color="#241A08"/>
+    </radialGradient>
+
+    <!-- GOLD GLOW -->
+    <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+
+</defs>
+
+
+<!-- =================================
+     CAMERA BODY
+================================= -->
+
+<path
+    class="halo-draw halo-body"
+    fill="url(#cameraChrome)"
+    stroke="url(#haloGold)"
+    stroke-width="3.5"
+    d="
+    M48 75
+    L92 75
+    L112 43
+    Q118 34 132 34
+    L228 34
+    Q242 34 248 43
+    L268 75
+    L312 75
+    Q330 75 330 93
+    L330 218
+    Q330 236 312 236
+    L48 236
+    Q30 236 30 218
+    L30 93
+    Q30 75 48 75 Z
+    "
+/>
+
+
+<!-- CAMERA INNER EDGE -->
+
+<path
+    class="halo-draw halo-detail"
+    d="
+    M42 91
+    L42 215
+    Q42 226 54 226
+    L306 226
+    Q318 226 318 215
+    L318 91
+    "
+/>
+
+
+<!-- =================================
+     VIEWFINDER
+================================= -->
+
+<path
+    class="halo-draw halo-viewfinder"
+    fill="url(#cameraChrome)"
+    d="
+    M112 43
+    L112 27
+    Q112 15 126 15
+    L234 15
+    Q248 15 248 27
+    L248 43
+    "
+/>
+
+
+<!-- SHUTTER BUTTON -->
+
+<rect
+    class="halo-draw halo-detail"
+    x="278"
+    y="49"
+    width="25"
+    height="9"
+    rx="4"
+    fill="url(#cameraChrome)"
+/>
+
+
+<!-- =================================
+     LENS OUTER HOUSING
+================================= -->
+
+<circle
+    class="halo-draw halo-outer"
+    cx="180"
+    cy="135"
+    r="108"
+    fill="url(#cameraChrome)"
+    stroke-width="4"
+/>
+
+
+<!-- SECOND METALLIC RING -->
+
+<circle
+    class="halo-draw halo-secondary"
+    cx="180"
+    cy="135"
+    r="103"
+    stroke-width="1.5"
+/>
+
+
+<!-- =================================
+     LENS GLASS
+================================= -->
+
+<circle
+    class="halo-draw halo-inner"
+    cx="180"
+    cy="135"
+    r="97"
+    fill="url(#lensGlass)"
+    stroke-width="3"
+/>
+
+
+<!-- APERTURE MECHANISM: 6 BLADES -->
+
+<g class="halo-aperture">
+
+    <path class="aperture-blade"
+        d="M180 48 Q222 59 240 92 L215 105 Q199 77 180 48 Z"/>
+
+    <path class="aperture-blade"
+        d="M267 135 Q255 177 222 195 L209 170 Q238 154 267 135 Z"/>
+
+    <path class="aperture-blade"
+        d="M180 222 Q138 211 120 178 L145 165 Q161 193 180 222 Z"/>
+
+    <path class="aperture-blade"
+        d="M93 135 Q105 93 138 75 L151 100 Q122 116 93 135 Z"/>
+
+    <path class="aperture-blade"
+        d="M230 75 Q260 104 264 140 L235 137 Q231 108 230 75 Z"/>
+
+    <path class="aperture-blade"
+        d="M130 195 Q100 166 96 130 L125 133 Q129 162 130 195 Z"/>
+
+</g>
+
+
+
+
+<!-- =================================
+     CINEMATIC LIGHT SWEEP
+================================= -->
+
+<path
+    class="halo-light"
+    d="M180 27 A108 108 0 0 1 288 135"
+/>
+
+
+<!-- SMALL GOLDEN REFLECTION POINTS -->
+
+<circle class="halo-spark" cx="180" cy="27" r="2"/>
+<circle class="halo-spark" cx="288" cy="135" r="2"/>
+<circle class="halo-spark" cx="72" cy="135" r="2"/>
+
+</svg>
+</div>
     <div class="npd-composition">
       <div class="npd-emblem">
         <img class="npd-logo" src="/assets/logo/logo.webp" alt="Agrawal Studios gold logo" width="520" height="520">
