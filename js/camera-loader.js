@@ -1,31 +1,62 @@
 /* ==========================================================
-   NEW PRATIBHA DIGITAL STUDIO — SIGNATURE INTRO
-   Lightweight CSS-timed reveal with a safe completion fallback.
+   NEW PRATIBHA DIGITAL STUDIO — CAMERA DRAWING + SIGNATURE LOGO
+   Draw the camera first, then run the existing logo reveal.
 ========================================================== */
 (() => {
   "use strict";
-  const stage=document.getElementById("camera-stage");
-  const logo=document.querySelector(".npd-logo");
-  if(!stage){window.__npdLoaderComplete=true;window.dispatchEvent(new Event("npd-loader-complete"));return;}
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let completed=false;
-  let timer=0;
-  function complete(){
-    if(completed)return;
-    completed=true;
-    if(timer)window.clearTimeout(timer);
-    window.__npdLoaderComplete=true;
+
+  const stage = document.getElementById("camera-stage");
+  const logo = document.querySelector(".npd-logo");
+
+  if (!stage) {
+    window.__npdLoaderComplete = true;
+    window.dispatchEvent(new Event("npd-loader-complete"));
+    return;
+  }
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const CAMERA_DRAW_DURATION = reduced ? 0 : 3000;
+  const LOGO_REVEAL_DURATION = reduced ? 120 : 3350;
+  let completed = false;
+  let timer = 0;
+  let cameraTimer = 0;
+
+  function complete() {
+    if (completed) return;
+    completed = true;
+    if (timer) window.clearTimeout(timer);
+    if (cameraTimer) window.clearTimeout(cameraTimer);
+    window.__npdLoaderComplete = true;
     window.dispatchEvent(new Event("npd-loader-complete"));
   }
-  function begin(){
+
+  function beginLogoReveal() {
+    if (completed || stage.classList.contains("is-playing")) return;
+    stage.classList.remove("is-camera-drawing");
     stage.classList.add("is-playing");
-    timer=window.setTimeout(complete,reduced?120:3350);
+    timer = window.setTimeout(complete, LOGO_REVEAL_DURATION);
   }
-  if(logo && !logo.complete){
-    logo.addEventListener("load",begin,{once:true});
-    logo.addEventListener("error",begin,{once:true});
-    window.setTimeout(()=>{if(!completed&&!stage.classList.contains("is-playing"))begin();},700);
-  }else{
-    begin();
+
+  function beginSequence() {
+    if (reduced) {
+      beginLogoReveal();
+      return;
+    }
+
+    stage.classList.add("is-camera-drawing");
+    cameraTimer = window.setTimeout(beginLogoReveal, CAMERA_DRAW_DURATION);
+  }
+
+  if (logo && !logo.complete) {
+    logo.addEventListener("load", beginSequence, { once: true });
+    logo.addEventListener("error", beginSequence, { once: true });
+    window.setTimeout(() => {
+      if (!completed && !stage.classList.contains("is-camera-drawing") &&
+          !stage.classList.contains("is-playing")) {
+        beginSequence();
+      }
+    }, 900);
+  } else {
+    beginSequence();
   }
 })();
