@@ -4415,3 +4415,44 @@ canvas {
     opacity:1 !important; transition:none !important; animation:none !important;
   }
 }
+
+
+/* ==========================================================
+   AGRAWAL STUDIOS — FINAL CINEMATIC LOADER LAYER
+   Pure black canvas stage; original supplied logo; no enclosing shape.
+========================================================== */
+#loader,#loader #camera-stage,#loader .logo-reveal-stage{background:#000!important;}
+#loader #camera-stage{position:absolute!important;inset:0!important;overflow:hidden!important;}
+#loader #camera-scene{
+  position:absolute!important;inset:0!important;z-index:4!important;
+  display:block!important;width:100%!important;height:100%!important;
+  opacity:1!important;pointer-events:none!important;
+  mix-blend-mode:screen!important;transition:opacity .55s ease!important;
+}
+#loader .brand-lockup,#loader .brand-lockup.logo-sequence,#loader .brand-lockup.reveal{
+  position:absolute!important;top:50%!important;left:50%!important;
+  width:min(88vw,760px)!important;margin:0!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  transform:translate(-50%,-50%)!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  opacity:1!important;filter:none!important;animation:none!important;
+}
+#loader .brand-lockup img.brand-logo{
+  display:block!important;width:min(78vw,520px)!important;height:auto!important;
+  max-width:100%!important;max-height:58vh!important;object-fit:contain!important;
+  margin:0!important;opacity:0!important;visibility:hidden!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#loader .brand-lockup .brand-name,
+#loader .brand-lockup .brand-rule,
+#loader .brand-lockup .brand-tagline,
+#loader .brand-lockup::before,
+#loader .brand-lockup::after{display:none!important;content:none!important;}
+@media(max-width:520px){
+  #loader .brand-lockup{width:94vw!important;}
+  #loader .brand-lockup img.brand-logo{width:90vw!important;max-height:48vh!important;}
+}
+@media(prefers-reduced-motion:reduce){
+  #loader #camera-scene{display:none!important;}
+  #loader .brand-lockup img.brand-logo{visibility:visible!important;opacity:1!important;}
+}
