@@ -15,7 +15,7 @@
   }
 
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CAMERA_DRAW_DURATION = reduced ? 0 : 3000;
+  const CAMERA_DRAW_DURATION = reduced ? 0 : 3400;
   const LOGO_REVEAL_DURATION = reduced ? 120 : 3350;
   let completed = false;
   let timer = 0;
