@@ -15,11 +15,13 @@
 </head>
 
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <!-- =========================
      HERO SECTION
 ========================== -->
 
+<main id="main-content" tabindex="-1">
 <div class="pre-wedding-top">
   <section class="pre-wedding-hero">
     <div class="hero-overlay"></div>
@@ -50,10 +52,10 @@
 <section class="gallery-categories" id="gallery">
   <h2 class="section-title">Pre-Wedding Categories</h2>
   <div class="category-grid">
-    <button class="category-btn" data-filter="mehendi">🌿 Mehendi</button>
-    <button class="category-btn" data-filter="haldi">💛 Haldi</button>
-    <button class="category-btn" data-filter="Engagement">💍 Engagement</button>
-    <button class="category-btn" data-filter="Portraits">❤️ Portraits</button>
+    <button type="button" class="category-btn" data-filter="mehendi" aria-pressed="false">🌿 Mehendi</button>
+    <button type="button" class="category-btn" data-filter="haldi" aria-pressed="false">💛 Haldi</button>
+    <button type="button" class="category-btn" data-filter="Engagement" aria-pressed="false">💍 Engagement</button>
+    <button type="button" class="category-btn" data-filter="Portraits" aria-pressed="false">❤️ Portraits</button>
   </div>
 </section>
 </div>
@@ -71,6 +73,8 @@
 
 
 <!-- Gallery Lightbox -->
+</main>
+
 <div id="gallery-lightbox" class="gallery-lightbox" aria-hidden="true"></div>
 
 
