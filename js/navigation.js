@@ -315,18 +315,27 @@ if (
             }
 
 
-            // Replace page body content.
+            // Keep the original loader shell out of PJAX page swaps.
+            // The camera intro belongs only to language selection <-> language site
+            // transitions, never to navigation between pages inside a language site.
+
+            const currentLoader = document.getElementById("loader");
+            const currentLanguageBox = document.querySelector(".language-box");
 
             const newBodyElements = Array.from(
                 newDocument.body.children
             ).filter(element => {
 
-                return element.tagName !== "SCRIPT";
+                return (
+                    element.tagName !== "SCRIPT" &&
+                    !element.matches("#loader, .language-box, #musicToggle")
+                );
 
             });
 
 
             document.body.replaceChildren(
+                ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
             );
 
