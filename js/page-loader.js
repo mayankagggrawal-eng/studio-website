@@ -18,11 +18,15 @@
 
     let loaderHidden = false;
 
-    const loaderSequence = window.__npdLoaderComplete
-        ? Promise.resolve()
-        : new Promise(resolve => {
-            window.addEventListener("npd-loader-complete", resolve, { once: true });
-        });
+    let loaderSequence = createLoaderSequence();
+
+    function createLoaderSequence() {
+        return window.__npdLoaderComplete
+            ? Promise.resolve()
+            : new Promise(resolve => {
+                window.addEventListener("npd-loader-complete", resolve, { once: true });
+            });
+    }
 
     const navigationEntry = performance.getEntriesByType("navigation")[0];
 
@@ -146,14 +150,20 @@
         if (!event.persisted) return;
 
         const languageBox = document.querySelector(".language-box");
-        if (!languageBox) return;
+        if (!languageBox || !document.body.classList.contains("language-page")) return;
 
         document.body.classList.add("back-navigation");
         languageBox.classList.remove("show");
-        void languageBox.offsetWidth;
+        loaderHidden = false;
+        loader.style.display = "";
+        loader.classList.remove("hide");
+        loaderSequence = createLoaderSequence();
 
         requestAnimationFrame(() => {
-            languageBox.classList.add("show");
+            if (typeof window.restartNpdLoaderSequence === "function") {
+                window.restartNpdLoaderSequence();
+            }
+            startLoader();
         });
     });
 
