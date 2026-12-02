@@ -114,18 +114,18 @@
     ctx.lineTo(x+451,y+219);ctx.quadraticCurveTo(x+451,y+249,x+421,y+249);
     ctx.lineTo(x+57,y+249);ctx.quadraticCurveTo(x+27,y+249,x+27,y+220);ctx.closePath();
     const body=ctx.createLinearGradient(x,y,x+470,y+270);
-    body.addColorStop(0,"#626467");body.addColorStop(.13,"#25292c");body.addColorStop(.38,"#0d1012");
-    body.addColorStop(.68,"#292d30");body.addColorStop(.9,"#090b0d");body.addColorStop(1,"#55534d");
+    body.addColorStop(0,"#8b8d8e");body.addColorStop(.08,"#44484b");body.addColorStop(.2,"#171b1e");body.addColorStop(.42,"#080b0e");
+    body.addColorStop(.66,"#252a2e");body.addColorStop(.84,"#090c0f");body.addColorStop(.94,"#55595a");body.addColorStop(1,"#171a1c");
     ctx.fillStyle=body;ctx.shadowColor="rgba(0,0,0,.9)";ctx.shadowBlur=24;ctx.shadowOffsetY=14;ctx.fill();
     ctx.shadowColor="transparent";ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    ctx.strokeStyle="rgba(198,190,174,.72)";ctx.lineWidth=1.5;ctx.stroke();
-    ctx.strokeStyle="rgba(255,255,255,.19)";ctx.lineWidth=1;
+    ctx.strokeStyle="rgba(210,214,214,.78)";ctx.lineWidth=1.7;ctx.stroke();
+    ctx.strokeStyle="rgba(235,240,240,.28)";ctx.lineWidth=1.2;
     ctx.beginPath();ctx.moveTo(x+48,y+33);ctx.lineTo(x+158,y+33);ctx.lineTo(x+185,y+7);
     ctx.quadraticCurveTo(x+197,y-5,x+218,y-5);ctx.lineTo(x+303,y-5);
     ctx.quadraticCurveTo(x+320,y-5,x+333,y+17);ctx.lineTo(x+430,y+34);ctx.stroke();
 
     // Top plate and viewfinder assemble from above.
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,-(1-assembly)*95);
+    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,-(1-assembly)*125);ctx.rotate(-(1-assembly)*.09);
     gradientRect(x+181,y-24,142,19,5,[[0,"#0c0e10"],[.25,"#89857b"],[.5,"#24272a"],[1,"#090a0b"]]);
     ctx.strokeStyle="rgba(221,210,187,.7)";roundRect(x+181,y-24,142,19,5);ctx.stroke();
     gradientRect(x+220,y-51,72,29,6,[[0,"#777b7c"],[.2,"#202326"],[.72,"#090b0d"],[1,"#414344"]]);
@@ -134,7 +134,7 @@
     ctx.strokeStyle="rgba(190,183,167,.4)";ctx.stroke();ctx.restore();
 
     // Grip module assembles from the right.
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate((1-assembly)*105,0);
+    ctx.save();ctx.globalAlpha=assembly;ctx.translate((1-assembly)*145,0);ctx.rotate((1-assembly)*.055);
     const gx=x+365,gy=y+57,gw=72,gh=177;
     const gg=ctx.createLinearGradient(gx,gy,gx+gw,gy+gh);
     gg.addColorStop(0,"#3c4042");gg.addColorStop(.35,"#171a1c");gg.addColorStop(1,"#070809");
@@ -162,7 +162,7 @@
 
     // Lens mount arrives from the front and locks onto the body.
     const lx=cx+48,ly=cy+18,lr=111;
-    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,(1-assembly)*120);
+    ctx.save();ctx.globalAlpha=assembly;ctx.translate(0,(1-assembly)*185);ctx.rotate((1-assembly)*.035);
     const mount=ctx.createRadialGradient(lx-20,ly-28,12,lx,ly,lr+28);
     mount.addColorStop(0,"#88847a");mount.addColorStop(.28,"#171a1c");mount.addColorStop(.72,"#050708");mount.addColorStop(1,"#777064");
     ctx.fillStyle=mount;ctx.beginPath();ctx.arc(lx,ly,lr+27,0,Math.PI*2);ctx.fill();
@@ -181,24 +181,27 @@
 
   function render(now){
     if(!start)start=now;
-    const t=(now-start)/1000,mobile=W<680,cx=W/2,cy=H*(mobile?.39:.405);
+    const t=(now-start)/1000,mobile=W<680,cx=W/2,cy=H*(mobile?.40:.405);
     const scale=Math.min(W/(mobile?590:850),H/650)*(mobile?.96:1);
-    const zoom=ease((t-2.75)/1.55);
+    const zoom=ease((t-2.65)/1.75);
     ctx.clearRect(0,0,W,H);
-    // The loader stage stays pure black; no halo or colored background glow.
-    if(t<5.05){
+    // Lens-centred push-in: the camera fills the entire frame, then dissolves to pure black.
+    if(t<4.72){
+      const lensX=cx+48*scale, lensY=cy+18*scale;
+      const z=1+zoom*15.5;
+      const fade=1-smooth((t-4.05)/.62);
       ctx.save();
-      if(zoom>0){
-        const z=1+zoom*3.7;
-        ctx.translate(cx,cy);ctx.scale(z,z);ctx.translate(-(cx+48*scale),-(cy+18*scale));
-      }
-      ctx.globalAlpha=1-ease((t-4.35)/.55);
+      ctx.translate(lensX,lensY);
+      ctx.scale(z,z);
+      ctx.translate(-lensX,-lensY);
+      ctx.globalAlpha=fade;
       drawCamera(cx,cy,scale,t);
       ctx.restore();
     }
-    // Reveal the existing HTML brand lockup below the lens zoom. No logo inside the lens.
-    if(t>=4.45&&!revealed){
-      revealed=true;brand.classList.add("reveal");
+    // Camera has fully disappeared before the centered brand lockup appears.
+    if(t>=4.68&&!revealed){
+      revealed=true;
+      brand.classList.add("reveal");
       status.textContent="NEW PRATIBHA DIGITAL STUDIO";
     }
     if(t>=5.35)status.textContent="CAPTURING TIMELESS MEMORIES";
