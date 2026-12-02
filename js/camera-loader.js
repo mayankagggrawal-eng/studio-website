@@ -1,11 +1,10 @@
 /* ==========================================================
    NEW PRATIBHA DIGITAL STUDIO
-   OPEN GOLD LOGO REVEAL — NO CAMERA ASSEMBLY / NO BADGE
-   5-second sequence; original logo artwork is not altered.
+   OPEN GOLD LOGO REVEAL — CLEAN BLACK / SURFACE SHINE
+   Original logo asset is used unchanged. No camera, badge or frame.
 ========================================================== */
 (() => {
   "use strict";
-
   const canvas = document.getElementById("camera-scene");
   const stage = document.getElementById("camera-stage");
   const brand = document.querySelector(".brand-lockup");
@@ -14,177 +13,104 @@
 
   const ctx = canvas.getContext("2d", { alpha: true });
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const duration = reduced ? 900 : 4800;
-  let width = 0, height = 0, dpr = 1, points = [], imageReady = false;
-  let raf = 0, startTime = 0, finished = false;
+  const duration = reduced ? 700 : 4800;
+  let w = 1, h = 1, dpr = 1, raf = 0, started = 0, done = false, ready = false;
 
-  function resize() {
-    const rect = stage.getBoundingClientRect();
-    width = Math.max(1, rect.width);
-    height = Math.max(1, rect.height);
+  function size() {
+    const box = stage.getBoundingClientRect();
+    w = Math.max(1, box.width); h = Math.max(1, box.height);
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + "px"; canvas.style.height = h + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildContour();
   }
-
-  function logoRect() {
-    const r = logo.getBoundingClientRect();
-    const s = stage.getBoundingClientRect();
-    return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+  function bounds() {
+    const s = stage.getBoundingClientRect(), r = logo.getBoundingClientRect();
+    return { x:r.left-s.left, y:r.top-s.top, w:r.width, h:r.height };
   }
+  function ease(v) { return 1 - Math.pow(1-v, 3); }
 
-  function buildContour() {
-    points = [];
-    if (!imageReady || reduced) return;
-    const sample = document.createElement("canvas");
-    const size = 180;
-    sample.width = size;
-    sample.height = size;
-    const sc = sample.getContext("2d", { willReadFrequently: true });
-    sc.drawImage(logo, 0, 0, size, size);
-    const data = sc.getImageData(0, 0, size, size).data;
-    const bright = (x, y) => {
-      if (x < 0 || y < 0 || x >= size || y >= size) return false;
-      const i = (y * size + x) * 4;
-      return data[i + 3] > 30 && (data[i] + data[i + 1] + data[i + 2]) / 3 > 58;
-    };
-    let cx = 0, cy = 0, count = 0;
-    for (let y = 1; y < size - 1; y += 1) {
-      for (let x = 1; x < size - 1; x += 1) {
-        if (!bright(x, y)) continue;
-        if (!bright(x - 1, y) || !bright(x + 1, y) || !bright(x, y - 1) || !bright(x, y + 1)) {
-          points.push({ x, y });
-          cx += x; cy += y; count++;
+  function render(now) {
+    if (done) return;
+    if (!started) started = now;
+    const p = Math.min(1, (now-started)/duration);
+    ctx.clearRect(0,0,w,h);
+    const r = bounds();
+    if (ready && r.w && r.h) {
+      // Restrained ambient gold illumination, with no enclosing geometry.
+      const cx = r.x+r.w/2, cy = r.y+r.h/2;
+      const glow = ctx.createRadialGradient(cx,cy,2,cx,cy,r.w*.9);
+      glow.addColorStop(0, "rgba(194,145,54,"+(0.11*(1-p*.55))+")");
+      glow.addColorStop(1, "rgba(194,145,54,0)");
+      ctx.fillStyle=glow; ctx.fillRect(0,0,w,h);
+
+      // Reveal the actual supplied logo progressively; no redraw or redesign.
+      const reveal = ease(Math.min(1,Math.max(0,(p-.08)/.57)));
+      const revealWidth = r.w*reveal;
+      ctx.save();
+      ctx.beginPath(); ctx.rect(r.x-2,r.y-2,revealWidth+2,r.h+4); ctx.clip();
+      ctx.globalAlpha = .18 + .82*reveal;
+      ctx.shadowColor = "rgba(235,190,95,.42)";
+      ctx.shadowBlur = 17;
+      ctx.drawImage(logo,r.x,r.y,r.w,r.h);
+      ctx.restore();
+
+      // A narrow, soft metallic reflection travels over the logo surface.
+      if (p>.30 && p<.91) {
+        const t=(p-.30)/.61;
+        const shineX=r.x-r.w*.42+t*r.w*1.85;
+        ctx.save();
+        ctx.beginPath(); ctx.rect(r.x,r.y,r.w,r.h); ctx.clip();
+        const beam=ctx.createLinearGradient(shineX-r.w*.13,r.y,shineX+r.w*.13,r.y+r.h);
+        beam.addColorStop(0,"rgba(255,255,255,0)");
+        beam.addColorStop(.42,"rgba(255,236,180,0)");
+        beam.addColorStop(.50,"rgba(255,250,225,.72)");
+        beam.addColorStop(.58,"rgba(255,224,151,.18)");
+        beam.addColorStop(1,"rgba(255,255,255,0)");
+        ctx.globalCompositeOperation="screen";
+        ctx.fillStyle=beam; ctx.fillRect(r.x,r.y,r.w,r.h);
+        ctx.restore();
+      }
+
+      // Soft rays behind the logo only; they do not form a ring or frame.
+      if (p>.12 && p<.82) {
+        const a=(1-Math.abs(p-.48)/.48)*.12;
+        ctx.save(); ctx.globalCompositeOperation="screen";
+        for(let n=0;n<7;n++){
+          const angle=(-1.05+n*.35);
+          const reach=Math.max(w,h)*.62;
+          const g=ctx.createLinearGradient(cx,cy,cx+Math.cos(angle)*reach,cy+Math.sin(angle)*reach);
+          g.addColorStop(0,"rgba(226,181,96,"+a+")");
+          g.addColorStop(1,"rgba(226,181,96,0)");
+          ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(cx,cy);
+          ctx.lineTo(cx+Math.cos(angle-.025)*reach,cy+Math.sin(angle-.025)*reach);
+          ctx.lineTo(cx+Math.cos(angle+.025)*reach,cy+Math.sin(angle+.025)*reach);
+          ctx.closePath(); ctx.fill();
         }
+        ctx.restore();
       }
     }
-    if (!count) return;
-    cx /= count; cy /= count;
-    points.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
-    // Keep the original artwork untouched; this is only a light-trace sampling map.
-  }
-
-  function draw(progress, now) {
-    ctx.clearRect(0, 0, width, height);
-    const r = logoRect();
-    if (!imageReady || !r.w || !r.h) return;
-
-    const reveal = Math.max(0, Math.min(1, (progress - 0.58) / 0.25));
-    if (reveal > 0) {
-      ctx.save();
-      ctx.globalAlpha = reveal;
-      ctx.shadowColor = "rgba(232,190,94,.48)";
-      ctx.shadowBlur = 22;
-      ctx.drawImage(logo, r.x, r.y, r.w, r.h);
-      ctx.restore();
-    }
-
-    if (points.length && progress < 0.88) {
-      const trace = Math.min(1, progress / 0.72);
-      const total = Math.floor(points.length * trace);
-      const sx = r.w / 180, sy = r.h / 180;
-      ctx.save();
-      ctx.fillStyle = "rgba(255,248,220,.98)";
-      ctx.shadowColor = "rgba(255,190,74,.98)";
-      ctx.shadowBlur = 12;
-      for (let i = 0; i < total; i += 2) {
-        const p = points[i];
-        const x = r.x + p.x * sx, y = r.y + p.y * sy;
-        ctx.beginPath();
-        ctx.arc(x, y, 1.15, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    if (progress > 0.58 && progress < 0.96) {
-      const sweep = (progress - 0.58) / 0.38;
-      const x = r.x - r.w * 0.7 + (r.w * 2.4 * sweep);
-      const grad = ctx.createLinearGradient(x - 26, 0, x + 26, 0);
-      grad.addColorStop(0, "rgba(255,255,255,0)");
-      grad.addColorStop(.5, "rgba(255,245,210,.75)");
-      grad.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.save();
-      ctx.globalCompositeOperation = "screen";
-      ctx.fillStyle = grad;
-      ctx.fillRect(x - 26, r.y - 20, 52, r.h + 40);
-      ctx.restore();
-    }
-
-    if (progress > 0.22 && progress < 0.82) {
-      const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
-      const fade = Math.sin(Math.PI * (progress - 0.22) / 0.60);
-      ctx.save();
-      ctx.globalCompositeOperation = "screen";
-      for (let i = 0; i < 10; i++) {
-        const angle = (Math.PI * 2 * i / 10) + .12;
-        const reach = Math.max(width, height) * .85;
-        const spread = .055;
-        const grad = ctx.createLinearGradient(cx, cy, cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach);
-        grad.addColorStop(0, "rgba(255,213,130," + (.12 * fade) + ")");
-        grad.addColorStop(.45, "rgba(218,168,82," + (.035 * fade) + ")");
-        grad.addColorStop(1, "rgba(218,168,82,0)");
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(angle - spread) * reach, cy + Math.sin(angle - spread) * reach);
-        ctx.lineTo(cx + Math.cos(angle + spread) * reach, cy + Math.sin(angle + spread) * reach);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    if (progress > 0.18 && progress < 0.82) {
-      const pulse = .08 + .13 * (0.5 + 0.5 * Math.sin(now / 190));
-      const glow = ctx.createRadialGradient(r.x + r.w/2, r.y + r.h/2, 2, r.x + r.w/2, r.y + r.h/2, r.w * 1.2);
-      glow.addColorStop(0, "rgba(230,178,75," + pulse + ")");
-      glow.addColorStop(1, "rgba(230,178,75,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-    }
-  }
-
-  function finish() {
-    if (finished) return;
-    finished = true;
-    cancelAnimationFrame(raf);
-    brand.classList.add("reveal");
-    canvas.style.opacity = "0";
-    window.__npdLoaderComplete = true;
-    window.dispatchEvent(new Event("npd-loader-complete"));
-  }
-
-  function frame(now) {
-    if (!startTime) startTime = now;
-    const elapsed = now - startTime;
-    const p = Math.min(1, elapsed / duration);
-    draw(p, now);
-    if (p < 1) raf = requestAnimationFrame(frame);
+    if(p<1) raf=requestAnimationFrame(render);
     else finish();
   }
-
-  function start() {
-    resize();
-    if (reduced) {
-      brand.classList.add("reveal");
-      finish();
-      return;
-    }
-    brand.classList.add("logo-sequence");
-    raf = requestAnimationFrame(frame);
+  function finish(){
+    if(done)return; done=true; cancelAnimationFrame(raf);
+    brand.classList.add("reveal");
+    canvas.style.opacity="0";
+    window.__npdLoaderComplete=true;
+    window.dispatchEvent(new Event("npd-loader-complete"));
   }
-
-  logo.addEventListener("load", () => { imageReady = true; resize(); }, { once: true });
-  if (logo.complete && logo.naturalWidth) imageReady = true;
-
-  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(stage);
-  else window.addEventListener("resize", resize, { passive: true });
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  function start(){
+    size();
+    if(reduced){finish();return;}
+    brand.classList.add("logo-sequence");
+    raf=requestAnimationFrame(render);
+  }
+  logo.addEventListener("load",()=>{ready=true;size();},{once:true});
+  if(logo.complete && logo.naturalWidth) ready=true;
+  if("ResizeObserver" in window) new ResizeObserver(size).observe(stage);
+  else window.addEventListener("resize",size,{passive:true});
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start,{once:true});
   else start();
 })();
