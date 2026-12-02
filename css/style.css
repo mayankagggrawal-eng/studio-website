@@ -5103,3 +5103,40 @@ canvas {
     opacity: .9 !important;
   }
 }
+
+/* ROOT LOADER — restore and animate the horizontal rule above the wordmark.
+   Earlier legacy rules hid .brand-rule with display:none!important. */
+#loader .brand-lockup .brand-rule {
+  display: block !important;
+  width: 0 !important;
+  min-width: 0 !important;
+  height: 1px !important;
+  flex: 0 0 1px !important;
+  margin: 0 0 10px !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  background: linear-gradient(90deg, transparent, #9f7937 16%, #f0d18d 50%, #9f7937 84%, transparent) !important;
+  box-shadow: 0 0 10px rgba(218,181,94,.28) !important;
+  border: 0 !important;
+  animation: none !important;
+}
+#loader .brand-lockup.reveal .brand-rule {
+  animation: npdRootRuleLoad 900ms ease-out 180ms forwards !important;
+}
+@keyframes npdRootRuleLoad {
+  0% { width: 0; opacity: 0; }
+  15% { opacity: .9; }
+  100% { width: min(34vw, 190px); opacity: .9; }
+}
+@media (max-width: 520px) {
+  #loader .brand-lockup.reveal .brand-rule {
+    animation-name: npdRootRuleLoad !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loader .brand-lockup .brand-rule {
+    width: min(34vw, 190px) !important;
+    opacity: .9 !important;
+    animation: none !important;
+  }
+}
