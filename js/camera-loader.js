@@ -1,5 +1,3 @@
-import * as THREE from "three";
-
 (() => {
   "use strict";
 
@@ -7,406 +5,193 @@ import * as THREE from "three";
   const stage = document.querySelector("#camera-stage");
   const brand = document.querySelector(".brand-lockup");
   const status = document.querySelector("#sequence-status");
-  const logoPath = "/assets/logo/logo.webp";
-
   if (!canvas || !stage || !brand || !status) return;
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  let renderer;
-  try {
-    renderer = new THREE.WebGLRenderer({
-      canvas,
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance"
-    });
-  } catch (error) {
-    status.textContent = "NEW PRATIBHA DIGITAL STUDIO";
-    brand.classList.add("reveal");
-    console.warn("3D loader fallback: WebGL is unavailable.", error);
-    return;
-  }
-
-  stage.classList.add("webgl-ready");
-
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0b0c0e, 0.025);
-
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-  camera.position.set(0, 0, 15);
-
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
-
-  scene.add(new THREE.HemisphereLight(0xc9c3b5, 0x100e0a, 1.65));
-
-  const keyLight = new THREE.DirectionalLight(0xffe5b0, 3.5);
-  keyLight.position.set(-5, 6, 9);
-  scene.add(keyLight);
-
-  const fillLight = new THREE.PointLight(0x9eabb8, 24, 22);
-  fillLight.position.set(5, -1, 7);
-  scene.add(fillLight);
-
-  const goldRim = new THREE.PointLight(0xd9ad59, 85, 22);
-  goldRim.position.set(4, 3, -3);
-  scene.add(goldRim);
-
-  const lowerRim = new THREE.PointLight(0x9a6b2b, 38, 18);
-  lowerRim.position.set(-4, -3, 1);
-  scene.add(lowerRim);
-
-  const materials = {
-    body: new THREE.MeshStandardMaterial({ color: 0x17191b, metalness: 0.86, roughness: 0.29 }),
-    bodyEdge: new THREE.MeshStandardMaterial({ color: 0x303236, metalness: 0.9, roughness: 0.24 }),
-    black: new THREE.MeshStandardMaterial({ color: 0x080a0c, metalness: 0.55, roughness: 0.38 }),
-    rubber: new THREE.MeshStandardMaterial({ color: 0x090a0b, metalness: 0.04, roughness: 0.94 }),
-    gold: new THREE.MeshStandardMaterial({ color: 0xc49a4a, metalness: 0.94, roughness: 0.22 }),
-    champagne: new THREE.MeshStandardMaterial({ color: 0xe2c27b, metalness: 0.9, roughness: 0.2 }),
-    glass: new THREE.MeshPhysicalMaterial({
-      color: 0x29414a, metalness: 0.42, roughness: 0.075,
-      transmission: 0.12, transparent: true, opacity: 0.92,
-      clearcoat: 1, clearcoatRoughness: 0.04, reflectivity: 1
-    }),
-    innerGlass: new THREE.MeshPhysicalMaterial({
-      color: 0x020609, metalness: 0.62, roughness: 0.11,
-      clearcoat: 1, emissive: 0x07131a, emissiveIntensity: 0.65
-    })
-  };
-
-  const cameraRig = new THREE.Group();
-  scene.add(cameraRig);
-  cameraRig.position.set(0, -0.1, -2.1);
-  cameraRig.scale.setScalar(0.76);
-
-  function roundedShape(width, height, radius) {
-    const x = -width / 2;
-    const y = -height / 2;
-    const shape = new THREE.Shape();
-    shape.moveTo(x + radius, y);
-    shape.lineTo(x + width - radius, y);
-    shape.quadraticCurveTo(x + width, y, x + width, y + radius);
-    shape.lineTo(x + width, y + height - radius);
-    shape.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-    shape.lineTo(x + radius, y + height);
-    shape.quadraticCurveTo(x, y + height, x, y + height - radius);
-    shape.lineTo(x, y + radius);
-    shape.quadraticCurveTo(x, y, x + radius, y);
-    return shape;
-  }
-
-  function addRoundedBox(parent, width, height, depth, radius, material, position, bevel = 0.06) {
-    const geometry = new THREE.ExtrudeGeometry(roundedShape(width, height, radius), {
-      depth,
-      bevelEnabled: true,
-      bevelSegments: 3,
-      steps: 1,
-      bevelSize: bevel,
-      bevelThickness: bevel
-    });
-    geometry.center();
-    const mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(position[0], position[1], position[2]);
-    parent.add(mesh);
-    return mesh;
-  }
-
-  // Sony α1 II-inspired still-camera silhouette; all branding remains NPD.
-  addRoundedBox(cameraRig, 6.1, 3.55, 0.78, 0.32, materials.body, [0, 0, 0], 0.075);
-  addRoundedBox(cameraRig, 5.92, 3.36, 0.12, 0.27, materials.black, [0, 0, 0.43], 0.035);
-
-  // Deep textured grip on the viewer's left.
-  addRoundedBox(cameraRig, 0.92, 2.82, 0.88, 0.22, materials.rubber, [-2.42, -0.02, 0.49], 0.05);
-  for (let i = 0; i < 15; i++) {
-    const rib = new THREE.Mesh(
-      new THREE.BoxGeometry(0.035, 2.48, 0.018),
-      materials.bodyEdge
-    );
-    rib.position.set(-2.82 + i * 0.055, -0.02, 0.94);
-    cameraRig.add(rib);
-  }
-
-  // Viewfinder hump, hot shoe, and top control deck.
-  addRoundedBox(cameraRig, 1.72, 0.55, 0.72, 0.13, materials.bodyEdge, [-0.18, 1.91, -0.02], 0.04);
-  addRoundedBox(cameraRig, 0.92, 0.12, 0.46, 0.045, materials.gold, [-0.18, 2.25, 0.03], 0.02);
-
-  function addDial(x, y, radius, height, material) {
-    const dial = new THREE.Mesh(
-      new THREE.CylinderGeometry(radius, radius * 0.98, height, 64),
-      material
-    );
-    dial.rotation.z = Math.PI / 2;
-    dial.position.set(x, y, 0.48);
-    cameraRig.add(dial);
-    const crown = new THREE.Mesh(
-      new THREE.TorusGeometry(radius * 0.82, 0.025, 8, 48),
-      materials.champagne
-    );
-    crown.position.set(x, y, 0.58);
-    cameraRig.add(crown);
-  }
-
-  addDial(1.72, 1.68, 0.31, 0.16, materials.gold);
-  addDial(2.35, 1.58, 0.19, 0.13, materials.bodyEdge);
-
-  const shutter = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.13, 48), materials.champagne);
-  shutter.rotation.z = Math.PI / 2;
-  shutter.position.set(2.7, 1.56, 0.53);
-  cameraRig.add(shutter);
-
-  // Subtle top and front controls.
-  for (let i = 0; i < 3; i++) {
-    const button = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.09, 32), materials.gold);
-    button.rotation.z = Math.PI / 2;
-    button.position.set(0.65 + i * 0.28, 1.74, 0.43);
-    cameraRig.add(button);
-  }
-
-  const frontBadge = addRoundedBox(cameraRig, 0.8, 0.14, 0.035, 0.04, materials.gold, [2.15, -1.45, 0.47], 0.01);
-  frontBadge.scale.set(0.9, 0.9, 1);
-
-  // Lens components are independent groups, so the barrel assembles in sequence.
-  const lensCenter = new THREE.Group();
-  lensCenter.position.set(0.05, -0.05, 0);
-  cameraRig.add(lensCenter);
-
-  const assemblyParts = [];
-  function partGroup(targetZ, startOffset, delay, duration = 0.72) {
-    const group = new THREE.Group();
-    group.position.z = targetZ + startOffset;
-    lensCenter.add(group);
-    assemblyParts.push({ group, targetZ, startOffset, delay, duration });
-    return group;
-  }
-
-  function cylinder(parent, radius, depth, material, z, radialSegments = 96) {
-    const mesh = new THREE.Mesh(
-      new THREE.CylinderGeometry(radius, radius, depth, radialSegments),
-      material
-    );
-    mesh.rotation.x = Math.PI / 2;
-    mesh.position.z = z;
-    parent.add(mesh);
-    return mesh;
-  }
-
-  function torus(parent, radius, tube, material, z) {
-    const mesh = new THREE.Mesh(new THREE.TorusGeometry(radius, tube, 14, 120), material);
-    mesh.position.z = z;
-    parent.add(mesh);
-    return mesh;
-  }
-
-  const mount = partGroup(0.73, 3.1, 0.95);
-  cylinder(mount, 1.42, 0.32, materials.bodyEdge, 0);
-  torus(mount, 1.39, 0.055, materials.gold, 0.18);
-  torus(mount, 1.26, 0.025, materials.black, 0.19);
-
-  const rearBarrel = partGroup(1.02, 3.0, 1.18);
-  cylinder(rearBarrel, 1.28, 0.42, materials.black, 0);
-  torus(rearBarrel, 1.28, 0.035, materials.bodyEdge, 0.19);
-
-  const focusBarrel = partGroup(1.34, 2.8, 1.42);
-  cylinder(focusBarrel, 1.22, 0.38, materials.rubber, 0);
-  torus(focusBarrel, 1.22, 0.07, materials.bodyEdge, 0.18);
-  for (let i = 0; i < 42; i++) {
-    const angle = (i / 42) * Math.PI * 2;
-    const groove = new THREE.Mesh(
-      new THREE.BoxGeometry(0.025, 0.15, 0.025),
-      materials.bodyEdge
-    );
-    groove.position.set(Math.cos(angle) * 1.23, Math.sin(angle) * 1.23, 0.19);
-    groove.rotation.z = angle;
-    focusBarrel.add(groove);
-  }
-
-  const goldRing = partGroup(1.63, 2.55, 1.72);
-  cylinder(goldRing, 1.16, 0.18, materials.bodyEdge, 0);
-  torus(goldRing, 1.15, 0.045, materials.champagne, 0.105);
-  torus(goldRing, 1.06, 0.018, materials.gold, 0.11);
-
-  const frontBezel = partGroup(1.83, 2.3, 2.02);
-  cylinder(frontBezel, 1.12, 0.22, materials.black, 0);
-  torus(frontBezel, 1.12, 0.07, materials.gold, 0.12);
-  torus(frontBezel, 0.98, 0.025, materials.bodyEdge, 0.13);
-
-  // Engraved index marks and discreet focal-length markings.
-  for (let i = 0; i < 60; i++) {
-    const angle = (i / 60) * Math.PI * 2;
-    const length = i % 5 === 0 ? 0.12 : 0.055;
-    const mark = new THREE.Mesh(
-      new THREE.BoxGeometry(0.018, length, 0.012),
-      i % 5 === 0 ? materials.champagne : materials.bodyEdge
-    );
-    mark.position.set(Math.cos(angle) * 0.88, Math.sin(angle) * 0.88, 0.145);
-    mark.rotation.z = angle - Math.PI / 2;
-    frontBezel.add(mark);
-  }
-
-  const optics = partGroup(2.04, 2.0, 2.32);
-  const outerGlass = new THREE.Mesh(new THREE.CircleGeometry(0.91, 120), materials.glass);
-  outerGlass.position.z = 0.01;
-  optics.add(outerGlass);
-
-  const innerLens = new THREE.Mesh(new THREE.CircleGeometry(0.68, 120), materials.innerGlass);
-  innerLens.position.z = 0.025;
-  optics.add(innerLens);
-
-  const reflection = new THREE.Mesh(
-    new THREE.CircleGeometry(0.28, 64),
-    new THREE.MeshBasicMaterial({ color: 0x9ebac4, transparent: true, opacity: 0.18 })
-  );
-  reflection.position.set(-0.25, 0.27, 0.04);
-  optics.add(reflection);
-
-  // Nine overlapping iris blades open from a tight aperture to a clean circular iris.
-  const irisGroup = new THREE.Group();
-  irisGroup.position.z = 2.075;
-  lensCenter.add(irisGroup);
-  const bladeMaterial = new THREE.MeshStandardMaterial({
-    color: 0x62563e, metalness: 0.88, roughness: 0.27,
-    side: THREE.DoubleSide
-  });
-
-  for (let i = 0; i < 9; i++) {
-    const bladeShape = new THREE.Shape();
-    bladeShape.moveTo(-0.12, -0.12);
-    bladeShape.lineTo(0.14, -0.48);
-    bladeShape.lineTo(0.63, -0.72);
-    bladeShape.lineTo(0.79, -0.42);
-    bladeShape.lineTo(0.37, 0.18);
-    bladeShape.lineTo(-0.05, 0.25);
-    bladeShape.closePath();
-    const blade = new THREE.Mesh(new THREE.ShapeGeometry(bladeShape), bladeMaterial);
-    blade.rotation.z = (i / 9) * Math.PI * 2;
-    blade.scale.setScalar(0.83);
-    irisGroup.add(blade);
-  }
-
-  const irisEdge = new THREE.Mesh(
-    new THREE.TorusGeometry(0.72, 0.025, 10, 96),
-    materials.gold
-  );
-  irisEdge.position.z = 0.055;
-  irisGroup.add(irisEdge);
-
-  // A subtle NPD mark appears inside the lens after the iris opens.
-  const logoMaterial = new THREE.MeshBasicMaterial({
-    transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide
-  });
-  const logoPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.56), logoMaterial);
-  logoPlane.position.set(0, 0, 2.13);
-  lensCenter.add(logoPlane);
-
-  new THREE.TextureLoader().load(
-    logoPath,
-    texture => {
-      texture.colorSpace = THREE.SRGBColorSpace;
-      logoMaterial.map = texture;
-      logoMaterial.needsUpdate = true;
-    },
-    undefined,
-    () => {}
-  );
-
-  // Fine floating particles; low count to keep the loader light on mobile GPUs.
-  const dust = new THREE.Group();
-  scene.add(dust);
-  for (let i = 0; i < 42; i++) {
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.009 + Math.random() * 0.012, 6, 6),
-      new THREE.MeshBasicMaterial({ color: 0xd7b66f, transparent: true, opacity: 0.28 })
-    );
-    dot.position.set((Math.random() - 0.5) * 12, (Math.random() - 0.5) * 7, (Math.random() - 0.5) * 5);
-    dust.add(dot);
-  }
-
-  const clockStart = performance.now();
-  const duration = 6.0;
-  const clamp01 = value => Math.max(0, Math.min(1, value));
-  const easeOut = value => 1 - Math.pow(1 - clamp01(value), 3);
-  const easeInOut = value => {
-    const t = clamp01(value);
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  };
-
-  function setFinalState() {
-    cameraRig.position.set(0, -0.1, 0);
-    cameraRig.scale.setScalar(0.94);
-    cameraRig.rotation.set(0, 0, 0);
-    assemblyParts.forEach(item => { item.group.position.z = item.targetZ; });
-    irisGroup.scale.setScalar(0.9);
-    logoMaterial.opacity = 0.95;
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) {
     brand.classList.add("reveal");
     status.textContent = "CAPTURING TIMELESS MEMORIES";
-  }
-
-  function resize() {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    camera.aspect = width / height;
-    camera.position.z = width < 700 ? 21.5 : 12.5;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-  }
-
-  window.addEventListener("resize", resize, { passive: true });
-
-  if (reducedMotion) {
-    setFinalState();
-    renderer.render(scene, camera);
     return;
   }
 
-  function renderFrame(now) {
-    const elapsed = (now - clockStart) / 1000;
-    const t = clamp01(elapsed / duration);
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const logo = new Image();
+  logo.src = "/assets/logo/logo.webp";
+  let width = 0, height = 0, dpr = 1, raf = 0, start = 0;
+  const duration = 6.2;
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const ease = v => { v = clamp(v); return 1 - Math.pow(1 - v, 3); };
+  const gold = "#d9b66e";
+  const bright = "#f5e4b5";
 
-    const bodyProgress = easeOut((elapsed - 0.18) / 1.3);
-    cameraRig.position.z = -2.1 + 2.1 * bodyProgress;
-    cameraRig.position.y = -0.1 + Math.sin(bodyProgress * Math.PI) * 0.08;
-    cameraRig.scale.setScalar(0.76 + 0.18 * bodyProgress);
-    cameraRig.rotation.y = -0.055 * (1 - bodyProgress);
-    cameraRig.rotation.x = Math.sin(elapsed * 0.7) * 0.006 * (1 - bodyProgress);
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 1.35);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener("resize", resize, { passive: true });
+  resize();
 
-    assemblyParts.forEach(item => {
-      const progress = easeInOut((elapsed - item.delay) / item.duration);
-      item.group.position.z = item.targetZ + item.startOffset * (1 - progress);
-    });
+  function strokePath(points, progress, lineWidth = 1.35, alpha = 1) {
+    const total = points.length - 1;
+    const scaled = clamp(progress) * total;
+    const full = Math.floor(scaled);
+    const partial = scaled - full;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = lineWidth;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.shadowColor = gold;
+    ctx.shadowBlur = 9;
+    ctx.beginPath();
+    ctx.moveTo(points[0][0], points[0][1]);
+    for (let i = 1; i <= full; i++) ctx.lineTo(points[i][0], points[i][1]);
+    if (full < total) {
+      const a = points[full], b = points[full + 1];
+      ctx.lineTo(a[0] + (b[0] - a[0]) * partial, a[1] + (b[1] - a[1]) * partial);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
 
-    const irisProgress = easeInOut((elapsed - 3.15) / 1.05);
-    irisGroup.scale.setScalar(0.08 + irisProgress * 0.82);
-    irisGroup.rotation.z = (1 - irisProgress) * -0.34;
+  function ring(x, y, radius, progress, alpha = 1, lineWidth = 1.4) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = lineWidth;
+    ctx.shadowColor = gold;
+    ctx.shadowBlur = 12;
+    ctx.beginPath();
+    ctx.arc(x, y, radius, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(progress));
+    ctx.stroke();
+    ctx.restore();
+  }
 
-    const logoProgress = easeOut((elapsed - 4.35) / 0.75);
-    logoMaterial.opacity = logoProgress * 0.95;
+  function render(now) {
+    if (!start) start = now;
+    const elapsed = (now - start) / 1000;
+    const t = clamp(elapsed / duration);
+    const mobile = width < 700;
+    const cx = width / 2;
+    const cy = height * (mobile ? .405 : .43);
+    const scale = Math.min(width / 760, height / 540, 1) * (mobile ? .83 : 1);
+    const draw = (x, y, w, h, p) => {
+      const pts = [[x,y],[x+w*.78,y],[x+w,y+h*.18],[x+w,y+h*.82],[x+w*.78,y+h],[x,y+h],[x,y]];
+      strokePath(pts,p,1.6);
+    };
 
-    const shimmer = 0.94 + Math.sin(elapsed * 2.1) * 0.06;
-    goldRim.intensity = 85 * shimmer;
-    dust.rotation.y = elapsed * 0.012;
-    cameraRig.rotation.z = Math.sin(elapsed * 0.45) * 0.004;
+    ctx.clearRect(0, 0, width, height);
+    const lineProgress = ease(elapsed / 1.45);
+    const assembly = ease((elapsed - 1.35) / 1.45);
+    const zoom = ease((elapsed - 2.85) / 1.35);
+    const aperture = ease((elapsed - 4.15) / .85);
+    const reveal = ease((elapsed - 5.05) / .85);
 
-    if (elapsed > 4.55 && !brand.classList.contains("reveal")) {
+    if (elapsed < 4.35) {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.scale(scale * (1 + zoom * 1.55), scale * (1 + zoom * 1.55));
+      ctx.translate(-cx, -cy);
+      const x = cx - 220, y = cy - 105, w = 440, h = 210;
+      draw(x, y, w, h, lineProgress);
+      strokePath([[x+44,y+12],[x+44,y+h-12],[x+4,y+h-12],[x+4,y+12],[x+44,y+12]],lineProgress,1.2,.85);
+      strokePath([[cx-72,y],[cx-60,y-34],[cx-25,y-47],[cx+48,y-47],[cx+68,y-22],[cx+68,y]],lineProgress,1.3);
+      strokePath([[cx-28,y-46],[cx-28,y-63],[cx+34,y-63],[cx+34,y-46]],lineProgress,1.1);
+      strokePath([[x+w-28,y+22],[x+w-18,y+38],[x+w-18,y+h-38],[x+w-28,y+h-22]],lineProgress,1.1);
+      const lensR = 78;
+      ring(cx,cy,lensR, lineProgress, .95, 1.8);
+      ring(cx,cy,lensR-9, assembly, .75, 1);
+      ring(cx,cy,lensR+12, assembly, .55, 1);
+      ring(cx,cy,lensR+25, assembly, .7, 1.2);
+      if (assembly > 0) {
+        for(let i=0;i<3;i++) {
+          const p=clamp((assembly-i*.16)*1.4);
+          ring(cx,cy,lensR+35+i*13,p,.65,1);
+        }
+      }
+      ctx.restore();
+    }
+
+    if (elapsed >= 3.0 && elapsed < 5.25) {
+      const r = Math.min(width,height) * (.12 + zoom * .46);
+      const alpha = clamp((elapsed-3)/.35);
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const glow = ctx.createRadialGradient(cx,cy,2,cx,cy,r*1.25);
+      glow.addColorStop(0,"rgba(220,190,125,.12)");
+      glow.addColorStop(.7,"rgba(160,120,60,.035)");
+      glow.addColorStop(1,"rgba(0,0,0,0)");
+      ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(cx,cy,r*1.25,0,Math.PI*2); ctx.fill();
+      ring(cx,cy,r,1, .9, 2);
+      ring(cx,cy,r*.88,1,.42,1);
+      ctx.save();
+      ctx.translate(cx,cy);
+      ctx.rotate(-.25);
+      ctx.strokeStyle=bright; ctx.lineWidth=1.3; ctx.globalAlpha=.6;
+      ctx.beginPath(); ctx.ellipse(0,0,r*.48,r*.19,0,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
+
+      // Six overlapping iris blades retract radially as the aperture opens.
+      for(let i=0;i<6;i++){
+        const a=i*Math.PI/3 + (1-aperture)*.18;
+        const inner=r*(.13+aperture*.48);
+        const outer=r*.78;
+        ctx.save(); ctx.translate(cx,cy); ctx.rotate(a);
+        ctx.globalAlpha=.75; ctx.fillStyle="rgba(15,14,12,.88)";
+        ctx.strokeStyle=gold; ctx.lineWidth=1;
+        ctx.beginPath(); ctx.moveTo(inner,-r*.13); ctx.lineTo(outer,-r*.31); ctx.lineTo(outer,r*.17); ctx.lineTo(inner,r*.13); ctx.closePath();
+        ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    if (elapsed >= 4.95) {
+      const r = Math.min(width,height) * .18;
+      ctx.save();
+      ctx.globalAlpha = reveal;
+      if (logo.complete && logo.naturalWidth) {
+        const size = Math.min(width,height) * .17;
+        ctx.shadowColor = "rgba(226,190,111,.65)";
+        ctx.shadowBlur = 24;
+        ctx.drawImage(logo,cx-size/2,cy-size/2,size,size);
+      } else {
+        ctx.fillStyle=bright; ctx.font="600 22px Georgia"; ctx.textAlign="center"; ctx.fillText("NPD",cx,cy+8);
+      }
+      const sweep = ((elapsed-5.05)/.9);
+      ctx.globalAlpha = reveal * (1-clamp(Math.abs(sweep-.55)*3));
+      const grad=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r);
+      grad.addColorStop(0,"rgba(255,255,255,0)");
+      grad.addColorStop(.5,"rgba(255,239,190,.9)");
+      grad.addColorStop(1,"rgba(255,255,255,0)");
+      ctx.strokeStyle=grad; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx-r,cy-r); ctx.lineTo(cx+r,cy+r); ctx.stroke();
+      ctx.restore();
+    }
+
+    if (elapsed > 4.95 && !brand.classList.contains("reveal")) {
       brand.classList.add("reveal");
       status.textContent = "NEW PRATIBHA DIGITAL STUDIO";
     }
-    if (elapsed > 5.25) status.textContent = "CAPTURING TIMELESS MEMORIES";
-
-    renderer.render(scene, camera);
-
-    if (elapsed < duration) {
-      requestAnimationFrame(renderFrame);
-    } else {
-      setFinalState();
-      renderer.render(scene, camera);
+    if (elapsed > 5.55) status.textContent = "CAPTURING TIMELESS MEMORIES";
+    if (elapsed < duration) raf = requestAnimationFrame(render);
+    else {
+      brand.classList.add("reveal");
+      status.textContent = "CAPTURING TIMELESS MEMORIES";
+      ctx.clearRect(0,0,width,height);
     }
   }
 
-  resize();
-  requestAnimationFrame(renderFrame);
+  if (reducedMotion) {
+    brand.classList.add("reveal");
+    status.textContent = "CAPTURING TIMELESS MEMORIES";
+    return;
+  }
+  raf = requestAnimationFrame(render);
+  window.addEventListener("pagehide", () => cancelAnimationFrame(raf), { once: true });
 })();
