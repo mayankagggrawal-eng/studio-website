@@ -32,6 +32,7 @@
 </head>
 
 <body class="marathi-page">
+<a class="skip-link" href="#main-content">मुख्य मजकुराकडे जा</a>
 
 <!-- CINEMATIC CAMERA TO LOGO LOADER -->
 
@@ -261,7 +262,7 @@
 
     </a>
 
-    <nav class="navbar" aria-label="Main Navigation">
+    <nav id="primary-navigation" class="navbar" aria-label="Main Navigation">
 
         <a href="#home">मुख्यपृष्ठ</a>
 
@@ -292,7 +293,8 @@
          role="button"
          tabindex="0"
          aria-label="नेव्हिगेशन मेनू उघडा"
-         aria-expanded="false">
+         aria-expanded="false"
+         aria-controls="primary-navigation">
 
         <span></span>
         <span></span>
@@ -302,6 +304,7 @@
 
 </header>
 
+<main id="main-content" tabindex="-1">
 <section class="gallery-section">
 
     <div class="gallery-header">
@@ -972,12 +975,12 @@
 
         <div class="input-group">
             <input type="text" id="name" required>
-            <label>तुमचे नाव</label>
+        <label for="name">तुमचे नाव</label>
         </div>
 
         <div class="input-group">
             <input type="tel" id="phone" inputmode="tel" autocomplete="tel" required>
-            <label>मोबाईल नंबर</label>
+        <label for="phone">मोबाईल नंबर</label>
         </div>
 
         <div class="input-group">
@@ -986,7 +989,7 @@
                 शूटचा प्रकार
             </label>
 
-            <select id="event" required>
+            <select id="event" aria-label="शूटचा प्रकार निवडा" required>
 
                 <option value="">शूटचा प्रकार निवडा</option>
 
@@ -1012,17 +1015,17 @@
 
         <div class="input-group">
             <input type="text" id="location" required>
-            <label>कार्यक्रमाचे ठिकाण</label>
+        <label for="location">कार्यक्रमाचे ठिकाण</label>
         </div>
 
         <div class="input-group">
             <input type="text" id="message">
-            <label>अतिरिक्त माहिती</label>
+        <label for="message">अतिरिक्त माहिती</label>
         </div>
 
         <div class="input-group">
             <input type="date" id="date" required>
-            <label class="date-label">कार्यक्रमाची तारीख</label>
+        <label for="date" class="date-label">कार्यक्रमाची तारीख</label>
         </div>
 
         <button
@@ -1107,6 +1110,8 @@
 </section>
 
 <!-- Footer -->
+
+</main>
 
 <footer class="footer">
 
