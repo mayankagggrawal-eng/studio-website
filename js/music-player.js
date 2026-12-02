@@ -345,29 +345,35 @@ window.studioResumeMusic = async function () {
 };
 
 
-window.addEventListener("popstate", function () {
+// Browser Back/Forward can restore a page before its media pipeline is ready.
+    // Retry briefly after the history transition; never override the visitor's OFF choice.
+    function resumeAfterHistoryNavigation() {
 
-    setTimeout(function () {
-
-        window.studioResumeMusic();
-
-    }, 100);
-
-});
-
-    window.addEventListener(
-        "pageshow",
-        function () {
-
+        if (readStorage(STORAGE_KEY) !== "on") {
             updateMusicButton();
-
-            // Re-check playback after browser Back/Forward or BFCache restoration.
-            // The saved OFF state always takes precedence over automatic resume.
-            if (readStorage(STORAGE_KEY) === "on") {
-                window.studioResumeMusic();
-            }
-
+            return;
         }
-    );
 
+        [0, 120, 350, 800].forEach(function (delay) {
+            window.setTimeout(function () {
+                if (
+                    readStorage(STORAGE_KEY) === "on" &&
+                    audio.paused &&
+                    document.visibilityState !== "hidden"
+                ) {
+                    window.studioResumeMusic();
+                }
+            }, delay);
+        });
+    }
+
+    window.addEventListener("popstate", resumeAfterHistoryNavigation);
+
+    window.addEventListener("pageshow", function () {
+        updateMusicButton();
+        resumeAfterHistoryNavigation();
+    });
+
+    // Some browsers dispatch focus after completing Back/Forward restoration.
+    window.addEventListener("focus", resumeAfterHistoryNavigation);
 })();
