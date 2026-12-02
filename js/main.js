@@ -455,6 +455,23 @@ document.addEventListener("keydown", function (event) {
 
 
 /* ===============================
+   MOBILE MENU ESCAPE SUPPORT
+================================ */
+document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+
+    const navbar = document.querySelector(".navbar");
+    const menu = document.querySelector(".menu-toggle");
+
+    if (!navbar || !menu || !navbar.classList.contains("active")) return;
+
+    navbar.classList.remove("active");
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+});
+
+
+/* ===============================
    STICKY HEADER
 ================================ */
 
