@@ -463,6 +463,18 @@ if (typeof window.studioResumeMusic === "function") {
 
             }
 
+            // Move keyboard/screen-reader focus to the newly loaded main region.
+            // This announces the new page context without changing its visual layout.
+            if (!targetURL.hash) {
+                const mainLandmark = document.querySelector('main, [role="main"]');
+                if (mainLandmark) {
+                    if (!mainLandmark.hasAttribute("tabindex")) {
+                        mainLandmark.setAttribute("tabindex", "-1");
+                    }
+                    mainLandmark.focus({ preventScroll: true });
+                }
+            }
+
 
         } catch (error) {
 
