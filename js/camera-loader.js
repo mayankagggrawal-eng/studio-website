@@ -28,6 +28,8 @@ import * as THREE from "three";
     return;
   }
 
+  stage.classList.add("webgl-ready");
+
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(0x0b0c0e, 0.025);
 
@@ -347,6 +349,7 @@ import * as THREE from "three";
     const width = window.innerWidth;
     const height = window.innerHeight;
     camera.aspect = width / height;
+    camera.position.z = width < 700 ? 22 : 15;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
