@@ -5081,24 +5081,26 @@ canvas {
 
 
 
-/* LOADER BRAND RULE — draw the existing straight horizontal line after logo reveal. */
+/* LOADER BRAND RULE — reveal the existing straight horizontal line from left to right. */
 #loader .npd-gold-rule {
-  width: 0;
+  width: min(34vw, 190px);
   height: 1px;
   opacity: 0;
-  transform: none;
+  transform: scaleX(0);
+  transform-origin: left center;
 }
 #loader #camera-stage.is-playing .npd-gold-rule {
   animation: npdHorizontalRuleDraw 850ms ease-out .9s forwards !important;
 }
 @keyframes npdHorizontalRuleDraw {
-  0%   { width: 0; opacity: 0; }
+  0%   { transform: scaleX(0); opacity: 0; }
   12%  { opacity: .9; }
-  100% { width: min(34vw, 190px); opacity: .9; }
+  100% { transform: scaleX(1); opacity: .9; }
 }
 @media (prefers-reduced-motion: reduce) {
   #loader .npd-gold-rule {
     width: min(34vw, 190px) !important;
+    transform: none !important;
     animation: none !important;
     opacity: .9 !important;
   }
