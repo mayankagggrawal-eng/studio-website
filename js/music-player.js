@@ -49,7 +49,7 @@
         window.studioAudio.volume = 0.50;
         // Do not download the soundtrack while music is switched off.
         // Playback will trigger loading when the visitor presses the music button.
-        window.studioAudio.preload = "none";
+        window.studioAudio.preload = readStorage(STORAGE_KEY) === "on" ? "auto" : "none";
 
     }
 
@@ -118,6 +118,7 @@
         if (!button) return;
 
         const playing = !audio.paused;
+        const enabled = playing || readStorage(STORAGE_KEY) === "on";
 
         const label =
             button.querySelector(".music-label");
@@ -132,20 +133,20 @@
 
         button.setAttribute(
             "aria-pressed",
-            String(playing)
+            String(enabled)
         );
 
         button.setAttribute(
             "aria-label",
-            playing
-                ? "Pause background music"
+            enabled
+                ? "Background music enabled"
                 : "Play background music"
         );
 
         if (label) {
 
             label.textContent =
-                playing ? "Music On" : "Music Off";
+                enabled ? "Music On" : "Music Off";
 
         }
 
@@ -164,14 +165,12 @@
 
         try {
 
-            // Start playback directly within the user gesture.
+            // Persist the visitor preference before attempting playback.
+            // This remains ON even if the browser blocks audible autoplay.
+            writeStorage(STORAGE_KEY, "on");
+            audio.preload = "auto";
             restoreMusicTime();
             await audio.play();
-
-            writeStorage(
-                STORAGE_KEY,
-                "on"
-            );
 
             updateMusicButton();
 
@@ -225,14 +224,10 @@
 
         if (!button) return;
 
-        if (audio.paused) {
-
-            playMusic();
-
-        } else {
-
+        if (!audio.paused) {
             stopMusic();
-
+        } else {
+            playMusic();
         }
 
     });
@@ -326,54 +321,65 @@ window.studioResumeMusic = async function () {
         return;
     }
 
+    audio.preload = "auto";
+    restoreMusicTime();
+
     if (audio.paused) {
-
         try {
-
             await audio.play();
-
         } catch (error) {
-
-            console.error("Music resume error:", error);
-
+            // Autoplay may be blocked until the visitor interacts with the page.
         }
-
     }
 
     updateMusicButton();
-
 };
 
 
-// Browser Back/Forward can restore a page before its media pipeline is ready.
-    // Retry briefly after the history transition; never override the visitor's OFF choice.
-    function resumeAfterHistoryNavigation() {
-
-        if (readStorage(STORAGE_KEY) !== "on") {
-            updateMusicButton();
-            return;
+// Keep retrying when the browser finishes preparing the audio resource.
+["loadedmetadata", "loadeddata", "canplay", "canplaythrough"].forEach(function (eventName) {
+    audio.addEventListener(eventName, function () {
+        restoreMusicTime();
+        if (readStorage(STORAGE_KEY) === "on" && audio.paused) {
+            window.studioResumeMusic();
         }
+    });
+});
 
-        [0, 120, 350, 800].forEach(function (delay) {
-            window.setTimeout(function () {
-                if (
-                    readStorage(STORAGE_KEY) === "on" &&
-                    audio.paused &&
-                    document.visibilityState !== "hidden"
-                ) {
-                    window.studioResumeMusic();
-                }
-            }, delay);
-        });
+function resumeAfterHistoryNavigation() {
+    if (readStorage(STORAGE_KEY) !== "on") {
+        updateMusicButton();
+        return;
     }
 
-    window.addEventListener("popstate", resumeAfterHistoryNavigation);
-
-    window.addEventListener("pageshow", function () {
-        updateMusicButton();
-        resumeAfterHistoryNavigation();
+    [0, 150, 400, 900, 1600].forEach(function (delay) {
+        window.setTimeout(function () {
+            if (
+                readStorage(STORAGE_KEY) === "on" &&
+                audio.paused &&
+                document.visibilityState !== "hidden"
+            ) {
+                window.studioResumeMusic();
+            }
+        }, delay);
     });
+}
 
-    // Some browsers dispatch focus after completing Back/Forward restoration.
-    window.addEventListener("focus", resumeAfterHistoryNavigation);
+window.addEventListener("popstate", resumeAfterHistoryNavigation);
+window.addEventListener("pageshow", resumeAfterHistoryNavigation);
+window.addEventListener("focus", resumeAfterHistoryNavigation);
+
+// If autoplay was blocked on a full reload, use the first ordinary user gesture
+// to resume the soundtrack. Do not intercept the Music button's own toggle gesture.
+function resumeOnUserGesture(event) {
+    if (readStorage(STORAGE_KEY) !== "on") return;
+
+    const target = event.target;
+    if (target instanceof Element && target.closest("#musicToggle")) return;
+
+    window.studioResumeMusic();
+}
+
+document.addEventListener("pointerdown", resumeOnUserGesture, true);
+document.addEventListener("keydown", resumeOnUserGesture, true);
 })();
