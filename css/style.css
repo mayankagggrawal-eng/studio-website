@@ -5029,3 +5029,30 @@ canvas {
     opacity 1100ms ease !important;
   will-change: transform, opacity;
 }
+
+
+/* SOFT SHUTTER FLASH — fires with the camera's exit */
+#loader #camera-stage.is-shutter-fired::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 48%,
+      rgba(255,248,224,.34) 0%,
+      rgba(255,225,160,.16) 24%,
+      rgba(212,175,55,.07) 48%,
+      transparent 72%);
+  animation: npdSoftShutterFlash 420ms ease-out both;
+}
+@keyframes npdSoftShutterFlash {
+  0% { opacity: 0; }
+  16% { opacity: .82; }
+  38% { opacity: .28; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loader #camera-stage.is-shutter-fired::after { animation: none; }
+}
