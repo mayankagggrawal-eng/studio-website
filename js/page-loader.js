@@ -105,11 +105,29 @@
 
     function startLoader() {
         const minimumTime = new Promise(resolve => {
+            let settled = false;
+            let timer = 0;
+
+            const settle = () => {
+                if (settled) return;
+                settled = true;
+                if (timer) window.clearTimeout(timer);
+                window.removeEventListener("npd-loader-fallback", settle);
+                resolve();
+            };
+
+            if (window.__npdLoaderFallback) {
+                settle();
+                return;
+            }
+
             const remaining = Math.max(
                 0,
                 MINIMUM_LOADER_TIME - (performance.now() - startTime)
             );
-            window.setTimeout(resolve, remaining);
+
+            window.addEventListener("npd-loader-fallback", settle, { once: true });
+            timer = window.setTimeout(settle, remaining);
         });
 
         const firstScreenReady = waitForFirstScreen();
