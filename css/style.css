@@ -4543,3 +4543,22 @@ canvas {
   .npd-emblem{opacity:1!important;}
   .npd-gold-rule{width:min(34vw,190px)!important;}
 }
+
+
+/* Loader clarity pass: plain black behind the original logo. */
+#loader #camera-stage.npd-intro-stage{
+  background:#000!important;
+}
+#loader .npd-atmosphere,
+#loader .npd-light-sweep,
+#loader .npd-dust{
+  display:none!important;
+  animation:none!important;
+  opacity:0!important;
+  background:none!important;
+  filter:none!important;
+}
+#loader .npd-logo{
+  filter:none!important;
+  mix-blend-mode:screen!important;
+}
