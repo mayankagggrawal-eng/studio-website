@@ -5080,26 +5080,26 @@ canvas {
 }
 
 
-/* LOADER BRAND RULE — horizontal line draws in place; surrounding text stays unchanged. */
+
+/* LOADER BRAND RULE — reveal only the existing straight horizontal line. */
 #loader .npd-gold-rule {
-  width: min(34vw, 190px) !important;
+  width: 0 !important;
   height: 1px;
   opacity: 0;
-  transform: scaleX(0);
-  transform-origin: center center;
+  transform: none !important;
 }
-#loader .npd-intro-stage.is-playing .npd-gold-rule {
-  animation: npdHorizontalRuleDraw 850ms cubic-bezier(.22,.72,.25,1) 1.62s forwards !important;
+#loader #camera-stage.is-playing .npd-gold-rule {
+  animation: npdHorizontalRuleDraw 850ms ease-out 1.62s forwards !important;
 }
 @keyframes npdHorizontalRuleDraw {
-  0%   { transform: scaleX(0); opacity: 0; }
-  18%  { opacity: .9; }
-  100% { transform: scaleX(1); opacity: .9; }
+  0%   { width: 0; opacity: 0; }
+  12%  { opacity: .9; }
+  100% { width: min(34vw, 190px); opacity: .9; }
 }
 @media (prefers-reduced-motion: reduce) {
   #loader .npd-gold-rule {
+    width: min(34vw, 190px) !important;
     animation: none !important;
-    transform: none !important;
     opacity: .9 !important;
   }
 }
