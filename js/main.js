@@ -158,6 +158,8 @@ function toggleMenu() {
    GALLERY LIGHTBOX
 ================================ */
 
+let lastOpenGalleryTrigger = null;
+
 function openGallery(key) {
 
     const gallery = galleries[key];
@@ -165,48 +167,76 @@ function openGallery(key) {
 
     if (!gallery || !lightbox) return;
 
+    lastOpenGalleryTrigger = document.activeElement;
+
     lightbox.innerHTML = `
         <div class="lightbox-content">
-
-            <button
-                class="lightbox-close"
-                aria-label="Close Gallery">
+            <button type="button" class="lightbox-close" aria-label="Close gallery">
                 &times;
             </button>
-
             <h3>${gallery.title}</h3>
-
             <div class="gallery-grid">
-
-                ${gallery.images.map(image => `
+                ${gallery.images.map((image, index) => `
                     <img
                         src="${image}"
-                        alt="${gallery.title}"
+                        alt="${gallery.title} photo ${index + 1}"
                         loading="lazy"
+                        decoding="async"
                         draggable="false">
                 `).join("")}
-
             </div>
-
         </div>
     `;
 
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.setAttribute("aria-label", gallery.title);
+    lightbox.setAttribute("aria-hidden", "false");
     lightbox.style.display = "flex";
 
     const closeBtn = lightbox.querySelector(".lightbox-close");
 
-    closeBtn.addEventListener("click", () => {
+    function closeAccessibleGallery() {
         lightbox.style.display = "none";
-    });
+        lightbox.setAttribute("aria-hidden", "true");
+        lightbox.removeAttribute("aria-modal");
+        if (lastOpenGalleryTrigger && lastOpenGalleryTrigger.isConnected) {
+            lastOpenGalleryTrigger.focus();
+        }
+        lastOpenGalleryTrigger = null;
+    }
+
+    closeBtn.addEventListener("click", closeAccessibleGallery);
 
     lightbox.onclick = (event) => {
-
-        if (event.target === lightbox) {
-            lightbox.style.display = "none";
-        }
-
+        if (event.target === lightbox) closeAccessibleGallery();
     };
 
+    lightbox.onkeydown = (event) => {
+        if (event.key === "Escape") {
+            event.preventDefault();
+            closeAccessibleGallery();
+            return;
+        }
+
+        if (event.key !== "Tab") return;
+        const focusable = Array.from(lightbox.querySelectorAll("button:not([disabled]), a[href], img[tabindex]"));
+        if (!focusable.length) {
+            event.preventDefault();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    };
+
+    closeBtn.focus();
 }
 
 
