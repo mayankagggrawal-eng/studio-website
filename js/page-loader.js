@@ -1,26 +1,28 @@
 /* ==========================================================
    NEW PRATIBHA DIGITAL STUDIO
    PREMIUM SMART PAGE LOADER
-   First-screen priority + Back navigation support
+   3D sequence sync + first-screen priority + back navigation
 ========================================================== */
 
 (function () {
     "use strict";
 
-    const MINIMUM_LOADER_TIME = 6200;
-    const MAXIMUM_LOADER_WAIT = 12000;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 1500 : 9300;
+    const MAXIMUM_LOADER_WAIT = 16000;
 
     const startTime = performance.now();
-
     const loader = document.getElementById("loader");
 
     if (!loader) return;
 
     let loaderHidden = false;
 
-    /* ==========================================
-       DETECT BROWSER BACK / FORWARD NAVIGATION
-    ========================================== */
+    const loaderSequence = window.__npdLoaderComplete
+        ? Promise.resolve()
+        : new Promise(resolve => {
+            window.addEventListener("npd-loader-complete", resolve, { once: true });
+        });
 
     const navigationEntry = performance.getEntriesByType("navigation")[0];
 
@@ -30,7 +32,6 @@
 
     function isVisibleInFirstScreen(element) {
         const rect = element.getBoundingClientRect();
-
         return (
             rect.width > 0 &&
             rect.height > 0 &&
@@ -43,12 +44,8 @@
 
     function waitForImage(img) {
         if (!img) return Promise.resolve();
-
         img.loading = "eager";
-
-        if (img.complete) {
-            return Promise.resolve();
-        }
+        if (img.complete) return Promise.resolve();
 
         return new Promise(resolve => {
             img.addEventListener("load", resolve, { once: true });
@@ -64,27 +61,20 @@
             if (!isVisibleInFirstScreen(element)) return;
 
             const background = getComputedStyle(element).backgroundImage;
-
             if (!background || background === "none") return;
 
             const matches = background.match(/url\(["']?(.*?)["']?\)/g);
-
             if (!matches) return;
 
             matches.forEach(item => {
-                const url = item
-                    .replace(/^url\(["']?/, "")
-                    .replace(/["']?\)$/, "");
-
+                const url = item.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
                 if (!url || url.startsWith("data:")) return;
 
                 promises.push(new Promise(resolve => {
                     const image = new Image();
-
                     image.onload = resolve;
                     image.onerror = resolve;
                     image.src = url;
-
                     if (image.complete) resolve();
                 }));
             });
@@ -94,34 +84,21 @@
     }
 
     function waitForFirstScreen() {
-        const visibleImages = Array.from(
-            document.querySelectorAll("img")
-        ).filter(isVisibleInFirstScreen);
-
+        const visibleImages = Array.from(document.querySelectorAll("img")).filter(isVisibleInFirstScreen);
         const imagePromises = visibleImages.map(waitForImage);
-
-        const backgroundPromise = waitForVisibleBackgrounds();
-
-        return Promise.all([
-            ...imagePromises,
-            backgroundPromise
-        ]);
+        return Promise.all([...imagePromises, waitForVisibleBackgrounds()]);
     }
 
     function hideLoader() {
         if (loaderHidden) return;
-
         loaderHidden = true;
 
         loader.classList.add("hide");
 
         const languageBox = document.querySelector(".language-box");
+        if (languageBox) languageBox.classList.add("show");
 
-        if (languageBox) {
-            languageBox.classList.add("show");
-        }
-
-        setTimeout(() => {
+        window.setTimeout(() => {
             loader.style.display = "none";
         }, 250);
     }
@@ -132,54 +109,39 @@
                 0,
                 MINIMUM_LOADER_TIME - (performance.now() - startTime)
             );
-
-            setTimeout(resolve, remaining);
+            window.setTimeout(resolve, remaining);
         });
 
         const firstScreenReady = waitForFirstScreen();
 
         const safetyTimeout = new Promise(resolve => {
-            setTimeout(resolve, MAXIMUM_LOADER_WAIT);
+            window.setTimeout(resolve, MAXIMUM_LOADER_WAIT);
         });
 
         Promise.race([
-            Promise.all([minimumTime, firstScreenReady]),
+            Promise.all([minimumTime, firstScreenReady, loaderSequence]),
             safetyTimeout
         ]).then(hideLoader);
     }
 
-    /* ==========================================
-       HANDLE BACK-FORWARD CACHE RESTORATION
-    ========================================== */
-
     window.addEventListener("pageshow", function (event) {
-
         if (!event.persisted) return;
 
         const languageBox = document.querySelector(".language-box");
-
         if (!languageBox) return;
 
         document.body.classList.add("back-navigation");
-
         languageBox.classList.remove("show");
-
         void languageBox.offsetWidth;
 
         requestAnimationFrame(() => {
             languageBox.classList.add("show");
         });
-
     });
 
     if (document.readyState === "loading") {
-        document.addEventListener(
-            "DOMContentLoaded",
-            startLoader,
-            { once: true }
-        );
+        document.addEventListener("DOMContentLoaded", startLoader, { once: true });
     } else {
         startLoader();
     }
-
 })();
