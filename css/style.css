@@ -4562,3 +4562,104 @@ canvas {
   filter:none!important;
   mix-blend-mode:screen!important;
 }
+
+
+/* ==========================================================
+   NPD CAMERA DRAWING INTRO — SVG LINE REVEAL
+   Camera is drawn in place; it does not assemble or rotate.
+   The existing logo reveal begins only after the drawing ends.
+========================================================== */
+#loader #camera-stage.npd-intro-stage {
+  background: #000 !important;
+}
+
+#loader .npd-camera-art {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 50%;
+  width: min(82vw, 500px);
+  height: auto;
+  max-height: 54vh;
+  overflow: visible;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) scale(.97);
+  pointer-events: none;
+}
+
+#loader .npd-camera-line {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+#loader .npd-camera-glint {
+  opacity: 0;
+}
+
+#loader .npd-intro-stage.is-camera-drawing .npd-camera-art {
+  visibility: visible;
+  opacity: 1;
+  animation: npdCameraArtIn .35s ease-out both,
+             npdCameraArtOut .42s ease-in 2.72s forwards;
+}
+
+#loader .npd-intro-stage.is-camera-drawing .npd-camera-line {
+  animation: npdCameraLineDraw 1.35s cubic-bezier(.35,.05,.2,1) forwards;
+}
+
+#loader .npd-intro-stage.is-camera-drawing .line-1 { animation-delay: .05s; }
+#loader .npd-intro-stage.is-camera-drawing .line-2 { animation-delay: .18s; }
+#loader .npd-intro-stage.is-camera-drawing .line-3 { animation-delay: .32s; }
+#loader .npd-intro-stage.is-camera-drawing .line-4 { animation-delay: .44s; }
+#loader .npd-intro-stage.is-camera-drawing .line-5 { animation-delay: .55s; }
+#loader .npd-intro-stage.is-camera-drawing .line-6 { animation-delay: .72s; }
+#loader .npd-intro-stage.is-camera-drawing .line-7 { animation-delay: .88s; }
+#loader .npd-intro-stage.is-camera-drawing .line-8 { animation-delay: 1.02s; }
+#loader .npd-intro-stage.is-camera-drawing .line-9 { animation-delay: 1.18s; }
+#loader .npd-intro-stage.is-camera-drawing .line-10 { animation-delay: 1.30s; }
+#loader .npd-intro-stage.is-camera-drawing .line-11 { animation-delay: 1.42s; }
+#loader .npd-intro-stage.is-camera-drawing .line-12 { animation-delay: 1.54s; }
+#loader .npd-intro-stage.is-camera-drawing .line-13 { animation-delay: 1.66s; }
+
+#loader .npd-intro-stage.is-camera-drawing .npd-camera-glint {
+  animation: npdCameraGlint .55s ease-out 2.2s both;
+}
+
+#loader .npd-intro-stage.is-playing .npd-camera-art {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes npdCameraArtIn {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(.97); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes npdCameraLineDraw {
+  0% { opacity: 0; stroke-dashoffset: 1; }
+  8% { opacity: .95; }
+  100% { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes npdCameraGlint {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: .25; }
+}
+
+@keyframes npdCameraArtOut {
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.025); }
+}
+
+@media (max-width: 520px) {
+  #loader .npd-camera-art {
+    width: min(88vw, 430px);
+    max-height: 42vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #loader .npd-camera-art { display: none !important; }
+}
