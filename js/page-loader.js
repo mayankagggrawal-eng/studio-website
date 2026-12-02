@@ -8,7 +8,7 @@
     "use strict";
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 1500 : 7600;
+    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 1200 : 5000;
     const MAXIMUM_LOADER_WAIT = 14000;
 
     const startTime = performance.now();
