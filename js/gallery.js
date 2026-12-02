@@ -1,290 +1,186 @@
 /* ==========================================
    NEW PRATIBHA DIGITAL STUDIO
-   UNIVERSAL GALLERY SYSTEM
+   ACCESSIBLE UNIVERSAL GALLERY SYSTEM
    PJAX COMPATIBLE
 ========================================== */
-
 (function () {
+    "use strict";
 
     let currentImages = [];
+    let currentCategories = [];
     let currentIndex = 0;
-
     let galleryInitialized = false;
+    let lastGalleryTrigger = null;
+    let previousBodyOverflow = "";
 
-
-    /* ======================================
-       RENDER GALLERY
-    ====================================== */
+    function labels() {
+        const lang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
+        return {
+            en: { open: "Open", photo: "photo", close: "Close gallery", previous: "Previous photo", next: "Next photo", dialog: "Photo gallery" },
+            hi: { open: "खोलें", photo: "फोटो", close: "गैलरी बंद करें", previous: "पिछली फोटो", next: "अगली फोटो", dialog: "फोटो गैलरी" },
+            mr: { open: "उघडा", photo: "फोटो", close: "गॅलरी बंद करा", previous: "मागील फोटो", next: "पुढील फोटो", dialog: "फोटो गॅलरी" }
+        }[lang] || { open: "Open", photo: "photo", close: "Close gallery", previous: "Previous photo", next: "Next photo", dialog: "Photo gallery" };
+    }
 
     function renderGallery(filter = "all") {
-
         const galleryGrid = document.querySelector(".gallery-grid");
-
         if (!galleryGrid || !Array.isArray(window.galleryData)) {
             console.warn("Gallery grid or gallery data missing.");
             return;
         }
 
         galleryGrid.innerHTML = "";
-
         const safeFilter = filter || "all";
-
         const filtered = window.galleryData.filter(item =>
             safeFilter === "all" || item.category === safeFilter
         );
 
         currentImages = [];
+        currentCategories = [];
 
         filtered.forEach((item, index) => {
-
             currentImages.push(item.image);
+            currentCategories.push(item.category || labels().dialog);
 
-            const div = document.createElement("div");
-            div.className = "gallery-item";
-            div.dataset.index = index;
+            const button = document.createElement("button");
+            button.className = "gallery-item";
+            button.type = "button";
+            button.dataset.index = String(index);
+            button.setAttribute("aria-label", `${labels().open} ${item.category || labels().dialog} ${labels().photo} ${index + 1}`);
 
             const img = document.createElement("img");
-
             img.src = item.image;
-            img.alt = item.category || "Studio Gallery";
-
+            img.alt = `${item.category || labels().dialog} ${labels().photo}`;
             img.loading = "lazy";
             img.decoding = "async";
             img.draggable = false;
-
             img.setAttribute("fetchpriority", "low");
+            img.onerror = function () {
+                this.onerror = null;
+                this.style.visibility = "hidden";
+            };
 
-         img.onerror = function () {
-    this.onerror = null;
-    this.style.visibility = "hidden";
-};
-
-            div.appendChild(img);
-            galleryGrid.appendChild(div);
-
+            button.appendChild(img);
+            galleryGrid.appendChild(button);
         });
 
+        document.querySelectorAll(".category-btn").forEach(button => {
+            const isActive = button.classList.contains("active");
+            button.setAttribute("aria-pressed", isActive ? "true" : "false");
+        });
     }
 
-
-    /* ======================================
-       LIGHTBOX OPEN
-    ====================================== */
-
-    function openLightbox() {
-
+    function openLightbox(trigger) {
         const lightbox = document.getElementById("gallery-lightbox");
-
         if (!lightbox || !currentImages.length) return;
 
-        lightbox.classList.add("active");
-
+        lastGalleryTrigger = trigger || document.activeElement;
         lightbox.innerHTML = `
-            <span class="close-btn">&times;</span>
-
-            <span class="prev-btn">&#10094;</span>
-
-            <img
-                src="${currentImages[currentIndex]}"
-                alt=""
-                loading="eager"
-                decoding="async"
-                draggable="false">
-
-            <span class="next-btn">&#10095;</span>
+            <button type="button" class="close-btn" aria-label="${labels().close}">&times;</button>
+            <button type="button" class="prev-btn" aria-label="${labels().previous}">&#10094;</button>
+            <img src="${currentImages[currentIndex]}" alt="${currentCategories[currentIndex] || labels().dialog} ${labels().photo} ${currentIndex + 1}" loading="eager" decoding="async" draggable="false">
+            <button type="button" class="next-btn" aria-label="${labels().next}">&#10095;</button>
+            <span class="gallery-sr-status" aria-live="polite" aria-atomic="true"></span>
         `;
 
-        lightbox.querySelector(".close-btn").onclick = closeLightbox;
-        lightbox.querySelector(".prev-btn").onclick = prevImage;
-        lightbox.querySelector(".next-btn").onclick = nextImage;
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", labels().dialog);
+        lightbox.setAttribute("aria-hidden", "false");
+        lightbox.classList.add("active");
 
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+
+        lightbox.querySelector(".close-btn").addEventListener("click", closeLightbox);
+        lightbox.querySelector(".prev-btn").addEventListener("click", prevImage);
+        lightbox.querySelector(".next-btn").addEventListener("click", nextImage);
+        updateLightboxStatus();
+        lightbox.querySelector(".close-btn").focus();
     }
 
-
-    /* ======================================
-       LIGHTBOX CLOSE
-    ====================================== */
-
     function closeLightbox() {
-
         const lightbox = document.getElementById("gallery-lightbox");
-
         if (!lightbox) return;
 
         lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightbox.removeAttribute("aria-modal");
+        document.body.style.overflow = previousBodyOverflow;
 
+        if (lastGalleryTrigger && lastGalleryTrigger.isConnected) {
+            lastGalleryTrigger.focus();
+        }
+        lastGalleryTrigger = null;
     }
 
-
-    /* ======================================
-       NEXT IMAGE
-    ====================================== */
+    function updateLightboxStatus() {
+        const lightbox = document.getElementById("gallery-lightbox");
+        if (!lightbox) return;
+        const image = lightbox.querySelector("img");
+        const status = lightbox.querySelector(".gallery-sr-status");
+        if (image) {
+            image.src = currentImages[currentIndex];
+            image.alt = `${currentCategories[currentIndex] || labels().dialog} ${labels().photo} ${currentIndex + 1}`;
+        }
+        if (status) {
+            status.textContent = `${currentCategories[currentIndex] || labels().dialog}, ${currentIndex + 1} / ${currentImages.length}`;
+        }
+    }
 
     function nextImage() {
-
         if (!currentImages.length) return;
-
         currentIndex = (currentIndex + 1) % currentImages.length;
-
-        updateLightbox();
-
+        updateLightboxStatus();
     }
-
-
-    /* ======================================
-       PREVIOUS IMAGE
-    ====================================== */
 
     function prevImage() {
-
         if (!currentImages.length) return;
-
-        currentIndex =
-            (currentIndex - 1 + currentImages.length) % currentImages.length;
-
-        updateLightbox();
-
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        updateLightboxStatus();
     }
-
-
-    /* ======================================
-       UPDATE LIGHTBOX IMAGE
-    ====================================== */
-
-    function updateLightbox() {
-
-        const lightbox = document.getElementById("gallery-lightbox");
-
-        if (!lightbox) return;
-
-        const image = lightbox.querySelector("img");
-
-        if (!image) return;
-
-        image.style.opacity = "0";
-
-        setTimeout(() => {
-
-            image.src = currentImages[currentIndex];
-
-            image.onload = function () {
-                image.style.opacity = "1";
-            };
-
-        }, 120);
-
-    }
-
-
-    /* ======================================
-       INITIALIZE GALLERY
-    ====================================== */
 
     function initServiceGallery() {
-
         const galleryGrid = document.querySelector(".gallery-grid");
-
-        if (!galleryGrid) return;
-
-        if (!Array.isArray(window.galleryData)) {
-            console.warn("Gallery data not available.");
-            return;
-        }
-
+        if (!galleryGrid || !Array.isArray(window.galleryData)) return;
         currentImages = [];
+        currentCategories = [];
         currentIndex = 0;
-
         renderGallery("all");
-
     }
 
-
-    /* ======================================
-       GLOBAL CLICK HANDLER
-       Attached ONLY ONCE
-    ====================================== */
-
     if (!galleryInitialized) {
-
-        document.addEventListener("click", function (e) {
-
-            /* Gallery Image Click */
-
-            const item = e.target.closest(".gallery-item");
-
-            if (item) {
-
-                const index = Number(item.dataset.index);
-
-                if (Number.isNaN(index)) return;
-
-                currentIndex = index;
-
-                openLightbox();
-
-                return;
-
-            }
-
-
-            /* Category Filter Click */
-
-            const button = e.target.closest(".category-btn");
-
-            if (button) {
-
-                const buttons = document.querySelectorAll(".category-btn");
-
-                buttons.forEach(btn => {
-                    btn.classList.remove("active");
-                });
-
-                button.classList.add("active");
-
-                renderGallery(button.dataset.filter || "all");
-
-            }
-
-        });
-        // Close the lightbox when the backdrop is clicked.
         document.addEventListener("click", function (event) {
+            const item = event.target.closest(".gallery-item");
+            if (item) {
+                const index = Number(item.dataset.index);
+                if (!Number.isInteger(index) || index < 0 || index >= currentImages.length) return;
+                currentIndex = index;
+                openLightbox(item);
+                return;
+            }
 
+            const categoryButton = event.target.closest(".category-btn");
+            if (categoryButton) {
+                document.querySelectorAll(".category-btn").forEach(button => {
+                    const active = button === categoryButton;
+                    button.classList.toggle("active", active);
+                    button.setAttribute("aria-pressed", active ? "true" : "false");
+                });
+                renderGallery(categoryButton.dataset.filter || "all");
+            }
+        });
+
+        document.addEventListener("click", function (event) {
             const lightbox = document.getElementById("gallery-lightbox");
-
-            if (
-                lightbox &&
-                event.target === lightbox &&
-                lightbox.classList.contains("active")
-            ) {
+            if (lightbox && event.target === lightbox && lightbox.classList.contains("active")) {
                 closeLightbox();
             }
-
         });
 
-        // Allow gallery tiles to open with Enter or Space.
         document.addEventListener("keydown", function (event) {
-            if (event.key !== "Enter" && event.key !== " ") return;
-
-            const item = event.target.closest(".gallery-item");
-            if (!item) return;
-
-            event.preventDefault();
-
-            const index = Number(item.dataset.index);
-            if (!Number.isInteger(index) || index < 0 || index >= currentImages.length) return;
-
-            currentIndex = index;
-            openLightbox();
-        });
-
-        // Keyboard controls for a more accessible gallery experience.
-        document.addEventListener("keydown", function (event) {
-
             const lightbox = document.getElementById("gallery-lightbox");
-
-            if (!lightbox || !lightbox.classList.contains("active")) {
-                return;
-            }
+            if (!lightbox || !lightbox.classList.contains("active")) return;
 
             if (event.key === "Escape") {
                 event.preventDefault();
@@ -296,18 +192,13 @@
                 event.preventDefault();
                 prevImage();
             } else if (event.key === "Tab") {
-                const focusable = Array.from(
-                    lightbox.querySelectorAll("button:not([disabled])")
-                );
-
+                const focusable = Array.from(lightbox.querySelectorAll("button:not([disabled])"));
                 if (!focusable.length) {
                     event.preventDefault();
                     return;
                 }
-
                 const first = focusable[0];
                 const last = focusable[focusable.length - 1];
-
                 if (event.shiftKey && document.activeElement === first) {
                     event.preventDefault();
                     last.focus();
@@ -316,34 +207,16 @@
                     first.focus();
                 }
             }
-
         });
 
         galleryInitialized = true;
-
     }
-
-
-    /* ======================================
-       PUBLIC INITIALIZATION FUNCTION
-    ====================================== */
 
     window.initServiceGallery = initServiceGallery;
 
-
-    /* ======================================
-       INITIAL PAGE LOAD
-    ====================================== */
-
     if (document.readyState === "loading") {
-
-        document.addEventListener("DOMContentLoaded", initServiceGallery);
-
+        document.addEventListener("DOMContentLoaded", initServiceGallery, { once: true });
     } else {
-
         initServiceGallery();
-
     }
-
-
 })();
