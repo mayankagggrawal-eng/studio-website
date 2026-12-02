@@ -499,9 +499,7 @@ document.addEventListener("click", function (event) {
 });
 
 
-/* ===============================
-   PREMIUM LOADER — OPTIMIZED
-================================ */
+/* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
 /* ===============================
    CONTENT PROTECTION — DETERRENCE

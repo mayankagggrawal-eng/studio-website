@@ -7,7 +7,7 @@
 (function () {
     "use strict";
 
-    const MINIMUM_LOADER_TIME = 4006;
+    const MINIMUM_LOADER_TIME = 6200;
     const MAXIMUM_LOADER_WAIT = 12000;
 
     const startTime = performance.now();
