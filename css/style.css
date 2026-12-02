@@ -5083,6 +5083,8 @@ canvas {
 
 /* LOADER BRAND RULE — reveal the existing straight horizontal line from left to right. */
 #loader .npd-gold-rule {
+  position: relative;
+  overflow: hidden;
   width: min(34vw, 190px);
   height: 1px;
   opacity: 0;
@@ -5092,10 +5094,26 @@ canvas {
 #loader #camera-stage.is-playing .npd-gold-rule {
   animation: npdHorizontalRuleDraw 850ms ease-out .9s forwards !important;
 }
+#loader .npd-gold-rule::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #fff4cf 48%, transparent);
+  transform: translateX(-120%);
+  animation: npdRuleShimmer 1.6s linear 1.8s infinite;
+  pointer-events: none;
+}
 @keyframes npdHorizontalRuleDraw {
   0%   { transform: scaleX(0); opacity: 0; }
   12%  { opacity: .9; }
   100% { transform: scaleX(1); opacity: .9; }
+}
+@keyframes npdRuleShimmer {
+  0%   { transform: translateX(-120%); }
+  100% { transform: translateX(420%); }
 }
 @media (prefers-reduced-motion: reduce) {
   #loader .npd-gold-rule {
@@ -5103,6 +5121,10 @@ canvas {
     transform: none !important;
     animation: none !important;
     opacity: .9 !important;
+  }
+  #loader .npd-gold-rule::after {
+    animation: none !important;
+    display: none !important;
   }
 }
 
