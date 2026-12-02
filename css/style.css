@@ -79,7 +79,17 @@ body {
   font-family: "Segoe UI", sans-serif;
 }
 
-/* Keep form entry and accessibility controls usable. */
+/* Discourage casual text selection/copying across the site.
+   Form controls retain selectable text for normal editing. */
+html,
+body,
+body * {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
 input,
 textarea,
 select,
