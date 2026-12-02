@@ -5097,13 +5097,14 @@ canvas {
 #loader .npd-gold-rule::after {
   content: "";
   position: absolute;
-  top: 0;
+  top: -1px;
   left: 0;
-  width: 32%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, #fff4cf 48%, transparent);
+  width: 48%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,224,151,.7) 28%, #fffbe8 50%, rgba(255,213,112,.9) 72%, transparent 100%);
+  box-shadow: 0 0 5px rgba(255,220,145,.95), 0 0 11px rgba(244,190,83,.75);
   transform: translateX(-120%);
-  animation: npdRuleShimmer 1.6s linear 1.8s infinite;
+  animation: npdRuleShimmer 1.35s linear 1.8s infinite;
   pointer-events: none;
 }
 @keyframes npdHorizontalRuleDraw {
