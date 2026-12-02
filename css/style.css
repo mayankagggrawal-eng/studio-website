@@ -5112,3 +5112,11 @@ canvas {
 @media(prefers-reduced-motion:reduce) {
   #loader .npd-petal-burst { display:none!important; }
 }
+
+/* Keep the petal timing synchronized with the camera start. */
+#loader #camera-stage:not(.is-camera-drawing) .npd-petal-burst span {
+  animation-play-state:paused!important;
+}
+#loader #camera-stage.is-camera-drawing .npd-petal-burst span {
+  animation-play-state:running!important;
+}
