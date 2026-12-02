@@ -546,63 +546,8 @@ document.addEventListener("click", function (event) {
 
 /* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
-/* ===============================
-   CONTENT PROTECTION — DETERRENCE
-================================ */
-
-(function () {
-
-    if (window.studioContentProtectionBound) return;
-    window.studioContentProtectionBound = true;
-
-    const isEditable = function (target) {
-        return !!target.closest(
-            "input, textarea, select, [contenteditable='true'], [contenteditable=''], [role='textbox']"
-        );
-    };
-
-    document.addEventListener("contextmenu", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    document.addEventListener("dragstart", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    document.addEventListener("drop", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    document.addEventListener("copy", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    document.addEventListener("cut", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    document.addEventListener("selectstart", function (event) {
-        if (!isEditable(event.target)) event.preventDefault();
-    }, true);
-
-    // Common browser and DevTools shortcuts: deterrence only, not real security.
-    document.addEventListener("keydown", function (event) {
-        const key = (event.key || "").toLowerCase();
-        const modifier = event.ctrlKey || event.metaKey;
-        const devtoolsCombo = modifier && event.shiftKey &&
-            ["i", "j", "c", "k", "m", "p", "s"].includes(key);
-        const viewSourceCombo = modifier && !event.shiftKey && key === "u";
-        const commonActionCombo = modifier && !event.shiftKey &&
-            ["a", "c", "x", "s", "p"].includes(key);
-
-        if (key === "f12" || devtoolsCombo || viewSourceCombo || commonActionCombo) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-    }, true);
-
-})();
- 
+/* Text selection, copying, context menus and browser shortcuts remain available
+   so visitors can use assistive technology and standard browser features. */
 
 /* ===============================
    INITIAL PAGE SETUP
