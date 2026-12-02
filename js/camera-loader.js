@@ -40,8 +40,14 @@
 
   function beginCameraExit() {
     if (completed) return;
-    stage.classList.add("is-camera-exiting");
-    cameraTimer = window.setTimeout(beginLogoReveal, CAMERA_EXIT_DURATION);
+
+    // Start the A-logo reveal at the exact moment the camera begins exiting.
+    stage.classList.add("is-camera-exiting", "is-playing");
+
+    cameraTimer = window.setTimeout(() => {
+      stage.classList.remove("is-camera-drawing");
+      timer = window.setTimeout(complete, LOGO_REVEAL_DURATION);
+    }, CAMERA_EXIT_DURATION);
   }
 
   function beginSequence() {
