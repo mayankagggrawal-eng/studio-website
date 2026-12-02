@@ -15,3 +15,10 @@ function changeLanguage(lang) {
     }
 
 }
+
+/* CSP-safe language selection (no inline event handlers). */
+document.addEventListener("click", function (event) {
+    const button = event.target.closest("[data-language]");
+    if (!button) return;
+    changeLanguage(button.dataset.language);
+});
