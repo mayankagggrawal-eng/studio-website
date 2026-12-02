@@ -183,9 +183,7 @@ function openGallery(key) {
                         src="${image}"
                         alt="${gallery.title}"
                         loading="lazy"
-                        draggable="false"
-                        ondragstart="return false"
-                        oncontextmenu="return false">
+                        draggable="false">
                 `).join("")}
 
             </div>
@@ -581,6 +579,23 @@ if (document.readyState === "loading") {
 
 }
 
+
+
+/* ===============================
+   CSP-SAFE INLINE ACTION REPLACEMENTS
+================================ */
+document.addEventListener("click", function (event) {
+    const menu = event.target.closest(".menu-toggle");
+    if (menu) {
+        toggleMenu();
+        return;
+    }
+
+    const whatsappButton = event.target.closest('[data-action="send-whatsapp"]');
+    if (whatsappButton) {
+        sendWhatsApp();
+    }
+});
 
 /* ===========================================================
    END OF MAIN SCRIPT
