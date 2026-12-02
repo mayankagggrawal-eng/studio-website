@@ -88,19 +88,16 @@
       const total = Math.floor(points.length * trace);
       const sx = r.w / 180, sy = r.h / 180;
       ctx.save();
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = "rgba(255,248,220,.95)";
-      ctx.shadowColor = "rgba(255,190,74,.95)";
-      ctx.shadowBlur = 13;
-      ctx.lineWidth = 1.35;
-      ctx.beginPath();
-      for (let i = 0; i < total; i++) {
+      ctx.fillStyle = "rgba(255,248,220,.98)";
+      ctx.shadowColor = "rgba(255,190,74,.98)";
+      ctx.shadowBlur = 12;
+      for (let i = 0; i < total; i += 2) {
         const p = points[i];
         const x = r.x + p.x * sx, y = r.y + p.y * sy;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        ctx.beginPath();
+        ctx.arc(x, y, 1.15, 0, Math.PI * 2);
+        ctx.fill();
       }
-      ctx.stroke();
       ctx.restore();
     }
 
@@ -115,6 +112,30 @@
       ctx.globalCompositeOperation = "screen";
       ctx.fillStyle = grad;
       ctx.fillRect(x - 26, r.y - 20, 52, r.h + 40);
+      ctx.restore();
+    }
+
+    if (progress > 0.22 && progress < 0.82) {
+      const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
+      const fade = Math.sin(Math.PI * (progress - 0.22) / 0.60);
+      ctx.save();
+      ctx.globalCompositeOperation = "screen";
+      for (let i = 0; i < 10; i++) {
+        const angle = (Math.PI * 2 * i / 10) + .12;
+        const reach = Math.max(width, height) * .85;
+        const spread = .055;
+        const grad = ctx.createLinearGradient(cx, cy, cx + Math.cos(angle) * reach, cy + Math.sin(angle) * reach);
+        grad.addColorStop(0, "rgba(255,213,130," + (.12 * fade) + ")");
+        grad.addColorStop(.45, "rgba(218,168,82," + (.035 * fade) + ")");
+        grad.addColorStop(1, "rgba(218,168,82,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(cx + Math.cos(angle - spread) * reach, cy + Math.sin(angle - spread) * reach);
+        ctx.lineTo(cx + Math.cos(angle + spread) * reach, cy + Math.sin(angle + spread) * reach);
+        ctx.closePath();
+        ctx.fill();
+      }
       ctx.restore();
     }
 
