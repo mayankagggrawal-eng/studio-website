@@ -3848,3 +3848,49 @@ canvas {
 .brand-lockup { top: 76%; text-shadow: 0 2px 18px rgba(0,0,0,.95); }
 .brand-lockup img.brand-logo { filter: drop-shadow(0 0 18px rgba(218,181,94,.34)); }
 @media (max-width: 700px) { .brand-lockup { top: 74%; } }
+
+
+/* ==========================================================
+   CAMERA LOADER — CLEAN BLACK BRAND REVEAL
+   Shared by English, Hindi and Marathi entry pages.
+========================================================== */
+#loader,
+#camera-stage {
+  background: #000 !important;
+}
+
+.camera-vignette {
+  background: radial-gradient(ellipse at center, transparent 28%, rgba(0,0,0,.34) 72%, #000 118%) !important;
+}
+
+.brand-lockup,
+.brand-lockup.reveal {
+  text-shadow: none !important;
+}
+
+.brand-lockup img.brand-logo,
+.brand-lockup img.brand-logo {
+  filter: none !important;
+}
+
+.brand-rule {
+  box-shadow: none !important;
+}
+
+@media (max-width: 700px) {
+  .brand-lockup {
+    width: min(94vw, 560px);
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-lockup {
+    width: 96vw;
+  }
+  .brand-name {
+    letter-spacing: .1em;
+  }
+  .brand-tagline {
+    letter-spacing: .1em;
+  }
+}
