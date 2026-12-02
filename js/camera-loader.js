@@ -349,7 +349,7 @@ import * as THREE from "three";
     const width = window.innerWidth;
     const height = window.innerHeight;
     camera.aspect = width / height;
-    camera.position.z = width < 700 ? 22 : 15;
+    camera.position.z = width < 700 ? 21.5 : 12.5;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
