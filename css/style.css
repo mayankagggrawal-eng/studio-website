@@ -4980,10 +4980,13 @@ canvas {
 
 /* Match the original camera's exact presentation size. */
 #loader .loader-visual {
-  position: relative;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
   width: 330px;
   height: 248px;
-  margin: 0 auto;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
 }
 #loader .loader-camera {
   position: absolute;
