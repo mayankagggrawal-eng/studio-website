@@ -5056,3 +5056,22 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   #loader #camera-stage.is-shutter-fired::after { animation: none; }
 }
+
+
+/* PHYSICAL SHUTTER PRESS — animate the existing SVG button only. */
+#loader #camera-stage.is-shutter-pressed .npd-shutter-button {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: npdPhysicalShutterPress 360ms cubic-bezier(.2,.72,.25,1) both;
+}
+@keyframes npdPhysicalShutterPress {
+  0%   { transform: translateY(0) scaleY(1); }
+  32%  { transform: translateY(3.5px) scaleY(.58); }
+  62%  { transform: translateY(3.5px) scaleY(.58); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loader #camera-stage.is-shutter-pressed .npd-shutter-button {
+    animation: none;
+  }
+}
