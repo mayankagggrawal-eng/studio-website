@@ -41,7 +41,15 @@
   function beginCameraExit() {
     if (completed) return;
 
-    // Start the A-logo reveal at the exact moment the camera begins exiting.
+    // Physically depress the SVG shutter before the flash and camera exit.
+    stage.classList.add("is-shutter-pressed");
+    cameraTimer = window.setTimeout(startCameraExit, 170);
+  }
+
+  function startCameraExit() {
+    if (completed) return;
+
+    // Fire the flash and begin the camera exit as the shutter releases.
     stage.classList.add("is-shutter-fired", "is-camera-exiting", "is-playing");
 
     cameraTimer = window.setTimeout(() => {
