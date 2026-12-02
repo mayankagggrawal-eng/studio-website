@@ -546,6 +546,46 @@ document.addEventListener("click", function (event) {
 
 /* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
+/* ===============================
+   MEDIA PROTECTION — ACCESSIBLE
+   Protect image assets without blocking text selection,
+   text copying, form paste, keyboard navigation or shortcuts.
+================================ */
+
+/* Prevent the browser's image-specific context menu only.
+   Text links, page text and form controls retain their normal menus. */
+document.addEventListener("contextmenu", function (event) {
+    if (event.target.closest("img, video, canvas")) {
+        event.preventDefault();
+    }
+});
+
+/* Prevent dragging image/media assets out of the page.
+   Native links and selectable text are not affected. */
+document.addEventListener("dragstart", function (event) {
+    if (event.target.closest("img, video, canvas")) {
+        event.preventDefault();
+    }
+});
+
+/* If a browser exposes a selected image in a copy operation,
+   block that media copy while leaving ordinary text copy available. */
+document.addEventListener("copy", function (event) {
+    const selection = window.getSelection();
+    if (!selection || selection.isCollapsed) return;
+
+    let containsMedia = false;
+    for (let i = 0; i < selection.rangeCount; i++) {
+        const fragment = selection.getRangeAt(i).cloneContents();
+        if (fragment.querySelector && fragment.querySelector("img, video, canvas")) {
+            containsMedia = true;
+            break;
+        }
+    }
+
+    if (containsMedia) event.preventDefault();
+});
+
 /* Text selection, copying, context menus and browser shortcuts remain available
    so visitors can use assistive technology and standard browser features. */
 
