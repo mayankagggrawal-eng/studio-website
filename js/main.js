@@ -360,6 +360,20 @@ function openGallery(key) {
            PREMIUM PORTFOLIO SLIDER
         ================================ */
 
+        // Tear down the previous page's slider even when the next page has no slider.
+        if (portfolioObserver) {
+            portfolioObserver.disconnect();
+            portfolioObserver = null;
+        }
+        if (portfolioVisibilityHandler) {
+            document.removeEventListener("visibilitychange", portfolioVisibilityHandler);
+            portfolioVisibilityHandler = null;
+        }
+        if (stopActivePortfolioSlider) {
+            stopActivePortfolioSlider();
+            stopActivePortfolioSlider = null;
+        }
+
         const track = document.querySelector(".portfolio-track");
 
         if (track && !track.dataset.pjaxSliderBound) {
@@ -409,20 +423,6 @@ function openGallery(key) {
                 if (animationFrame || !sliderVisible || document.hidden) return;
                 lastFrameTime = 0;
                 animationFrame = requestAnimationFrame(animateSlider);
-            }
-
-            // Release the previous PJAX slider before binding the current page.
-            if (portfolioObserver) {
-                portfolioObserver.disconnect();
-                portfolioObserver = null;
-            }
-            if (portfolioVisibilityHandler) {
-                document.removeEventListener("visibilitychange", portfolioVisibilityHandler);
-                portfolioVisibilityHandler = null;
-            }
-            if (stopActivePortfolioSlider) {
-                stopActivePortfolioSlider();
-                stopActivePortfolioSlider = null;
             }
 
             stopActivePortfolioSlider = stopSlider;
