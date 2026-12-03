@@ -28,8 +28,16 @@
         return new Promise((resolve, reject) => {
 
             const script = document.createElement("script");
+            const scriptURL = new URL(src, window.location.href);
 
-            script.src = src;
+            // PJAX may load only first-party scripts. This prevents a page response
+            // from introducing an unexpected cross-origin executable script.
+            if (scriptURL.origin !== window.location.origin) {
+                reject(new Error("Blocked cross-origin page script: " + scriptURL.origin));
+                return;
+            }
+
+            script.src = scriptURL.href;
             script.async = false;
 
             script.onload = resolve;

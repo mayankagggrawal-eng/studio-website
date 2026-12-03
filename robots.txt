@@ -1,3 +1,6 @@
+# Public pages are crawlable. Keep private or non-indexable pages controlled
+# with page-level robots directives and canonical URLs, not broad path blocks.
+
 User-agent: *
 Allow: /
 
