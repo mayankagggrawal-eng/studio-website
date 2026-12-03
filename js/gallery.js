@@ -75,13 +75,37 @@
         if (!lightbox || !currentImages.length) return;
 
         lastGalleryTrigger = trigger || document.activeElement;
-        lightbox.innerHTML = `
-            <button type="button" class="close-btn" aria-label="${labels().close}">&times;</button>
-            <button type="button" class="prev-btn" aria-label="${labels().previous}">&#10094;</button>
-            <img src="${currentImages[currentIndex]}" alt="${currentCategories[currentIndex] || labels().dialog} ${labels().photo} ${currentIndex + 1}" loading="eager" decoding="async" draggable="false">
-            <button type="button" class="next-btn" aria-label="${labels().next}">&#10095;</button>
-            <span class="gallery-sr-status" aria-live="polite" aria-atomic="true"></span>
-        `;
+        const closeButton = document.createElement("button");
+        closeButton.type = "button";
+        closeButton.className = "close-btn";
+        closeButton.setAttribute("aria-label", labels().close);
+        closeButton.textContent = "×";
+
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "prev-btn";
+        previousButton.setAttribute("aria-label", labels().previous);
+        previousButton.textContent = "❮";
+
+        const galleryImage = document.createElement("img");
+        galleryImage.src = currentImages[currentIndex];
+        galleryImage.alt = `${currentCategories[currentIndex] || labels().dialog} ${labels().photo} ${currentIndex + 1}`;
+        galleryImage.loading = "eager";
+        galleryImage.decoding = "async";
+        galleryImage.draggable = false;
+
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "next-btn";
+        nextButton.setAttribute("aria-label", labels().next);
+        nextButton.textContent = "❯";
+
+        const status = document.createElement("span");
+        status.className = "gallery-sr-status";
+        status.setAttribute("aria-live", "polite");
+        status.setAttribute("aria-atomic", "true");
+
+        lightbox.replaceChildren(closeButton, previousButton, galleryImage, nextButton, status);
 
         lightbox.setAttribute("role", "dialog");
         lightbox.setAttribute("aria-modal", "true");
