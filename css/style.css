@@ -359,27 +359,27 @@ body.back-navigation .language-box {
 .hero-btn {
   opacity: 0;
   transform: translateY(30px);
-  animation: fadeUp 1s ease forwards;
+  animation: fadeUp .6s ease forwards;
 }
 
 .hero-content h3 {
-  animation-delay: 0.2s;
+  animation-delay: 0.05s;
 }
 
 .hero-content h1 {
-  animation-delay: 0.4s;
+  animation-delay: 0.1s;
 }
 
 .hero-content h2 {
-  animation-delay: 0.6s;
+  animation-delay: 0.15s;
 }
 
 .hero-content p {
-  animation-delay: 0.8s;
+  animation-delay: 0.2s;
 }
 
 .hero-btn {
-  animation-delay: 1s;
+  animation-delay: 0.25s;
 }
 
 .hero-buttons {
@@ -923,7 +923,7 @@ body.back-navigation .language-box {
 .service .shine {
   position: absolute;
   top: -100%;
-  left: -100%;
+  left: 0;
   width: 60%;
   height: 250%;
   background: linear-gradient(
@@ -932,13 +932,13 @@ body.back-navigation .language-box {
     rgba(255, 255, 255, .18),
     transparent
   );
-  transform: rotate(25deg);
-  transition: .8s;
+  transform: translate3d(-220%, 0, 0) rotate(25deg);
+  transition: transform .8s ease;
   pointer-events: none;
 }
 
 .service:hover .shine {
-  left: 170%;
+  transform: translate3d(300%, 0, 0) rotate(25deg);
 }
 
 /* ==========================================================
@@ -2710,7 +2710,7 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
 
     top:-150%;
 
-    left:-80%;
+    left:0;
 
     width:50%;
 
@@ -2723,16 +2723,16 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
     rgba(255,255,255,.25),
     transparent);
 
-    transform:rotate(25deg);
+    transform:translate3d(-220%, 0, 0) rotate(25deg);
 
-    transition:.8s;
+    transition:transform .8s ease;
 
 }
 
 .gallery-item:hover::after,
 .gallery-card:hover::after{
 
-    left:150%;
+    transform:translate3d(300%, 0, 0) rotate(25deg);
 
 }
 
