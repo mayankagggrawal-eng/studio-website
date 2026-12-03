@@ -169,24 +169,33 @@ function openGallery(key) {
 
     lastOpenGalleryTrigger = document.activeElement;
 
-    lightbox.innerHTML = `
-        <div class="lightbox-content">
-            <button type="button" class="lightbox-close" aria-label="Close gallery">
-                &times;
-            </button>
-            <h3>${gallery.title}</h3>
-            <div class="gallery-grid">
-                ${gallery.images.map((image, index) => `
-                    <img
-                        src="${image}"
-                        alt="${gallery.title} photo ${index + 1}"
-                        loading="lazy"
-                        decoding="async"
-                        draggable="false">
-                `).join("")}
-            </div>
-        </div>
-    `;
+    const lightboxContent = document.createElement("div");
+    lightboxContent.className = "lightbox-content";
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "lightbox-close";
+    closeButton.setAttribute("aria-label", "Close gallery");
+    closeButton.textContent = "×";
+
+    const galleryTitle = document.createElement("h3");
+    galleryTitle.textContent = gallery.title;
+
+    const galleryGrid = document.createElement("div");
+    galleryGrid.className = "gallery-grid";
+
+    gallery.images.forEach((image, index) => {
+        const galleryImage = document.createElement("img");
+        galleryImage.src = image;
+        galleryImage.alt = `${gallery.title} photo ${index + 1}`;
+        galleryImage.loading = "lazy";
+        galleryImage.decoding = "async";
+        galleryImage.draggable = false;
+        galleryGrid.appendChild(galleryImage);
+    });
+
+    lightboxContent.append(closeButton, galleryTitle, galleryGrid);
+    lightbox.replaceChildren(lightboxContent);
 
     lightbox.setAttribute("role", "dialog");
     lightbox.setAttribute("aria-modal", "true");
