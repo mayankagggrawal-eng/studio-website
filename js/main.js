@@ -364,42 +364,67 @@ function openGallery(key) {
             let position = 0;
             const duration = 40000;
             const distance = track.scrollWidth / 2;
-            let animationFrame;
+            let animationFrame = 0;
             let lastFrameTime = 0;
+            let sliderVisible = false;
+
+            function stopSlider() {
+                if (animationFrame) {
+                    cancelAnimationFrame(animationFrame);
+                    animationFrame = 0;
+                }
+                lastFrameTime = 0;
+            }
 
             function animateSlider(timestamp) {
-
                 if (!document.body.contains(track)) {
-
-                    cancelAnimationFrame(animationFrame);
+                    stopSlider();
                     return;
-
                 }
 
-                if (!lastFrameTime) {
-                    lastFrameTime = timestamp;
+                if (!sliderVisible || document.hidden) {
+                    stopSlider();
+                    return;
                 }
+
+                if (!lastFrameTime) lastFrameTime = timestamp;
 
                 if (distance > 0) {
-
                     const elapsed = Math.min(timestamp - lastFrameTime, 100);
-
                     position += (distance / duration) * elapsed;
 
-                    if (position >= distance) {
-                        position %= distance;
-                    }
+                    if (position >= distance) position %= distance;
 
-                    track.style.transform = `translateX(-${position}px)`;
-
+                    track.style.transform = `translate3d(-${position}px, 0, 0)`;
                 }
 
                 lastFrameTime = timestamp;
                 animationFrame = requestAnimationFrame(animateSlider);
-
             }
 
-            animationFrame = requestAnimationFrame(animateSlider);
+            function startSlider() {
+                if (animationFrame || !sliderVisible || document.hidden) return;
+                lastFrameTime = 0;
+                animationFrame = requestAnimationFrame(animateSlider);
+            }
+
+            if ("IntersectionObserver" in window) {
+                const sliderObserver = new IntersectionObserver(entries => {
+                    sliderVisible = entries.some(entry => entry.isIntersecting);
+                    if (sliderVisible) startSlider();
+                    else stopSlider();
+                }, { rootMargin: "100px 0px" });
+
+                sliderObserver.observe(track);
+            } else {
+                sliderVisible = true;
+                startSlider();
+            }
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) stopSlider();
+                else startSlider();
+            });
 
             track.dataset.pjaxSliderBound = "true";
 
