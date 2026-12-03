@@ -1,0 +1,4 @@
+Contact: mailto:studioboisar@gmail.com
+Expires: 2027-12-03T00:00:00.000Z
+Preferred-Languages: en, hi, mr
+Canonical: https://studio-website-d42.pages.dev/.well-known/security.txt
