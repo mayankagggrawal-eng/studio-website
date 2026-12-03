@@ -256,6 +256,9 @@ function openGallery(key) {
 (function () {
 
     let revealObserver = null;
+    let portfolioObserver = null;
+    let portfolioVisibilityHandler = null;
+    let stopActivePortfolioSlider = null;
 
 
     /* ===============================
@@ -408,23 +411,40 @@ function openGallery(key) {
                 animationFrame = requestAnimationFrame(animateSlider);
             }
 
+            // Release the previous PJAX slider before binding the current page.
+            if (portfolioObserver) {
+                portfolioObserver.disconnect();
+                portfolioObserver = null;
+            }
+            if (portfolioVisibilityHandler) {
+                document.removeEventListener("visibilitychange", portfolioVisibilityHandler);
+                portfolioVisibilityHandler = null;
+            }
+            if (stopActivePortfolioSlider) {
+                stopActivePortfolioSlider();
+                stopActivePortfolioSlider = null;
+            }
+
+            stopActivePortfolioSlider = stopSlider;
+
             if ("IntersectionObserver" in window) {
-                const sliderObserver = new IntersectionObserver(entries => {
+                portfolioObserver = new IntersectionObserver(entries => {
                     sliderVisible = entries.some(entry => entry.isIntersecting);
                     if (sliderVisible) startSlider();
                     else stopSlider();
                 }, { rootMargin: "100px 0px" });
 
-                sliderObserver.observe(track);
+                portfolioObserver.observe(track);
             } else {
                 sliderVisible = true;
                 startSlider();
             }
 
-            document.addEventListener("visibilitychange", () => {
+            portfolioVisibilityHandler = function () {
                 if (document.hidden) stopSlider();
                 else startSlider();
-            });
+            };
+            document.addEventListener("visibilitychange", portfolioVisibilityHandler);
 
             track.dataset.pjaxSliderBound = "true";
 
