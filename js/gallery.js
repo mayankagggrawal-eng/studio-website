@@ -56,7 +56,6 @@
             img.loading = "lazy";
             img.decoding = "async";
             img.draggable = false;
-            img.setAttribute("fetchpriority", "low");
             img.onerror = function () {
                 this.onerror = null;
                 this.style.visibility = "hidden";
