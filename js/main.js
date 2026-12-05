@@ -706,7 +706,7 @@ document.addEventListener("click", function (event) {
 
         candidates.forEach(function (element) {
             if (element.matches("button, .music-toggle, .lightbox, [data-no-shine]") ||
-                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine]") ||
+                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
                 element.querySelector(":scope > .npd-card-shine")) {
                 return;
             }
