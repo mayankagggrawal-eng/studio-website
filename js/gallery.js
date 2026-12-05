@@ -29,7 +29,6 @@
             return;
         }
 
-        galleryGrid.innerHTML = "";
         const safeFilter = filter || "all";
         const filtered = window.galleryData.filter(item =>
             safeFilter === "all" || item.category === safeFilter
@@ -37,6 +36,9 @@
 
         currentImages = [];
         currentCategories = [];
+
+        // Build off-DOM and commit once to reduce repeated layout work.
+        const fragment = document.createDocumentFragment();
 
         filtered.forEach((item, index) => {
             currentImages.push(item.image);
@@ -54,15 +56,16 @@
             img.loading = "lazy";
             img.decoding = "async";
             img.draggable = false;
-            img.setAttribute("fetchpriority", "low");
             img.onerror = function () {
                 this.onerror = null;
                 this.style.visibility = "hidden";
             };
 
             button.appendChild(img);
-            galleryGrid.appendChild(button);
+            fragment.appendChild(button);
         });
+
+        galleryGrid.replaceChildren(fragment);
 
         document.querySelectorAll(".category-btn").forEach(button => {
             const isActive = button.classList.contains("active");

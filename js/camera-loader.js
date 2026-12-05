@@ -13,8 +13,8 @@
   }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CAMERA_DRAW_DURATION = reduced ? 0 : 3300;
-  const CAMERA_EXIT_DURATION = reduced ? 0 : 950;
-  const LOGO_REVEAL_DURATION = reduced ? 120 : 3350;
+  const CAMERA_EXIT_DURATION = reduced ? 0 : 350;
+  const LOGO_REVEAL_DURATION = reduced ? 120 : 3250;
   let completed = false, timer = 0, cameraTimer = 0;
   function clearTimers() {
     if (timer) window.clearTimeout(timer);
@@ -36,15 +36,12 @@
   function startCameraExit() {
     if (completed) return;
     stage.classList.add("is-shutter-fired", "is-camera-exiting", "is-playing");
-    cameraTimer = window.setTimeout(() => {
-      stage.classList.remove("is-camera-drawing");
-      timer = window.setTimeout(complete, LOGO_REVEAL_DURATION);
-    }, CAMERA_EXIT_DURATION);
+    cameraTimer = window.setTimeout(complete, LOGO_REVEAL_DURATION);
   }
   function beginCameraExit() {
     if (completed) return;
     stage.classList.add("is-shutter-pressed");
-    cameraTimer = window.setTimeout(startCameraExit, 850);
+    cameraTimer = window.setTimeout(startCameraExit, CAMERA_EXIT_DURATION);
   }
   function beginSequence() {
     if (reduced) { beginLogoReveal(); return; }
