@@ -6202,7 +6202,7 @@ textarea:focus-visible {
   .owner-info,
   .footer-column,
   [class*="card"],
-  [class*="box"]
+  [class*="box"]:not(.lightbox):not([class*="lightbox"])
 ) {
   position: relative;
 }
