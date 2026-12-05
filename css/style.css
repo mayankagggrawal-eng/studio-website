@@ -6151,11 +6151,42 @@ textarea:focus-visible {
   }
 }
 
-/* SITE-WIDE MOVING SHINE — same diagonal sweep as the music button.
-   A soft white-gold reflection travels across each card surface repeatedly. */
+/* SITE-WIDE WHITE LIGHT SWEEP
+   Uses a dedicated child overlay so existing card ::before/::after designs remain intact. */
+.npd-card-shine {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.npd-card-shine::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.35),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: musicShine 4s infinite;
+  pointer-events: none;
+}
+
+/* Only establish a positioning context; do not change card overflow or existing pseudo-elements. */
 :where(
   .stat-box,
   .card,
+  .service,
+  .service__content,
   .portfolio-item,
   .gallery-card,
   .gallery-item,
@@ -6167,91 +6198,18 @@ textarea:focus-visible {
   .review-card,
   .feature-card,
   .info-card,
-  .language-box
+  .language-box,
+  .owner-info,
+  .footer-column,
+  [class*="card"],
+  [class*="box"]
 ) {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-/* Moving highlight: same 25-degree streak and 4-second cycle as musicShine. */
-:where(
-  .stat-box,
-  .card,
-  .portfolio-item,
-  .gallery-card,
-  .gallery-item,
-  .masonry-item,
-  .faq-item,
-  .contact-box,
-  .booking-box,
-  .testimonial-card,
-  .review-card,
-  .feature-card,
-  .info-card,
-  .language-box
-)::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -100%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.35),
-    transparent
-  );
-  transform: rotate(25deg);
-  animation: musicShine 4s infinite;
-  pointer-events: none;
-  z-index: 8;
-}
-
-/* Service cards already use ::after for their dark image-to-text gradient.
-   Place the travelling shine on their content panel instead, preserving that overlay. */
-.service__content {
-  overflow: hidden;
-}
-
-.service__content::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -100%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,0.35),
-    transparent
-  );
-  transform: rotate(25deg);
-  animation: musicShine 4s infinite;
-  pointer-events: none;
-  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(
-    .stat-box,
-    .card,
-    .portfolio-item,
-    .gallery-card,
-    .gallery-item,
-    .masonry-item,
-    .faq-item,
-    .contact-box,
-    .booking-box,
-    .testimonial-card,
-    .review-card,
-    .feature-card,
-    .info-card,
-    .language-box
-  )::after,
-  .service__content::before {
+  .npd-card-shine,
+  .npd-card-shine::before {
     animation: none !important;
     display: none !important;
   }
