@@ -6065,7 +6065,7 @@ textarea:focus-visible {
   50% { opacity: .9; }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .stat-box::after,
   .card::after,
   .faq-item::after,
