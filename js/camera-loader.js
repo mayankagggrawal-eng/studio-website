@@ -41,7 +41,7 @@
   function beginCameraExit() {
     if (completed) return;
     stage.classList.add("is-shutter-pressed");
-    cameraTimer = window.setTimeout(startCameraExit, 350);
+    cameraTimer = window.setTimeout(startCameraExit, CAMERA_EXIT_DURATION);
   }
   function beginSequence() {
     if (reduced) { beginLogoReveal(); return; }
