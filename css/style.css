@@ -6214,3 +6214,35 @@ textarea:focus-visible {
     display: none !important;
   }
 }
+
+/* MOBILE NAVIGATION — compact drawer sizing to match the updated mobile layout. */
+@media (max-width: 768px) {
+  .navbar {
+    top: 72px;
+    right: -100%;
+    bottom: auto;
+    width: clamp(220px, 76vw, 280px);
+    min-width: 0;
+    max-width: calc(100vw - 24px);
+    height: auto;
+    max-height: calc(100dvh - 88px);
+    padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
+    gap: 3px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+
+  .navbar a {
+    min-height: 40px;
+    padding: 9px 11px;
+    margin: 1px 0;
+    font-size: 13px;
+    line-height: 1.3;
+    border-radius: 9px;
+  }
+}
+
