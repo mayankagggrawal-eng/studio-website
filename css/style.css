@@ -6151,12 +6151,11 @@ textarea:focus-visible {
   }
 }
 
-/* SITE-WIDE CONTINUOUS LIGHT SWEEP — matching the music-toggle shine.
-   A soft gold reflection travels across every content card and box. */
+/* SITE-WIDE MOVING SHINE — same diagonal sweep as the music button.
+   A soft white-gold reflection travels across each card surface repeatedly. */
 :where(
   .stat-box,
   .card,
-  .service,
   .portfolio-item,
   .gallery-card,
   .gallery-item,
@@ -6168,7 +6167,6 @@ textarea:focus-visible {
   .review-card,
   .feature-card,
   .info-card,
-  .owner-info,
   .language-box
 ) {
   position: relative;
@@ -6176,10 +6174,10 @@ textarea:focus-visible {
   overflow: hidden;
 }
 
+/* Moving highlight: same 25-degree streak and 4-second cycle as musicShine. */
 :where(
   .stat-box,
   .card,
-  .service,
   .portfolio-item,
   .gallery-card,
   .gallery-item,
@@ -6191,40 +6189,55 @@ textarea:focus-visible {
   .review-card,
   .feature-card,
   .info-card,
-  .owner-info,
   .language-box
 )::after {
   content: "";
   position: absolute;
-  inset: -35% auto -35% -75%;
-  width: 42%;
-  pointer-events: none;
-  z-index: 5;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
   background: linear-gradient(
-    105deg,
-    transparent 0%,
-    rgba(255, 224, 145, 0.025) 28%,
-    rgba(255, 220, 125, 0.16) 48%,
-    rgba(255, 246, 215, 0.22) 52%,
-    rgba(212, 175, 55, 0.10) 60%,
-    transparent 100%
+    90deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
   );
-  transform: skewX(-18deg);
-  animation: npdCardLightSweep 5.8s ease-in-out infinite;
+  transform: rotate(25deg);
+  animation: musicShine 4s infinite;
+  pointer-events: none;
+  z-index: 8;
 }
 
-@keyframes npdCardLightSweep {
-  0%, 12% { left: -75%; opacity: 0; }
-  20% { opacity: .8; }
-  55% { left: 135%; opacity: .72; }
-  65%, 100% { left: 135%; opacity: 0; }
+/* Service cards already use ::after for their dark image-to-text gradient.
+   Place the travelling shine on their content panel instead, preserving that overlay. */
+.service__content {
+  overflow: hidden;
+}
+
+.service__content::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  transform: rotate(25deg);
+  animation: musicShine 4s infinite;
+  pointer-events: none;
+  z-index: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :where(
     .stat-box,
     .card,
-    .service,
     .portfolio-item,
     .gallery-card,
     .gallery-item,
@@ -6236,9 +6249,9 @@ textarea:focus-visible {
     .review-card,
     .feature-card,
     .info-card,
-    .owner-info,
     .language-box
-  )::after {
+  )::after,
+  .service__content::before {
     animation: none !important;
     display: none !important;
   }
