@@ -104,7 +104,7 @@
 
         window.setTimeout(() => {
             loader.style.display = "none";
-        }, 250);
+        }, 760);
     }
 
     function startLoader() {
