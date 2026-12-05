@@ -6362,3 +6362,67 @@ textarea:focus-visible {
 .music-toggle {
   animation: none !important;
 }
+
+/* ==========================================================
+   IMAGE CLARITY — keep photography clear before any click/tap.
+   Applies across desktop, tablet and mobile; preserves image crops and card layout.
+========================================================== */
+:where(
+  .owner-image-box,
+  .image-frame,
+  .owner-container,
+  .portfolio-item,
+  .service__media,
+  .gallery-item,
+  .gallery-card,
+  .masonry-item,
+  .gallery-grid,
+  #gallery-lightbox
+) img {
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+/* Do not darken, blur, dim or enlarge photos on hover/focus/tap. */
+:where(
+  .image-frame,
+  .portfolio-item,
+  .service__media,
+  .gallery-item,
+  .gallery-card,
+  .masonry-item
+):is(:hover, :focus, :focus-within) img {
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* Remove photo-covering hover overlays; the original photo stays visible. */
+.portfolio-item:hover .portfolio-overlay {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+.gallery-item::before,
+.gallery-item::after,
+.gallery-card::before,
+.gallery-card::after,
+.service::after {
+  opacity: 0 !important;
+  background: transparent !important;
+}
+
+/* Founder and portfolio photos must not rely on hover to look clear. */
+.image-frame img,
+.owner-img,
+.owner-image-box img,
+.portfolio-item img,
+.service__media img,
+.gallery-item img,
+.gallery-card img,
+.masonry-item img {
+  opacity: 1 !important;
+  filter: none !important;
+}
+
