@@ -5267,3 +5267,694 @@ textarea:focus-visible {
 #main-content:focus {
   outline: none;
 }
+
+/* ==========================================================
+   NPD MOBILE-FIRST COMPACT EXPERIENCE
+   Mobile-only overrides. Desktop/tablet styling and all page
+   content remain unchanged. No content, imagery or sections
+   are hidden or removed.
+========================================================== */
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: 76px;
+  }
+
+  .header,
+  .header.sticky {
+    height: 72px;
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .logo {
+    min-width: 0;
+    gap: 8px;
+    font-size: 17px;
+  }
+
+  .logo-img {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+  }
+
+  .logo-text {
+    min-width: 0;
+    font-size: clamp(11px, 3.2vw, 14px);
+    line-height: 1.2;
+    letter-spacing: .2px;
+  }
+
+  .menu-toggle {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Repair the earlier conflicting narrow drawer rules. */
+  .navbar {
+    top: 72px;
+    right: -100%;
+    bottom: 0;
+    width: min(82vw, 320px);
+    min-width: 0;
+    max-width: 320px;
+    height: auto;
+    max-height: none;
+    padding: 22px 18px calc(24px + env(safe-area-inset-bottom));
+    gap: 5px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+
+  .navbar a {
+    min-height: 44px;
+    padding: 11px 14px;
+    margin: 2px 0;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .hero {
+    min-height: 0;
+    margin-top: 72px;
+    padding: clamp(52px, 9vh, 78px) 16px 44px;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 620px;
+    padding: 0;
+  }
+
+  .hero h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(29px, 7.8vw, 36px);
+    line-height: 1.16;
+  }
+
+  .hero h2 {
+    margin-bottom: 14px;
+    font-size: clamp(17px, 4.8vw, 21px);
+    line-height: 1.35;
+  }
+
+  .hero p {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 1.62;
+  }
+
+  .hero-buttons {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .hero-btn {
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 11px 16px;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 24px 14px;
+  }
+
+  .stat-box {
+    width: auto;
+    min-width: 0;
+    padding: 15px 9px;
+    border-radius: 12px;
+  }
+
+  .stat-box h3 {
+    margin-bottom: 5px;
+    font-size: clamp(25px, 7vw, 32px);
+  }
+
+  .stat-box p {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .about,
+  .owner,
+  .why-us,
+  .testimonials,
+  .faq {
+    padding: 52px 14px;
+  }
+
+  .section-title {
+    margin-bottom: 32px;
+    font-size: clamp(26px, 7vw, 30px);
+    line-height: 1.2;
+  }
+
+  .section-title::after {
+    width: 58px;
+    bottom: -10px;
+    height: 2px;
+  }
+
+  .services-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .card {
+    width: auto;
+    min-width: 0;
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  .card h3 {
+    margin-bottom: 7px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+
+  .card p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .premium-owner {
+    gap: 20px;
+  }
+
+  .image-frame {
+    width: min(220px, 64vw);
+    height: min(220px, 64vw);
+    padding: 7px;
+  }
+
+  .owner-img {
+    width: min(220px, 64vw);
+    height: min(220px, 64vw);
+  }
+
+  .owner-info {
+    width: 100%;
+  }
+
+  .owner-info h3 {
+    font-size: 25px;
+  }
+
+  .owner-info h4 {
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .owner-info p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .services {
+    padding: 52px 14px;
+  }
+
+  .services__header {
+    margin-bottom: 24px;
+  }
+
+  .services__header h2 {
+    font-size: clamp(27px, 7vw, 31px);
+    line-height: 1.2;
+  }
+
+  .services__header p {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .service {
+    min-width: 0;
+    border-radius: 13px;
+  }
+
+  .service__media {
+    height: clamp(118px, 34vw, 158px);
+  }
+
+  .service__content {
+    padding: 12px 11px;
+  }
+
+  .service__content h3 {
+    margin-bottom: 6px;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .service__content p {
+    font-size: 12px;
+    line-height: 1.48;
+  }
+
+  .service-icon {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 9px;
+    font-size: 19px;
+  }
+
+  .service__highlights {
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .service__highlights span {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .service-btn {
+    width: 100%;
+    min-height: 40px;
+    margin-top: 12px;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .service-bottom {
+    padding: 48px 14px;
+  }
+
+  .service-bottom h2 {
+    margin-bottom: 12px;
+    font-size: 26px;
+  }
+
+  .service-bottom p {
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .portfolio {
+    padding: 62px 14px 34px;
+  }
+
+  .portfolio-item {
+    width: clamp(190px, 62vw, 230px);
+    min-width: clamp(190px, 62vw, 230px);
+    height: 270px;
+  }
+
+  .portfolio-track {
+    gap: 12px;
+  }
+
+  .portfolio::before,
+  .portfolio::after {
+    width: 34px;
+  }
+
+  .testimonials {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .faq-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .faq-item {
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+
+  .faq-item h3 {
+    margin-bottom: 7px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .faq-item p {
+    margin-top: 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .booking,
+  .contact,
+  .location-section {
+    padding: 52px 14px;
+  }
+
+  .booking-box {
+    width: 100%;
+    padding: 18px 14px;
+    gap: 14px;
+  }
+
+  .input-group input,
+  .input-group select {
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  .contact-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .contact-box {
+    width: auto;
+    min-width: 0;
+    padding: 15px 11px;
+    border-radius: 12px;
+  }
+
+  .contact-box h3 {
+    margin-bottom: 7px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .contact-box p {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .contact-box .hero-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .location-container iframe {
+    height: 260px;
+    border-radius: 14px;
+  }
+
+  .footer {
+    margin-top: 26px;
+    padding: 38px 14px 16px;
+  }
+
+  .footer-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 14px;
+  }
+
+  .footer-column {
+    min-width: 0;
+  }
+
+  .footer-column h3 {
+    margin-bottom: 9px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .footer-column p,
+  .footer-column a {
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .footer-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  /* Home-page category cards and service-page image grids. */
+  .gallery-section {
+    padding: 88px 14px 48px;
+  }
+
+  .gallery-header h1,
+  .gallery-header h2 {
+    margin-bottom: 12px;
+    font-size: 29px;
+  }
+
+  .gallery-section .gallery-grid,
+  .wedding-gallery .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 11px;
+  }
+
+  .gallery-section .gallery-card {
+    min-width: 0;
+    height: clamp(145px, 43vw, 185px);
+    border-radius: 12px;
+  }
+
+  .gallery-section .gallery-card .content {
+    bottom: 11px;
+    left: 11px;
+  }
+
+  .gallery-section .gallery-card .content h2 {
+    font-size: 15px;
+    line-height: 1.25;
+  }
+
+  .gallery-section .gallery-card .content p {
+    font-size: 11px;
+    line-height: 1.3;
+  }
+
+  .wedding-gallery {
+    padding: 48px 14px;
+  }
+
+  .wedding-gallery .gallery-item {
+    min-width: 0;
+    border-radius: 12px;
+  }
+
+  .wedding-gallery .gallery-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .masonry-gallery {
+    padding: 50px 14px;
+  }
+
+  .masonry-grid {
+    column-count: 2;
+    column-gap: 10px;
+  }
+
+  .masonry-item,
+  .masonry-item.tall,
+  .masonry-item.wide {
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 11px;
+  }
+
+  .masonry-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .gallery-categories {
+    padding: 54px 14px;
+    padding-top: 64px;
+  }
+
+  .gallery-categories .section-title {
+    margin-bottom: 30px;
+    font-size: 28px;
+  }
+
+  .category-grid {
+    gap: 9px;
+  }
+
+  .category-btn {
+    min-height: 42px;
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .wedding-hero,
+  .pre-wedding-hero,
+  .event-hero {
+    height: auto;
+    min-height: 480px;
+    padding: 88px 14px 44px;
+  }
+
+  .wedding-hero .hero-content,
+  .pre-wedding-hero .hero-content,
+  .event-hero .hero-content {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .hero-content p {
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .hero-tag {
+    margin-bottom: 14px;
+    padding: 8px 14px;
+    font-size: 11px;
+  }
+
+  .whatsapp-float {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+}
+
+/* Compact-width phones: preserve readable two-column cards without overflow. */
+@media (max-width: 380px) {
+  .header,
+  .header.sticky {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .logo {
+    gap: 6px;
+  }
+
+  .logo-img {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .logo-text {
+    font-size: 11px;
+  }
+
+  .stats,
+  .services-container,
+  .services__grid,
+  .contact-container,
+  .faq-container,
+  .gallery-section .gallery-grid,
+  .wedding-gallery .gallery-grid {
+    gap: 8px;
+  }
+
+  .card {
+    padding: 12px 9px;
+  }
+
+  .card h3 {
+    font-size: 13px;
+  }
+
+  .card p,
+  .faq-item p {
+    font-size: 11.5px;
+  }
+
+  .service__content {
+    padding: 10px 9px;
+  }
+
+  .service__content h3 {
+    font-size: 13px;
+  }
+
+  .service__content p {
+    font-size: 11px;
+  }
+
+  .gallery-section .gallery-card {
+    height: 142px;
+  }
+
+  .gallery-section .gallery-card .content h2 {
+    font-size: 13px;
+  }
+
+  .contact-box {
+    padding: 12px 8px;
+  }
+}
+
+/* Touch devices do not need hover lift/zoom states that can stick after taps. */
+@media (hover: none) and (pointer: coarse) {
+  .card:hover,
+  .contact-box:hover,
+  .faq-item:hover,
+  .service:hover,
+  .gallery-card:hover,
+  .gallery-item:hover,
+  .portfolio-item:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .service:hover .service__media img,
+  .gallery-card:hover img,
+  .gallery-item:hover img,
+  .portfolio-item:hover img {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Respect reduced-motion preferences on the mobile layout too. */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .service__media img,
+  .gallery-card img,
+  .gallery-item img,
+  .portfolio-item img {
+    animation: none !important;
+    transition: none !important;
+  }
+}
