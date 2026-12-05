@@ -6279,3 +6279,86 @@ textarea:focus-visible {
     grid-row: 2;
   }
 }
+
+
+/* ALL-DEVICE BUTTON CLEANUP — preserve gold fills/borders, remove gold glow beneath controls. */
+:where(
+  button,
+  [role="button"],
+  .hero-btn,
+  .secondary-btn,
+  .service-btn,
+  .category-btn,
+  .menu-btn,
+  .call-btn,
+  .whatsapp-btn,
+  .location-btn,
+  .music-toggle,
+  .contact-box a,
+  .booking-box button,
+  input[type="submit"],
+  input[type="button"]
+) {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+:where(
+  button,
+  [role="button"],
+  .hero-btn,
+  .secondary-btn,
+  .service-btn,
+  .category-btn,
+  .menu-btn,
+  .call-btn,
+  .whatsapp-btn,
+  .location-btn,
+  .music-toggle,
+  .contact-box a,
+  .booking-box button,
+  input[type="submit"],
+  input[type="button"]
+):hover,
+:where(
+  button,
+  [role="button"],
+  .hero-btn,
+  .secondary-btn,
+  .service-btn,
+  .category-btn,
+  .menu-btn,
+  .call-btn,
+  .whatsapp-btn,
+  .location-btn,
+  .music-toggle,
+  .contact-box a,
+  .booking-box button,
+  input[type="submit"],
+  input[type="button"]
+):focus-visible,
+:where(
+  button,
+  [role="button"],
+  .hero-btn,
+  .secondary-btn,
+  .service-btn,
+  .category-btn,
+  .menu-btn,
+  .call-btn,
+  .whatsapp-btn,
+  .location-btn,
+  .music-toggle,
+  .contact-box a,
+  .booking-box button,
+  input[type="submit"],
+  input[type="button"]
+):active {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* The music player's pulse animation creates a recurring gold halo. */
+.music-toggle {
+  animation: none !important;
+}
