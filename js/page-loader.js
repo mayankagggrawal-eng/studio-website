@@ -107,7 +107,7 @@
                     return;
                 }
 
-                const homeURL = new URL("/" + language + "/", window.location.origin);
+                const homeURL = new URL("/pages/" + language + "/home.html", window.location.origin);
                 const currentPath = window.location.pathname.replace(/\/$/, "");
                 const homePaths = [
                     "/" + language,
