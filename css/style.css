@@ -6221,9 +6221,9 @@ textarea:focus-visible {
     top: 72px;
     right: -100%;
     bottom: auto;
-    width: clamp(220px, 76vw, 280px);
+    width: 39vw;
     min-width: 0;
-    max-width: calc(100vw - 24px);
+    max-width: 39vw;
     height: auto;
     max-height: calc(100dvh - 88px);
     padding: 14px 14px calc(16px + env(safe-area-inset-bottom));
