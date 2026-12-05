@@ -5958,3 +5958,43 @@ textarea:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* MOBILE CARD BALANCE — remove unused vertical space inside short-content cards. */
+@media (max-width: 768px) {
+  /* Let each text card follow its own content height instead of stretching
+     a one-line card to match a neighboring three-line card. */
+  .services-container,
+  .services__grid,
+  .faq-container,
+  .contact-container {
+    align-items: start;
+  }
+
+  .card,
+  .faq-item,
+  .contact-box,
+  .service {
+    height: auto;
+    min-height: 0;
+    align-self: start;
+  }
+
+  /* Keep card text consistently spaced without adding blank filler space. */
+  .card h3,
+  .faq-item h3,
+  .contact-box h3 {
+    margin-top: 0;
+  }
+
+  .card p,
+  .faq-item p,
+  .contact-box p {
+    margin-bottom: 0;
+  }
+
+  .service__content {
+    height: auto;
+    min-height: 0;
+  }
+}
