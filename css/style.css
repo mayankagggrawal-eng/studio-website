@@ -6081,3 +6081,29 @@ textarea:focus-visible {
     transition: none !important;
   }
 }
+
+/* MOBILE IMAGE VISIBILITY — show complete photographs inside every image card. */
+@media (max-width: 768px) {
+  .service__media img,
+  .gallery-card img,
+  .gallery-item img,
+  .portfolio-item img,
+  .masonry-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain !important;
+    object-position: center center;
+    background-color: #080808;
+  }
+
+  .service__media,
+  .gallery-card,
+  .gallery-item,
+  .portfolio-item,
+  .masonry-item {
+    background-color: #080808;
+  }
+}
+
