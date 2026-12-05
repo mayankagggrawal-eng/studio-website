@@ -76,7 +76,7 @@
         document.head.appendChild(style);
 
         function languageFromPath(pathname) {
-            const match = pathname.match(/\\/(?:pages\\/)?(en|hi|mr)(?:\\/|$)/i);
+            const match = pathname.match(/\/(?:pages\/)?(en|hi|mr)(?:\/|$)/i);
             return match ? match[1].toLowerCase() : null;
         }
 
@@ -108,7 +108,7 @@
                 }
 
                 const homeURL = new URL("/" + language + "/", window.location.origin);
-                const currentPath = window.location.pathname.replace(/\\/$/, "");
+                const currentPath = window.location.pathname.replace(/\/$/, "");
                 const homePaths = [
                     "/" + language,
                     "/pages/" + language + "/home.html"
