@@ -682,6 +682,67 @@ document.addEventListener("click", function (event) {
     }
 });
 
+
+/* ===============================
+   NPD SITE-WIDE CARD SHINE
+   Dedicated overlay avoids collisions with existing ::before/::after effects.
+================================ */
+(function initNpdSiteWideCardShine() {
+    const shineTargets = [
+        ".stat-box", ".card", ".service", ".service__content",
+        ".portfolio-item", ".gallery-card", ".gallery-item",
+        ".masonry-item", ".faq-item", ".contact-box", ".booking-box",
+        ".testimonial-card", ".review-card", ".feature-card", ".info-card",
+        ".language-box", ".owner-info", ".footer-column",
+        '[class*="card"]', '[class*="box"]'
+    ].join(",");
+
+    function applyCardShine(root) {
+        if (!root || !root.querySelectorAll) return;
+
+        const candidates = [];
+        if (root.nodeType === 1 && root.matches(shineTargets)) candidates.push(root);
+        candidates.push(...root.querySelectorAll(shineTargets));
+
+        candidates.forEach(function (element) {
+            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine]") ||
+                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
+                element.querySelector(":scope > .npd-card-shine")) {
+                return;
+            }
+
+            const shine = document.createElement("span");
+            shine.className = "npd-card-shine";
+            shine.setAttribute("aria-hidden", "true");
+            element.appendChild(shine);
+        });
+    }
+
+    function start() {
+        applyCardShine(document);
+
+        if (!window.npdCardShineObserver && document.body) {
+            window.npdCardShineObserver = new MutationObserver(function (records) {
+                records.forEach(function (record) {
+                    record.addedNodes.forEach(function (node) {
+                        if (node.nodeType === 1) applyCardShine(node);
+                    });
+                });
+            });
+            window.npdCardShineObserver.observe(document.body, {
+                childList: true,
+                subtree: true
+            });
+        }
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start, { once: true });
+    } else {
+        start();
+    }
+})();
+
 /* ===========================================================
    END OF MAIN SCRIPT
 =========================================================== */
