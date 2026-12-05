@@ -6151,11 +6151,8 @@ textarea:focus-visible {
   }
 }
 
-
-
-/* SITE-WIDE CONTINUOUS CARD SHEEN — subtle animated edge reflection.
-   Applies to content cards/boxes across all pages and screen sizes.
-   No layout, content, image, or interaction changes. */
+/* SITE-WIDE CONTINUOUS LIGHT SWEEP — matching the music-toggle shine.
+   A soft gold reflection travels across every content card and box. */
 :where(
   .stat-box,
   .card,
@@ -6174,21 +6171,53 @@ textarea:focus-visible {
   .owner-info,
   .language-box
 ) {
-  animation: npdSiteWideCardSheen 7.5s ease-in-out infinite;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
 
-@keyframes npdSiteWideCardSheen {
-  0%, 100% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent, #D4AF37) 9%, transparent),
-      inset 0 1px 0 rgba(255,255,255,.035);
-  }
-  50% {
-    box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--accent, #D4AF37) 24%, transparent),
-      0 0 13px color-mix(in srgb, var(--accent, #D4AF37) 9%, transparent),
-      inset 0 1px 0 rgba(255,239,199,.12);
-  }
+:where(
+  .stat-box,
+  .card,
+  .service,
+  .portfolio-item,
+  .gallery-card,
+  .gallery-item,
+  .masonry-item,
+  .faq-item,
+  .contact-box,
+  .booking-box,
+  .testimonial-card,
+  .review-card,
+  .feature-card,
+  .info-card,
+  .owner-info,
+  .language-box
+)::after {
+  content: "";
+  position: absolute;
+  inset: -35% auto -35% -75%;
+  width: 42%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 224, 145, 0.025) 28%,
+    rgba(255, 220, 125, 0.16) 48%,
+    rgba(255, 246, 215, 0.22) 52%,
+    rgba(212, 175, 55, 0.10) 60%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  animation: npdCardLightSweep 5.8s ease-in-out infinite;
+}
+
+@keyframes npdCardLightSweep {
+  0%, 12% { left: -75%; opacity: 0; }
+  20% { opacity: .8; }
+  55% { left: 135%; opacity: .72; }
+  65%, 100% { left: 135%; opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6209,7 +6238,8 @@ textarea:focus-visible {
     .info-card,
     .owner-info,
     .language-box
-  ) {
+  )::after {
     animation: none !important;
+    display: none !important;
   }
 }
