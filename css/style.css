@@ -6107,3 +6107,47 @@ textarea:focus-visible {
   }
 }
 
+/* MOBILE BUTTON CLEANUP — remove decorative golden shine/glow, retain brand colors. */
+@media (max-width: 768px) {
+  button,
+  [role="button"],
+  .hero-btn,
+  .secondary-btn,
+  .service-btn,
+  .category-btn,
+  .menu-btn,
+  .call-btn,
+  .whatsapp-btn,
+  .location-btn,
+  .music-toggle,
+  .contact-box .hero-btn {
+    box-shadow: none !important;
+    filter: none;
+  }
+
+  button:hover,
+  [role="button"]:hover,
+  .hero-btn:hover,
+  .secondary-btn:hover,
+  .service-btn:hover,
+  .category-btn:hover,
+  .menu-btn:hover,
+  .call-btn:hover,
+  .whatsapp-btn:hover,
+  .location-btn:hover,
+  .music-toggle:hover,
+  .contact-box .hero-btn:hover {
+    box-shadow: none !important;
+  }
+
+  .music-toggle {
+    animation: none !important;
+  }
+
+  .music-toggle::after {
+    content: none !important;
+    display: none !important;
+    animation: none !important;
+  }
+}
+
