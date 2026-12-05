@@ -5998,3 +5998,86 @@ textarea:focus-visible {
     min-height: 0;
   }
 }
+
+
+/* MOBILE PREMIUM CARD FINISH — restrained champagne edge and tactile feedback. */
+@media (max-width: 768px) {
+  /* Restrained glass depth: visible on dark backgrounds, not a neon glow. */
+  .stat-box,
+  .card,
+  .faq-item,
+  .contact-box {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025) 58%, rgba(212,175,55,.035));
+    border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.075),
+      0 5px 16px rgba(0,0,0,.16);
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 220ms ease,
+      border-color 260ms ease,
+      box-shadow 260ms ease;
+  }
+
+  /* A fine champagne highlight along the top edge. */
+  .stat-box::after,
+  .card::after,
+  .faq-item::after,
+  .contact-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    width: 72%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255,229,166,.8), transparent);
+    opacity: .58;
+    animation: npdMobileCardGlimmer 5.8s ease-in-out infinite;
+  }
+
+  .stat-box:active,
+  .card:active,
+  .faq-item:active,
+  .contact-box:active,
+  .service:active {
+    transform: scale(.985);
+    border-color: color-mix(in srgb, var(--accent) 78%, white);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.12),
+      0 2px 9px rgba(0,0,0,.22);
+  }
+
+  .stat-box h3,
+  .card h3,
+  .faq-item h3,
+  .contact-box h3 {
+    text-wrap: pretty;
+  }
+}
+
+@keyframes npdMobileCardGlimmer {
+  0%, 100% { opacity: .35; }
+  50% { opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-box::after,
+  .card::after,
+  .faq-item::after,
+  .contact-box::after {
+    animation: none !important;
+    opacity: .55;
+  }
+  .stat-box,
+  .card,
+  .faq-item,
+  .contact-box,
+  .service {
+    transition: none !important;
+  }
+}
