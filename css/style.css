@@ -6151,3 +6151,65 @@ textarea:focus-visible {
   }
 }
 
+
+
+/* SITE-WIDE CONTINUOUS CARD SHEEN — subtle animated edge reflection.
+   Applies to content cards/boxes across all pages and screen sizes.
+   No layout, content, image, or interaction changes. */
+:where(
+  .stat-box,
+  .card,
+  .service,
+  .portfolio-item,
+  .gallery-card,
+  .gallery-item,
+  .masonry-item,
+  .faq-item,
+  .contact-box,
+  .booking-box,
+  .testimonial-card,
+  .review-card,
+  .feature-card,
+  .info-card,
+  .owner-info,
+  .language-box
+) {
+  animation: npdSiteWideCardSheen 7.5s ease-in-out infinite;
+}
+
+@keyframes npdSiteWideCardSheen {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent, #D4AF37) 9%, transparent),
+      inset 0 1px 0 rgba(255,255,255,.035);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--accent, #D4AF37) 24%, transparent),
+      0 0 13px color-mix(in srgb, var(--accent, #D4AF37) 9%, transparent),
+      inset 0 1px 0 rgba(255,239,199,.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(
+    .stat-box,
+    .card,
+    .service,
+    .portfolio-item,
+    .gallery-card,
+    .gallery-item,
+    .masonry-item,
+    .faq-item,
+    .contact-box,
+    .booking-box,
+    .testimonial-card,
+    .review-card,
+    .feature-card,
+    .info-card,
+    .owner-info,
+    .language-box
+  ) {
+    animation: none !important;
+  }
+}
