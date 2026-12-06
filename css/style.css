@@ -1082,9 +1082,7 @@ body.back-navigation .language-box {
    PREMIUM POLISH
 ========================================================== */
 
-.service {
-  will-change: transform;
-}
+/* Avoid permanently promoting every service card to its own compositing layer. */
 
 .service img {
   user-select: none;
