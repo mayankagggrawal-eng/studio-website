@@ -9,11 +9,18 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Keep the ON/OFF choice for this website tab session only.
+    // A fresh website session starts with music ON again. Playback position
+    // remains in localStorage so the track can resume from its saved position.
+    function getStorage(key) {
+        return key === STORAGE_KEY ? window.sessionStorage : window.localStorage;
+    }
+
     // Storage can be unavailable in strict privacy modes or restricted contexts.
     // Treat it as optional persistence so the player never breaks page scripts.
     function readStorage(key) {
         try {
-            return window.localStorage.getItem(key);
+            return getStorage(key).getItem(key);
         } catch (error) {
             return null;
         }
@@ -21,14 +28,14 @@
 
     function writeStorage(key, value) {
         try {
-            window.localStorage.setItem(key, value);
+            getStorage(key).setItem(key, value);
         } catch (error) {
             // Audio playback remains usable even when persistence is blocked.
         }
     }
 
-    // Music is enabled by default for first-time visitors. Respect an
-    // explicit OFF choice on all subsequent visits.
+    // Every fresh website session defaults to ON. An OFF choice applies only
+    // until this tab's website session ends.
     if (readStorage(STORAGE_KEY) === null) {
         writeStorage(STORAGE_KEY, "on");
     }
