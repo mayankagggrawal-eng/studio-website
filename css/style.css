@@ -6213,11 +6213,11 @@ textarea:focus-visible {
   }
 }
 
-/* MOBILE NAVIGATION — compact drawer sizing to match the updated mobile layout. */
+/* MOBILE NAVIGATION — compositor-friendly drawer motion with unchanged geometry. */
 @media (max-width: 768px) {
   .navbar {
     top: 72px;
-    right: -100%;
+    right: 0;
     bottom: auto;
     width: 39vw;
     min-width: 0;
@@ -6228,10 +6228,13 @@ textarea:focus-visible {
     gap: 3px;
     overflow-y: auto;
     overscroll-behavior: contain;
+    transform: translateX(100%);
+    transition: transform .35s ease;
   }
 
   .navbar.active {
     right: 0;
+    transform: translateX(0);
   }
 
   .navbar a {
