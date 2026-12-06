@@ -27,6 +27,12 @@
         }
     }
 
+    // Music is enabled by default for first-time visitors. Respect an
+    // explicit OFF choice on all subsequent visits.
+    if (readStorage(STORAGE_KEY) === null) {
+        writeStorage(STORAGE_KEY, "on");
+    }
+
     // Prevent duplicate initialization.
     if (window.studioMusicControllerInitialized) {
         return;
@@ -230,7 +236,7 @@
 
         if (!button) return;
 
-        if (!audio.paused) {
+        if (readStorage(STORAGE_KEY) === "on") {
             stopMusic();
         } else {
             playMusic();
@@ -305,8 +311,8 @@
         readStorage(STORAGE_KEY) === "on"
     ) {
 
-        // Restore position and attempt playback.
-        // Browser autoplay restrictions may block this.
+        // Start automatically when permitted. If audible autoplay is blocked,
+        // the first ordinary user gesture resumes playback without a button click.
 
         playMusic();
 
