@@ -118,10 +118,18 @@
             document.body.appendChild(button);
         }
 
-        if (document.readyState === "loading") {
-            document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
-        } else {
+        function observePageSwaps() {
+            if (!document.body) return;
             addBackArrow();
+            // PJAX replaces body children; restore the arrow after each page swap.
+            const observer = new MutationObserver(addBackArrow);
+            observer.observe(document.body, { childList: true });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", observePageSwaps, { once: true });
+        } else {
+            observePageSwaps();
         }
     })();
 
