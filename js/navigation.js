@@ -311,6 +311,7 @@ if (
 
             const currentMusicButton =
                 document.getElementById("musicToggle");
+            const currentBackArrow = document.getElementById("npd-site-back");
 
             const incomingMusicButton =
                 newDocument.getElementById("musicToggle");
@@ -336,7 +337,7 @@ if (
 
                 return (
                     element.tagName !== "SCRIPT" &&
-                    !element.matches("#loader, .language-box, #musicToggle")
+                    !element.matches("#loader, .language-box, #musicToggle, #npd-site-back")
                 );
 
             });
@@ -354,11 +355,13 @@ if (
                 currentMusicButton || incomingMusicButton;
 
             if (musicButton) {
-
                 document.body.appendChild(musicButton);
-
             }
 
+            // Keep the fixed Back control node alive across PJAX body swaps.
+            if (currentBackArrow) {
+                document.body.appendChild(currentBackArrow);
+            }
 
             // Update page title and metadata.
 
