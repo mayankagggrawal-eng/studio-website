@@ -6490,3 +6490,47 @@ body.npd-no-back-arrow #npd-site-back {
     animation: none;
   }
 }
+
+
+/* Google review link — premium footer call-to-action */
+.npd-rate-us-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 16px 22px;
+  width: 100%;
+}
+.npd-rate-us {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #D4AF37;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.08);
+  color: #D4AF37;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.npd-rate-us-stars {
+  color: #D4AF37;
+  font-size: 15px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+.npd-rate-us:hover,
+.npd-rate-us:focus-visible {
+  background: #D4AF37;
+  color: #080808;
+  border-color: #D4AF37;
+}
+.npd-rate-us:hover .npd-rate-us-stars,
+.npd-rate-us:focus-visible .npd-rate-us-stars { color: #080808; }
+.npd-rate-us:focus-visible { outline: 2px solid #D4AF37; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .npd-rate-us { transition: none; } }
