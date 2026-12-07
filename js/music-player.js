@@ -111,13 +111,14 @@
             }
             @media (max-width: 768px) {
                 #npd-site-back {
-                    top: max(7px, calc(env(safe-area-inset-top) + 2px));
-                    left: max(7px, calc(env(safe-area-inset-left) + 7px));
+                    top: env(safe-area-inset-top, 0px);
+                    left: env(safe-area-inset-left, 0px);
                     right: auto;
-                    width: 40px;
-                    height: 40px;
+                    width: 36px;
+                    height: 36px;
+                    padding: 0;
                 }
-                #npd-site-back svg { width: 30px; height: 30px; }
+                #npd-site-back svg { width: 28px; height: 28px; }
             }
             @media (prefers-reduced-motion: reduce) {
                 #npd-site-back { transition: none; }
