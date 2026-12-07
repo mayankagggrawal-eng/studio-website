@@ -527,21 +527,21 @@ document.addEventListener("keydown", function (event) {
    STICKY HEADER
 ================================ */
 
+let stickyHeaderFrame = 0;
+
 window.addEventListener("scroll", function () {
 
-    const header = document.querySelector(".header");
+    // Coalesce high-frequency scroll events into one visual update per frame.
+    if (stickyHeaderFrame) return;
 
-    if (!header) return;
+    stickyHeaderFrame = window.requestAnimationFrame(function () {
+        stickyHeaderFrame = 0;
 
-    if (window.scrollY > 50) {
+        const header = document.querySelector(".header");
+        if (!header) return;
 
-        header.classList.add("sticky");
-
-    } else {
-
-        header.classList.remove("sticky");
-
-    }
+        header.classList.toggle("sticky", window.scrollY > 50);
+    });
 
 }, { passive: true });
 
