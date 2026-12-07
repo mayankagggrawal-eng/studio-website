@@ -73,8 +73,8 @@
                 z-index: 10050;
                 top: max(7px, calc(env(safe-area-inset-top) + 2px));
                 left: max(7px, calc(env(safe-area-inset-left) + 2px));
-                width: 48px;
-                height: 48px;
+                width: 44px;
+                height: 44px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -90,8 +90,8 @@
             }
             #npd-site-back svg {
                 display: block;
-                width: 37px;
-                height: 37px;
+                width: 34px;
+                height: 34px;
                 overflow: visible;
                 fill: none;
                 stroke: currentColor;
@@ -113,10 +113,10 @@
                 #npd-site-back {
                     top: max(5px, calc(env(safe-area-inset-top) + 1px));
                     left: max(5px, calc(env(safe-area-inset-left) + 1px));
-                    width: 46px;
-                    height: 46px;
+                    width: 40px;
+                    height: 40px;
                 }
-                #npd-site-back svg { width: 35px; height: 35px; }
+                #npd-site-back svg { width: 30px; height: 30px; }
             }
             @media (prefers-reduced-motion: reduce) {
                 #npd-site-back { transition: none; }
@@ -131,7 +131,7 @@
             button.id = "npd-site-back";
             button.setAttribute("aria-label", "Go to previous page");
             button.title = "Back";
-            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19 7 10 16 19 25M10 16H28"/></svg>';
+            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 9 10 16 17 23M10 16H28"/></svg>';
             button.addEventListener("click", function () {
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
