@@ -703,8 +703,12 @@ document.addEventListener("click", function (event) {
         candidates.push(...root.querySelectorAll(shineTargets));
 
         candidates.forEach(function (element) {
-            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine]") ||
-                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
+            // The shine overlay itself contains the word "card" in its class
+            // name and matches the broad [class*="card"] selector. Exclude it
+            // explicitly or the observer will keep nesting overlays forever,
+            // producing an unbounded MutationObserver loop and freezing the page.
+            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine") ||
+                element.closest(".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
                 element.querySelector(":scope > .npd-card-shine")) {
                 return;
             }
