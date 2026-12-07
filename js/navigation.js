@@ -11,6 +11,7 @@
     window.studioNavigationInitialized = true;
 
     let navigationInProgress = false;
+    let queuedNavigation = null;
 
     // Track the page currently displayed.
     let currentPageURL = new URL(window.location.href);
@@ -207,22 +208,13 @@
         forceNavigation = false
     ) {
 
-        // Never create an unbounded retry chain while another PJAX request is active.
-        // Wait briefly for that request to finish; if it does not, use a normal
-        // document navigation rather than keeping the main thread busy.
+        // Serialize rapid clicks and browser Back/Forward events. Keep only the
+        // latest requested destination; never launch competing DOM swaps or force
+        // a full reload merely because a previous request is still finishing.
         if (navigationInProgress) {
-            const waitStartedAt = Date.now();
-
-            while (navigationInProgress && Date.now() - waitStartedAt < 1500) {
-                await new Promise(resolve => window.setTimeout(resolve, 100));
-            }
-
-            if (navigationInProgress) {
-                window.location.assign(url);
-                return;
-            }
+            queuedNavigation = { url, addHistory, forceNavigation };
+            return;
         }
-
 
         const targetURL = new URL(
             url,
@@ -526,6 +518,18 @@ if (typeof window.studioResumeMusic === "function") {
         } finally {
 
             navigationInProgress = false;
+
+            if (queuedNavigation) {
+                const nextNavigation = queuedNavigation;
+                queuedNavigation = null;
+                window.setTimeout(() => {
+                    navigateToPage(
+                        nextNavigation.url,
+                        nextNavigation.addHistory,
+                        nextNavigation.forceNavigation
+                    );
+                }, 0);
+            }
 
         }
 
