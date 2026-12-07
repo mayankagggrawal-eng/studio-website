@@ -447,7 +447,7 @@ if (typeof window.studioResumeMusic === "function") {
             // Update browser history only when no newer destination is queued.
             // Otherwise an older in-flight PJAX request could overwrite the URL
             // selected by a newer click or by the browser Back/Forward controls.
-            if (addHistory && !queuedNavigation) {
+            if (addHistory && (!queuedNavigation || queuedNavigation.addHistory)) {
 
                 history.replaceState(
                     {
