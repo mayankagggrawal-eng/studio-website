@@ -325,7 +325,13 @@ if (
 
             const currentMusicButton =
                 document.getElementById("musicToggle");
-            const currentBackArrow = document.getElementById("npd-site-back");
+            // Do not carry the persistent Back control into any language homepage.
+            // The old node is detached by replaceChildren and must not be re-appended.
+            const isLanguageHomepageDestination =
+                /^\/(?:pages\/(?:en|hi|mr)\/home\.html|(?:en|hi|mr)\/?)$/i.test(targetURL.pathname);
+            const currentBackArrow = isLanguageHomepageDestination
+                ? null
+                : document.getElementById("npd-site-back");
 
             const incomingMusicButton =
                 newDocument.getElementById("musicToggle");
@@ -393,8 +399,11 @@ if (
                 document.body.appendChild(musicButton);
             }
 
-            // Keep the fixed Back control node alive across PJAX body swaps.
-            if (currentBackArrow) {
+            // Preserve the Back control only on non-homepage routes.
+            // Language homepages must never receive the old node during a PJAX swap.
+            if (isLanguageHomepageDestination) {
+                document.getElementById("npd-site-back")?.remove();
+            } else if (currentBackArrow) {
                 document.body.appendChild(currentBackArrow);
             }
 
