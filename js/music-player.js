@@ -131,7 +131,7 @@
             button.id = "npd-site-back";
             button.setAttribute("aria-label", "Go to previous page");
             button.title = "Back";
-            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M20 5.5 9.5 16 20 26.5M10 16H28"/></svg>';
+            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19 7 10 16 19 25M10 16H28"/></svg>';
             button.addEventListener("click", function () {
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
