@@ -362,6 +362,16 @@ if (
                 ...newBodyElements
             );
 
+            // Recalculate the mobile Back-arrow route class after every PJAX swap.
+            // The arrow node is intentionally preserved, so its body class must be
+            // refreshed independently of addBackArrow()'s duplicate-node guard.
+            const isServicePageForBackArrow =
+                /^\/pages\/(en|hi|mr)\/(wedding|prewedding|events|album)\.html$/i.test(targetURL.pathname);
+            document.body.classList.toggle(
+                "npd-service-back-right",
+                isServicePageForBackArrow
+            );
+
 
             // Restore existing music button.
 
