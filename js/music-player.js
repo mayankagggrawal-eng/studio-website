@@ -242,6 +242,29 @@
             }
         }
 
+        // Reconcile the persistent arrow after PJAX changes the displayed route.
+        // The node is retained across swaps, so the initial route guard alone is insufficient.
+        window.npdRefreshBackArrow = function () {
+            const path = location.pathname.toLowerCase();
+            const isLanguageHomepage =
+                /^\/pages\/(en|hi|mr)\/home\.html$/.test(path) ||
+                /^\/(en|hi|mr)\/?$/.test(path);
+            const hideOnMobile = isLanguageHomepage &&
+                window.matchMedia("(max-width: 768px)").matches;
+            const existingButton = document.getElementById("npd-site-back");
+
+            if (hideOnMobile) {
+                if (existingButton) existingButton.style.display = "none";
+                return;
+            }
+
+            if (existingButton) {
+                existingButton.style.display = "";
+            } else {
+                addBackArrow();
+            }
+        };
+
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
         } else {
