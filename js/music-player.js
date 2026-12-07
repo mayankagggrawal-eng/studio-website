@@ -134,6 +134,10 @@
                     left: auto;
                     right: max(7px, calc(env(safe-area-inset-right) + 2px));
                 }
+                body.npd-language-home-back-near-menu #npd-site-back {
+                    left: auto;
+                    right: max(64px, calc(env(safe-area-inset-right) + 58px));
+                }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -148,6 +152,9 @@
             const servicePagePath = location.pathname.toLowerCase();
             if (/^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(servicePagePath)) {
                 document.body.classList.add("npd-service-back-right");
+            } else if (/^\/pages\/(en|hi|mr)\/home\.html$/.test(servicePagePath) ||
+                       /^\/(en|hi|mr)\/?$/.test(servicePagePath)) {
+                document.body.classList.add("npd-language-home-back-near-menu");
             }
             const button = document.createElement("button");
             button.type = "button";
