@@ -71,10 +71,10 @@
             #npd-site-back {
                 position: fixed;
                 z-index: 10050;
-                top: max(20px, calc(env(safe-area-inset-top) + 10px));
-                left: max(22px, calc(env(safe-area-inset-left) + 10px));
-                width: 44px;
-                height: 44px;
+                top: max(18px, calc(env(safe-area-inset-top) + 8px));
+                left: max(20px, calc(env(safe-area-inset-left) + 8px));
+                width: 48px;
+                height: 48px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -85,39 +85,38 @@
                 color: #f2d778;
                 cursor: pointer;
                 -webkit-tap-highlight-color: transparent;
-                transition: color .2s ease, transform .2s ease, opacity .2s ease;
-                opacity: .94;
+                transition: color .18s ease, transform .18s ease;
+                opacity: 1;
             }
             #npd-site-back svg {
                 display: block;
-                width: 31px;
-                height: 31px;
+                width: 37px;
+                height: 37px;
                 overflow: visible;
                 fill: none;
                 stroke: currentColor;
-                stroke-width: 1.65;
-                stroke-linecap: round;
-                stroke-linejoin: round;
-                filter: drop-shadow(0 1px 3px rgba(0,0,0,.55));
+                stroke-width: 2.9;
+                stroke-linecap: square;
+                stroke-linejoin: miter;
+                filter: drop-shadow(0 1px 2px rgba(0,0,0,.65));
             }
             #npd-site-back:hover {
-                color: #fff0ae;
+                color: #ffe99a;
                 transform: translateX(-3px);
-                opacity: 1;
             }
             #npd-site-back:active { transform: translateX(-5px) scale(.96); }
             #npd-site-back:focus-visible {
                 outline: 2px solid currentColor;
-                outline-offset: 2px;
+                outline-offset: 3px;
             }
             @media (max-width: 480px) {
                 #npd-site-back {
-                    top: max(14px, calc(env(safe-area-inset-top) + 6px));
-                    left: max(14px, calc(env(safe-area-inset-left) + 6px));
-                    width: 42px;
-                    height: 42px;
+                    top: max(12px, calc(env(safe-area-inset-top) + 5px));
+                    left: max(12px, calc(env(safe-area-inset-left) + 5px));
+                    width: 46px;
+                    height: 46px;
                 }
-                #npd-site-back svg { width: 29px; height: 29px; }
+                #npd-site-back svg { width: 35px; height: 35px; }
             }
             @media (prefers-reduced-motion: reduce) {
                 #npd-site-back { transition: none; }
@@ -132,7 +131,7 @@
             button.id = "npd-site-back";
             button.setAttribute("aria-label", "Go to previous page");
             button.title = "Back";
-            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.5 6.5 10 16l9.5 9.5M10.5 16H27"/></svg>';
+            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M20 5.5 9.5 16 20 26.5M10 16H28"/></svg>';
             button.addEventListener("click", function () {
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
