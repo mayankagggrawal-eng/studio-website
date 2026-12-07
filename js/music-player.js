@@ -144,6 +144,14 @@
 
         function addBackArrow() {
             if (!document.body || document.getElementById("npd-site-back")) return;
+
+            // Do not inject the global Back arrow on EN/HI/MR language homepages.
+            // Keep it on the language selector and service pages.
+            const currentPath = location.pathname.toLowerCase();
+            if (/^\/pages\/(en|hi|mr)\/home\.html$/.test(currentPath) ||
+                /^\/(en|hi|mr)\/?$/.test(currentPath)) {
+                return;
+            }
             // Only the four service pages in EN/HI/MR move the mobile arrow to the right.
             const servicePagePath = location.pathname.toLowerCase();
             if (/^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(servicePagePath)) {
