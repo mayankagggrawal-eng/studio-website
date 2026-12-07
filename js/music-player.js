@@ -149,8 +149,13 @@
         }
 
         function addBackArrow() {
-            if (!document.body || document.getElementById("npd-site-back")) return;
-            if (isLanguageHomepage(location.pathname)) return;
+            if (!document.body) return;
+            if (isLanguageHomepage(location.pathname)) {
+                const homepageArrow = document.getElementById("npd-site-back");
+                if (homepageArrow) homepageArrow.remove();
+                return;
+            }
+            if (document.getElementById("npd-site-back")) return;
 
             const isServicePage =
                 /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
@@ -191,7 +196,7 @@
             const existingButton = document.getElementById("npd-site-back");
 
             if (hideArrow) {
-                if (existingButton) existingButton.style.display = "none";
+                if (existingButton) existingButton.remove();
                 return;
             }
 
