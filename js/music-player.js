@@ -148,8 +148,11 @@
             // Do not inject the global Back arrow on EN/HI/MR language homepages.
             // Keep it on the language selector and service pages.
             const currentPath = location.pathname.toLowerCase();
-            if (/^\/pages\/(en|hi|mr)\/home\.html$/.test(currentPath) ||
-                /^\/(en|hi|mr)\/?$/.test(currentPath)) {
+            const isLanguageHomepage =
+                /^\/pages\/(en|hi|mr)\/home\.html$/.test(currentPath) ||
+                /^\/(en|hi|mr)\/?$/.test(currentPath);
+            // Hide only on mobile; desktop keeps the Back arrow.
+            if (isLanguageHomepage && window.matchMedia("(max-width: 768px)").matches) {
                 return;
             }
             // Only the four service pages in EN/HI/MR move the mobile arrow to the right.
