@@ -9,11 +9,18 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Keep the ON/OFF choice for this website tab session only.
+    // A fresh website session starts with music ON again. Playback position
+    // remains in localStorage so the track can resume from its saved position.
+    function getStorage(key) {
+        return key === STORAGE_KEY ? window.sessionStorage : window.localStorage;
+    }
+
     // Storage can be unavailable in strict privacy modes or restricted contexts.
     // Treat it as optional persistence so the player never breaks page scripts.
     function readStorage(key) {
         try {
-            return window.localStorage.getItem(key);
+            return getStorage(key).getItem(key);
         } catch (error) {
             return null;
         }
@@ -21,10 +28,16 @@
 
     function writeStorage(key, value) {
         try {
-            window.localStorage.setItem(key, value);
+            getStorage(key).setItem(key, value);
         } catch (error) {
             // Audio playback remains usable even when persistence is blocked.
         }
+    }
+
+    // Every fresh website session defaults to ON. An OFF choice applies only
+    // until this tab's website session ends.
+    if (readStorage(STORAGE_KEY) === null) {
+        writeStorage(STORAGE_KEY, "on");
     }
 
     // Prevent duplicate initialization.
@@ -33,6 +46,110 @@
     }
 
     window.studioMusicControllerInitialized = true;
+
+    // Remember the external entry destination for the selector's explicit Exit action.
+    const EXTERNAL_ENTRY_KEY = "npdExternalEntryUrl";
+    try {
+        const referrer = document.referrer ? new URL(document.referrer) : null;
+        const returningFromSite = sessionStorage.getItem("npdSelectorReturnFromSite") === "1";
+        if (referrer && /^https?:$/.test(referrer.protocol) && !returningFromSite &&
+            (referrer.origin !== location.origin || referrer.pathname !== "/") &&
+            !sessionStorage.getItem(EXTERNAL_ENTRY_KEY)) {
+            sessionStorage.setItem(EXTERNAL_ENTRY_KEY, referrer.href);
+        }
+    } catch (error) {}
+
+    // Site-wide icon-only Back arrow. Route-aware action is installed below;
+    // the button itself is preserved during PJAX swaps (no body MutationObserver).
+    (function installSiteBackArrow() {
+        if (window.__npdBackControlInstalled) return;
+        window.__npdBackControlInstalled = true;
+
+        const style = document.createElement("style");
+        style.id = "npd-site-back-style";
+        style.textContent = `
+            #npd-site-back {
+                position: fixed;
+                z-index: 10050;
+                top: max(7px, calc(env(safe-area-inset-top) + 2px));
+                left: max(7px, calc(env(safe-area-inset-left) + 2px));
+                width: 44px;
+                height: 44px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                color: #f2d778;
+                cursor: pointer;
+                -webkit-tap-highlight-color: transparent;
+                transition: color .18s ease, transform .18s ease;
+                opacity: 1;
+            }
+            #npd-site-back svg {
+                display: block;
+                width: 34px;
+                height: 34px;
+                overflow: visible;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2.9;
+                stroke-linecap: square;
+                stroke-linejoin: miter;
+                filter: drop-shadow(0 1px 2px rgba(0,0,0,.65));
+            }
+            #npd-site-back:hover {
+                color: #ffe99a;
+                transform: translateX(-3px);
+            }
+            #npd-site-back:active { transform: translateX(-5px) scale(.96); }
+            #npd-site-back:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: 3px;
+            }
+            @media (max-width: 768px) {
+                #npd-site-back {
+                    top: -12px;
+                    left: -12px;
+                    right: auto;
+                    width: 36px;
+                    height: 36px;
+                    padding: 0;
+                }
+                #npd-site-back svg { width: 28px; height: 28px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                #npd-site-back { transition: none; }
+            }
+        `;
+        (document.head || document.documentElement).appendChild(style);
+
+        function addBackArrow() {
+            if (!document.body || document.getElementById("npd-site-back")) return;
+            const button = document.createElement("button");
+            button.type = "button";
+            button.id = "npd-site-back";
+            button.setAttribute("aria-label", "Go to previous page");
+            button.title = "Back";
+            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 9 10 16 17 23M10 16H28"/></svg>';
+            button.addEventListener("click", function () {
+                if (typeof window.npdHandleBackArrow === "function") {
+                    window.npdHandleBackArrow();
+                } else {
+                    window.history.back();
+                }
+            });
+            document.body.appendChild(button);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
+        } else {
+            addBackArrow();
+        }
+    })();
 
 
     /* ==========================================
@@ -46,7 +163,7 @@
         );
 
         window.studioAudio.loop = true;
-        window.studioAudio.volume = 0.50;
+        window.studioAudio.volume = 0.75;
         // Do not download the soundtrack while music is switched off.
         // Playback will trigger loading when the visitor presses the music button.
         window.studioAudio.preload = readStorage(STORAGE_KEY) === "on" ? "auto" : "none";
@@ -102,7 +219,6 @@
 
     // Restore as soon as metadata is available. Do not await this
     // inside the click handler, so browser user activation is preserved.
-    audio.addEventListener("loadedmetadata", restoreMusicTime, { once: true });
     restoreMusicTime();
 
 
@@ -230,7 +346,7 @@
 
         if (!button) return;
 
-        if (!audio.paused) {
+        if (readStorage(STORAGE_KEY) === "on") {
             stopMusic();
         } else {
             playMusic();
@@ -305,8 +421,8 @@
         readStorage(STORAGE_KEY) === "on"
     ) {
 
-        // Restore position and attempt playback.
-        // Browser autoplay restrictions may block this.
+        // Start automatically when permitted. If audible autoplay is blocked,
+        // the first ordinary user gesture resumes playback without a button click.
 
         playMusic();
 
@@ -320,8 +436,10 @@
     /* ==========================================
        PJAX NAVIGATION SUPPORT
     ========================================== */
+// One guarded resume path: PJAX calls this after its swap; BFCache pageshow
+// and the first permitted user gesture cover native restoration/autoplay policy.
+let musicResumePromise = null;
 window.studioResumeMusic = async function () {
-
     if (readStorage(STORAGE_KEY) !== "on") {
         updateMusicButton();
         return;
@@ -330,62 +448,119 @@ window.studioResumeMusic = async function () {
     audio.preload = "auto";
     restoreMusicTime();
 
-    if (audio.paused) {
-        try {
-            await audio.play();
-        } catch (error) {
-            // Autoplay may be blocked until the visitor interacts with the page.
-        }
-    }
-
-    updateMusicButton();
-};
-
-
-// Keep retrying when the browser finishes preparing the audio resource.
-["loadedmetadata", "loadeddata", "canplay", "canplaythrough"].forEach(function (eventName) {
-    audio.addEventListener(eventName, function () {
-        restoreMusicTime();
-        if (readStorage(STORAGE_KEY) === "on" && audio.paused) {
-            window.studioResumeMusic();
-        }
-    });
-});
-
-function resumeAfterHistoryNavigation() {
-    if (readStorage(STORAGE_KEY) !== "on") {
+    if (!audio.paused) {
         updateMusicButton();
         return;
     }
 
-    [0, 150, 400, 900, 1600].forEach(function (delay) {
-        window.setTimeout(function () {
-            if (
-                readStorage(STORAGE_KEY) === "on" &&
-                audio.paused &&
-                document.visibilityState !== "hidden"
-            ) {
-                window.studioResumeMusic();
+    if (!musicResumePromise) {
+        musicResumePromise = (async function () {
+            try {
+                await audio.play();
+            } catch (error) {
+                // Browser audible-autoplay policy may require a user gesture.
             }
-        }, delay);
-    });
-}
+        })();
+    }
 
-window.addEventListener("popstate", resumeAfterHistoryNavigation);
-window.addEventListener("pageshow", resumeAfterHistoryNavigation);
-window.addEventListener("focus", resumeAfterHistoryNavigation);
+    await musicResumePromise;
+    musicResumePromise = null;
+    updateMusicButton();
+};
 
-// If autoplay was blocked on a full reload, use the first ordinary user gesture
-// to resume the soundtrack. Do not intercept the Music button's own toggle gesture.
+// Metadata restores position; a single canplay hook handles a deferred resource.
+audio.addEventListener("loadedmetadata", restoreMusicTime);
+audio.addEventListener("canplay", function () {
+    restoreMusicTime();
+    if (readStorage(STORAGE_KEY) === "on" && audio.paused) {
+        window.studioResumeMusic();
+    }
+}, { once: true });
+
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) window.studioResumeMusic();
+});
+
+// Route-aware Back semantics:
+// selector -> external entry (exit); language home -> selector with intro;
+// service/detail HTML -> prior history entry (normally language home, no intro).
+window.npdHandleBackArrow = function () {
+    if (document.body.classList.contains("language-page")) {
+        let externalEntry = "";
+        try { externalEntry = sessionStorage.getItem(EXTERNAL_ENTRY_KEY) || ""; } catch (error) {}
+        if (externalEntry) {
+            try {
+                const parsed = new URL(externalEntry);
+                if (/^https?:$/.test(parsed.protocol) && parsed.origin !== location.origin) {
+                    location.replace(parsed.href);
+                    return;
+                }
+            } catch (error) {}
+        }
+        // Selector arrow means EXIT, not returning to the site's home/selector.
+        // Browsers only allow window.close() for script-opened tabs. If that
+        // restriction applies, navigate to the original external entry when known;
+        // otherwise use browser history, with about:blank as a last-resort exit.
+        try {
+            sessionStorage.removeItem("npdSelectorReturnFromSite");
+            window.close();
+        } catch (error) {}
+        if (externalEntry) {
+            try {
+                const parsedEntry = new URL(externalEntry);
+                if (/^https?:$/.test(parsedEntry.protocol) && parsedEntry.origin !== location.origin) {
+                    location.replace(parsedEntry.href);
+                    return;
+                }
+            } catch (error) {}
+        }
+        if (history.length > 1) {
+            history.back();
+        } else {
+            location.replace("about:blank");
+        }
+        return;
+    }
+
+    const rawPath = location.pathname.toLowerCase();
+    const path = rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
+    const isLanguageHome = [
+        "/pages/en/home.html", "/pages/hi/home.html", "/pages/mr/home.html",
+        "/en", "/hi", "/mr"
+    ].includes(path);
+    if (isLanguageHome) {
+        try { sessionStorage.setItem("npdSelectorReturnFromSite", "1"); } catch (error) {}
+        // Full navigation intentionally restarts the camera/logo intro on selector.
+        location.assign("/");
+        return;
+    }
+
+    // Service/detail pages return directly to their language home.
+    // A one-use flag skips only the camera/page loader on this full navigation.
+    const languageMatch = rawPath.match(/^\/(?:pages\/)?(en|hi|mr)(?:\/|$)/i);
+    if (languageMatch) {
+        const language = languageMatch[1].toLowerCase();
+        const homeURL = new URL("/pages/" + language + "/home.html", location.origin);
+
+        try {
+            sessionStorage.setItem("npdSkipIntroOnce", "1");
+        } catch (error) {}
+
+        location.assign(homeURL.href);
+        return;
+    }
+
+    // Unknown routes retain the browser's normal Back behavior.
+    history.back();
+};
+
+// Retry only on a genuine first user gesture if autoplay was denied.
 function resumeOnUserGesture(event) {
     if (readStorage(STORAGE_KEY) !== "on") return;
-
     const target = event.target;
     if (target instanceof Element && target.closest("#musicToggle")) return;
-
     window.studioResumeMusic();
 }
-
 document.addEventListener("pointerdown", resumeOnUserGesture, true);
 document.addEventListener("keydown", resumeOnUserGesture, true);
 })();

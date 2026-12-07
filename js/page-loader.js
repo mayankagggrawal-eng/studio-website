@@ -8,7 +8,11 @@
     "use strict";
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const MINIMUM_LOADER_TIME = prefersReducedMotion ? 700 : 3350;
+    let skipIntroOnce = false;
+    try {
+        skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
+    } catch (error) {}
+    const MINIMUM_LOADER_TIME = skipIntroOnce ? 0 : (prefersReducedMotion ? 700 : 3350);
     const MAXIMUM_LOADER_WAIT = 14000;
 
     const startTime = performance.now();

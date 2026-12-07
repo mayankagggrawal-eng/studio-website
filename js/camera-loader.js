@@ -4,6 +4,21 @@
 ========================================================== */
 (() => {
   "use strict";
+
+  // Internal detail-page Back navigation uses a full document load but must not
+  // replay the camera intro. The page loader reads the same one-use flag.
+  let skipIntroOnce = false;
+  try {
+    skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
+    if (skipIntroOnce) sessionStorage.removeItem("npdSkipIntroOnce");
+  } catch (error) {}
+
+  if (skipIntroOnce) {
+    window.__npdLoaderComplete = true;
+    window.dispatchEvent(new Event("npd-loader-complete"));
+    return;
+  }
+
   const stage = document.getElementById("camera-stage");
   const logo = document.querySelector(".npd-logo");
   if (!stage) {

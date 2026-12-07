@@ -207,7 +207,21 @@
         forceNavigation = false
     ) {
 
-        if (navigationInProgress) return;
+        // Never create an unbounded retry chain while another PJAX request is active.
+        // Wait briefly for that request to finish; if it does not, use a normal
+        // document navigation rather than keeping the main thread busy.
+        if (navigationInProgress) {
+            const waitStartedAt = Date.now();
+
+            while (navigationInProgress && Date.now() - waitStartedAt < 1500) {
+                await new Promise(resolve => window.setTimeout(resolve, 100));
+            }
+
+            if (navigationInProgress) {
+                window.location.assign(url);
+                return;
+            }
+        }
 
 
         const targetURL = new URL(
@@ -311,6 +325,7 @@ if (
 
             const currentMusicButton =
                 document.getElementById("musicToggle");
+            const currentBackArrow = document.getElementById("npd-site-back");
 
             const incomingMusicButton =
                 newDocument.getElementById("musicToggle");
@@ -336,7 +351,7 @@ if (
 
                 return (
                     element.tagName !== "SCRIPT" &&
-                    !element.matches("#loader, .language-box, #musicToggle")
+                    !element.matches("#loader, .language-box, #musicToggle, #npd-site-back")
                 );
 
             });
@@ -354,11 +369,13 @@ if (
                 currentMusicButton || incomingMusicButton;
 
             if (musicButton) {
-
                 document.body.appendChild(musicButton);
-
             }
 
+            // Keep the fixed Back control node alive across PJAX body swaps.
+            if (currentBackArrow) {
+                document.body.appendChild(currentBackArrow);
+            }
 
             // Update page title and metadata.
 
