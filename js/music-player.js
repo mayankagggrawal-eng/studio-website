@@ -71,43 +71,53 @@
             #npd-site-back {
                 position: fixed;
                 z-index: 10050;
-                top: max(14px, env(safe-area-inset-top));
-                left: max(14px, env(safe-area-inset-left));
-                width: 42px;
-                height: 42px;
+                top: max(20px, calc(env(safe-area-inset-top) + 10px));
+                left: max(22px, calc(env(safe-area-inset-left) + 10px));
+                width: 44px;
+                height: 44px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
                 padding: 0;
-                border: 1px solid rgba(212,175,55,.52);
-                border-radius: 50%;
-                background: rgba(10,10,10,.90);
+                border: 0;
+                border-radius: 0;
+                background: transparent;
                 color: #f2d778;
-                font: 400 27px/1 system-ui, -apple-system, "Segoe UI", sans-serif;
-                box-shadow: 0 5px 18px rgba(0,0,0,.22);
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
                 cursor: pointer;
                 -webkit-tap-highlight-color: transparent;
-                transition: background .18s ease, border-color .18s ease, transform .18s ease;
+                transition: color .2s ease, transform .2s ease, opacity .2s ease;
+                opacity: .94;
+            }
+            #npd-site-back svg {
+                display: block;
+                width: 31px;
+                height: 31px;
+                overflow: visible;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.65;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+                filter: drop-shadow(0 1px 3px rgba(0,0,0,.55));
             }
             #npd-site-back:hover {
-                background: rgba(25,22,15,.96);
-                border-color: rgba(242,215,120,.82);
+                color: #fff0ae;
+                transform: translateX(-3px);
+                opacity: 1;
             }
-            #npd-site-back:active { transform: scale(.94); }
+            #npd-site-back:active { transform: translateX(-5px) scale(.96); }
             #npd-site-back:focus-visible {
-                outline: 2px solid #f2d778;
-                outline-offset: 3px;
+                outline: 2px solid currentColor;
+                outline-offset: 2px;
             }
             @media (max-width: 480px) {
                 #npd-site-back {
-                    width: 38px;
-                    height: 38px;
-                    top: max(10px, env(safe-area-inset-top));
-                    left: max(10px, env(safe-area-inset-left));
-                    font-size: 25px;
+                    top: max(14px, calc(env(safe-area-inset-top) + 6px));
+                    left: max(14px, calc(env(safe-area-inset-left) + 6px));
+                    width: 42px;
+                    height: 42px;
                 }
+                #npd-site-back svg { width: 29px; height: 29px; }
             }
             @media (prefers-reduced-motion: reduce) {
                 #npd-site-back { transition: none; }
@@ -122,7 +132,7 @@
             button.id = "npd-site-back";
             button.setAttribute("aria-label", "Go to previous page");
             button.title = "Back";
-            button.textContent = "←";
+            button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.5 6.5 10 16l9.5 9.5M10.5 16H27"/></svg>';
             button.addEventListener("click", function () {
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
