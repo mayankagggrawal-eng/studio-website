@@ -233,8 +233,10 @@
 
         if (!button) return;
 
+        // Reflect actual playback, not the saved preference. Browsers can
+        // reject audible autoplay until a real user gesture is received.
         const playing = !audio.paused;
-        const enabled = playing || readStorage(STORAGE_KEY) === "on";
+        const enabled = playing;
 
         const label =
             button.querySelector(".music-label");
@@ -346,7 +348,9 @@
 
         if (!button) return;
 
-        if (readStorage(STORAGE_KEY) === "on") {
+        // If autoplay was blocked while the preference is ON, a click on
+        // this control must retry playback rather than turn the preference OFF.
+        if (!audio.paused) {
             stopMusic();
         } else {
             playMusic();
