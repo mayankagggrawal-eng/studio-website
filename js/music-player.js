@@ -161,7 +161,7 @@
         );
 
         window.studioAudio.loop = true;
-        window.studioAudio.volume = 0.50;
+        window.studioAudio.volume = 0.75;
         // Do not download the soundtrack while music is switched off.
         // Playback will trigger loading when the visitor presses the music button.
         window.studioAudio.preload = readStorage(STORAGE_KEY) === "on" ? "auto" : "none";
@@ -217,7 +217,6 @@
 
     // Restore as soon as metadata is available. Do not await this
     // inside the click handler, so browser user activation is preserved.
-    audio.addEventListener("loadedmetadata", restoreMusicTime, { once: true });
     restoreMusicTime();
 
 
