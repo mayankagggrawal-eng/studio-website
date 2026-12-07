@@ -264,6 +264,10 @@
                 addBackArrow();
             }
         };
+        // Also enforce the rule when a device rotates or the viewport crosses
+        // the mobile breakpoint without a full page navigation.
+        window.addEventListener("resize", window.npdRefreshBackArrow, { passive: true });
+        window.addEventListener("orientationchange", window.npdRefreshBackArrow, { passive: true });
 
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
