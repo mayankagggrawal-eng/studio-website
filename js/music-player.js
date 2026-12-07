@@ -497,8 +497,12 @@ window.npdHandleBackArrow = function () {
         return;
     }
 
-    const path = location.pathname.replace(/\\/$/, "").toLowerCase();
-    const isLanguageHome = /^\\/pages\\/(en|hi|mr)\\/home\\.html$/.test(path) || /^\\/(en|hi|mr)$/.test(path);
+    const rawPath = location.pathname.toLowerCase();
+    const path = rawPath.endsWith("/") ? rawPath.slice(0, -1) : rawPath;
+    const isLanguageHome = [
+        "/pages/en/home.html", "/pages/hi/home.html", "/pages/mr/home.html",
+        "/en", "/hi", "/mr"
+    ].includes(path);
     if (isLanguageHome) {
         try { sessionStorage.setItem("npdSelectorReturnFromSite", "1"); } catch (error) {}
         // Full navigation intentionally restarts the camera/logo intro on selector.
