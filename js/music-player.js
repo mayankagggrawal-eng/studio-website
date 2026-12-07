@@ -142,27 +142,22 @@
         `;
         (document.head || document.documentElement).appendChild(style);
 
+        function isBackArrowAllowedRoute(pathname) {
+            const path = (pathname || location.pathname).toLowerCase();
+            const isLanguageSelector = path === "/" || path === "/index.html";
+            const isServicePage =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(path);
+            return isLanguageSelector || isServicePage;
+        }
+
         function addBackArrow() {
             if (!document.body || document.getElementById("npd-site-back")) return;
+            if (!isBackArrowAllowedRoute(location.pathname)) return;
 
-            // Do not inject the global Back arrow on EN/HI/MR language homepages.
-            // Keep it on the language selector and service pages.
-            const currentPath = location.pathname.toLowerCase();
-            const isLanguageHomepage =
-                /^\/pages\/(en|hi|mr)\/home\.html$/.test(currentPath) ||
-                /^\/(en|hi|mr)\/?$/.test(currentPath);
-            // Hide only on mobile; desktop keeps the Back arrow.
-            if (isLanguageHomepage && window.matchMedia("(max-width: 768px)").matches) {
-                return;
-            }
-            // Only the four service pages in EN/HI/MR move the mobile arrow to the right.
-            const servicePagePath = location.pathname.toLowerCase();
-            if (/^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(servicePagePath)) {
-                document.body.classList.add("npd-service-back-right");
-            } else if (/^\/pages\/(en|hi|mr)\/home\.html$/.test(servicePagePath) ||
-                       /^\/(en|hi|mr)\/?$/.test(servicePagePath)) {
-                document.body.classList.add("npd-language-home-back-near-menu");
-            }
+            const isServicePage =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
+            document.body.classList.toggle("npd-service-back-right", isServicePage);
+
             const button = document.createElement("button");
             button.type = "button";
             button.id = "npd-site-back";
@@ -170,16 +165,12 @@
             button.title = "Back";
             button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 9 10 16 17 23M10 16H28"/></svg>';
             button.addEventListener("click", function () {
-                // Ignore rapid repeat taps while a route transition is underway.
-                // Repeated location/history calls can race PJAX and leave stale pages.
                 if (button.disabled) return;
                 button.disabled = true;
                 button.setAttribute("aria-busy", "true");
 
                 const startingURL = window.location.href;
                 window.setTimeout(function () {
-                    // If navigation did not happen (for example, no browser history),
-                    // restore the control instead of leaving it permanently disabled.
                     if (window.location.href === startingURL && button.isConnected) {
                         button.disabled = false;
                         button.removeAttribute("aria-busy");
@@ -193,70 +184,22 @@
                 }
             });
             document.body.appendChild(button);
-
-            // On language homepages, anchor the arrow to the actual menu button.
-            // This avoids guessing a fixed right offset that can miss on different
-            // mobile widths, safe-area insets, and header layouts.
-            function positionHomeArrowBesideMenu() {
-                if (!document.body.classList.contains("npd-language-home-back-near-menu")) return;
-                if (window.matchMedia("(min-width: 769px)").matches) {
-                    button.style.left = "";
-                    button.style.right = "";
-                    button.style.top = "";
-                    return;
-                }
-
-                const menu = document.querySelector(".menu-toggle");
-                if (!menu) return;
-
-                const menuRect = menu.getBoundingClientRect();
-                const buttonWidth = button.getBoundingClientRect().width || 36;
-                const gap = 2;
-                const left = Math.max(4, menuRect.left - buttonWidth - gap);
-                const top = menuRect.top + (menuRect.height - 36) / 2;
-
-                button.style.left = left + "px";
-                button.style.right = "auto";
-                button.style.top = Math.max(4, top) + "px";
-            }
-
-            positionHomeArrowBesideMenu();
-            window.addEventListener("resize", positionHomeArrowBesideMenu, { passive: true });
-            window.addEventListener("orientationchange", positionHomeArrowBesideMenu, { passive: true });
-
-            // Reposition after PJAX replaces the header/menu in the document.
-            if (document.body && !window.__npdHomeArrowMenuObserver) {
-                window.__npdHomeArrowMenuObserver = new MutationObserver(function (records) {
-                    const menuChanged = records.some(function (record) {
-                        return Array.from(record.addedNodes).some(function (node) {
-                            return node.nodeType === 1 &&
-                                (node.matches(".menu-toggle") || node.querySelector(".menu-toggle"));
-                        });
-                    });
-                    if (menuChanged) requestAnimationFrame(positionHomeArrowBesideMenu);
-                });
-                window.__npdHomeArrowMenuObserver.observe(document.body, {
-                    childList: true,
-                    subtree: true
-                });
-            }
         }
 
         // Reconcile the persistent arrow after PJAX changes the displayed route.
         // The node is retained across swaps, so the initial route guard alone is insufficient.
         window.npdRefreshBackArrow = function () {
-            const path = location.pathname.toLowerCase();
-            const isLanguageHomepage =
-                /^\/pages\/(en|hi|mr)\/home\.html$/.test(path) ||
-                /^\/(en|hi|mr)\/?$/.test(path);
-            const hideOnMobile = isLanguageHomepage &&
-                window.matchMedia("(max-width: 768px)").matches;
+            const allowedRoute = isBackArrowAllowedRoute(location.pathname);
             const existingButton = document.getElementById("npd-site-back");
 
-            if (hideOnMobile) {
+            if (!allowedRoute) {
                 if (existingButton) existingButton.style.display = "none";
                 return;
             }
+
+            const isServicePage =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
+            document.body.classList.toggle("npd-service-back-right", isServicePage);
 
             if (existingButton) {
                 existingButton.style.display = "";
