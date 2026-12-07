@@ -24,7 +24,7 @@
        LOAD PAGE DATA SCRIPT
     ========================================== */
 
-    function loadScript(src) {
+    function loadScript(src, pageDataScript = false) {
 
         return new Promise((resolve, reject) => {
 
@@ -40,6 +40,7 @@
 
             script.src = scriptURL.href;
             script.async = false;
+            if (pageDataScript) script.dataset.npdPageData = "true";
 
             script.onload = resolve;
 
@@ -147,10 +148,14 @@
 
     async function loadPageData(newDocument, targetURL) {
 
-        // Clear previous gallery data.
-
+        // Clear previous gallery data and remove old page-specific data script
+        // nodes. Repeated PJAX visits must not accumulate executable script tags.
         window.galleryData = undefined;
-
+        document.querySelectorAll(
+            'script[data-npd-page-data], script[src*="weddingData.js"], ' +
+            'script[src*="prewedding.js"], script[src*="eventsData.js"], ' +
+            'script[src*="album.js"]'
+        ).forEach(script => script.remove());
 
         const dataScripts = Array.from(
             newDocument.querySelectorAll("script[src]")
@@ -170,14 +175,17 @@
 
         // Load destination page data.
 
+        const loadedDataURLs = new Set();
         for (const oldScript of dataScripts) {
 
             const scriptURL = new URL(
                 oldScript.getAttribute("src"),
                 targetURL.href
             ).href;
+            if (loadedDataURLs.has(scriptURL)) continue;
+            loadedDataURLs.add(scriptURL);
 
-            await loadScript(scriptURL);
+            await loadScript(scriptURL, true);
 
         }
 
@@ -349,10 +357,16 @@ if (
             });
 
 
+            const shouldKeepBackNavigationClass = document.body.classList.contains("back-navigation");
             document.body.replaceChildren(
                 ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
             );
+
+            // Apply destination body classes as well as its content. Without this,
+            // home-page language/theme classes can leak or disappear after PJAX.
+            document.body.className = newDocument.body.className || "";
+            if (shouldKeepBackNavigationClass) document.body.classList.add("back-navigation");
 
             // Recalculate the mobile Back-arrow route class after every PJAX swap.
             // The arrow node is intentionally preserved, so its body class must be
