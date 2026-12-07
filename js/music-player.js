@@ -109,10 +109,11 @@
                 outline: 2px solid currentColor;
                 outline-offset: 3px;
             }
-            @media (max-width: 480px) {
+            @media (max-width: 768px) {
                 #npd-site-back {
-                    top: max(5px, calc(env(safe-area-inset-top) + 1px));
-                    left: max(5px, calc(env(safe-area-inset-left) + 1px));
+                    top: max(7px, calc(env(safe-area-inset-top) + 2px));
+                    right: max(54px, calc(env(safe-area-inset-right) + 54px));
+                    left: auto;
                     width: 40px;
                     height: 40px;
                 }
