@@ -4528,9 +4528,9 @@ canvas {
 .npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep 1.15s ease-out .92s both;}
 .npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.85s forwards;}
 .npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out .9s forwards;}
-.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 2.45s forwards;}
-.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 2.4s ease-out .35s both;}
-.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .8s ease-out 2.15s forwards;}
+.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 1.85s forwards;}
+.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 2.2s ease-out .35s both;}
+.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .8s ease-out 1.8s forwards;}
 @keyframes npdAtmosphere{0%{opacity:0;transform:scale(.72)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.72;transform:scale(1)}}
 @keyframes npdEmblemIn{0%{opacity:0;transform:translateY(18px) scale(.88);filter:blur(9px)}
   65%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.025)}
@@ -6434,4 +6434,59 @@ body.npd-no-back-arrow #npd-site-back {
   display: none !important;
   visibility: hidden !important;
   pointer-events: none !important;
+}
+
+
+/* ==========================================================
+   MOBILE PERFORMANCE GUARDS — retain the premium look.
+========================================================== */
+.gallery-load-sentinel {
+  grid-column: 1 / -1;
+  min-height: 1px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .language-box {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .header,
+  .header.sticky {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .navbar {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .menu-overlay {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .card,
+  .service-icon,
+  .faq-item,
+  .booking-box,
+  .contact-box,
+  .hero-tag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glow-ring {
+    animation: none;
+    filter: blur(7px);
+  }
+
+  .stat-box::after,
+  .card::after,
+  .faq-item::after,
+  .contact-box::after {
+    animation: none;
+  }
 }

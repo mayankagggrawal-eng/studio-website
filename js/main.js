@@ -133,6 +133,9 @@ function toggleMenu() {
 
     window.initMainPageFeatures = function () {
 
+        if (typeof window.refreshNpdCardShineObserver === "function") {
+            window.refreshNpdCardShineObserver();
+        }
 
         /* ===============================
            IMAGE DRAG PROTECTION
@@ -245,8 +248,42 @@ function toggleMenu() {
 
             let position = 0;
             const duration = 40000;
-            const distance = track.scrollWidth / 2;
+            const originalItems = Array.from(track.children);
+            let distance = 0;
+            let loopClonesAdded = false;
             let animationFrame = 0;
+
+            function ensurePortfolioLoop() {
+                if (loopClonesAdded || !originalItems.length) return;
+
+                const fragment = document.createDocumentFragment();
+                originalItems.forEach(function (item) {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute("aria-hidden", "true");
+                    clone.setAttribute("data-portfolio-clone", "true");
+
+                    clone.querySelectorAll("img").forEach(function (img) {
+                        img.loading = "lazy";
+                        img.decoding = "async";
+                        img.setAttribute("fetchpriority", "low");
+
+                        const card = img.parentElement;
+                        if (img.complete) {
+                            card.classList.add("loaded");
+                        } else {
+                            img.addEventListener("load", function () {
+                                card.classList.add("loaded");
+                            }, { once: true });
+                        }
+                    });
+
+                    fragment.appendChild(clone);
+                });
+
+                track.appendChild(fragment);
+                loopClonesAdded = true;
+                distance = track.scrollWidth / 2;
+            }
             let lastFrameTime = 0;
             let sliderVisible = false;
 
@@ -295,12 +332,17 @@ function toggleMenu() {
             if ("IntersectionObserver" in window) {
                 portfolioObserver = new IntersectionObserver(entries => {
                     sliderVisible = entries.some(entry => entry.isIntersecting);
-                    if (sliderVisible) startSlider();
-                    else stopSlider();
-                }, { rootMargin: "100px 0px" });
+                    if (sliderVisible) {
+                        ensurePortfolioLoop();
+                        startSlider();
+                    } else {
+                        stopSlider();
+                    }
+                }, { rootMargin: "400px 0px" });
 
                 portfolioObserver.observe(track);
             } else {
+                ensurePortfolioLoop();
                 sliderVisible = true;
                 startSlider();
             }
@@ -557,27 +599,23 @@ document.addEventListener("click", function (event) {
         ".portfolio-item", ".gallery-card", ".gallery-item",
         ".masonry-item", ".faq-item", ".contact-box", ".booking-box",
         ".testimonial-card", ".review-card", ".feature-card", ".info-card",
-        ".language-box", ".owner-info", ".footer-column",
-        '[class*="card"]', '[class*="box"]'
+        ".language-box", ".owner-info", ".footer-column"
     ].join(",");
+
+    let observerRoot = null;
+    let pendingShineRoots = new Set();
+    let shineObserverFrame = 0;
 
     function applyCardShine(root) {
         if (!root || !root.querySelectorAll) return;
-
         const candidates = [];
         if (root.nodeType === 1 && root.matches(shineTargets)) candidates.push(root);
         candidates.push(...root.querySelectorAll(shineTargets));
 
         candidates.forEach(function (element) {
-            // The shine overlay itself contains the word "card" in its class
-            // name and matches the broad [class*="card"] selector. Exclude it
-            // explicitly or the observer will keep nesting overlays forever,
-            // producing an unbounded MutationObserver loop and freezing the page.
             if (element.matches("button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine") ||
                 element.closest(".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
-                element.querySelector(":scope > .npd-card-shine")) {
-                return;
-            }
+                element.querySelector(":scope > .npd-card-shine")) return;
 
             const shine = document.createElement("span");
             shine.className = "npd-card-shine";
@@ -586,13 +624,9 @@ document.addEventListener("click", function (event) {
         });
     }
 
-    let pendingShineRoots = new Set();
-    let shineObserverFrame = 0;
-
     function scheduleCardShine(root) {
         if (!root || root.nodeType !== 1 || !root.isConnected ||
             root.matches(".npd-card-shine") || root.closest(".npd-card-shine")) return;
-
         pendingShineRoots.add(root);
         if (shineObserverFrame) return;
 
@@ -604,28 +638,29 @@ document.addEventListener("click", function (event) {
         });
     }
 
-    function start() {
-        applyCardShine(document);
+    function refreshObserverRoot() {
+        const root = document.getElementById("main-content") || document.body;
+        if (!root) return;
+        if (observerRoot === root && window.npdCardShineObserver) return;
+        if (window.npdCardShineObserver) window.npdCardShineObserver.disconnect();
 
-        if (!window.npdCardShineObserver && document.body) {
-            window.npdCardShineObserver = new MutationObserver(function (records) {
-                records.forEach(function (record) {
-                    record.addedNodes.forEach(scheduleCardShine);
-                });
+        observerRoot = root;
+        applyCardShine(root);
+        window.npdCardShineObserver = new MutationObserver(function (records) {
+            records.forEach(function (record) {
+                record.addedNodes.forEach(scheduleCardShine);
             });
-            window.npdCardShineObserver.observe(document.body, {
-                childList: true,
-                subtree: true
-            });
-        }
+        });
+        window.npdCardShineObserver.observe(root, { childList: true, subtree: true });
     }
 
+    window.refreshNpdCardShineObserver = refreshObserverRoot;
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", start, { once: true });
+        document.addEventListener("DOMContentLoaded", refreshObserverRoot, { once: true });
     } else {
-        start();
+        refreshObserverRoot();
     }
-})();
+})();;
 
 /* ===========================================================
    END OF MAIN SCRIPT
