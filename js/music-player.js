@@ -118,6 +118,10 @@
                     height: 36px;
                     padding: 0;
                 }
+                body.npd-service-back-right #npd-site-back {
+                    left: auto;
+                    right: -12px;
+                }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -128,6 +132,11 @@
 
         function addBackArrow() {
             if (!document.body || document.getElementById("npd-site-back")) return;
+            // Only the four service pages in EN/HI/MR move the mobile arrow to the right.
+            const servicePagePath = location.pathname.toLowerCase();
+            if (/^\/pages\/(en|hi|mr)\/(wedding|prewedding|events|album)\.html$/.test(servicePagePath)) {
+                document.body.classList.add("npd-service-back-right");
+            }
             const button = document.createElement("button");
             button.type = "button";
             button.id = "npd-site-back";
