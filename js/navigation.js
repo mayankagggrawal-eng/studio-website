@@ -444,11 +444,10 @@ if (typeof window.studioResumeMusic === "function") {
 }
 
 
-            // Update browser history.
-
-            if (addHistory) {
-
-                // Save current page scroll position.
+            // Update browser history only when no newer destination is queued.
+            // Otherwise an older in-flight PJAX request could overwrite the URL
+            // selected by a newer click or by the browser Back/Forward controls.
+            if (addHistory && !queuedNavigation) {
 
                 history.replaceState(
                     {
@@ -458,9 +457,6 @@ if (typeof window.studioResumeMusic === "function") {
                     "",
                     window.location.href
                 );
-
-
-                // Add destination page to history.
 
                 history.pushState(
                     {
@@ -524,9 +520,11 @@ if (typeof window.studioResumeMusic === "function") {
                 error
             );
 
-            // Fallback to normal page navigation.
-
-            window.location.href = targetURL.href;
+            // If a newer destination is already queued, let it run instead
+            // of redirecting the browser to this stale request's destination.
+            if (!queuedNavigation) {
+                window.location.href = targetURL.href;
+            }
 
 
         } finally {
