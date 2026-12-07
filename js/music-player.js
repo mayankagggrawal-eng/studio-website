@@ -200,7 +200,7 @@
 
                 const menuRect = menu.getBoundingClientRect();
                 const buttonWidth = button.getBoundingClientRect().width || 36;
-                const gap = 6;
+                const gap = 2;
                 const left = Math.max(4, menuRect.left - buttonWidth - gap);
                 const top = menuRect.top + (menuRect.height - 36) / 2;
 
