@@ -112,8 +112,8 @@
             @media (max-width: 768px) {
                 #npd-site-back {
                     top: max(7px, calc(env(safe-area-inset-top) + 2px));
-                    right: max(54px, calc(env(safe-area-inset-right) + 54px));
-                    left: auto;
+                    left: max(7px, calc(env(safe-area-inset-left) + 7px));
+                    right: auto;
                     width: 40px;
                     height: 40px;
                 }
