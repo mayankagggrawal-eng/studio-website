@@ -71,8 +71,8 @@
             #npd-site-back {
                 position: fixed;
                 z-index: 10050;
-                top: max(18px, calc(env(safe-area-inset-top) + 8px));
-                left: max(20px, calc(env(safe-area-inset-left) + 8px));
+                top: max(7px, calc(env(safe-area-inset-top) + 2px));
+                left: max(7px, calc(env(safe-area-inset-left) + 2px));
                 width: 48px;
                 height: 48px;
                 display: inline-flex;
@@ -111,8 +111,8 @@
             }
             @media (max-width: 480px) {
                 #npd-site-back {
-                    top: max(12px, calc(env(safe-area-inset-top) + 5px));
-                    left: max(12px, calc(env(safe-area-inset-left) + 5px));
+                    top: max(5px, calc(env(safe-area-inset-top) + 1px));
+                    left: max(5px, calc(env(safe-area-inset-left) + 1px));
                     width: 46px;
                     height: 46px;
                 }
