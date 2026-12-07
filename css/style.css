@@ -6427,3 +6427,11 @@ textarea:focus-visible {
   filter: none !important;
 }
 
+
+
+/* EN/HI/MR language homepages: permanently remove the injected Back arrow. */
+body.npd-no-back-arrow #npd-site-back {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
