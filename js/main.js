@@ -122,8 +122,6 @@ function toggleMenu() {
 (function () {
 
     let revealObserver = null;
-    let portfolioObserver = null;
-    let portfolioVisibilityHandler = null;
     let stopActivePortfolioSlider = null;
 
 
@@ -229,14 +227,6 @@ function toggleMenu() {
         ================================ */
 
         // Tear down the previous page's slider even when the next page has no slider.
-        if (portfolioObserver) {
-            portfolioObserver.disconnect();
-            portfolioObserver = null;
-        }
-        if (portfolioVisibilityHandler) {
-            document.removeEventListener("visibilitychange", portfolioVisibilityHandler);
-            portfolioVisibilityHandler = null;
-        }
         if (stopActivePortfolioSlider) {
             stopActivePortfolioSlider();
             stopActivePortfolioSlider = null;
@@ -246,12 +236,8 @@ function toggleMenu() {
 
         if (track) {
 
-            let position = 0;
-            const duration = 40000;
             const originalItems = Array.from(track.children);
-            let distance = 0;
             let loopClonesAdded = false;
-            let animationFrame = 0;
 
             function ensurePortfolioLoop() {
                 if (loopClonesAdded || !originalItems.length) return;
@@ -282,77 +268,16 @@ function toggleMenu() {
 
                 track.appendChild(fragment);
                 loopClonesAdded = true;
-                distance = track.scrollWidth / 2;
-            }
-            let lastFrameTime = 0;
-            let sliderVisible = false;
-
-            function stopSlider() {
-                if (animationFrame) {
-                    cancelAnimationFrame(animationFrame);
-                    animationFrame = 0;
-                }
-                lastFrameTime = 0;
             }
 
-            function animateSlider(timestamp) {
-                if (!document.body.contains(track)) {
-                    stopSlider();
-                    return;
-                }
+            // Use one compositor-driven CSS transform animation. It starts immediately
+            // and does not depend on the portfolio entering the viewport.
+            ensurePortfolioLoop();
+            track.classList.add("npd-portfolio-running");
 
-                if (!sliderVisible || document.hidden) {
-                    stopSlider();
-                    return;
-                }
-
-                if (!lastFrameTime) lastFrameTime = timestamp;
-
-                if (distance > 0) {
-                    const elapsed = Math.min(timestamp - lastFrameTime, 100);
-                    position += (distance / duration) * elapsed;
-
-                    if (position >= distance) position %= distance;
-
-                    track.style.transform = `translate3d(-${position}px, 0, 0)`;
-                }
-
-                lastFrameTime = timestamp;
-                animationFrame = requestAnimationFrame(animateSlider);
-            }
-
-            function startSlider() {
-                if (animationFrame || !sliderVisible || document.hidden) return;
-                lastFrameTime = 0;
-                animationFrame = requestAnimationFrame(animateSlider);
-            }
-
-            stopActivePortfolioSlider = stopSlider;
-
-            if ("IntersectionObserver" in window) {
-                portfolioObserver = new IntersectionObserver(entries => {
-                    sliderVisible = entries.some(entry => entry.isIntersecting);
-                    if (sliderVisible) {
-                        ensurePortfolioLoop();
-                        startSlider();
-                    } else {
-                        stopSlider();
-                    }
-                }, { rootMargin: "400px 0px" });
-
-                portfolioObserver.observe(track);
-            } else {
-                ensurePortfolioLoop();
-                sliderVisible = true;
-                startSlider();
-            }
-
-            portfolioVisibilityHandler = function () {
-                if (document.hidden) stopSlider();
-                else startSlider();
+            stopActivePortfolioSlider = function () {
+                track.classList.remove("npd-portfolio-running");
             };
-            document.addEventListener("visibilitychange", portfolioVisibilityHandler);
-
 
         }
 
@@ -451,6 +376,16 @@ window.addEventListener("scroll", function () {
         header.classList.toggle("sticky", window.scrollY > 50);
     });
 
+}, { passive: true });
+
+// Pause decorative card shine while the user scrolls; resume after scrolling settles.
+let npdScrollIdleTimer = 0;
+window.addEventListener("scroll", function () {
+    document.body.classList.add("npd-is-scrolling");
+    window.clearTimeout(npdScrollIdleTimer);
+    npdScrollIdleTimer = window.setTimeout(function () {
+        document.body.classList.remove("npd-is-scrolling");
+    }, 160);
 }, { passive: true });
 
 
