@@ -487,15 +487,27 @@ window.npdHandleBackArrow = function () {
                 }
             } catch (error) {}
         }
-        // No referrer is exposed for a direct/new-tab visit. Attempt browser exit;
-        // browsers do not permit scripts to close a tab they did not open.
+        // Selector arrow means EXIT, not returning to the site's home/selector.
+        // Browsers only allow window.close() for script-opened tabs. If that
+        // restriction applies, navigate to the original external entry when known;
+        // otherwise use browser history, with about:blank as a last-resort exit.
         try {
-            const returnedFromHome = sessionStorage.getItem("npdSelectorReturnFromSite") === "1";
             sessionStorage.removeItem("npdSelectorReturnFromSite");
-            if (returnedFromHome) history.go(-3);
-            else history.back();
-        } catch (error) {
+            window.close();
+        } catch (error) {}
+        if (externalEntry) {
+            try {
+                const parsedEntry = new URL(externalEntry);
+                if (/^https?:$/.test(parsedEntry.protocol) && parsedEntry.origin !== location.origin) {
+                    location.replace(parsedEntry.href);
+                    return;
+                }
+            } catch (error) {}
+        }
+        if (history.length > 1) {
             history.back();
+        } else {
+            location.replace("about:blank");
         }
         return;
     }
