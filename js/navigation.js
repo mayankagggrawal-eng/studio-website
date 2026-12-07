@@ -207,11 +207,20 @@
         forceNavigation = false
     ) {
 
-        // Queue Back-arrow navigation instead of silently dropping it when another
-        // PJAX request is still finishing.
+        // Never create an unbounded retry chain while another PJAX request is active.
+        // Wait briefly for that request to finish; if it does not, use a normal
+        // document navigation rather than keeping the main thread busy.
         if (navigationInProgress) {
-            await new Promise(resolve => window.setTimeout(resolve, 100));
-            return navigateToPage(url, addHistory, forceNavigation);
+            const waitStartedAt = Date.now();
+
+            while (navigationInProgress && Date.now() - waitStartedAt < 1500) {
+                await new Promise(resolve => window.setTimeout(resolve, 100));
+            }
+
+            if (navigationInProgress) {
+                window.location.assign(url);
+                return;
+            }
         }
 
 
