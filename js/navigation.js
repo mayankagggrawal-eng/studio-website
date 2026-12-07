@@ -358,6 +358,11 @@ if (
 
 
             const shouldKeepBackNavigationClass = document.body.classList.contains("back-navigation");
+            // Release any gallery modal scroll lock before removing its DOM.
+            if (typeof window.closeServiceGalleryLightbox === "function") {
+                window.closeServiceGalleryLightbox();
+            }
+
             document.body.replaceChildren(
                 ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
