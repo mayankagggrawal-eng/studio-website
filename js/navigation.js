@@ -366,7 +366,7 @@ if (
             // The arrow node is intentionally preserved, so its body class must be
             // refreshed independently of addBackArrow()'s duplicate-node guard.
             const isServicePageForBackArrow =
-                /^\/pages\/(en|hi|mr)\/(wedding|prewedding|events|album)\.html$/i.test(targetURL.pathname);
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(targetURL.pathname);
             document.body.classList.toggle(
                 "npd-service-back-right",
                 isServicePageForBackArrow
