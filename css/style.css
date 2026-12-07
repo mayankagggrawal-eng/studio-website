@@ -1131,11 +1131,14 @@ body.back-navigation .language-box {
   gap: 20px;
   width: max-content;
   will-change: transform;
-  /* Continuous movement is controlled by main.js to avoid competing transforms. */
 }
 
-/* Portfolio motion is controlled continuously by main.js.
-   Pointer, hover and touch interaction never pause the track. */
+/* Compositor-driven continuous motion; independent of viewport visibility. */
+.portfolio-track.npd-portfolio-running {
+  animation: scrollLeft 40s linear infinite;
+}
+
+/* Pointer, hover and touch interaction never pause the track. */
 
 .portfolio-item {
   min-width: 280px;
@@ -1933,7 +1936,6 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
   position: relative;  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   background: var(--card);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
-  transform: translateZ(0);
   transition:
     transform .35s ease,
     border-color .35s ease;
@@ -6177,6 +6179,11 @@ textarea:focus-visible {
   transform: rotate(25deg);
   animation: musicShine 4s infinite;
   pointer-events: none;
+}
+
+/* Keep the existing shine effect, but suspend it during active scrolling. */
+body.npd-is-scrolling .npd-card-shine::before {
+  animation-play-state: paused !important;
 }
 
 /* Only establish a positioning context; do not change card overflow or existing pseudo-elements. */
