@@ -112,7 +112,7 @@
             @media (max-width: 768px) {
                 #npd-site-back {
                     top: -12px;
-                    left: -20px;
+                    left: -12px;
                     right: auto;
                     width: 36px;
                     height: 36px;
