@@ -207,7 +207,12 @@
         forceNavigation = false
     ) {
 
-        if (navigationInProgress) return;
+        // Queue Back-arrow navigation instead of silently dropping it when another
+        // PJAX request is still finishing.
+        if (navigationInProgress) {
+            await new Promise(resolve => window.setTimeout(resolve, 100));
+            return navigateToPage(url, addHistory, forceNavigation);
+        }
 
 
         const targetURL = new URL(
