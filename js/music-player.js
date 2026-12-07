@@ -183,46 +183,56 @@
             });
             document.body.appendChild(button);
 
-            // On language homepages, anchor the arrow to the actual menu button.
-            // This avoids guessing a fixed right offset that can miss on different
-            // mobile widths, safe-area insets, and header layouts.
-            function positionHomeArrowBesideMenu() {
+            // On mobile language homepages, place the arrow directly in the
+            // header immediately before the menu button. DOM adjacency is reliable:
+            // no viewport-coordinate calculations or guessed right offsets.
+            function placeHomeArrowBesideMenu() {
                 if (!document.body.classList.contains("npd-language-home-back-near-menu")) return;
-                if (window.matchMedia("(min-width: 769px)").matches) {
+
+                const menu = document.querySelector(".header .menu-toggle");
+                const header = menu && menu.closest(".header");
+                if (!menu || !header) return;
+
+                if (window.matchMedia("(max-width: 768px)").matches) {
+                    if (button.parentElement !== header || button.nextElementSibling !== menu) {
+                        header.insertBefore(button, menu);
+                    }
+                    button.style.position = "relative";
+                    button.style.top = "auto";
+                    button.style.left = "auto";
+                    button.style.right = "auto";
+                    button.style.bottom = "auto";
+                    button.style.flex = "0 0 36px";
+                    button.style.width = "36px";
+                    button.style.height = "36px";
+                    button.style.margin = "0 -4px 0 0";
+                    button.style.zIndex = "1201";
+                } else {
+                    // Restore the normal fixed desktop arrow without changing its placement.
+                    if (button.parentElement !== document.body) {
+                        document.body.appendChild(button);
+                    }
+                    button.style.position = "";
+                    button.style.top = "";
                     button.style.left = "";
                     button.style.right = "";
-                    button.style.top = "";
-                    return;
+                    button.style.bottom = "";
+                    button.style.flex = "";
+                    button.style.width = "";
+                    button.style.height = "";
+                    button.style.margin = "";
+                    button.style.zIndex = "";
                 }
-
-                const menu = document.querySelector(".menu-toggle");
-                if (!menu) return;
-
-                const menuRect = menu.getBoundingClientRect();
-                const buttonWidth = button.getBoundingClientRect().width || 36;
-                const gap = 6;
-                const left = Math.max(4, menuRect.left - buttonWidth - gap);
-                const top = menuRect.top + (menuRect.height - 36) / 2;
-
-                button.style.left = left + "px";
-                button.style.right = "auto";
-                button.style.top = Math.max(4, top) + "px";
             }
 
-            positionHomeArrowBesideMenu();
-            window.addEventListener("resize", positionHomeArrowBesideMenu, { passive: true });
-            window.addEventListener("orientationchange", positionHomeArrowBesideMenu, { passive: true });
+            placeHomeArrowBesideMenu();
+            window.addEventListener("resize", placeHomeArrowBesideMenu, { passive: true });
+            window.addEventListener("orientationchange", placeHomeArrowBesideMenu, { passive: true });
 
-            // Reposition after PJAX replaces the header/menu in the document.
-            if (document.body && !window.__npdHomeArrowMenuObserver) {
-                window.__npdHomeArrowMenuObserver = new MutationObserver(function (records) {
-                    const menuChanged = records.some(function (record) {
-                        return Array.from(record.addedNodes).some(function (node) {
-                            return node.nodeType === 1 &&
-                                (node.matches(".menu-toggle") || node.querySelector(".menu-toggle"));
-                        });
-                    });
-                    if (menuChanged) requestAnimationFrame(positionHomeArrowBesideMenu);
+            // Re-attach after a PJAX header replacement.
+            if (!window.__npdHomeArrowMenuObserver) {
+                window.__npdHomeArrowMenuObserver = new MutationObserver(function () {
+                    requestAnimationFrame(placeHomeArrowBesideMenu);
                 });
                 window.__npdHomeArrowMenuObserver.observe(document.body, {
                     childList: true,
