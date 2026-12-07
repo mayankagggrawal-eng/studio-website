@@ -141,6 +141,10 @@
         lastGalleryTrigger = null;
     }
 
+    // PJAX can replace the page while a lightbox is open (for example, browser
+    // Back/Forward). Expose cleanup so the body scroll lock is always released.
+    window.closeServiceGalleryLightbox = closeLightbox;
+
     function updateLightboxStatus() {
         const lightbox = document.getElementById("gallery-lightbox");
         if (!lightbox) return;
