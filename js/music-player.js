@@ -9,6 +9,18 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Language selection is a deliberate user action. Start the selected site's
+    // soundtrack from the beginning instead of restoring an earlier session offset.
+    let restartAfterLanguageSelect = false;
+    try {
+        restartAfterLanguageSelect =
+            sessionStorage.getItem("npdRestartMusicAfterLanguageSelect") === "1";
+        if (restartAfterLanguageSelect) {
+            sessionStorage.removeItem("npdRestartMusicAfterLanguageSelect");
+            localStorage.removeItem(TIME_KEY);
+        }
+    } catch (error) {}
+
     // Keep the ON/OFF choice for this website tab session only.
     // A fresh website session starts with music ON again. Playback position
     // remains in localStorage so the track can resume from its saved position.
