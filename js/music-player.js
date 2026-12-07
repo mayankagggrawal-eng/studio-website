@@ -533,34 +533,18 @@ window.npdHandleBackArrow = function () {
         return;
     }
 
-    // Service/detail pages must return deterministically to their language home.
-    // Do not depend on browser history: direct links, hash entries, or an unexpected
-    // history stack can otherwise leave the visitor on the same gallery page.
+    // Service/detail pages return directly to their language home.
+    // A one-use flag skips only the camera/page loader on this full navigation.
     const languageMatch = rawPath.match(/^\/(?:pages\/)?(en|hi|mr)(?:\/|$)/i);
     if (languageMatch) {
         const language = languageMatch[1].toLowerCase();
         const homeURL = new URL("/pages/" + language + "/home.html", location.origin);
 
-        if (typeof window.navigateToPage === "function") {
-            // Replace the current detail URL first, then use the existing PJAX
-            // engine to swap in home without replaying the camera/logo loader.
-            try {
-                history.replaceState(
-                    { ...(history.state || {}), scrollY: 0 },
-                    "",
-                    homeURL.href
-                );
-            } catch (error) {}
+        try {
+            sessionStorage.setItem("npdSkipIntroOnce", "1");
+        } catch (error) {}
 
-            Promise.resolve(
-                window.navigateToPage(homeURL.href, false, true)
-            ).catch(function () {
-                location.assign(homeURL.href);
-            });
-        } else {
-            // Full-navigation fallback for an HTML page without the PJAX engine.
-            location.assign(homeURL.href);
-        }
+        location.assign(homeURL.href);
         return;
     }
 
