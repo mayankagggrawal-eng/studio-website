@@ -4488,7 +4488,7 @@ canvas {
 .npd-atmosphere{position:absolute;inset:-20%;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse at 50% 48%,rgba(208,164,82,.16),transparent 37%);
   transform:scale(.82);filter:blur(18px);}
-.npd-intro-stage.is-playing .npd-atmosphere{animation:npdAtmosphere 3.3s ease-out both;}
+.npd-intro-stage.is-playing .npd-atmosphere{animation:npdAtmosphere 1.9s ease-out both;}
 .npd-composition{position:relative;z-index:2;width:min(92vw,760px);display:flex;
   flex-direction:column;align-items:center;justify-content:center;text-align:center;
   transform:translateY(-1.5vh);}
@@ -4525,12 +4525,12 @@ canvas {
 .npd-intro-stage.is-playing .npd-emblem{animation:npdEmblemIn 1.35s cubic-bezier(.18,.72,.2,1) .28s forwards;}
 /* Remove the logo entrance wait when it is revealed with the camera exit. */
 .npd-intro-stage.is-camera-exiting.is-playing .npd-emblem{animation-delay:0s;}
-.npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep 1.15s ease-out .92s both;}
-.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.85s forwards;}
+.npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep .85s ease-out .45s both;}
+.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .65s ease-out .85s forwards;}
 .npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out .9s forwards;}
-.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 1.85s forwards;}
-.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 2.2s ease-out .35s both;}
-.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .8s ease-out 1.8s forwards;}
+.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .65s ease-out .85s forwards;}
+.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 1.5s ease-out .2s both;}
+.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .65s ease-out .8s forwards;}
 @keyframes npdAtmosphere{0%{opacity:0;transform:scale(.72)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.72;transform:scale(1)}}
 @keyframes npdEmblemIn{0%{opacity:0;transform:translateY(18px) scale(.88);filter:blur(9px)}
   65%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.025)}
