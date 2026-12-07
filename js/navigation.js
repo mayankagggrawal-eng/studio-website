@@ -478,6 +478,13 @@ if (typeof window.studioResumeMusic === "function") {
 
             currentPageURL = targetURL;
 
+            // The Back arrow node is preserved across PJAX swaps. Reconcile its
+            // visibility/creation after the URL changes so it never leaks onto
+            // mobile EN/HI/MR homepages and remains available on service pages.
+            if (typeof window.npdRefreshBackArrow === "function") {
+                window.npdRefreshBackArrow();
+            }
+
 
             // Handle scrolling.
 
