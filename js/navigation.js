@@ -529,6 +529,14 @@ if (typeof window.studioResumeMusic === "function") {
                         nextNavigation.forceNavigation
                     );
                 }, 0);
+            } else {
+                // The Back control is preserved across PJAX swaps, so explicitly
+                // release its busy state when the final queued transition settles.
+                const backButton = document.getElementById("npd-site-back");
+                if (backButton) {
+                    backButton.disabled = false;
+                    backButton.removeAttribute("aria-busy");
+                }
             }
 
         }
