@@ -324,7 +324,6 @@ function openGallery(key) {
                 section.classList.add("active");
             }
 
-            section.dataset.pjaxRevealBound = "true";
 
         });
 
@@ -376,7 +375,7 @@ function openGallery(key) {
 
         const track = document.querySelector(".portfolio-track");
 
-        if (track && !track.dataset.pjaxSliderBound) {
+        if (track) {
 
             let position = 0;
             const duration = 40000;
@@ -446,7 +445,6 @@ function openGallery(key) {
             };
             document.addEventListener("visibilitychange", portfolioVisibilityHandler);
 
-            track.dataset.pjaxSliderBound = "true";
 
         }
 
