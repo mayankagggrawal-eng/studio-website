@@ -152,9 +152,6 @@
 
         function addBackArrow() {
             if (!document.body || document.getElementById("npd-site-back")) return;
-
-            // Back arrow is restricted to the language selector and four service pages.
-            // It is not injected on EN/HI/MR homepages or any other page.
             if (!isBackArrowAllowedRoute(location.pathname)) return;
 
             const isServicePage =
@@ -210,7 +207,113 @@
                 addBackArrow();
             }
         };
-s-playing",
+        // Also enforce the rule when a device rotates or the viewport crosses
+        // the mobile breakpoint without a full page navigation.
+        window.addEventListener("resize", window.npdRefreshBackArrow, { passive: true });
+        window.addEventListener("orientationchange", window.npdRefreshBackArrow, { passive: true });
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
+        } else {
+            addBackArrow();
+        }
+    })();
+
+
+    /* ==========================================
+       SINGLE AUDIO INSTANCE
+    ========================================== */
+
+    if (!window.studioAudio) {
+
+        window.studioAudio = new Audio(
+            "/assets/music/studio%20instrumental.mpeg"
+        );
+
+        window.studioAudio.loop = true;
+        window.studioAudio.volume = 0.75;
+        // Do not download the soundtrack while music is switched off.
+        // Playback will trigger loading when the visitor presses the music button.
+        window.studioAudio.preload = readStorage(STORAGE_KEY) === "on" ? "auto" : "none";
+
+    }
+
+    const audio = window.studioAudio;
+
+
+    /* ==========================================
+       SAVE EXACT PLAYBACK POSITION
+    ========================================== */
+
+    function saveMusicTime() {
+
+        if (
+            Number.isFinite(audio.currentTime) &&
+            audio.currentTime > 0
+        ) {
+
+            writeStorage(
+                TIME_KEY,
+                String(audio.currentTime)
+            );
+
+        }
+
+    }
+
+
+    /* ==========================================
+       RESTORE PREVIOUS PLAYBACK POSITION
+    ========================================== */
+
+    function restoreMusicTime() {
+
+        if (audio.readyState < 1 || audio.currentTime > 0) {
+            return;
+        }
+
+        const savedTime =
+            Number(readStorage(TIME_KEY)) || 0;
+
+        if (
+            savedTime > 0 &&
+            Number.isFinite(audio.duration) &&
+            audio.duration > 0
+        ) {
+            audio.currentTime = savedTime % audio.duration;
+        }
+
+    }
+
+    // Restore as soon as metadata is available. Do not await this
+    // inside the click handler, so browser user activation is preserved.
+    restoreMusicTime();
+
+
+    /* ==========================================
+       UPDATE MUSIC BUTTON
+    ========================================== */
+
+    function updateMusicButton() {
+
+        const button =
+            document.getElementById("musicToggle");
+
+        if (!button) return;
+
+        // Reflect actual playback, not the saved preference. Browsers can
+        // reject audible autoplay until a real user gesture is received.
+        const playing = !audio.paused;
+        const enabled = playing;
+
+        const label =
+            button.querySelector(".music-label");
+
+        const icon =
+            button.querySelector(".music-icon");
+
+        button.classList.toggle(
+            "is-playing",
             playing
         );
 
