@@ -660,7 +660,7 @@ document.addEventListener("click", function (event) {
     } else {
         refreshObserverRoot();
     }
-})();;
+})();
 
 /* ===========================================================
    END OF MAIN SCRIPT
