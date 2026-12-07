@@ -143,9 +143,23 @@
         (document.head || document.documentElement).appendChild(style);
 
         function isLanguageHomepage(pathname) {
-            const path = (pathname || location.pathname).toLowerCase();
-            return /^\/pages\/(en|hi|mr)\/home\.html$/.test(path) ||
-                   /^\/(en|hi|mr)\/?$/.test(path);
+            const path = (pathname || location.pathname).toLowerCase().replace(/\\/+$/, "");
+            return !!(document.body && document.body.classList.contains("npd-no-back-arrow")) ||
+                   /^\\/pages\\/(en|hi|mr)(?:\\/home\\.html|\\/index\\.html|\\/)?$/.test(path) ||
+                   /^\\/(en|hi|mr)(?:\\/index\\.html)?$/.test(path);
+        }
+
+        // Final guard: PJAX or another script must not reinsert this control
+        // while an EN/HI/MR homepage is the active document.
+        function enforceHomepageArrowRemoval() {
+            if (!isLanguageHomepage(location.pathname) || !document.body) return;
+            const arrow = document.getElementById("npd-site-back");
+            if (arrow) arrow.remove();
+        }
+        if (document.body && !window.__npdHomepageArrowGuard) {
+            window.__npdHomepageArrowGuard = new MutationObserver(enforceHomepageArrowRemoval);
+            window.__npdHomepageArrowGuard.observe(document.body, { childList: true, subtree: true });
+            enforceHomepageArrowRemoval();
         }
 
         function addBackArrow() {
