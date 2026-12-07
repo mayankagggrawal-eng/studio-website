@@ -134,6 +134,10 @@
                     left: auto;
                     right: max(7px, calc(env(safe-area-inset-right) + 2px));
                 }
+                body.npd-language-home-back-near-menu #npd-site-back {
+                    left: auto;
+                    right: max(64px, calc(env(safe-area-inset-right) + 58px));
+                }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -148,6 +152,9 @@
             const servicePagePath = location.pathname.toLowerCase();
             if (/^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(servicePagePath)) {
                 document.body.classList.add("npd-service-back-right");
+            } else if (/^\/pages\/(en|hi|mr)\/home\.html$/.test(servicePagePath) ||
+                       /^\/(en|hi|mr)\/?$/.test(servicePagePath)) {
+                document.body.classList.add("npd-language-home-back-near-menu");
             }
             const button = document.createElement("button");
             button.type = "button";
@@ -156,6 +163,22 @@
             button.title = "Back";
             button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 9 10 16 17 23M10 16H28"/></svg>';
             button.addEventListener("click", function () {
+                // Ignore rapid repeat taps while a route transition is underway.
+                // Repeated location/history calls can race PJAX and leave stale pages.
+                if (button.disabled) return;
+                button.disabled = true;
+                button.setAttribute("aria-busy", "true");
+
+                const startingURL = window.location.href;
+                window.setTimeout(function () {
+                    // If navigation did not happen (for example, no browser history),
+                    // restore the control instead of leaving it permanently disabled.
+                    if (window.location.href === startingURL && button.isConnected) {
+                        button.disabled = false;
+                        button.removeAttribute("aria-busy");
+                    }
+                }, 10000);
+
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
                 } else {

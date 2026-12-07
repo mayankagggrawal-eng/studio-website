@@ -6,45 +6,6 @@
 
 
 /* ===============================
-   GALLERY DATA
-================================ */
-
-const galleries = {
-
-    wedding: {
-        title: "Wedding Photography",
-        images: [
-            "../../assets/services/wedding/cover.webp",
-            "../../assets/services/wedding/01.webp",
-            "../../assets/services/wedding/s.webp",
-            "../../assets/services/wedding/bride/A (1).webp"
-        ]
-    },
-
-    prewedding: {
-        title: "Pre-Wedding Shoot",
-        images: [
-            "../../assets/services/pre-wedding/cover.webp",
-            "../../assets/services/pre-wedding/01.webp",
-            "../../assets/services/pre-wedding/Engagement/A (1).webp",
-            "../../assets/services/pre-wedding/Portraits/A (1).webp"
-        ]
-    },
-
-    events: {
-        title: "Event Coverage",
-        images: [
-            "../../assets/services/events/cover.webp",
-            "../../assets/services/events/01.webp",
-            "../../assets/services/events/IMG1.webp",
-            "../../assets/services/events/meternity/01 (1).webp"
-        ]
-    }
-
-};
-
-
-/* ===============================
    WHATSAPP BOOKING
 ================================ */
 
@@ -151,101 +112,6 @@ function toggleMenu() {
         isOpen ? "true" : "false"
     );
 
-}
-
-
-/* ===============================
-   GALLERY LIGHTBOX
-================================ */
-
-let lastOpenGalleryTrigger = null;
-
-function openGallery(key) {
-
-    const gallery = galleries[key];
-    const lightbox = document.getElementById("gallery-lightbox");
-
-    if (!gallery || !lightbox) return;
-
-    lastOpenGalleryTrigger = document.activeElement;
-
-    const lightboxContent = document.createElement("div");
-    lightboxContent.className = "lightbox-content";
-
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.className = "lightbox-close";
-    closeButton.setAttribute("aria-label", "Close gallery");
-    closeButton.textContent = "×";
-
-    const galleryTitle = document.createElement("h3");
-    galleryTitle.textContent = gallery.title;
-
-    const galleryGrid = document.createElement("div");
-    galleryGrid.className = "gallery-grid";
-
-    gallery.images.forEach((image, index) => {
-        const galleryImage = document.createElement("img");
-        galleryImage.src = image;
-        galleryImage.alt = `${gallery.title} photo ${index + 1}`;
-        galleryImage.loading = "lazy";
-        galleryImage.decoding = "async";
-        galleryImage.draggable = false;
-        galleryGrid.appendChild(galleryImage);
-    });
-
-    lightboxContent.append(closeButton, galleryTitle, galleryGrid);
-    lightbox.replaceChildren(lightboxContent);
-
-    lightbox.setAttribute("role", "dialog");
-    lightbox.setAttribute("aria-modal", "true");
-    lightbox.setAttribute("aria-label", gallery.title);
-    lightbox.setAttribute("aria-hidden", "false");
-    lightbox.style.display = "flex";
-
-    const closeBtn = lightbox.querySelector(".lightbox-close");
-
-    function closeAccessibleGallery() {
-        lightbox.style.display = "none";
-        lightbox.setAttribute("aria-hidden", "true");
-        lightbox.removeAttribute("aria-modal");
-        if (lastOpenGalleryTrigger && lastOpenGalleryTrigger.isConnected) {
-            lastOpenGalleryTrigger.focus();
-        }
-        lastOpenGalleryTrigger = null;
-    }
-
-    closeBtn.addEventListener("click", closeAccessibleGallery);
-
-    lightbox.onclick = (event) => {
-        if (event.target === lightbox) closeAccessibleGallery();
-    };
-
-    lightbox.onkeydown = (event) => {
-        if (event.key === "Escape") {
-            event.preventDefault();
-            closeAccessibleGallery();
-            return;
-        }
-
-        if (event.key !== "Tab") return;
-        const focusable = Array.from(lightbox.querySelectorAll("button:not([disabled]), a[href], img[tabindex]"));
-        if (!focusable.length) {
-            event.preventDefault();
-            return;
-        }
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    };
-
-    closeBtn.focus();
 }
 
 
@@ -527,21 +393,21 @@ document.addEventListener("keydown", function (event) {
    STICKY HEADER
 ================================ */
 
+let stickyHeaderFrame = 0;
+
 window.addEventListener("scroll", function () {
 
-    const header = document.querySelector(".header");
+    // Coalesce high-frequency scroll events into one visual update per frame.
+    if (stickyHeaderFrame) return;
 
-    if (!header) return;
+    stickyHeaderFrame = window.requestAnimationFrame(function () {
+        stickyHeaderFrame = 0;
 
-    if (window.scrollY > 50) {
+        const header = document.querySelector(".header");
+        if (!header) return;
 
-        header.classList.add("sticky");
-
-    } else {
-
-        header.classList.remove("sticky");
-
-    }
+        header.classList.toggle("sticky", window.scrollY > 50);
+    });
 
 }, { passive: true });
 
@@ -703,8 +569,12 @@ document.addEventListener("click", function (event) {
         candidates.push(...root.querySelectorAll(shineTargets));
 
         candidates.forEach(function (element) {
-            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine]") ||
-                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
+            // The shine overlay itself contains the word "card" in its class
+            // name and matches the broad [class*="card"] selector. Exclude it
+            // explicitly or the observer will keep nesting overlays forever,
+            // producing an unbounded MutationObserver loop and freezing the page.
+            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine") ||
+                element.closest(".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
                 element.querySelector(":scope > .npd-card-shine")) {
                 return;
             }
@@ -716,15 +586,31 @@ document.addEventListener("click", function (event) {
         });
     }
 
+    let pendingShineRoots = new Set();
+    let shineObserverFrame = 0;
+
+    function scheduleCardShine(root) {
+        if (!root || root.nodeType !== 1 || !root.isConnected ||
+            root.matches(".npd-card-shine") || root.closest(".npd-card-shine")) return;
+
+        pendingShineRoots.add(root);
+        if (shineObserverFrame) return;
+
+        shineObserverFrame = window.requestAnimationFrame(function () {
+            shineObserverFrame = 0;
+            const roots = Array.from(pendingShineRoots);
+            pendingShineRoots.clear();
+            roots.forEach(applyCardShine);
+        });
+    }
+
     function start() {
         applyCardShine(document);
 
         if (!window.npdCardShineObserver && document.body) {
             window.npdCardShineObserver = new MutationObserver(function (records) {
                 records.forEach(function (record) {
-                    record.addedNodes.forEach(function (node) {
-                        if (node.nodeType === 1) applyCardShine(node);
-                    });
+                    record.addedNodes.forEach(scheduleCardShine);
                 });
             });
             window.npdCardShineObserver.observe(document.body, {
