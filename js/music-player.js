@@ -170,7 +170,7 @@
                         button.disabled = false;
                         button.removeAttribute("aria-busy");
                     }
-                }, 1400);
+                }, 10000);
 
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
