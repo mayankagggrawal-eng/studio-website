@@ -9,6 +9,18 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Language selection is a deliberate user action. Start the selected site's
+    // soundtrack from the beginning instead of restoring an earlier session offset.
+    let restartAfterLanguageSelect = false;
+    try {
+        restartAfterLanguageSelect =
+            sessionStorage.getItem("npdRestartMusicAfterLanguageSelect") === "1";
+        if (restartAfterLanguageSelect) {
+            sessionStorage.removeItem("npdRestartMusicAfterLanguageSelect");
+            localStorage.removeItem(TIME_KEY);
+        }
+    } catch (error) {}
+
     // Keep the ON/OFF choice for this website tab session only.
     // A fresh website session starts with music ON again. Playback position
     // remains in localStorage so the track can resume from its saved position.
@@ -111,8 +123,8 @@
             }
             @media (max-width: 768px) {
                 #npd-site-back {
-                    top: -12px;
-                    left: -12px;
+                    top: max(7px, calc(env(safe-area-inset-top) + 2px));
+                    left: max(7px, calc(env(safe-area-inset-left) + 2px));
                     right: auto;
                     width: 36px;
                     height: 36px;
@@ -120,7 +132,7 @@
                 }
                 body.npd-service-back-right #npd-site-back {
                     left: auto;
-                    right: -12px;
+                    right: max(7px, calc(env(safe-area-inset-right) + 2px));
                 }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
@@ -134,7 +146,7 @@
             if (!document.body || document.getElementById("npd-site-back")) return;
             // Only the four service pages in EN/HI/MR move the mobile arrow to the right.
             const servicePagePath = location.pathname.toLowerCase();
-            if (/^\/pages\/(en|hi|mr)\/(wedding|prewedding|events|album)\.html$/.test(servicePagePath)) {
+            if (/^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(servicePagePath)) {
                 document.body.classList.add("npd-service-back-right");
             }
             const button = document.createElement("button");
