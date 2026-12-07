@@ -143,10 +143,10 @@
         (document.head || document.documentElement).appendChild(style);
 
         function isLanguageHomepage(pathname) {
-            const path = (pathname || location.pathname).toLowerCase().replace(/\\/+$/, "");
+            const path = (pathname || location.pathname).toLowerCase().replace(/\/+$/, "");
             return !!(document.body && document.body.classList.contains("npd-no-back-arrow")) ||
-                   /^\\/pages\\/(en|hi|mr)(?:\\/home\\.html|\\/index\\.html|\\/)?$/.test(path) ||
-                   /^\\/(en|hi|mr)(?:\\/index\\.html)?$/.test(path);
+                   /^\/pages\/(en|hi|mr)(?:\/home\.html|\/index\.html|\/)?$/.test(path) ||
+                   /^\/(en|hi|mr)(?:\/index\.html)?$/.test(path);
         }
 
         // Final guard: PJAX or another script must not reinsert this control
