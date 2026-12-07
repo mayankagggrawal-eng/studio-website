@@ -142,17 +142,15 @@
         `;
         (document.head || document.documentElement).appendChild(style);
 
-        function isBackArrowAllowedRoute(pathname) {
+        function isLanguageHomepage(pathname) {
             const path = (pathname || location.pathname).toLowerCase();
-            const isLanguageSelector = path === "/" || path === "/index.html";
-            const isServicePage =
-                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/.test(path);
-            return isLanguageSelector || isServicePage;
+            return /^\/pages\/(en|hi|mr)\/home\.html$/.test(path) ||
+                   /^\/(en|hi|mr)\/?$/.test(path);
         }
 
         function addBackArrow() {
             if (!document.body || document.getElementById("npd-site-back")) return;
-            if (!isBackArrowAllowedRoute(location.pathname)) return;
+            if (isLanguageHomepage(location.pathname)) return;
 
             const isServicePage =
                 /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
@@ -189,10 +187,10 @@
         // Reconcile the persistent arrow after PJAX changes the displayed route.
         // The node is retained across swaps, so the initial route guard alone is insufficient.
         window.npdRefreshBackArrow = function () {
-            const allowedRoute = isBackArrowAllowedRoute(location.pathname);
+            const hideArrow = isLanguageHomepage(location.pathname);
             const existingButton = document.getElementById("npd-site-back");
 
-            if (!allowedRoute) {
+            if (hideArrow) {
                 if (existingButton) existingButton.style.display = "none";
                 return;
             }
