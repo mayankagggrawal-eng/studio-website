@@ -51,7 +51,10 @@
     const EXTERNAL_ENTRY_KEY = "npdExternalEntryUrl";
     try {
         const referrer = document.referrer ? new URL(document.referrer) : null;
-        if (referrer && /^https?:$/.test(referrer.protocol) && referrer.origin !== location.origin && !sessionStorage.getItem(EXTERNAL_ENTRY_KEY)) {
+        const returningFromSite = sessionStorage.getItem("npdSelectorReturnFromSite") === "1";
+        if (referrer && /^https?:$/.test(referrer.protocol) && !returningFromSite &&
+            (referrer.origin !== location.origin || referrer.pathname !== "/") &&
+            !sessionStorage.getItem(EXTERNAL_ENTRY_KEY)) {
             sessionStorage.setItem(EXTERNAL_ENTRY_KEY, referrer.href);
         }
     } catch (error) {}
@@ -489,7 +492,7 @@ window.npdHandleBackArrow = function () {
         try {
             const returnedFromHome = sessionStorage.getItem("npdSelectorReturnFromSite") === "1";
             sessionStorage.removeItem("npdSelectorReturnFromSite");
-            if (returnedFromHome) history.go(-2);
+            if (returnedFromHome) history.go(-3);
             else history.back();
         } catch (error) {
             history.back();
