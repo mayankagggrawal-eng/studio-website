@@ -586,15 +586,31 @@ document.addEventListener("click", function (event) {
         });
     }
 
+    let pendingShineRoots = new Set();
+    let shineObserverFrame = 0;
+
+    function scheduleCardShine(root) {
+        if (!root || root.nodeType !== 1 || root.matches(".npd-card-shine") ||
+            root.closest(".npd-card-shine")) return;
+
+        pendingShineRoots.add(root);
+        if (shineObserverFrame) return;
+
+        shineObserverFrame = window.requestAnimationFrame(function () {
+            shineObserverFrame = 0;
+            const roots = Array.from(pendingShineRoots);
+            pendingShineRoots.clear();
+            roots.forEach(applyCardShine);
+        });
+    }
+
     function start() {
         applyCardShine(document);
 
         if (!window.npdCardShineObserver && document.body) {
             window.npdCardShineObserver = new MutationObserver(function (records) {
                 records.forEach(function (record) {
-                    record.addedNodes.forEach(function (node) {
-                        if (node.nodeType === 1) applyCardShine(node);
-                    });
+                    record.addedNodes.forEach(scheduleCardShine);
                 });
             });
             window.npdCardShineObserver.observe(document.body, {
