@@ -134,10 +134,6 @@
                     left: auto;
                     right: max(7px, calc(env(safe-area-inset-right) + 2px));
                 }
-                body.npd-language-home-back-near-menu #npd-site-back {
-                    left: auto;
-                    right: max(64px, calc(env(safe-area-inset-right) + 58px));
-                }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
             @media (prefers-reduced-motion: reduce) {
@@ -186,6 +182,53 @@
                 }
             });
             document.body.appendChild(button);
+
+            // On language homepages, anchor the arrow to the actual menu button.
+            // This avoids guessing a fixed right offset that can miss on different
+            // mobile widths, safe-area insets, and header layouts.
+            function positionHomeArrowBesideMenu() {
+                if (!document.body.classList.contains("npd-language-home-back-near-menu")) return;
+                if (window.matchMedia("(min-width: 769px)").matches) {
+                    button.style.left = "";
+                    button.style.right = "";
+                    button.style.top = "";
+                    return;
+                }
+
+                const menu = document.querySelector(".menu-toggle");
+                if (!menu) return;
+
+                const menuRect = menu.getBoundingClientRect();
+                const buttonWidth = button.getBoundingClientRect().width || 36;
+                const gap = 6;
+                const left = Math.max(4, menuRect.left - buttonWidth - gap);
+                const top = menuRect.top + (menuRect.height - 36) / 2;
+
+                button.style.left = left + "px";
+                button.style.right = "auto";
+                button.style.top = Math.max(4, top) + "px";
+            }
+
+            positionHomeArrowBesideMenu();
+            window.addEventListener("resize", positionHomeArrowBesideMenu, { passive: true });
+            window.addEventListener("orientationchange", positionHomeArrowBesideMenu, { passive: true });
+
+            // Reposition after PJAX replaces the header/menu in the document.
+            if (document.body && !window.__npdHomeArrowMenuObserver) {
+                window.__npdHomeArrowMenuObserver = new MutationObserver(function (records) {
+                    const menuChanged = records.some(function (record) {
+                        return Array.from(record.addedNodes).some(function (node) {
+                            return node.nodeType === 1 &&
+                                (node.matches(".menu-toggle") || node.querySelector(".menu-toggle"));
+                        });
+                    });
+                    if (menuChanged) requestAnimationFrame(positionHomeArrowBesideMenu);
+                });
+                window.__npdHomeArrowMenuObserver.observe(document.body, {
+                    childList: true,
+                    subtree: true
+                });
+            }
         }
 
         if (document.readyState === "loading") {
