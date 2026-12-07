@@ -22,6 +22,31 @@
         }[lang] || { open: "Open", photo: "photo", close: "Close gallery", previous: "Previous photo", next: "Next photo", dialog: "Photo gallery" };
     }
 
+    const GALLERY_BATCH_SIZE = 18;
+    let galleryRenderObserver = null;
+
+    function createGalleryButton(item, index) {
+        const button = document.createElement("button");
+        button.className = "gallery-item";
+        button.type = "button";
+        button.dataset.index = String(index);
+        button.setAttribute("aria-label", `${labels().open} ${item.category || labels().dialog} ${labels().photo} ${index + 1}`);
+
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = `${item.category || labels().dialog} ${labels().photo}`;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.draggable = false;
+        img.onerror = function () {
+            this.onerror = null;
+            this.style.visibility = "hidden";
+        };
+
+        button.appendChild(img);
+        return button;
+    }
+
     function renderGallery(filter = "all") {
         const galleryGrid = document.querySelector(".gallery-grid");
         if (!galleryGrid || !Array.isArray(window.galleryData)) {
@@ -29,50 +54,61 @@
             return;
         }
 
+        if (galleryRenderObserver) {
+            galleryRenderObserver.disconnect();
+            galleryRenderObserver = null;
+        }
+
         const safeFilter = filter || "all";
         const filtered = window.galleryData.filter(item =>
             safeFilter === "all" || item.category === safeFilter
         );
 
-        currentImages = [];
-        currentCategories = [];
+        currentImages = filtered.map(item => item.image);
+        currentCategories = filtered.map(item => item.category || labels().dialog);
+        currentIndex = 0;
 
-        // Build off-DOM and commit once to reduce repeated layout work.
+        let renderCursor = 0;
         const fragment = document.createDocumentFragment();
+        const progressive = "IntersectionObserver" in window && filtered.length > GALLERY_BATCH_SIZE;
+        const firstBatchEnd = progressive ? GALLERY_BATCH_SIZE : filtered.length;
 
-        filtered.forEach((item, index) => {
-            currentImages.push(item.image);
-            currentCategories.push(item.category || labels().dialog);
-
-            const button = document.createElement("button");
-            button.className = "gallery-item";
-            button.type = "button";
-            button.dataset.index = String(index);
-            button.setAttribute("aria-label", `${labels().open} ${item.category || labels().dialog} ${labels().photo} ${index + 1}`);
-
-            const img = document.createElement("img");
-            img.src = item.image;
-            img.alt = `${item.category || labels().dialog} ${labels().photo}`;
-            img.loading = "lazy";
-            img.decoding = "async";
-            img.draggable = false;
-            img.onerror = function () {
-                this.onerror = null;
-                this.style.visibility = "hidden";
-            };
-
-            button.appendChild(img);
-            fragment.appendChild(button);
-        });
-
+        for (; renderCursor < firstBatchEnd; renderCursor++) {
+            fragment.appendChild(createGalleryButton(filtered[renderCursor], renderCursor));
+        }
         galleryGrid.replaceChildren(fragment);
+
+        if (progressive) {
+            const sentinel = document.createElement("div");
+            sentinel.className = "gallery-load-sentinel";
+            sentinel.setAttribute("aria-hidden", "true");
+            galleryGrid.appendChild(sentinel);
+
+            galleryRenderObserver = new IntersectionObserver(function (entries) {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+
+                const nextFragment = document.createDocumentFragment();
+                const nextEnd = Math.min(renderCursor + GALLERY_BATCH_SIZE, filtered.length);
+                for (; renderCursor < nextEnd; renderCursor++) {
+                    nextFragment.appendChild(createGalleryButton(filtered[renderCursor], renderCursor));
+                }
+                galleryGrid.insertBefore(nextFragment, sentinel);
+
+                if (renderCursor >= filtered.length) {
+                    galleryRenderObserver.disconnect();
+                    galleryRenderObserver = null;
+                    sentinel.remove();
+                }
+            }, { rootMargin: "700px 0px" });
+
+            galleryRenderObserver.observe(sentinel);
+        }
 
         document.querySelectorAll(".category-btn").forEach(button => {
             const isActive = button.classList.contains("active");
             button.setAttribute("aria-pressed", isActive ? "true" : "false");
         });
     }
-
     function openLightbox(trigger) {
         const lightbox = document.getElementById("gallery-lightbox");
         if (!lightbox || !currentImages.length) return;
@@ -172,6 +208,10 @@
     }
 
     function initServiceGallery() {
+        if (galleryRenderObserver) {
+            galleryRenderObserver.disconnect();
+            galleryRenderObserver = null;
+        }
         const galleryGrid = document.querySelector(".gallery-grid");
         if (!galleryGrid || !Array.isArray(window.galleryData)) return;
         currentImages = [];
