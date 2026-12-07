@@ -590,8 +590,8 @@ document.addEventListener("click", function (event) {
     let shineObserverFrame = 0;
 
     function scheduleCardShine(root) {
-        if (!root || root.nodeType !== 1 || root.matches(".npd-card-shine") ||
-            root.closest(".npd-card-shine")) return;
+        if (!root || root.nodeType !== 1 || !root.isConnected ||
+            root.matches(".npd-card-shine") || root.closest(".npd-card-shine")) return;
 
         pendingShineRoots.add(root);
         if (shineObserverFrame) return;
