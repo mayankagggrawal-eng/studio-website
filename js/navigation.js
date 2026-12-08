@@ -207,9 +207,28 @@
         forceNavigation = false
     ) {
 
+        // Resolve and validate the destination before any fallback navigation.
+        let targetURL;
+        try {
+            targetURL = new URL(url, window.location.href);
+        } catch (error) {
+            console.warn("Rejected invalid navigation URL:", url);
+            return;
+        }
+
+        const supportedLanguagePage =
+            /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
+
+        if (
+            targetURL.origin !== window.location.origin ||
+            !supportedLanguagePage
+        ) {
+            window.location.href = targetURL.href;
+            return;
+        }
+
         // Never create an unbounded retry chain while another PJAX request is active.
-        // Wait briefly for that request to finish; if it does not, use a normal
-        // document navigation rather than keeping the main thread busy.
+        // The timeout fallback uses only the already validated same-origin destination.
         if (navigationInProgress) {
             const waitStartedAt = Date.now();
 
@@ -218,29 +237,10 @@
             }
 
             if (navigationInProgress) {
-                window.location.assign(url);
+                window.location.assign(targetURL.href);
                 return;
             }
         }
-
-
-        const targetURL = new URL(
-            url,
-            window.location.href
-        );
-
-// English, Hindi and Marathi pages use PJAX.
-
-const supportedLanguagePage =
-    /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
-
-if (
-    targetURL.origin !== window.location.origin ||
-    !supportedLanguagePage
-) {
-    window.location.href = targetURL.href;
-    return;
-}
 
 
         // Handle same-page navigation without fetching and rebuilding the page.
