@@ -6388,3 +6388,9 @@ textarea:focus-visible {
   filter: none !important;
 }
 
+
+
+/* Hide the fixed site Back control on the three language home pages. */
+body.npd-no-back-arrow #npd-site-back {
+  display: none !important;
+}
