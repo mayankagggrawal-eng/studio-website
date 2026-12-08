@@ -104,7 +104,6 @@ select,
 
 img {
   user-select: none;
-  -webkit-user-drag: none;
 }
 /* ==================================================
    LANGUAGE SELECTION PAGE
