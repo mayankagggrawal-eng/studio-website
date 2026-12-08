@@ -1085,7 +1085,6 @@ body.back-navigation .language-box {
 
 .service img {
   user-select: none;
-  -webkit-user-drag: none;
 }
 
 .service:hover .service__content h3 {
