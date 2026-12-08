@@ -9,6 +9,18 @@
     const STORAGE_KEY = "studioMusicState";
     const TIME_KEY = "studioMusicTime";
 
+    // Language selection is a deliberate user action. Start the selected site's
+    // soundtrack from the beginning instead of restoring an earlier session offset.
+    let restartAfterLanguageSelect = false;
+    try {
+        restartAfterLanguageSelect =
+            sessionStorage.getItem("npdRestartMusicAfterLanguageSelect") === "1";
+        if (restartAfterLanguageSelect) {
+            sessionStorage.removeItem("npdRestartMusicAfterLanguageSelect");
+            localStorage.removeItem(TIME_KEY);
+        }
+    } catch (error) {}
+
     // Keep the ON/OFF choice for this website tab session only.
     // A fresh website session starts with music ON again. Playback position
     // remains in localStorage so the track can resume from its saved position.
@@ -111,12 +123,16 @@
             }
             @media (max-width: 768px) {
                 #npd-site-back {
-                    top: -12px;
-                    left: -12px;
+                    top: max(7px, calc(env(safe-area-inset-top) + 2px));
+                    left: max(7px, calc(env(safe-area-inset-left) + 2px));
                     right: auto;
                     width: 36px;
                     height: 36px;
                     padding: 0;
+                }
+                body.npd-service-back-right #npd-site-back {
+                    left: auto;
+                    right: max(7px, calc(env(safe-area-inset-right) + 2px));
                 }
                 #npd-site-back svg { width: 28px; height: 28px; }
             }
@@ -126,8 +142,39 @@
         `;
         (document.head || document.documentElement).appendChild(style);
 
+        function isLanguageHomepage(pathname) {
+            const path = (pathname || location.pathname).toLowerCase().replace(/\/+$/, "");
+            return !!(document.body && document.body.classList.contains("npd-no-back-arrow")) ||
+                   /^\/pages\/(en|hi|mr)(?:\/home\.html|\/index\.html|\/)?$/.test(path) ||
+                   /^\/(en|hi|mr)(?:\/index\.html)?$/.test(path);
+        }
+
+        // Final guard: PJAX or another script must not reinsert this control
+        // while an EN/HI/MR homepage is the active document.
+        function enforceHomepageArrowRemoval() {
+            if (!isLanguageHomepage(location.pathname) || !document.body) return;
+            const arrow = document.getElementById("npd-site-back");
+            if (arrow) arrow.remove();
+        }
+        if (document.body && !window.__npdHomepageArrowGuard) {
+            window.__npdHomepageArrowGuard = new MutationObserver(enforceHomepageArrowRemoval);
+            window.__npdHomepageArrowGuard.observe(document.body, { childList: true, subtree: true });
+            enforceHomepageArrowRemoval();
+        }
+
         function addBackArrow() {
-            if (!document.body || document.getElementById("npd-site-back")) return;
+            if (!document.body) return;
+            if (isLanguageHomepage(location.pathname)) {
+                const homepageArrow = document.getElementById("npd-site-back");
+                if (homepageArrow) homepageArrow.remove();
+                return;
+            }
+            if (document.getElementById("npd-site-back")) return;
+
+            const isServicePage =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
+            document.body.classList.toggle("npd-service-back-right", isServicePage);
+
             const button = document.createElement("button");
             button.type = "button";
             button.id = "npd-site-back";
@@ -135,6 +182,18 @@
             button.title = "Back";
             button.innerHTML = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M17 9 10 16 17 23M10 16H28"/></svg>';
             button.addEventListener("click", function () {
+                if (button.disabled) return;
+                button.disabled = true;
+                button.setAttribute("aria-busy", "true");
+
+                const startingURL = window.location.href;
+                window.setTimeout(function () {
+                    if (window.location.href === startingURL && button.isConnected) {
+                        button.disabled = false;
+                        button.removeAttribute("aria-busy");
+                    }
+                }, 10000);
+
                 if (typeof window.npdHandleBackArrow === "function") {
                     window.npdHandleBackArrow();
                 } else {
@@ -143,6 +202,32 @@
             });
             document.body.appendChild(button);
         }
+
+        // Reconcile the persistent arrow after PJAX changes the displayed route.
+        // The node is retained across swaps, so the initial route guard alone is insufficient.
+        window.npdRefreshBackArrow = function () {
+            const hideArrow = isLanguageHomepage(location.pathname);
+            const existingButton = document.getElementById("npd-site-back");
+
+            if (hideArrow) {
+                if (existingButton) existingButton.remove();
+                return;
+            }
+
+            const isServicePage =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(location.pathname);
+            document.body.classList.toggle("npd-service-back-right", isServicePage);
+
+            if (existingButton) {
+                existingButton.style.display = "";
+            } else {
+                addBackArrow();
+            }
+        };
+        // Also enforce the rule when a device rotates or the viewport crosses
+        // the mobile breakpoint without a full page navigation.
+        window.addEventListener("resize", window.npdRefreshBackArrow, { passive: true });
+        window.addEventListener("orientationchange", window.npdRefreshBackArrow, { passive: true });
 
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", addBackArrow, { once: true });
@@ -233,8 +318,10 @@
 
         if (!button) return;
 
+        // Reflect actual playback, not the saved preference. Browsers can
+        // reject audible autoplay until a real user gesture is received.
         const playing = !audio.paused;
-        const enabled = playing || readStorage(STORAGE_KEY) === "on";
+        const enabled = playing;
 
         const label =
             button.querySelector(".music-label");
@@ -346,7 +433,9 @@
 
         if (!button) return;
 
-        if (readStorage(STORAGE_KEY) === "on") {
+        // If autoplay was blocked while the preference is ON, a click on
+        // this control must retry playback rather than turn the preference OFF.
+        if (!audio.paused) {
             stopMusic();
         } else {
             playMusic();
