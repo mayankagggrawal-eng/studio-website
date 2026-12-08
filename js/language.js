@@ -11,6 +11,12 @@ function changeLanguage(lang) {
     };
 
     if (routes[lang]) {
+        // A deliberate language selection starts the destination soundtrack at 0.
+        try {
+            sessionStorage.setItem("npdRestartMusicAfterLanguageSelect", "1");
+            sessionStorage.setItem("studioMusicState", "on");
+            localStorage.removeItem("studioMusicTime");
+        } catch (error) {}
         window.location.href = routes[lang];
     }
 
