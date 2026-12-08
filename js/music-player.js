@@ -46,10 +46,11 @@
         }
     }
 
-    // Every fresh website session defaults to ON. An OFF choice applies only
-    // until this tab's website session ends.
+    // A fresh website session starts with music OFF. The language selector
+    // explicitly switches it ON after a language is chosen; visitors may also
+    // turn it ON manually at any time using the music control.
     if (readStorage(STORAGE_KEY) === null) {
-        writeStorage(STORAGE_KEY, "on");
+        writeStorage(STORAGE_KEY, "off");
     }
 
     // Prevent duplicate initialization.
