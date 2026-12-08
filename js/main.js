@@ -579,9 +579,7 @@ document.addEventListener("contextmenu", function (event) {
 });
 
 document.addEventListener("dragstart", function (event) {
-    if (event.target instanceof Element && event.target.closest("img, a")) {
-        event.preventDefault();
-    }
+    event.preventDefault();
 }, true);
 
 document.addEventListener("keydown", function (event) {
