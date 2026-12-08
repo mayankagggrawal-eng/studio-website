@@ -413,8 +413,6 @@ function openGallery(key) {
             startSlider();
         }
 
-        }
-
     };
 
 
