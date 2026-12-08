@@ -347,7 +347,7 @@ function openGallery(key) {
            PREMIUM PORTFOLIO SLIDER
         ================================ */
 
-        // Tear down the previous page's slider even when the next page has no slider.
+        // Tear down the previous page's slider before initializing the new page.
         if (portfolioObserver) {
             portfolioObserver.disconnect();
             portfolioObserver = null;
@@ -364,13 +364,11 @@ function openGallery(key) {
         const track = document.querySelector(".portfolio-track");
 
         if (track) {
-
             let position = 0;
             const duration = 40000;
             const distance = track.scrollWidth / 2;
             let animationFrame = 0;
             let lastFrameTime = 0;
-            let sliderVisible = false;
 
             function stopSlider() {
                 if (animationFrame) {
@@ -381,58 +379,39 @@ function openGallery(key) {
             }
 
             function animateSlider(timestamp) {
-                if (!document.body.contains(track)) {
-                    stopSlider();
-                    return;
-                }
-
-                if (!sliderVisible || document.hidden) {
+                if (!document.body.contains(track) || document.hidden) {
                     stopSlider();
                     return;
                 }
 
                 if (!lastFrameTime) lastFrameTime = timestamp;
-
                 if (distance > 0) {
                     const elapsed = Math.min(timestamp - lastFrameTime, 100);
                     position += (distance / duration) * elapsed;
-
                     if (position >= distance) position %= distance;
-
                     track.style.transform = `translate3d(-${position}px, 0, 0)`;
                 }
-
                 lastFrameTime = timestamp;
                 animationFrame = requestAnimationFrame(animateSlider);
             }
 
             function startSlider() {
-                if (animationFrame || !sliderVisible || document.hidden) return;
+                if (animationFrame || document.hidden) return;
                 lastFrameTime = 0;
                 animationFrame = requestAnimationFrame(animateSlider);
             }
 
             stopActivePortfolioSlider = stopSlider;
-
-            if ("IntersectionObserver" in window) {
-                portfolioObserver = new IntersectionObserver(entries => {
-                    sliderVisible = entries.some(entry => entry.isIntersecting);
-                    if (sliderVisible) startSlider();
-                    else stopSlider();
-                }, { rootMargin: "100px 0px" });
-
-                portfolioObserver.observe(track);
-            } else {
-                sliderVisible = true;
-                startSlider();
-            }
-
             portfolioVisibilityHandler = function () {
                 if (document.hidden) stopSlider();
                 else startSlider();
             };
             document.addEventListener("visibilitychange", portfolioVisibilityHandler);
 
+            // Keep motion running even when the portfolio is outside the viewport.
+            // Pause only when the browser tab itself is hidden to avoid background CPU use.
+            startSlider();
+        }
 
         }
 
@@ -588,29 +567,36 @@ document.addEventListener("click", function (event) {
 
 /* ===============================
    SITE CONTENT PROTECTION
-   Deterrence only; browser/devtools/screenshots can still capture content.
+   Retain all existing deterrent protections as requested.
 ================================ */
 
-// Disable context menus across the page.
 document.addEventListener("contextmenu", function (event) {
     event.preventDefault();
 });
 
-// Prevent copying, cutting and pasting through page events.
 ["copy", "cut", "paste"].forEach(function (type) {
     document.addEventListener(type, function (event) {
         event.preventDefault();
     }, true);
 });
 
-// Keep only the requested keyboard restrictions. Browser developer tools,
-// print and save shortcuts remain available to avoid blocking normal browser use.
+document.addEventListener("dragstart", function (event) {
+    if (event.target instanceof Element && event.target.closest("img, a")) {
+        event.preventDefault();
+    }
+}, true);
+
 document.addEventListener("keydown", function (event) {
     const key = (event.key || "").toLowerCase();
     const mod = event.ctrlKey || event.metaKey;
 
-    if (mod && ["a", "c", "x", "v", "u"].includes(key)) {
+    if (
+        (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) ||
+        key === "f12" ||
+        (mod && event.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
         event.preventDefault();
+        event.stopPropagation();
     }
 }, true);
 
