@@ -269,18 +269,6 @@ function openGallery(key) {
 
 
         /* ===============================
-           IMAGE DRAG PROTECTION
-        ================================ */
-
-        document.querySelectorAll("img").forEach(img => {
-
-            img.draggable = false;
-            img.setAttribute("draggable", "false");
-
-        });
-
-
-        /* ===============================
            SCROLL REVEAL
         ================================ */
 
@@ -612,31 +600,17 @@ document.addEventListener("contextmenu", function (event) {
 ["copy", "cut", "paste"].forEach(function (type) {
     document.addEventListener(type, function (event) {
         event.preventDefault();
-        event.stopPropagation();
     }, true);
 });
 
-// Prevent dragging page content and media.
-document.addEventListener("dragstart", function (event) {
-    event.preventDefault();
-});
-
-// Block common browser copy/paste/save/view-source/print/devtools shortcuts.
-// Navigation and accessibility keys (Tab, Enter, Space, arrows, Escape) remain available.
+// Keep only the requested keyboard restrictions. Browser developer tools,
+// print and save shortcuts remain available to avoid blocking normal browser use.
 document.addEventListener("keydown", function (event) {
     const key = (event.key || "").toLowerCase();
     const mod = event.ctrlKey || event.metaKey;
 
-    if (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) {
+    if (mod && ["a", "c", "x", "v", "u"].includes(key)) {
         event.preventDefault();
-        event.stopPropagation();
-        return;
-    }
-
-    if (event.key === "F12" ||
-        (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key))) {
-        event.preventDefault();
-        event.stopPropagation();
     }
 }, true);
 
