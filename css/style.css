@@ -2588,12 +2588,6 @@ border-color: var(--accent);  box-shadow: 0 15px 40px color-mix(in srgb, var(--a
   color: white;
 }
 
-.event-hero 
-@keyframes floatScroll {
-  0% { transform: translate(-50%, 0); }
-  50% { transform: translate(-50%, 10px); }
-  100% { transform: translate(-50%, 0); }
-}
 /* ======================================================
    PREMIUM STUDIO GALLERY
 ====================================================== */
@@ -4056,9 +4050,6 @@ body.menu-open{
   animation: npdBrandOrbit 1.05s linear infinite;
 }
 
-@keyframes npdBrandOrbit {
-  to { transform: rotate(360deg); }
-}
 
 @media (max-width: 700px) {
   .brand-lockup {
@@ -6514,5 +6505,23 @@ body.npd-no-back-arrow #npd-site-back {
 @media (prefers-reduced-motion: reduce) {
   .npd-rate-us {
     transition: none;
+  }
+}
+
+/* ACCESSIBILITY: respect reduced-motion preferences without changing the
+   requested continuous founder-ring and portfolio motion on this site. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .glow-ring {
+    animation: rotateGlow 6s linear infinite !important;
+  }
+  .portfolio-track {
+    animation: scrollLeft 40s linear infinite !important;
   }
 }

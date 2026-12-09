@@ -121,4 +121,28 @@
     <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/album.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/album.html" />
   </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/hi/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+  </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/mr/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/privacy.html" />
+  </url>
 </urlset>
