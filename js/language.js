@@ -10,21 +10,29 @@ function changeLanguage(lang) {
         mr: "/pages/mr/home.html"
     };
 
-    if (routes[lang]) {
-        // A deliberate language selection starts the destination soundtrack at 0.
-        try {
-            sessionStorage.setItem("npdRestartMusicAfterLanguageSelect", "1");
-            sessionStorage.setItem("studioMusicState", "on");
-            localStorage.removeItem("studioMusicTime");
-        } catch (error) {}
-        window.location.href = routes[lang];
-    }
+    if (!routes[lang]) return;
 
+    // Start music only after deliberate language selection.
+    try {
+        sessionStorage.setItem("npdRestartMusicAfterLanguageSelect", "1");
+        sessionStorage.setItem("studioMusicState", "on");
+        localStorage.removeItem("studioMusicTime");
+    } catch (error) {}
+
+    window.location.href = routes[lang];
 }
 
-/* CSP-safe language selection (no inline event handlers). */
+// Register language button clicks.
 document.addEventListener("click", function (event) {
+
+    if (!(event.target instanceof Element)) return;
+
     const button = event.target.closest("[data-language]");
+
     if (!button) return;
+
+    event.preventDefault();
+
     changeLanguage(button.dataset.language);
+
 });

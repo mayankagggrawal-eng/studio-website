@@ -11,6 +11,7 @@
     window.studioNavigationInitialized = true;
 
     let navigationInProgress = false;
+    let queuedNavigation = null;
 
     // Track the page currently displayed.
     let currentPageURL = new URL(window.location.href);
@@ -23,7 +24,7 @@
        LOAD PAGE DATA SCRIPT
     ========================================== */
 
-    function loadScript(src) {
+    function loadScript(src, pageDataScript = false) {
 
         return new Promise((resolve, reject) => {
 
@@ -39,6 +40,7 @@
 
             script.src = scriptURL.href;
             script.async = false;
+            if (pageDataScript) script.dataset.npdPageData = "true";
 
             script.onload = resolve;
 
@@ -146,10 +148,14 @@
 
     async function loadPageData(newDocument, targetURL) {
 
-        // Clear previous gallery data.
-
+        // Clear previous gallery data and remove old page-specific data script
+        // nodes. Repeated PJAX visits must not accumulate executable script tags.
         window.galleryData = undefined;
-
+        document.querySelectorAll(
+            'script[data-npd-page-data], script[src*="weddingData.js"], ' +
+            'script[src*="prewedding.js"], script[src*="eventsData.js"], ' +
+            'script[src*="album.js"]'
+        ).forEach(script => script.remove());
 
         const dataScripts = Array.from(
             newDocument.querySelectorAll("script[src]")
@@ -169,14 +175,17 @@
 
         // Load destination page data.
 
+        const loadedDataURLs = new Set();
         for (const oldScript of dataScripts) {
 
             const scriptURL = new URL(
                 oldScript.getAttribute("src"),
                 targetURL.href
             ).href;
+            if (loadedDataURLs.has(scriptURL)) continue;
+            loadedDataURLs.add(scriptURL);
 
-            await loadScript(scriptURL);
+            await loadScript(scriptURL, true);
 
         }
 
@@ -209,6 +218,7 @@
 
         // Resolve and validate the destination before any fallback navigation.
         let targetURL;
+
         try {
             targetURL = new URL(url, window.location.href);
         } catch (error) {
@@ -227,20 +237,14 @@
             return;
         }
 
-        // Never create an unbounded retry chain while another PJAX request is active.
-        // The timeout fallback uses only the already validated same-origin destination.
+        // Serialize rapid clicks and browser Back/Forward events.
+        // Keep only the latest requested destination.
         if (navigationInProgress) {
-            const waitStartedAt = Date.now();
-
-            while (navigationInProgress && Date.now() - waitStartedAt < 1500) {
-                await new Promise(resolve => window.setTimeout(resolve, 100));
-            }
-
-            if (navigationInProgress) {
-                window.location.assign(targetURL.href);
-                return;
-            }
+            queuedNavigation = { url, addHistory, forceNavigation };
+            return;
         }
+
+
 
 
         // Handle same-page navigation without fetching and rebuilding the page.
@@ -325,7 +329,14 @@
 
             const currentMusicButton =
                 document.getElementById("musicToggle");
-            const currentBackArrow = document.getElementById("npd-site-back");
+            // Do not carry the persistent Back control into any language homepage.
+            // The old node must not be re-appended after a homepage navigation.
+            const isLanguageHomepageDestination =
+                /^\/(?:pages\/(?:en|hi|mr)\/home\.html|(?:en|hi|mr)\/?)$/i.test(targetURL.pathname);
+
+            const currentBackArrow = isLanguageHomepageDestination
+                ? null
+                : document.getElementById("npd-site-back");
 
             const incomingMusicButton =
                 newDocument.getElementById("musicToggle");
@@ -357,9 +368,30 @@
             });
 
 
+            const shouldKeepBackNavigationClass = document.body.classList.contains("back-navigation");
+            // Release any gallery modal scroll lock before removing its DOM.
+            if (typeof window.closeServiceGalleryLightbox === "function") {
+                window.closeServiceGalleryLightbox();
+            }
+
             document.body.replaceChildren(
                 ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
+            );
+
+            // Apply destination body classes as well as its content. Without this,
+            // home-page language/theme classes can leak or disappear after PJAX.
+            document.body.className = newDocument.body.className || "";
+            if (shouldKeepBackNavigationClass) document.body.classList.add("back-navigation");
+
+            // Recalculate the mobile Back-arrow route class after every PJAX swap.
+            // The arrow node is intentionally preserved, so its body class must be
+            // refreshed independently of addBackArrow()'s duplicate-node guard.
+            const isServicePageForBackArrow =
+                /^\/(?:pages\/)?(en|hi|mr)\/(wedding|prewedding|events|album)(?:\.html|\/index\.html|\/)?$/i.test(targetURL.pathname);
+            document.body.classList.toggle(
+                "npd-service-back-right",
+                isServicePageForBackArrow
             );
 
 
@@ -372,8 +404,11 @@
                 document.body.appendChild(musicButton);
             }
 
-            // Keep the fixed Back control node alive across PJAX body swaps.
-            if (currentBackArrow) {
+                        // Preserve the Back control only on non-homepage routes.
+            // Language homepages must never receive the old node during a PJAX swap.
+            if (isLanguageHomepageDestination) {
+                document.getElementById("npd-site-back")?.remove();
+            } else if (currentBackArrow) {
                 document.body.appendChild(currentBackArrow);
             }
 
@@ -428,11 +463,10 @@ if (typeof window.studioResumeMusic === "function") {
 }
 
 
-            // Update browser history.
-
-            if (addHistory) {
-
-                // Save current page scroll position.
+            // Update browser history only when no newer destination is queued.
+            // Otherwise an older in-flight PJAX request could overwrite the URL
+            // selected by a newer click or by the browser Back/Forward controls.
+            if (addHistory && (!queuedNavigation || queuedNavigation.addHistory)) {
 
                 history.replaceState(
                     {
@@ -442,9 +476,6 @@ if (typeof window.studioResumeMusic === "function") {
                     "",
                     window.location.href
                 );
-
-
-                // Add destination page to history.
 
                 history.pushState(
                     {
@@ -460,6 +491,13 @@ if (typeof window.studioResumeMusic === "function") {
             // Track currently displayed page.
 
             currentPageURL = targetURL;
+
+            // The Back arrow node is preserved across PJAX swaps. Reconcile its
+            // visibility/creation after the URL changes so it never leaks onto
+            // mobile EN/HI/MR homepages and remains available on service pages.
+            if (typeof window.npdRefreshBackArrow === "function") {
+                window.npdRefreshBackArrow();
+            }
 
 
             // Handle scrolling.
@@ -508,14 +546,36 @@ if (typeof window.studioResumeMusic === "function") {
                 error
             );
 
-            // Fallback to normal page navigation.
-
-            window.location.href = targetURL.href;
+            // If a newer destination is already queued, let it run instead
+            // of redirecting the browser to this stale request's destination.
+            if (!queuedNavigation) {
+                window.location.href = targetURL.href;
+            }
 
 
         } finally {
 
             navigationInProgress = false;
+
+            if (queuedNavigation) {
+                const nextNavigation = queuedNavigation;
+                queuedNavigation = null;
+                window.setTimeout(() => {
+                    navigateToPage(
+                        nextNavigation.url,
+                        nextNavigation.addHistory,
+                        nextNavigation.forceNavigation
+                    );
+                }, 0);
+            } else {
+                // The Back control is preserved across PJAX swaps, so explicitly
+                // release its busy state when the final queued transition settles.
+                const backButton = document.getElementById("npd-site-back");
+                if (backButton) {
+                    backButton.disabled = false;
+                    backButton.removeAttribute("aria-busy");
+                }
+            }
 
         }
 

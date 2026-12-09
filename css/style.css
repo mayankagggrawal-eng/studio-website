@@ -1129,11 +1129,14 @@ body.back-navigation .language-box {
   gap: 20px;
   width: max-content;
   will-change: transform;
-  /* Continuous movement is controlled by main.js to avoid competing transforms. */
 }
 
-/* Portfolio motion is controlled continuously by main.js.
-   Pointer, hover and touch interaction never pause the track. */
+/* Compositor-driven continuous motion; independent of viewport visibility. */
+.portfolio-track.npd-portfolio-running {
+  animation: scrollLeft 40s linear infinite;
+}
+
+/* Pointer, hover and touch interaction never pause the track. */
 
 .portfolio-item {
   min-width: 280px;
@@ -1931,7 +1934,6 @@ border:1px solid color-mix(in srgb, var(--accent) 40%, transparent);    border-r
   position: relative;  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   background: var(--card);
   box-shadow: 0 12px 30px rgba(0, 0, 0, .5);
-  transform: translateZ(0);
   transition:
     transform .35s ease,
     border-color .35s ease;
@@ -4449,7 +4451,7 @@ body.menu-open{
 .npd-atmosphere{position:absolute;inset:-20%;pointer-events:none;opacity:0;
   background:radial-gradient(ellipse at 50% 48%,rgba(208,164,82,.16),transparent 37%);
   transform:scale(.82);filter:blur(18px);}
-.npd-intro-stage.is-playing .npd-atmosphere{animation:npdAtmosphere 3.3s ease-out both;}
+.npd-intro-stage.is-playing .npd-atmosphere{animation:npdAtmosphere 1.9s ease-out both;}
 .npd-composition{position:relative;z-index:2;width:min(92vw,760px);display:flex;
   flex-direction:column;align-items:center;justify-content:center;text-align:center;
   transform:translateY(-1.5vh);}
@@ -4486,12 +4488,12 @@ body.menu-open{
 .npd-intro-stage.is-playing .npd-emblem{animation:npdEmblemIn 1.35s cubic-bezier(.18,.72,.2,1) .28s forwards;}
 /* Remove the logo entrance wait when it is revealed with the camera exit. */
 .npd-intro-stage.is-camera-exiting.is-playing .npd-emblem{animation-delay:0s;}
-.npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep 1.15s ease-out .92s both;}
-.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .8s ease-out 1.85s forwards;}
+.npd-intro-stage.is-playing .npd-light-sweep{animation:npdLightSweep .85s ease-out .45s both;}
+.npd-intro-stage.is-playing .npd-wordmark{animation:npdTextIn .65s ease-out .85s forwards;}
 .npd-intro-stage.is-playing .npd-gold-rule{animation:npdRuleIn .75s ease-out .9s forwards;}
-.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .75s ease-out 2.45s forwards;}
-.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 2.4s ease-out .35s both;}
-.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .8s ease-out 2.15s forwards;}
+.npd-intro-stage.is-playing .npd-caption{animation:npdTextIn .65s ease-out .85s forwards;}
+.npd-intro-stage.is-playing .npd-dust{animation:npdDustIn 1.5s ease-out .2s both;}
+.npd-intro-stage.is-playing .npd-loader-foot{animation:npdTextIn .65s ease-out .8s forwards;}
 @keyframes npdAtmosphere{0%{opacity:0;transform:scale(.72)}45%{opacity:1;transform:scale(1.06)}100%{opacity:.72;transform:scale(1)}}
 @keyframes npdEmblemIn{0%{opacity:0;transform:translateY(18px) scale(.88);filter:blur(9px)}
   65%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.025)}
@@ -4864,7 +4866,7 @@ body.menu-open{
         drop-shadow(0 0 14px rgba(255,220,140,0.6));
 
     animation:
-        premiumLightSweep 1s ease-in-out 2.2s forwards;
+        premiumLightSweep 1s ease-in-out 2.8s forwards;
 
 }
 
@@ -6140,6 +6142,11 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
+/* Keep the existing shine effect, but suspend it during active scrolling. */
+body.npd-is-scrolling .npd-card-shine::before {
+  animation-play-state: paused !important;
+}
+
 /* Only establish a positioning context; do not change card overflow or existing pseudo-elements. */
 :where(
   .stat-box,
@@ -6389,8 +6396,123 @@ textarea:focus-visible {
 }
 
 
-
 /* Hide the fixed site Back control on the three language home pages. */
 body.npd-no-back-arrow #npd-site-back {
   display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+/* ==========================================================
+   MOBILE PERFORMANCE GUARDS — retain the premium look.
+========================================================== */
+.gallery-load-sentinel {
+  grid-column: 1 / -1;
+  min-height: 1px;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .language-box {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .header,
+  .header.sticky {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .navbar {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .menu-overlay {
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+
+  .card,
+  .service-icon,
+  .faq-item,
+  .booking-box,
+  .contact-box,
+  .hero-tag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glow-ring {
+    animation: none;
+    filter: blur(7px);
+  }
+
+  .stat-box::after,
+  .card::after,
+  .faq-item::after,
+  .contact-box::after {
+    animation: none;
+  }
+}
+
+
+/* Google review link — premium black-and-gold call-to-action */
+.npd-rate-us-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 18px 16px 22px;
+}
+
+.npd-rate-us {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #D4AF37;
+  border-radius: 999px;
+  background: rgba(212,175,55,.08);
+  color: #D4AF37;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.npd-rate-us-stars {
+  color: #D4AF37;
+  font-size: 15px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.npd-rate-us:hover,
+.npd-rate-us:focus-visible {
+  background: #D4AF37;
+  color: #080808;
+  border-color: #D4AF37;
+}
+
+.npd-rate-us:hover .npd-rate-us-stars,
+.npd-rate-us:focus-visible .npd-rate-us-stars {
+  color: #080808;
+}
+
+.npd-rate-us:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .npd-rate-us {
+    transition: none;
+  }
 }

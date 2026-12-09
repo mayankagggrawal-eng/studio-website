@@ -27,9 +27,9 @@
     return;
   }
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CAMERA_DRAW_DURATION = reduced ? 0 : 3300;
-  const CAMERA_EXIT_DURATION = reduced ? 0 : 350;
-  const LOGO_REVEAL_DURATION = reduced ? 120 : 3250;
+  const CAMERA_DRAW_DURATION = reduced ? 0 : 2800;
+  const CAMERA_EXIT_DURATION = reduced ? 0 : 250;
+  const LOGO_REVEAL_DURATION = reduced ? 120 : 1950;
   let completed = false, timer = 0, cameraTimer = 0;
   function clearTimers() {
     if (timer) window.clearTimeout(timer);

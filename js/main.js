@@ -6,45 +6,6 @@
 
 
 /* ===============================
-   GALLERY DATA
-================================ */
-
-const galleries = {
-
-    wedding: {
-        title: "Wedding Photography",
-        images: [
-            "../../assets/services/wedding/cover.webp",
-            "../../assets/services/wedding/01.webp",
-            "../../assets/services/wedding/s.webp",
-            "../../assets/services/wedding/bride/A (1).webp"
-        ]
-    },
-
-    prewedding: {
-        title: "Pre-Wedding Shoot",
-        images: [
-            "../../assets/services/pre-wedding/cover.webp",
-            "../../assets/services/pre-wedding/01.webp",
-            "../../assets/services/pre-wedding/Engagement/A (1).webp",
-            "../../assets/services/pre-wedding/Portraits/A (1).webp"
-        ]
-    },
-
-    events: {
-        title: "Event Coverage",
-        images: [
-            "../../assets/services/events/cover.webp",
-            "../../assets/services/events/01.webp",
-            "../../assets/services/events/IMG1.webp",
-            "../../assets/services/events/meternity/01 (1).webp"
-        ]
-    }
-
-};
-
-
-/* ===============================
    WHATSAPP BOOKING
 ================================ */
 
@@ -80,7 +41,7 @@ function sendWhatsApp() {
 📝 Details: ${message || "N/A"}`
     );
 
-    // Record a lead event without sending any personal form values to analytics.
+    // Record a lead event without sending personal form values.
     if (typeof window.gtag === "function") {
         try {
             window.gtag("event", "generate_lead", {
@@ -99,8 +60,6 @@ function sendWhatsApp() {
     );
 
 }
-
-
 
 
 /* ===============================
@@ -154,101 +113,6 @@ function toggleMenu() {
 }
 
 
-/* ===============================
-   GALLERY LIGHTBOX
-================================ */
-
-let lastOpenGalleryTrigger = null;
-
-function openGallery(key) {
-
-    const gallery = galleries[key];
-    const lightbox = document.getElementById("gallery-lightbox");
-
-    if (!gallery || !lightbox) return;
-
-    lastOpenGalleryTrigger = document.activeElement;
-
-    const lightboxContent = document.createElement("div");
-    lightboxContent.className = "lightbox-content";
-
-    const closeButton = document.createElement("button");
-    closeButton.type = "button";
-    closeButton.className = "lightbox-close";
-    closeButton.setAttribute("aria-label", "Close gallery");
-    closeButton.textContent = "×";
-
-    const galleryTitle = document.createElement("h3");
-    galleryTitle.textContent = gallery.title;
-
-    const galleryGrid = document.createElement("div");
-    galleryGrid.className = "gallery-grid";
-
-    gallery.images.forEach((image, index) => {
-        const galleryImage = document.createElement("img");
-        galleryImage.src = image;
-        galleryImage.alt = `${gallery.title} photo ${index + 1}`;
-        galleryImage.loading = "lazy";
-        galleryImage.decoding = "async";
-        galleryImage.draggable = false;
-        galleryGrid.appendChild(galleryImage);
-    });
-
-    lightboxContent.append(closeButton, galleryTitle, galleryGrid);
-    lightbox.replaceChildren(lightboxContent);
-
-    lightbox.setAttribute("role", "dialog");
-    lightbox.setAttribute("aria-modal", "true");
-    lightbox.setAttribute("aria-label", gallery.title);
-    lightbox.setAttribute("aria-hidden", "false");
-    lightbox.style.display = "flex";
-
-    const closeBtn = lightbox.querySelector(".lightbox-close");
-
-    function closeAccessibleGallery() {
-        lightbox.style.display = "none";
-        lightbox.setAttribute("aria-hidden", "true");
-        lightbox.removeAttribute("aria-modal");
-        if (lastOpenGalleryTrigger && lastOpenGalleryTrigger.isConnected) {
-            lastOpenGalleryTrigger.focus();
-        }
-        lastOpenGalleryTrigger = null;
-    }
-
-    closeBtn.addEventListener("click", closeAccessibleGallery);
-
-    lightbox.onclick = (event) => {
-        if (event.target === lightbox) closeAccessibleGallery();
-    };
-
-    lightbox.onkeydown = (event) => {
-        if (event.key === "Escape") {
-            event.preventDefault();
-            closeAccessibleGallery();
-            return;
-        }
-
-        if (event.key !== "Tab") return;
-        const focusable = Array.from(lightbox.querySelectorAll("button:not([disabled]), a[href], img[tabindex]"));
-        if (!focusable.length) {
-            event.preventDefault();
-            return;
-        }
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        }
-    };
-
-    closeBtn.focus();
-}
-
-
 /* ===========================================================
    PJAX PAGE REINITIALIZATION
 =========================================================== */
@@ -256,9 +120,8 @@ function openGallery(key) {
 (function () {
 
     let revealObserver = null;
-    let portfolioObserver = null;
-    let portfolioVisibilityHandler = null;
     let stopActivePortfolioSlider = null;
+    let portfolioVisibilityHandler = null;
 
 
     /* ===============================
@@ -267,12 +130,16 @@ function openGallery(key) {
 
     window.initMainPageFeatures = function () {
 
+        if (typeof window.refreshNpdCardShineObserver === "function") {
+            window.refreshNpdCardShineObserver();
+        }
+
 
         /* ===============================
            SCROLL REVEAL
         ================================ */
 
-        // Reuse one observer, but release detached page sections after PJAX swaps.
+        // Reuse one observer and release detached page sections.
         if (revealObserver) {
             revealObserver.disconnect();
         } else if ("IntersectionObserver" in window) {
@@ -308,10 +175,8 @@ function openGallery(key) {
             if (revealObserver) {
                 revealObserver.observe(section);
             } else {
-                // Older browsers without IntersectionObserver must not leave content hidden.
                 section.classList.add("active");
             }
-
 
         });
 
@@ -334,7 +199,7 @@ function openGallery(key) {
 
                     img.parentElement.classList.add("loaded");
 
-                });
+                }, { once: true });
 
             }
 
@@ -347,15 +212,16 @@ function openGallery(key) {
            PREMIUM PORTFOLIO SLIDER
         ================================ */
 
-        // Tear down the previous page's slider before initializing the new page.
-        if (portfolioObserver) {
-            portfolioObserver.disconnect();
-            portfolioObserver = null;
-        }
+        // Remove the previous page's visibility listener.
         if (portfolioVisibilityHandler) {
-            document.removeEventListener("visibilitychange", portfolioVisibilityHandler);
+            document.removeEventListener(
+                "visibilitychange",
+                portfolioVisibilityHandler
+            );
             portfolioVisibilityHandler = null;
         }
+
+        // Stop the previous slider before initializing a new one.
         if (stopActivePortfolioSlider) {
             stopActivePortfolioSlider();
             stopActivePortfolioSlider = null;
@@ -364,60 +230,95 @@ function openGallery(key) {
         const track = document.querySelector(".portfolio-track");
 
         if (track) {
-            let position = 0;
-            const duration = 40000;
-            const distance = track.scrollWidth / 2;
-            let animationFrame = 0;
-            let lastFrameTime = 0;
 
-            function stopSlider() {
-                if (animationFrame) {
-                    cancelAnimationFrame(animationFrame);
-                    animationFrame = 0;
-                }
-                lastFrameTime = 0;
+            // Ignore existing clones during PJAX reinitialization.
+            const originalItems = Array.from(track.children).filter(function (item) {
+                return !item.hasAttribute("data-portfolio-clone");
+            });
+
+            let loopClonesAdded =
+                track.querySelector('[data-portfolio-clone="true"]') !== null;
+
+            function ensurePortfolioLoop() {
+
+                if (loopClonesAdded || !originalItems.length) return;
+
+                const fragment = document.createDocumentFragment();
+
+                originalItems.forEach(function (item) {
+
+                    const clone = item.cloneNode(true);
+
+                    clone.setAttribute("aria-hidden", "true");
+                    clone.setAttribute("data-portfolio-clone", "true");
+
+                    clone.querySelectorAll("img").forEach(function (img) {
+
+                        img.loading = "lazy";
+                        img.decoding = "async";
+                        img.setAttribute("fetchpriority", "low");
+
+                        const card = img.parentElement;
+
+                        if (img.complete) {
+
+                            card.classList.add("loaded");
+
+                        } else {
+
+                            img.addEventListener("load", function () {
+                                card.classList.add("loaded");
+                            }, { once: true });
+
+                        }
+
+                    });
+
+                    fragment.appendChild(clone);
+
+                });
+
+                track.appendChild(fragment);
+                loopClonesAdded = true;
+
             }
 
-            function animateSlider(timestamp) {
-                if (!document.body.contains(track) || document.hidden) {
-                    stopSlider();
-                    return;
-                }
+            ensurePortfolioLoop();
 
-                if (!lastFrameTime) lastFrameTime = timestamp;
-                if (distance > 0) {
-                    const elapsed = Math.min(timestamp - lastFrameTime, 100);
-                    position += (distance / duration) * elapsed;
-                    if (position >= distance) position %= distance;
-                    track.style.transform = `translate3d(-${position}px, 0, 0)`;
-                }
-                lastFrameTime = timestamp;
-                animationFrame = requestAnimationFrame(animateSlider);
-            }
+            // CSS handles the smooth 40-second animation.
+            track.classList.add("npd-portfolio-running");
 
-            function startSlider() {
-                if (animationFrame || document.hidden) return;
-                lastFrameTime = 0;
-                animationFrame = requestAnimationFrame(animateSlider);
-            }
+            track.style.animationPlayState =
+                document.hidden ? "paused" : "running";
 
-            stopActivePortfolioSlider = stopSlider;
-            portfolioVisibilityHandler = function () {
-                if (document.hidden) stopSlider();
-                else startSlider();
+            stopActivePortfolioSlider = function () {
+
+                track.classList.remove("npd-portfolio-running");
+                track.style.removeProperty("animation-play-state");
+
             };
-            document.addEventListener("visibilitychange", portfolioVisibilityHandler);
 
-            // Keep motion running even when the portfolio is outside the viewport.
-            // Pause only when the browser tab itself is hidden to avoid background CPU use.
-            startSlider();
+            // Pause animation only when the browser tab is hidden.
+            portfolioVisibilityHandler = function () {
+
+                if (!track.isConnected) return;
+
+                track.style.animationPlayState =
+                    document.hidden ? "paused" : "running";
+
+            };
+
+            document.addEventListener(
+                "visibilitychange",
+                portfolioVisibilityHandler
+            );
+
         }
 
     };
 
 
 })();
-
 
 /* ===========================================================
    GLOBAL EVENT HANDLERS
@@ -474,7 +375,9 @@ document.addEventListener("keydown", function (event) {
 /* ===============================
    MOBILE MENU ESCAPE SUPPORT
 ================================ */
+
 document.addEventListener("keydown", function (event) {
+
     if (event.key !== "Escape") return;
 
     const navbar = document.querySelector(".navbar");
@@ -483,8 +386,11 @@ document.addEventListener("keydown", function (event) {
     if (!navbar || !menu || !navbar.classList.contains("active")) return;
 
     navbar.classList.remove("active");
+
     menu.setAttribute("aria-expanded", "false");
+
     menu.focus();
+
 });
 
 
@@ -492,21 +398,44 @@ document.addEventListener("keydown", function (event) {
    STICKY HEADER
 ================================ */
 
+let stickyHeaderFrame = 0;
+
 window.addEventListener("scroll", function () {
 
-    const header = document.querySelector(".header");
+    // Coalesce high-frequency scroll events into one update per frame.
+    if (stickyHeaderFrame) return;
 
-    if (!header) return;
+    stickyHeaderFrame = window.requestAnimationFrame(function () {
 
-    if (window.scrollY > 50) {
+        stickyHeaderFrame = 0;
 
-        header.classList.add("sticky");
+        const header = document.querySelector(".header");
 
-    } else {
+        if (!header) return;
 
-        header.classList.remove("sticky");
+        header.classList.toggle("sticky", window.scrollY > 50);
 
-    }
+    });
+
+}, { passive: true });
+
+
+// Pause decorative card shine while scrolling.
+// Resume after scrolling settles.
+
+let npdScrollIdleTimer = 0;
+
+window.addEventListener("scroll", function () {
+
+    document.body.classList.add("npd-is-scrolling");
+
+    window.clearTimeout(npdScrollIdleTimer);
+
+    npdScrollIdleTimer = window.setTimeout(function () {
+
+        document.body.classList.remove("npd-is-scrolling");
+
+    }, 160);
 
 }, { passive: true });
 
@@ -563,27 +492,45 @@ document.addEventListener("click", function (event) {
 
 /* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
+
 /* ===============================
    SITE CONTENT PROTECTION
-   Retain all existing deterrent protections as requested.
+   Retain existing deterrent protections.
 ================================ */
 
+// Right-click block.
 document.addEventListener("contextmenu", function (event) {
+
     event.preventDefault();
+
 });
 
+
+// Copy, cut and paste block.
 ["copy", "cut", "paste"].forEach(function (type) {
+
     document.addEventListener(type, function (event) {
+
         event.preventDefault();
+
     }, true);
+
 });
 
+
+// Drag-start block.
 document.addEventListener("dragstart", function (event) {
+
     event.preventDefault();
+
 }, true);
 
+
+// Keyboard shortcut protections.
 document.addEventListener("keydown", function (event) {
+
     const key = (event.key || "").toLowerCase();
+
     const mod = event.ctrlKey || event.metaKey;
 
     if (
@@ -591,10 +538,15 @@ document.addEventListener("keydown", function (event) {
         key === "f12" ||
         (mod && event.shiftKey && ["i", "j", "c"].includes(key))
     ) {
+
         event.preventDefault();
+
         event.stopPropagation();
+
     }
+
 }, true);
+
 
 /* ===============================
    INITIAL PAGE SETUP
@@ -619,83 +571,230 @@ if (document.readyState === "loading") {
 }
 
 
-
 /* ===============================
    CSP-SAFE INLINE ACTION REPLACEMENTS
 ================================ */
+
 document.addEventListener("click", function (event) {
+
     const menu = event.target.closest(".menu-toggle");
+
     if (menu) {
+
         toggleMenu();
+
         return;
+
     }
 
-    const whatsappButton = event.target.closest('[data-action="send-whatsapp"]');
+    const whatsappButton = event.target.closest(
+        '[data-action="send-whatsapp"]'
+    );
+
     if (whatsappButton) {
+
         sendWhatsApp();
+
     }
+
 });
-
-
 /* ===============================
    NPD SITE-WIDE CARD SHINE
-   Dedicated overlay avoids collisions with existing ::before/::after effects.
+   Dedicated overlay avoids collisions
+   with existing ::before/::after effects.
 ================================ */
+
 (function initNpdSiteWideCardShine() {
+
     const shineTargets = [
-        ".stat-box", ".card", ".service", ".service__content",
-        ".portfolio-item", ".gallery-card", ".gallery-item",
-        ".masonry-item", ".faq-item", ".contact-box", ".booking-box",
-        ".testimonial-card", ".review-card", ".feature-card", ".info-card",
-        ".language-box", ".owner-info", ".footer-column",
-        '[class*="card"]', '[class*="box"]'
+        ".stat-box",
+        ".card",
+        ".service",
+        ".service__content",
+        ".portfolio-item",
+        ".gallery-card",
+        ".gallery-item",
+        ".masonry-item",
+        ".faq-item",
+        ".contact-box",
+        ".booking-box",
+        ".testimonial-card",
+        ".review-card",
+        ".feature-card",
+        ".info-card",
+        ".language-box",
+        ".owner-info",
+        ".footer-column"
     ].join(",");
 
+
+    let observerRoot = null;
+
+    let pendingShineRoots = new Set();
+
+    let shineObserverFrame = 0;
+
+
     function applyCardShine(root) {
+
         if (!root || !root.querySelectorAll) return;
 
         const candidates = [];
-        if (root.nodeType === 1 && root.matches(shineTargets)) candidates.push(root);
+
+        if (
+            root.nodeType === 1 &&
+            root.matches(shineTargets)
+        ) {
+
+            candidates.push(root);
+
+        }
+
         candidates.push(...root.querySelectorAll(shineTargets));
 
+
         candidates.forEach(function (element) {
-            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine]") ||
-                element.closest(".lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
-                element.querySelector(":scope > .npd-card-shine")) {
+
+            if (
+                element.matches(
+                    "button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine"
+                ) ||
+
+                element.closest(
+                    ".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item"
+                ) ||
+
+                element.querySelector(":scope > .npd-card-shine")
+            ) {
+
                 return;
+
             }
 
+
             const shine = document.createElement("span");
+
             shine.className = "npd-card-shine";
+
             shine.setAttribute("aria-hidden", "true");
+
             element.appendChild(shine);
+
         });
+
     }
 
-    function start() {
-        applyCardShine(document);
 
-        if (!window.npdCardShineObserver && document.body) {
-            window.npdCardShineObserver = new MutationObserver(function (records) {
+    function scheduleCardShine(root) {
+
+        if (
+            !root ||
+            root.nodeType !== 1 ||
+            !root.isConnected ||
+            root.matches(".npd-card-shine") ||
+            root.closest(".npd-card-shine")
+        ) {
+
+            return;
+
+        }
+
+
+        pendingShineRoots.add(root);
+
+        if (shineObserverFrame) return;
+
+
+        shineObserverFrame = window.requestAnimationFrame(function () {
+
+            shineObserverFrame = 0;
+
+            const roots = Array.from(pendingShineRoots);
+
+            pendingShineRoots.clear();
+
+            roots.forEach(applyCardShine);
+
+        });
+
+    }
+
+
+    function refreshObserverRoot() {
+
+        const root =
+            document.getElementById("main-content") ||
+            document.body;
+
+        if (!root) return;
+
+
+        if (
+            observerRoot === root &&
+            window.npdCardShineObserver
+        ) {
+
+            return;
+
+        }
+
+
+        if (window.npdCardShineObserver) {
+
+            window.npdCardShineObserver.disconnect();
+
+        }
+
+
+        observerRoot = root;
+
+        applyCardShine(root);
+
+
+        window.npdCardShineObserver = new MutationObserver(
+            function (records) {
+
                 records.forEach(function (record) {
-                    record.addedNodes.forEach(function (node) {
-                        if (node.nodeType === 1) applyCardShine(node);
-                    });
+
+                    record.addedNodes.forEach(scheduleCardShine);
+
                 });
-            });
-            window.npdCardShineObserver.observe(document.body, {
+
+            }
+        );
+
+
+        window.npdCardShineObserver.observe(
+            root,
+            {
                 childList: true,
                 subtree: true
-            });
-        }
+            }
+        );
+
     }
 
+
+    // Expose refresh function for PJAX page initialization.
+    window.refreshNpdCardShineObserver = refreshObserverRoot;
+
+
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", start, { once: true });
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            refreshObserverRoot,
+            { once: true }
+        );
+
     } else {
-        start();
+
+        refreshObserverRoot();
+
     }
+
 })();
+
 
 /* ===========================================================
    END OF MAIN SCRIPT
