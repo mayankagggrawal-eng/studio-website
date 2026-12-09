@@ -41,7 +41,7 @@ function sendWhatsApp() {
 📝 Details: ${message || "N/A"}`
     );
 
-    // Record a lead event without sending any personal form values to analytics.
+    // Record a lead event without sending personal form values.
     if (typeof window.gtag === "function") {
         try {
             window.gtag("event", "generate_lead", {
@@ -60,8 +60,6 @@ function sendWhatsApp() {
     );
 
 }
-
-
 
 
 /* ===============================
@@ -123,6 +121,7 @@ function toggleMenu() {
 
     let revealObserver = null;
     let stopActivePortfolioSlider = null;
+    let portfolioVisibilityHandler = null;
 
 
     /* ===============================
@@ -135,23 +134,12 @@ function toggleMenu() {
             window.refreshNpdCardShineObserver();
         }
 
-        /* ===============================
-           IMAGE DRAG PROTECTION
-        ================================ */
-
-        document.querySelectorAll("img").forEach(img => {
-
-            img.draggable = false;
-            img.setAttribute("draggable", "false");
-
-        });
-
 
         /* ===============================
            SCROLL REVEAL
         ================================ */
 
-        // Reuse one observer, but release detached page sections after PJAX swaps.
+        // Reuse one observer and release detached page sections.
         if (revealObserver) {
             revealObserver.disconnect();
         } else if ("IntersectionObserver" in window) {
@@ -187,10 +175,8 @@ function toggleMenu() {
             if (revealObserver) {
                 revealObserver.observe(section);
             } else {
-                // Older browsers without IntersectionObserver must not leave content hidden.
                 section.classList.add("active");
             }
-
 
         });
 
@@ -213,7 +199,7 @@ function toggleMenu() {
 
                     img.parentElement.classList.add("loaded");
 
-                });
+                }, { once: true });
 
             }
 
@@ -226,7 +212,16 @@ function toggleMenu() {
            PREMIUM PORTFOLIO SLIDER
         ================================ */
 
-        // Tear down the previous page's slider even when the next page has no slider.
+        // Remove the previous page's visibility listener.
+        if (portfolioVisibilityHandler) {
+            document.removeEventListener(
+                "visibilitychange",
+                portfolioVisibilityHandler
+            );
+            portfolioVisibilityHandler = null;
+        }
+
+        // Stop the previous slider before initializing a new one.
         if (stopActivePortfolioSlider) {
             stopActivePortfolioSlider();
             stopActivePortfolioSlider = null;
@@ -236,48 +231,87 @@ function toggleMenu() {
 
         if (track) {
 
-            const originalItems = Array.from(track.children);
-            let loopClonesAdded = false;
+            // Ignore existing clones during PJAX reinitialization.
+            const originalItems = Array.from(track.children).filter(function (item) {
+                return !item.hasAttribute("data-portfolio-clone");
+            });
+
+            let loopClonesAdded =
+                track.querySelector('[data-portfolio-clone="true"]') !== null;
 
             function ensurePortfolioLoop() {
+
                 if (loopClonesAdded || !originalItems.length) return;
 
                 const fragment = document.createDocumentFragment();
+
                 originalItems.forEach(function (item) {
+
                     const clone = item.cloneNode(true);
+
                     clone.setAttribute("aria-hidden", "true");
                     clone.setAttribute("data-portfolio-clone", "true");
 
                     clone.querySelectorAll("img").forEach(function (img) {
+
                         img.loading = "lazy";
                         img.decoding = "async";
                         img.setAttribute("fetchpriority", "low");
 
                         const card = img.parentElement;
+
                         if (img.complete) {
+
                             card.classList.add("loaded");
+
                         } else {
+
                             img.addEventListener("load", function () {
                                 card.classList.add("loaded");
                             }, { once: true });
+
                         }
+
                     });
 
                     fragment.appendChild(clone);
+
                 });
 
                 track.appendChild(fragment);
                 loopClonesAdded = true;
+
             }
 
-            // Use one compositor-driven CSS transform animation. It starts immediately
-            // and does not depend on the portfolio entering the viewport.
             ensurePortfolioLoop();
+
+            // CSS handles the smooth 40-second animation.
             track.classList.add("npd-portfolio-running");
 
+            track.style.animationPlayState =
+                document.hidden ? "paused" : "running";
+
             stopActivePortfolioSlider = function () {
+
                 track.classList.remove("npd-portfolio-running");
+                track.style.removeProperty("animation-play-state");
+
             };
+
+            // Pause animation only when the browser tab is hidden.
+            portfolioVisibilityHandler = function () {
+
+                if (!track.isConnected) return;
+
+                track.style.animationPlayState =
+                    document.hidden ? "paused" : "running";
+
+            };
+
+            document.addEventListener(
+                "visibilitychange",
+                portfolioVisibilityHandler
+            );
 
         }
 
@@ -285,7 +319,6 @@ function toggleMenu() {
 
 
 })();
-
 
 /* ===========================================================
    GLOBAL EVENT HANDLERS
@@ -342,7 +375,9 @@ document.addEventListener("keydown", function (event) {
 /* ===============================
    MOBILE MENU ESCAPE SUPPORT
 ================================ */
+
 document.addEventListener("keydown", function (event) {
+
     if (event.key !== "Escape") return;
 
     const navbar = document.querySelector(".navbar");
@@ -351,8 +386,11 @@ document.addEventListener("keydown", function (event) {
     if (!navbar || !menu || !navbar.classList.contains("active")) return;
 
     navbar.classList.remove("active");
+
     menu.setAttribute("aria-expanded", "false");
+
     menu.focus();
+
 });
 
 
@@ -364,28 +402,41 @@ let stickyHeaderFrame = 0;
 
 window.addEventListener("scroll", function () {
 
-    // Coalesce high-frequency scroll events into one visual update per frame.
+    // Coalesce high-frequency scroll events into one update per frame.
     if (stickyHeaderFrame) return;
 
     stickyHeaderFrame = window.requestAnimationFrame(function () {
+
         stickyHeaderFrame = 0;
 
         const header = document.querySelector(".header");
+
         if (!header) return;
 
         header.classList.toggle("sticky", window.scrollY > 50);
+
     });
 
 }, { passive: true });
 
-// Pause decorative card shine while the user scrolls; resume after scrolling settles.
+
+// Pause decorative card shine while scrolling.
+// Resume after scrolling settles.
+
 let npdScrollIdleTimer = 0;
+
 window.addEventListener("scroll", function () {
+
     document.body.classList.add("npd-is-scrolling");
+
     window.clearTimeout(npdScrollIdleTimer);
+
     npdScrollIdleTimer = window.setTimeout(function () {
+
         document.body.classList.remove("npd-is-scrolling");
+
     }, 160);
+
 }, { passive: true });
 
 
@@ -441,47 +492,61 @@ document.addEventListener("click", function (event) {
 
 /* Loader rendering and dismissal are handled by camera-loader.js and page-loader.js. */
 
+
 /* ===============================
    SITE CONTENT PROTECTION
-   Deterrence only; browser/devtools/screenshots can still capture content.
+   Retain existing deterrent protections.
 ================================ */
 
-// Disable context menus across the page.
+// Right-click block.
 document.addEventListener("contextmenu", function (event) {
+
     event.preventDefault();
+
 });
 
-// Prevent copying, cutting and pasting through page events.
+
+// Copy, cut and paste block.
 ["copy", "cut", "paste"].forEach(function (type) {
+
     document.addEventListener(type, function (event) {
+
         event.preventDefault();
-        event.stopPropagation();
+
     }, true);
+
 });
 
-// Prevent dragging page content and media.
+
+// Drag-start block.
 document.addEventListener("dragstart", function (event) {
-    event.preventDefault();
-});
 
-// Block common browser copy/paste/save/view-source/print/devtools shortcuts.
-// Navigation and accessibility keys (Tab, Enter, Space, arrows, Escape) remain available.
+    event.preventDefault();
+
+}, true);
+
+
+// Keyboard shortcut protections.
 document.addEventListener("keydown", function (event) {
+
     const key = (event.key || "").toLowerCase();
+
     const mod = event.ctrlKey || event.metaKey;
 
-    if (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) {
+    if (
+        (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) ||
+        key === "f12" ||
+        (mod && event.shiftKey && ["i", "j", "c"].includes(key))
+    ) {
+
         event.preventDefault();
+
         event.stopPropagation();
-        return;
+
     }
 
-    if (event.key === "F12" ||
-        (event.ctrlKey && event.shiftKey && ["i", "j", "c"].includes(key))) {
-        event.preventDefault();
-        event.stopPropagation();
-    }
 }, true);
+
 
 /* ===============================
    INITIAL PAGE SETUP
@@ -506,96 +571,230 @@ if (document.readyState === "loading") {
 }
 
 
-
 /* ===============================
    CSP-SAFE INLINE ACTION REPLACEMENTS
 ================================ */
+
 document.addEventListener("click", function (event) {
+
     const menu = event.target.closest(".menu-toggle");
+
     if (menu) {
+
         toggleMenu();
+
         return;
+
     }
 
-    const whatsappButton = event.target.closest('[data-action="send-whatsapp"]');
+    const whatsappButton = event.target.closest(
+        '[data-action="send-whatsapp"]'
+    );
+
     if (whatsappButton) {
+
         sendWhatsApp();
+
     }
+
 });
-
-
 /* ===============================
    NPD SITE-WIDE CARD SHINE
-   Dedicated overlay avoids collisions with existing ::before/::after effects.
+   Dedicated overlay avoids collisions
+   with existing ::before/::after effects.
 ================================ */
+
 (function initNpdSiteWideCardShine() {
+
     const shineTargets = [
-        ".stat-box", ".card", ".service", ".service__content",
-        ".portfolio-item", ".gallery-card", ".gallery-item",
-        ".masonry-item", ".faq-item", ".contact-box", ".booking-box",
-        ".testimonial-card", ".review-card", ".feature-card", ".info-card",
-        ".language-box", ".owner-info", ".footer-column"
+        ".stat-box",
+        ".card",
+        ".service",
+        ".service__content",
+        ".portfolio-item",
+        ".gallery-card",
+        ".gallery-item",
+        ".masonry-item",
+        ".faq-item",
+        ".contact-box",
+        ".booking-box",
+        ".testimonial-card",
+        ".review-card",
+        ".feature-card",
+        ".info-card",
+        ".language-box",
+        ".owner-info",
+        ".footer-column"
     ].join(",");
 
+
     let observerRoot = null;
+
     let pendingShineRoots = new Set();
+
     let shineObserverFrame = 0;
 
+
     function applyCardShine(root) {
+
         if (!root || !root.querySelectorAll) return;
+
         const candidates = [];
-        if (root.nodeType === 1 && root.matches(shineTargets)) candidates.push(root);
+
+        if (
+            root.nodeType === 1 &&
+            root.matches(shineTargets)
+        ) {
+
+            candidates.push(root);
+
+        }
+
         candidates.push(...root.querySelectorAll(shineTargets));
 
+
         candidates.forEach(function (element) {
-            if (element.matches("button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine") ||
-                element.closest(".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item") ||
-                element.querySelector(":scope > .npd-card-shine")) return;
+
+            if (
+                element.matches(
+                    "button, .music-toggle, .lightbox, [data-no-shine], .npd-card-shine"
+                ) ||
+
+                element.closest(
+                    ".npd-card-shine, .lightbox, #gallery-lightbox, .music-toggle, [data-no-shine], .owner-image-box, .portfolio-item"
+                ) ||
+
+                element.querySelector(":scope > .npd-card-shine")
+            ) {
+
+                return;
+
+            }
+
 
             const shine = document.createElement("span");
+
             shine.className = "npd-card-shine";
+
             shine.setAttribute("aria-hidden", "true");
+
             element.appendChild(shine);
+
         });
+
     }
+
 
     function scheduleCardShine(root) {
-        if (!root || root.nodeType !== 1 || !root.isConnected ||
-            root.matches(".npd-card-shine") || root.closest(".npd-card-shine")) return;
+
+        if (
+            !root ||
+            root.nodeType !== 1 ||
+            !root.isConnected ||
+            root.matches(".npd-card-shine") ||
+            root.closest(".npd-card-shine")
+        ) {
+
+            return;
+
+        }
+
+
         pendingShineRoots.add(root);
+
         if (shineObserverFrame) return;
 
+
         shineObserverFrame = window.requestAnimationFrame(function () {
+
             shineObserverFrame = 0;
+
             const roots = Array.from(pendingShineRoots);
+
             pendingShineRoots.clear();
+
             roots.forEach(applyCardShine);
+
         });
+
     }
+
 
     function refreshObserverRoot() {
-        const root = document.getElementById("main-content") || document.body;
+
+        const root =
+            document.getElementById("main-content") ||
+            document.body;
+
         if (!root) return;
-        if (observerRoot === root && window.npdCardShineObserver) return;
-        if (window.npdCardShineObserver) window.npdCardShineObserver.disconnect();
+
+
+        if (
+            observerRoot === root &&
+            window.npdCardShineObserver
+        ) {
+
+            return;
+
+        }
+
+
+        if (window.npdCardShineObserver) {
+
+            window.npdCardShineObserver.disconnect();
+
+        }
+
 
         observerRoot = root;
+
         applyCardShine(root);
-        window.npdCardShineObserver = new MutationObserver(function (records) {
-            records.forEach(function (record) {
-                record.addedNodes.forEach(scheduleCardShine);
-            });
-        });
-        window.npdCardShineObserver.observe(root, { childList: true, subtree: true });
+
+
+        window.npdCardShineObserver = new MutationObserver(
+            function (records) {
+
+                records.forEach(function (record) {
+
+                    record.addedNodes.forEach(scheduleCardShine);
+
+                });
+
+            }
+        );
+
+
+        window.npdCardShineObserver.observe(
+            root,
+            {
+                childList: true,
+                subtree: true
+            }
+        );
+
     }
 
+
+    // Expose refresh function for PJAX page initialization.
     window.refreshNpdCardShineObserver = refreshObserverRoot;
+
+
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", refreshObserverRoot, { once: true });
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            refreshObserverRoot,
+            { once: true }
+        );
+
     } else {
+
         refreshObserverRoot();
+
     }
+
 })();
+
 
 /* ===========================================================
    END OF MAIN SCRIPT

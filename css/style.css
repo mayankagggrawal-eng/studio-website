@@ -104,7 +104,6 @@ select,
 
 img {
   user-select: none;
-  -webkit-user-drag: none;
 }
 /* ==================================================
    LANGUAGE SELECTION PAGE
@@ -1086,7 +1085,6 @@ body.back-navigation .language-box {
 
 .service img {
   user-select: none;
-  -webkit-user-drag: none;
 }
 
 .service:hover .service__content h3 {
@@ -3298,45 +3296,8 @@ body.menu-open{
 
 
 
-/* ===========================================
-   GLOBAL IMAGE PROTECTION
-=========================================== */
-
-
-
-img,
-picture,
-svg,
-canvas {
-    -webkit-user-drag: none !important;
-    -khtml-user-drag: none !important;
-    user-drag: none !important;
-
-    -webkit-user-select: none !important;
-    -moz-user-select: none !important;
-    -ms-user-select: none !important;
-    user-select: none !important;
-
-    -webkit-touch-callout: none !important;
-
-    pointer-events: none;
-}
-
-.gallery-item,
-.portfolio-item,
-.gallery-card,
-.service__media,
-.image-frame {
-    pointer-events: auto;
-}
-
-.gallery-item img,
-.portfolio-item img,
-.gallery-card img,
-.service__media img,
-.image-frame img {
-    pointer-events: none;
-}
+/* Image interaction remains available; requested site-wide text-selection
+   restriction is maintained in the global user-select rule near the top. */
 
 /* =========================================
    LUXURY GOLD MUSIC PLAYER
@@ -6435,8 +6396,7 @@ body.npd-is-scrolling .npd-card-shine::before {
 }
 
 
-
-/* EN/HI/MR language homepages: permanently remove the injected Back arrow. */
+/* Hide the fixed site Back control on the three language home pages. */
 body.npd-no-back-arrow #npd-site-back {
   display: none !important;
   visibility: hidden !important;
@@ -6500,10 +6460,59 @@ body.npd-no-back-arrow #npd-site-back {
 
 
 /* Google review link — premium black-and-gold call-to-action */
-.npd-rate-us-wrap{display:flex;justify-content:center;align-items:center;width:100%;padding:18px 16px 22px}
-.npd-rate-us{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 22px;border:1px solid #D4AF37;border-radius:999px;background:rgba(212,175,55,.08);color:#D4AF37;font:inherit;font-weight:700;letter-spacing:.06em;text-decoration:none;transition:background-color 180ms ease,color 180ms ease,border-color 180ms ease;-webkit-tap-highlight-color:transparent}
-.npd-rate-us-stars{color:#D4AF37;font-size:15px;letter-spacing:2px;line-height:1}
-.npd-rate-us:hover,.npd-rate-us:focus-visible{background:#D4AF37;color:#080808;border-color:#D4AF37}
-.npd-rate-us:hover .npd-rate-us-stars,.npd-rate-us:focus-visible .npd-rate-us-stars{color:#080808}
-.npd-rate-us:focus-visible{outline:2px solid #D4AF37;outline-offset:4px}
-@media(prefers-reduced-motion:reduce){.npd-rate-us{transition:none}}
+.npd-rate-us-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 18px 16px 22px;
+}
+
+.npd-rate-us {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #D4AF37;
+  border-radius: 999px;
+  background: rgba(212,175,55,.08);
+  color: #D4AF37;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.npd-rate-us-stars {
+  color: #D4AF37;
+  font-size: 15px;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.npd-rate-us:hover,
+.npd-rate-us:focus-visible {
+  background: #D4AF37;
+  color: #080808;
+  border-color: #D4AF37;
+}
+
+.npd-rate-us:hover .npd-rate-us-stars,
+.npd-rate-us:focus-visible .npd-rate-us-stars {
+  color: #080808;
+}
+
+.npd-rate-us:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .npd-rate-us {
+    transition: none;
+  }
+}

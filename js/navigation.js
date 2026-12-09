@@ -216,31 +216,35 @@
         forceNavigation = false
     ) {
 
-        // Serialize rapid clicks and browser Back/Forward events. Keep only the
-        // latest requested destination; never launch competing DOM swaps or force
-        // a full reload merely because a previous request is still finishing.
+        // Resolve and validate the destination before any fallback navigation.
+        let targetURL;
+
+        try {
+            targetURL = new URL(url, window.location.href);
+        } catch (error) {
+            console.warn("Rejected invalid navigation URL:", url);
+            return;
+        }
+
+        const supportedLanguagePage =
+            /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
+
+        if (
+            targetURL.origin !== window.location.origin ||
+            !supportedLanguagePage
+        ) {
+            window.location.href = targetURL.href;
+            return;
+        }
+
+        // Serialize rapid clicks and browser Back/Forward events.
+        // Keep only the latest requested destination.
         if (navigationInProgress) {
             queuedNavigation = { url, addHistory, forceNavigation };
             return;
         }
 
-        const targetURL = new URL(
-            url,
-            window.location.href
-        );
 
-// English, Hindi and Marathi pages use PJAX.
-
-const supportedLanguagePage =
-    /^\/(?:pages\/)?(en|hi|mr)(\/|$)/i.test(targetURL.pathname);
-
-if (
-    targetURL.origin !== window.location.origin ||
-    !supportedLanguagePage
-) {
-    window.location.href = targetURL.href;
-    return;
-}
 
 
         // Handle same-page navigation without fetching and rebuilding the page.
@@ -326,9 +330,10 @@ if (
             const currentMusicButton =
                 document.getElementById("musicToggle");
             // Do not carry the persistent Back control into any language homepage.
-            // The old node is detached by replaceChildren and must not be re-appended.
+            // The old node must not be re-appended after a homepage navigation.
             const isLanguageHomepageDestination =
                 /^\/(?:pages\/(?:en|hi|mr)\/home\.html|(?:en|hi|mr)\/?)$/i.test(targetURL.pathname);
+
             const currentBackArrow = isLanguageHomepageDestination
                 ? null
                 : document.getElementById("npd-site-back");
@@ -399,7 +404,7 @@ if (
                 document.body.appendChild(musicButton);
             }
 
-            // Preserve the Back control only on non-homepage routes.
+                        // Preserve the Back control only on non-homepage routes.
             // Language homepages must never receive the old node during a PJAX swap.
             if (isLanguageHomepageDestination) {
                 document.getElementById("npd-site-back")?.remove();
