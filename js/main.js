@@ -440,6 +440,34 @@ window.addEventListener("scroll", function () {
 }, { passive: true });
 
 
+// Suppress decorative shine while a touch/pen contact is active.
+let npdTouchShineTimer = 0;
+
+function pauseNpdShineForTouch(event) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    document.body.classList.add("npd-is-touching");
+
+    window.clearTimeout(npdTouchShineTimer);
+    npdTouchShineTimer = window.setTimeout(function () {
+        document.body.classList.remove("npd-is-touching");
+    }, 1200);
+}
+
+function resumeNpdShineAfterTouch(event) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    window.clearTimeout(npdTouchShineTimer);
+    npdTouchShineTimer = window.setTimeout(function () {
+        document.body.classList.remove("npd-is-touching");
+    }, 120);
+}
+
+window.addEventListener("pointerdown", pauseNpdShineForTouch, { passive: true });
+window.addEventListener("pointerup", resumeNpdShineAfterTouch, { passive: true });
+window.addEventListener("pointercancel", resumeNpdShineAfterTouch, { passive: true });
+
+
 /* ===============================
    GALLERY CARD NAVIGATION
    SINGLE GLOBAL HANDLER
@@ -447,11 +475,22 @@ window.addEventListener("scroll", function () {
 
 document.addEventListener("click", function (event) {
 
-    const card = event.target.closest(".gallery-card");
+    // Gallery category cards and service cards use one identical navigation path.
+    const card = event.target.closest(".gallery-card, .service[data-category]");
 
     if (!card) return;
 
     const target = card.dataset.category;
+
+    // Service cards are anchors, unlike Gallery's non-focusable card divs.
+    // A mouse click focuses the anchor; removing that focused node during PJAX
+    // can make the browser scroll the destination page to restore focus.
+    // Blur it before swapping the page so Services navigation behaves exactly
+    // like Gallery navigation and does not trigger an unwanted scroll.
+    if (card.matches(".service")) {
+        event.preventDefault();
+        card.blur();
+    }
 
     let page = "";
 
@@ -638,6 +677,15 @@ document.addEventListener("click", function (event) {
     function applyCardShine(root) {
 
         if (!root || !root.querySelectorAll) return;
+
+        // Touch-first devices have no hover interaction; avoid creating
+        // decorative overlay nodes and their animation workload entirely.
+        if (
+            window.matchMedia &&
+            window.matchMedia("(hover: none) and (pointer: coarse)").matches
+        ) {
+            return;
+        }
 
         const candidates = [];
 
