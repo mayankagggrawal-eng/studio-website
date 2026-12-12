@@ -667,6 +667,15 @@ document.addEventListener("click", function (event) {
 
         if (!root || !root.querySelectorAll) return;
 
+        // Touch-first devices have no hover interaction; avoid creating
+        // decorative overlay nodes and their animation workload entirely.
+        if (
+            window.matchMedia &&
+            window.matchMedia("(hover: none) and (pointer: coarse)").matches
+        ) {
+            return;
+        }
+
         const candidates = [];
 
         if (
