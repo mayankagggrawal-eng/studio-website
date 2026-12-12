@@ -482,9 +482,14 @@ document.addEventListener("click", function (event) {
 
     const target = card.dataset.category;
 
-    // Prevent the service anchor's separate default/PJAX click path.
+    // Service cards are anchors, unlike Gallery's non-focusable card divs.
+    // A mouse click focuses the anchor; removing that focused node during PJAX
+    // can make the browser scroll the destination page to restore focus.
+    // Blur it before swapping the page so Services navigation behaves exactly
+    // like Gallery navigation and does not trigger an unwanted scroll.
     if (card.matches(".service")) {
         event.preventDefault();
+        card.blur();
     }
 
     let page = "";
