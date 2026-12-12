@@ -6142,9 +6142,24 @@ textarea:focus-visible {
   pointer-events: none;
 }
 
-/* Keep the existing shine effect, but suspend it during active scrolling. */
-body.npd-is-scrolling .npd-card-shine::before {
+/* Pause decorative shine during scrolling and active touch/pen contact. */
+body:is(.npd-is-scrolling, .npd-is-touching) .npd-card-shine::before {
   animation-play-state: paused !important;
+}
+
+body:is(.npd-is-scrolling, .npd-is-touching) .service .shine {
+  opacity: 0 !important;
+}
+
+/* Touch-first devices have no meaningful hover state: do not run shine sweeps. */
+@media (hover: none) and (pointer: coarse) {
+  .npd-card-shine,
+  .npd-card-shine::before,
+  .service .shine {
+    animation: none !important;
+    display: none !important;
+    opacity: 0 !important;
+  }
 }
 
 /* Only establish a positioning context; do not change card overflow or existing pseudo-elements. */
