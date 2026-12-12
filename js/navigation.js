@@ -385,6 +385,18 @@
                 window.closeServiceGalleryLightbox();
             }
 
+            // Capture the outgoing page position before resetting. The old
+            // position is needed later for the Back button's history entry.
+            const outgoingScrollY = window.scrollY;
+
+            // Reset before replacing the body, not after destination scripts load.
+            // Otherwise the new page can remain at the old (deep) homepage offset
+            // while its gallery initializes, then visibly scroll to the top later.
+            // Popstate navigations retain their separate saved-position restoration.
+            if (addHistory) {
+                scrollToImmediately(0, 0);
+            }
+
             document.body.replaceChildren(
                 ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
@@ -482,7 +494,7 @@ if (typeof window.studioResumeMusic === "function") {
                 history.replaceState(
                     {
                         ...history.state,
-                        scrollY: window.scrollY
+                        scrollY: outgoingScrollY
                     },
                     "",
                     window.location.href
