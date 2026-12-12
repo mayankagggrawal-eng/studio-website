@@ -6212,7 +6212,8 @@ body:is(.npd-is-scrolling, .npd-is-touching) .service .shine {
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translateX(100%);
-    transition: transform .35s ease;
+    /* Shorter compositor-only close/open motion reduces navigation presentation delay. */
+    transition: transform .18s ease-out;
   }
 
   .navbar.active {
