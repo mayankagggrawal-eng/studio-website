@@ -6461,7 +6461,7 @@ body.npd-no-back-arrow #npd-site-back {
   }
 
   .glow-ring {
-    animation: none;
+    animation: rotateGlow 6s linear infinite;
     filter: blur(7px);
   }
 
