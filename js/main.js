@@ -475,11 +475,17 @@ window.addEventListener("pointercancel", resumeNpdShineAfterTouch, { passive: tr
 
 document.addEventListener("click", function (event) {
 
-    const card = event.target.closest(".gallery-card");
+    // Gallery category cards and service cards use one identical navigation path.
+    const card = event.target.closest(".gallery-card, .service[data-category]");
 
     if (!card) return;
 
     const target = card.dataset.category;
+
+    // Prevent the service anchor's separate default/PJAX click path.
+    if (card.matches(".service")) {
+        event.preventDefault();
+    }
 
     let page = "";
 
