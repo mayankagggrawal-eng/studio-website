@@ -440,6 +440,34 @@ window.addEventListener("scroll", function () {
 }, { passive: true });
 
 
+// Suppress decorative shine while a touch/pen contact is active.
+let npdTouchShineTimer = 0;
+
+function pauseNpdShineForTouch(event) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    document.body.classList.add("npd-is-touching");
+
+    window.clearTimeout(npdTouchShineTimer);
+    npdTouchShineTimer = window.setTimeout(function () {
+        document.body.classList.remove("npd-is-touching");
+    }, 1200);
+}
+
+function resumeNpdShineAfterTouch(event) {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
+
+    window.clearTimeout(npdTouchShineTimer);
+    npdTouchShineTimer = window.setTimeout(function () {
+        document.body.classList.remove("npd-is-touching");
+    }, 120);
+}
+
+window.addEventListener("pointerdown", pauseNpdShineForTouch, { passive: true });
+window.addEventListener("pointerup", resumeNpdShineAfterTouch, { passive: true });
+window.addEventListener("pointercancel", resumeNpdShineAfterTouch, { passive: true });
+
+
 /* ===============================
    GALLERY CARD NAVIGATION
    SINGLE GLOBAL HANDLER
