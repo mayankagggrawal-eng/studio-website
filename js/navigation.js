@@ -16,6 +16,17 @@
     // Track the page currently displayed.
     let currentPageURL = new URL(window.location.href);
 
+    // PJAX page changes must land at the top immediately. The site-wide
+    // html { scroll-behavior: smooth } rule otherwise animates window.scrollTo,
+    // making service-card navigation look like an unwanted upward auto-scroll.
+    function scrollToImmediately(left, top) {
+        const root = document.documentElement;
+        const previousBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = "auto";
+        window.scrollTo(left, top);
+        root.style.scrollBehavior = previousBehavior;
+    }
+
     // Browser scroll will be handled by this system.
     history.scrollRestoration = "manual";
 
@@ -374,6 +385,18 @@
                 window.closeServiceGalleryLightbox();
             }
 
+            // Capture the outgoing page position before resetting. The old
+            // position is needed later for the Back button's history entry.
+            const outgoingScrollY = window.scrollY;
+
+            // Reset before replacing the body, not after destination scripts load.
+            // Otherwise the new page can remain at the old (deep) homepage offset
+            // while its gallery initializes, then visibly scroll to the top later.
+            // Popstate navigations retain their separate saved-position restoration.
+            if (addHistory) {
+                scrollToImmediately(0, 0);
+            }
+
             document.body.replaceChildren(
                 ...[currentLoader, currentLanguageBox].filter(Boolean),
                 ...newBodyElements
@@ -471,7 +494,7 @@ if (typeof window.studioResumeMusic === "function") {
                 history.replaceState(
                     {
                         ...history.state,
-                        scrollY: window.scrollY
+                        scrollY: outgoingScrollY
                     },
                     "",
                     window.location.href
@@ -515,14 +538,16 @@ if (typeof window.studioResumeMusic === "function") {
 
                 // Restore previous scroll position on Back/Forward.
 
-                window.scrollTo(
+                scrollToImmediately(
                     0,
                     history.state?.scrollY || 0
                 );
 
             } else {
 
-                window.scrollTo(0, 0);
+                // Match Gallery-card navigation: show the destination immediately,
+                // without a visible smooth scroll from the previous page position.
+                scrollToImmediately(0, 0);
 
             }
 
