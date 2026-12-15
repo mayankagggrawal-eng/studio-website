@@ -197,3 +197,34 @@
  #main-content.npd-packages .pkg-badge{max-width:calc(100% - 30px);white-space:normal;line-height:1.4}
  #main-content.npd-packages .pkg-card summary{font-size:13px}
 }
+
+
+/* Typography refinement: editorial English + native Devanagari */
+#main-content.npd-packages{font-family:Inter,Arial,sans-serif!important}
+#main-content.npd-packages *{font-family:inherit}
+#main-content.npd-packages .pkg-hero h1,
+#main-content.npd-packages .pkg-section-heading h2,
+#main-content.npd-packages .pkg-addons h2,
+#main-content.npd-packages .pkg-terms h2,
+#main-content.npd-packages .pkg-card h3,
+#main-content.npd-packages .pkg-addon strong,
+#main-content.npd-packages .pkg-terms p strong,
+#main-content.npd-packages .pkg-bottom h2{font-family:"Cormorant Garamond",Georgia,serif!important}
+#main-content.npd-packages:lang(hi),#main-content.npd-packages:lang(mr){font-family:"Noto Sans Devanagari",sans-serif!important}
+#main-content.npd-packages:lang(hi) *,#main-content.npd-packages:lang(mr) *{font-family:inherit}
+#main-content.npd-packages:lang(hi) .pkg-hero h1,
+#main-content.npd-packages:lang(hi) .pkg-section-heading h2,
+#main-content.npd-packages:lang(hi) .pkg-addons h2,
+#main-content.npd-packages:lang(hi) .pkg-terms h2,
+#main-content.npd-packages:lang(hi) .pkg-card h3,
+#main-content.npd-packages:lang(hi) .pkg-addon strong,
+#main-content.npd-packages:lang(hi) .pkg-terms p strong,
+#main-content.npd-packages:lang(hi) .pkg-bottom h2,
+#main-content.npd-packages:lang(mr) .pkg-hero h1,
+#main-content.npd-packages:lang(mr) .pkg-section-heading h2,
+#main-content.npd-packages:lang(mr) .pkg-addons h2,
+#main-content.npd-packages:lang(mr) .pkg-terms h2,
+#main-content.npd-packages:lang(mr) .pkg-card h3,
+#main-content.npd-packages:lang(mr) .pkg-addon strong,
+#main-content.npd-packages:lang(mr) .pkg-terms p strong,
+#main-content.npd-packages:lang(mr) .pkg-bottom h2{font-family:"Noto Sans Devanagari",sans-serif!important;font-weight:600}
