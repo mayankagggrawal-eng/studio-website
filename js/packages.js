@@ -47,6 +47,7 @@
       if(btn){btn.classList.toggle('is-selected',active);btn.setAttribute('aria-pressed',String(active));btn.textContent=active?copy.chosen:copy.compare;}
     });
     tray.hidden=selected.size===0;
+    const stickyLink=root.querySelector('.pkg-sticky-enquiry');if(stickyLink)stickyLink.hidden=selected.size>0;
     tray.querySelector('.pkg-compare-tray-label').textContent=copy.tray;
     tray.querySelector('.pkg-compare-tray-count').textContent=selected.size+'/2';
     tray.querySelector('.pkg-compare-open').textContent=copy.action;
@@ -70,6 +71,16 @@
   dialog.querySelector('.pkg-modal-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
   renderSelection();
+  // A compact, always-available mobile enquiry shortcut.
+  const sticky=document.createElement('a');
+  sticky.className='pkg-sticky-enquiry';
+  sticky.href=whatsapp('');
+  sticky.target='_blank';sticky.rel='noopener noreferrer';
+  sticky.textContent=lang==='hi'?'WhatsApp पर पूछें':lang==='mr'?'WhatsApp वर विचारा':'Enquire on WhatsApp';
+  sticky.setAttribute('aria-label',sticky.textContent);
+  root.append(sticky);
+  const syncSticky=()=>{sticky.hidden=selected.size>0;};
+  const originalRender=renderSelection;
   // Lightweight image viewer: one image at a time, no gallery library or eager downloads.
   const lightbox=document.createElement('dialog');lightbox.className='pkg-modal pkg-lightbox';
   lightbox.innerHTML='<button type="button" class="pkg-lightbox-close" aria-label="'+copy.close+'">×</button><img alt=""><p></p>';
