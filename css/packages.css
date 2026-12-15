@@ -172,3 +172,21 @@
  #main-content.npd-packages .pkg-card>p{min-height:0!important}
  #main-content.npd-packages .pkg-terms p{padding:16px!important}
 }
+
+/* Refined five-card composition: three across, two centered; no orphaned left edge. */
+#main-content.npd-packages .pkg-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+#main-content.npd-packages .pkg-card{grid-column:span 2!important}
+#main-content.npd-packages .pkg-card:nth-child(4){grid-column:2/span 2!important}
+#main-content.npd-packages .pkg-card:nth-child(5){grid-column:4/span 2!important}
+#main-content.npd-packages .pkg-card{border-radius:2px!important}
+#main-content.npd-packages .pkg-card .pkg-btn{letter-spacing:.11em!important}
+#main-content.npd-packages .pkg-card.featured{position:relative}
+#main-content.npd-packages .pkg-card.featured:before{background:linear-gradient(180deg,rgba(8,7,5,.04),transparent 100px,rgba(214,177,106,.08) 174px,transparent 44%)!important}
+@media(max-width:1050px){
+ #main-content.npd-packages .pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #main-content.npd-packages .pkg-card,#main-content.npd-packages .pkg-card:nth-child(4),#main-content.npd-packages .pkg-card:nth-child(5){grid-column:span 1!important}
+}
+@media(max-width:650px){
+ #main-content.npd-packages .pkg-grid{grid-template-columns:minmax(0,1fr)!important}
+ #main-content.npd-packages .pkg-card,#main-content.npd-packages .pkg-card:nth-child(4),#main-content.npd-packages .pkg-card:nth-child(5){grid-column:span 1!important}
+}
