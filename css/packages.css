@@ -302,3 +302,11 @@
  #main-content.npd-packages .pkg-sticky-enquiry[hidden]{display:none}
  #main-content.npd-packages .pkg-compare-tray{bottom:72px}
 }
+
+
+/* Fix duplicated package photography: use the in-card image element only. */
+#main-content.npd-packages .pkg-card{padding:22px 27px 25px}
+#main-content.npd-packages .pkg-card:before,#main-content.npd-packages .pkg-card:after{display:none;content:none}
+#main-content.npd-packages .pkg-card-image{margin:0 0 18px}
+@media(max-width:760px){#main-content.npd-packages .pkg-card{padding:20px 21px 22px}}
+@media(max-width:650px){#main-content.npd-packages .pkg-card{padding:19px 19px 21px}}
