@@ -115,7 +115,8 @@
 #main-content.npd-packages a:focus-visible,#main-content.npd-packages summary:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
 @media(max-width:1050px){
  #main-content.npd-packages .pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- #main-content.npd-packages .pkg-card,#main-content.npd-packages .pkg-card:nth-child(4),#main-content.npd-packages .pkg-card:nth-child(5){grid-column:span 1}
+ #main-content.npd-packages .pkg-card,#main-content.npd-packages .pkg-card:nth-child(4){grid-column:span 1}
+ #main-content.npd-packages .pkg-card:nth-child(5){grid-column:1/-1;width:calc(50% - 11px);justify-self:center}
  #main-content.npd-packages .pkg-addon-grid,#main-content.npd-packages .pkg-terms-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
