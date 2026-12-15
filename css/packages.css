@@ -160,3 +160,40 @@
  #main-content.npd-packages *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
  #main-content.npd-packages .pkg-card:hover,#main-content.npd-packages .pkg-addon:hover,#main-content.npd-packages .pkg-btn:hover{transform:none}
 }
+
+/* Content safety: prevent text collisions across scripts, zoom levels and narrow cards */
+#main-content.npd-packages .pkg-shell,
+#main-content.npd-packages .pkg-shell *{min-width:0}
+#main-content.npd-packages .pkg-card,
+#main-content.npd-packages .pkg-addon,
+#main-content.npd-packages .pkg-terms p,
+#main-content.npd-packages .pkg-faq-list details{overflow-wrap:anywhere;word-break:normal}
+#main-content.npd-packages .pkg-card h3,
+#main-content.npd-packages .pkg-card p,
+#main-content.npd-packages .pkg-card li,
+#main-content.npd-packages .pkg-card summary,
+#main-content.npd-packages .pkg-addon,
+#main-content.npd-packages .pkg-terms p,
+#main-content.npd-packages .pkg-faq-list summary,
+#main-content.npd-packages .pkg-faq-list p{max-width:100%;line-height:1.75}
+#main-content.npd-packages .pkg-card h3{line-height:1.2;overflow-wrap:anywhere}
+#main-content.npd-packages .pkg-price{max-width:100%;gap:6px 8px;line-height:1.25}
+#main-content.npd-packages .pkg-price small{white-space:normal;overflow-wrap:anywhere}
+#main-content.npd-packages .pkg-card .pkg-btn{white-space:normal;overflow-wrap:anywhere;line-height:1.5;min-height:54px;padding:14px 16px}
+#main-content.npd-packages .pkg-card details{min-width:0}
+#main-content.npd-packages .pkg-card summary{padding-right:30px}
+#main-content.npd-packages .pkg-highlights li{padding-right:2px}
+#main-content.npd-packages .pkg-hero h1{overflow-wrap:anywhere;line-height:1.12}
+#main-content.npd-packages .pkg-hero p,
+#main-content.npd-packages .pkg-bottom p{overflow-wrap:anywhere}
+#main-content.npd-packages .pkg-actions .pkg-btn{white-space:normal;line-height:1.5}
+#main-content.npd-packages .pkg-addon strong,
+#main-content.npd-packages .pkg-terms p strong{overflow-wrap:anywhere;line-height:1.35}
+#main-content.npd-packages .pkg-faq-list summary{padding-right:34px}
+#main-content.npd-packages .pkg-faq-list summary:after{line-height:1}
+@media(max-width:650px){
+ #main-content.npd-packages .pkg-card{padding-left:19px;padding-right:19px}
+ #main-content.npd-packages .pkg-price{font-size:clamp(27px,8vw,34px)}
+ #main-content.npd-packages .pkg-badge{max-width:calc(100% - 30px);white-space:normal;line-height:1.4}
+ #main-content.npd-packages .pkg-card summary{font-size:13px}
+}
