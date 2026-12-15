@@ -9,6 +9,10 @@
     mr: { compare:'तुलनेसाठी निवडा', chosen:'निवडले', tray:'पॅकेजची तुलना', action:'आता तुलना करा', clear:'काढा', close:'बंद करा', limit:'तुलनेसाठी जास्तीत जास्त दोन पॅकेज निवडा.', title:'पॅकेजची तुलना', wa:'नमस्कार, मला ' }
   }[lang] || { compare:'Select to compare', chosen:'Selected', tray:'Compare packages', action:'Compare now', clear:'Clear', close:'Close', limit:'Choose up to two packages.', title:'Package comparison', wa:'Hello, I would like to enquire about the ' };
   const cards = Array.from(root.querySelectorAll('.pkg-card'));
+  root.querySelectorAll('.pkg-faq-list details').forEach(item => item.addEventListener('toggle', () => {
+    if (!item.open) return;
+    root.querySelectorAll('.pkg-faq-list details').forEach(other => { if (other !== item) other.open = false; });
+  }));
   const selected = new Set();
   const whatsapp = name => 'https://wa.me/919834532026?text=' + encodeURIComponent(copy.wa + name + (lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.'));
   cards.forEach(card => {
@@ -74,13 +78,11 @@
   // A compact, always-available mobile enquiry shortcut.
   const sticky=document.createElement('a');
   sticky.className='pkg-sticky-enquiry';
-  sticky.href=whatsapp('');
+  sticky.href='https://wa.me/919834532026?text='+encodeURIComponent(lang==='hi'?'नमस्ते, मुझे फोटोग्राफी पैकेज और बुकिंग की जानकारी चाहिए।':lang==='mr'?'नमस्कार, मला फोटोग्राफी पॅकेज आणि बुकिंगची माहिती हवी आहे.':'Hello, I would like to know more about your photography packages and booking.');
   sticky.target='_blank';sticky.rel='noopener noreferrer';
   sticky.textContent=lang==='hi'?'WhatsApp पर पूछें':lang==='mr'?'WhatsApp वर विचारा':'Enquire on WhatsApp';
   sticky.setAttribute('aria-label',sticky.textContent);
   root.append(sticky);
-  const syncSticky=()=>{sticky.hidden=selected.size>0;};
-  const originalRender=renderSelection;
   // Lightweight image viewer: one image at a time, no gallery library or eager downloads.
   const lightbox=document.createElement('dialog');lightbox.className='pkg-modal pkg-lightbox';
   lightbox.innerHTML='<button type="button" class="pkg-lightbox-close" aria-label="'+copy.close+'">×</button><img alt=""><p></p>';
