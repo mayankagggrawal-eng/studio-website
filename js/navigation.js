@@ -653,8 +653,12 @@ if (typeof window.studioResumeMusic === "function") {
 
 if (
     targetURL.origin !== window.location.origin ||
-    !supportedLanguagePage
+    !supportedLanguagePage ||
+    /\/packages\.html$/i.test(targetURL.pathname)
 ) {
+    // Package pages load page-specific stylesheets from <head>. Let the browser
+    // perform a full document navigation so those stylesheets and scripts load
+    // normally instead of swapping only the body through PJAX.
     return;
 }
 

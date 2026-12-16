@@ -25,7 +25,7 @@
   <!-- CSS -->
   <link rel="preload" as="image" href="../../assets/services/wedding/cover.webp" fetchpriority="high">
   <link rel="preload" as="image" href="../../assets/hero/hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/style.css?v=20261216-desktoppackage">
 
   <!-- hreflang (multi-language SEO) -->
   <link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/">
@@ -73,7 +73,7 @@
     "image": "https://studio-website-d42.pages.dev/assets/logo/logo.webp",
     "description": "Professional wedding photography, pre-wedding photography, event photography and videography in Boisar, Palghar with over 21 years of experience.",
     "email": "studioboisar@gmail.com",
-    "telephone": "+91-9834532026",
+    "telephone": ["+91-9834532026", "+91-9518338106"],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Ostwal Empire, Tarapur Road",
@@ -123,7 +123,7 @@
       "url": "https://studio-website-d42.pages.dev/assets/logo/logo.webp"
     },
     "email": "studioboisar@gmail.com",
-    "telephone": "+91-9834532026"
+    "telephone": ["+91-9834532026", "+91-9518338106"]
   }
   </script>
 
@@ -385,21 +385,14 @@
     <a href="#about">About</a>
 
     <a href="#services">Services</a>
+        <a href="/pages/en/packages.html">Packages & Pricing</a>
 
     <a href="#portfolio">Portfolio</a>
 
     <a href="#booking">Booking</a>
 
     <a href="#contact">Contact</a>
-
-    <a href="https://wa.me/919834532026?text=Hi%20I%20want%20to%20book%20a%20photoshoot" target="_blank">
-    Whatsapp
-</a>
-
-
-
-
- <a href="#location-map">Location</a>
+<a href="#location-map">Location</a>
 
 
 
@@ -466,7 +459,7 @@
       </div>
     </div>
 
-   <div class="gallery-card" data-category="album">
+   <div class="gallery-card desktop-gallery-album" data-category="album">
 
     <img
         src="../../assets/album/01.webp"
@@ -483,6 +476,20 @@
 
 
 </div>
+
+<a class="gallery-card desktop-gallery-package" href="packages.html" aria-label="Packages & Pricing">
+  <img src="../../assets/catalogue/packages/Premium.webp" alt="Photography packages and pricing" loading="lazy" decoding="async">
+  <div class="overlay"></div>
+  <div class="content">
+    <h2>Packages & Pricing</h2>
+    <p>Our Collections</p>
+  </div>
+</a>
+<a class="gallery-card mobile-gallery-package" href="packages.html" aria-label="Packages & Pricing">
+  <img src="../../assets/album/01.webp" alt="Luxury wedding album" loading="lazy" decoding="async">
+  <div class="overlay"></div><div class="content"><h2>Packages & Pricing</h2><p>Explore our photography collections</p></div>
+</a>
+
 
   </div>
 
@@ -523,10 +530,7 @@
     <h3 class="counter" data-target="21">21+</h3>
     <p>Years Experience</p>
   </div>
-  <div class="stat-box">
-    <h3 class="counter" data-target="5000">5000+</h3>
-    <p>Happy Clients</p>
-  </div>
+  
   <div class="stat-box">
     <h3 class="counter" data-target="50K">50K+</h3>
     <p>Photos Delivered</p>
@@ -714,6 +718,18 @@
 
     </div>
 
+</a>
+
+<!-- Mobile-only Album service card -->
+<a href="packages.html" class="service mobile-service-album">
+  <div class="shine"></div>
+  <div class="service__media"><img src="../../assets/album/01.webp" alt="Luxury wedding album" loading="lazy" decoding="async"></div>
+  <div class="service__content">
+    <div class="service-icon">📖</div>
+    <h3>Album Design</h3>
+    <p>Beautifully designed wedding albums.</p>
+    <div class="service-btn">Explore Album Options →</div>
+  </div>
 </a>
   </div>
 </section>
@@ -918,9 +934,12 @@
     <h2 class="section-title">Contact Us</h2>
     <div class="contact-container">
       <div class="contact-box">
-        <h3>Call / WhatsApp</h3>
-        <p>9834532026</p>
-        <p>9518338106</p>
+        <h3>Call</h3>
+        <p><a href="tel:+919834532026">+91 98345 32026</a></p>
+        <p><a href="tel:+919518338106">+91 95183 38106</a></p>
+        <h3>Message on WhatsApp</h3>
+        <p><a href="https://wa.me/919834532026" target="_blank" rel="noopener noreferrer">+91 98345 32026</a></p>
+        <p><a href="https://wa.me/919518338106" target="_blank" rel="noopener noreferrer">+91 95183 38106</a></p>
       </div>
       <div class="contact-box">
         <h3>Location</h3>
@@ -1025,8 +1044,8 @@
   <script src="../../js/main.js"></script>
  <script src="../../js/music-player.js"></script>
  <script src="../../js/navigation.js" defer></script>
- <script type="module" src="../../js/camera-loader.js"></script>
-<script src="../../js/page-loader.js"></script>
+ <script type="module" src="../../js/camera-loader.js?v=20261216d"></script>
+<script src="../../js/page-loader.js?v=20261216d"></script>
 
 </body>
 </html>

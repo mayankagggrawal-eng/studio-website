@@ -121,4 +121,26 @@
     <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/album.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/en/album.html" />
   </url>
+
+  <url>
+    <loc>https://studio-website-d42.pages.dev/pages/en/packages.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/pages/hi/packages.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/pages/mr/packages.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+  </url>
+  <url>
+    <loc>https://studio-website-d42.pages.dev/pages/hi/packages.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/pages/hi/packages.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/pages/mr/packages.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+  </url>
+  <url>
+    <loc>https://studio-website-d42.pages.dev/pages/mr/packages.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/pages/hi/packages.html" />
+    <xhtml:link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/pages/mr/packages.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/pages/en/packages.html" />
+  </url>
 </urlset>
