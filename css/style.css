@@ -5374,6 +5374,13 @@ textarea:focus-visible {
     line-height: 1.35;
   }
 
+  /* Keep the three remaining home-page stats visually balanced on mobile. */
+  .stats .stat-box:nth-child(3):last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 5px);
+    justify-self: center;
+  }
+
   .about,
   .owner,
   .why-us,
