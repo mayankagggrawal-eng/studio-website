@@ -13,6 +13,7 @@
         skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
         if (skipIntroOnce) sessionStorage.removeItem("npdSkipIntroOnce");
     } catch (error) {}
+    window.__npdSkipIntro = skipIntroOnce;
     const MINIMUM_LOADER_TIME = skipIntroOnce ? 0 : (prefersReducedMotion ? 700 : 3350);
     const MAXIMUM_LOADER_WAIT = 14000;
 
@@ -20,6 +21,14 @@
     const loader = document.getElementById("loader");
 
     if (!loader) return;
+
+    // A return from the catalogue must never display the camera overlay.
+    if (skipIntroOnce) {
+        loader.classList.add("hide");
+        loader.style.display = "none";
+        window.__npdLoaderComplete = true;
+        return;
+    }
 
     let loaderHidden = false;
 
