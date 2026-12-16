@@ -6736,3 +6736,20 @@ body.npd-no-back-arrow #npd-site-back {
   #services .service__content p{font-size:11px;}
   #services .service-btn{font-size:11px;}
 }
+
+
+/* Keep the mobile Packages & Pricing gallery card typography identical to the other gallery cards. */
+.gallery-section .mobile-gallery-package,
+.gallery-section .mobile-gallery-package:visited,
+.gallery-section .mobile-gallery-package:hover,
+.gallery-section .mobile-gallery-package:active {
+  color: inherit;
+  text-decoration: none;
+}
+.gallery-section .mobile-gallery-package .content h2,
+.gallery-section .mobile-gallery-package .content p {
+  color: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  text-transform: none;
+}
