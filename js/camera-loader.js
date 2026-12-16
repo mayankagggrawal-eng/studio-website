@@ -10,7 +10,6 @@
   let skipIntroOnce = false;
   try {
     skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
-    if (skipIntroOnce) sessionStorage.removeItem("npdSkipIntroOnce");
   } catch (error) {}
 
   if (skipIntroOnce) {
