@@ -11,6 +11,7 @@
     let skipIntroOnce = false;
     try {
         skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
+        if (skipIntroOnce) sessionStorage.removeItem("npdSkipIntroOnce");
     } catch (error) {}
     const MINIMUM_LOADER_TIME = skipIntroOnce ? 0 : (prefersReducedMotion ? 700 : 3350);
     const MAXIMUM_LOADER_WAIT = 14000;
@@ -152,6 +153,19 @@
 
     window.addEventListener("pageshow", function (event) {
         if (!event.persisted) return;
+
+        let skipRestoredIntro = false;
+        try {
+            skipRestoredIntro = sessionStorage.getItem("npdSkipIntroOnce") === "1";
+            if (skipRestoredIntro) sessionStorage.removeItem("npdSkipIntroOnce");
+        } catch (error) {}
+
+        if (skipRestoredIntro) {
+            loaderHidden = true;
+            loader.classList.add("hide");
+            loader.style.display = "none";
+            return;
+        }
 
         const languageBox = document.querySelector(".language-box");
         if (!languageBox || !document.body.classList.contains("language-page")) return;
