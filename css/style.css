@@ -6753,3 +6753,8 @@ body.npd-no-back-arrow #npd-site-back {
   font-weight: inherit;
   text-transform: none;
 }
+
+/* Desktop-only Packages & Pricing card; the existing mobile gallery remains untouched. */
+@media (max-width:600px){
+  .gallery-section .desktop-gallery-package{display:none!important;}
+}
