@@ -833,3 +833,24 @@
  #main-content.npd-packages .pkg-menu-language .pkg-languages{gap:4px}
  #main-content.npd-packages .pkg-menu-language .pkg-languages a{min-width:32px;padding:8px 5px;font-size:11px}
 }
+
+
+/* Keep the studio logo/header bar pinned while the catalogue content scrolls. */
+#main-content.npd-packages .pkg-brandbar{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ margin:0 0 0;
+ padding:12px 0 14px;
+ border-bottom:1px solid rgba(217,184,117,.32);
+ background:linear-gradient(180deg,rgba(10,9,7,.99),rgba(10,9,7,.96));
+ box-shadow:0 8px 24px rgba(0,0,0,.22);
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+@media(max-width:760px){
+ #main-content.npd-packages .pkg-brandbar{
+  margin:0 -12px;
+  padding:10px 12px 12px;
+ }
+}
