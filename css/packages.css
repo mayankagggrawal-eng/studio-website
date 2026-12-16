@@ -5,7 +5,7 @@
   --line:rgba(217,184,117,.24);--panel:#11100e;
   display:block!important;width:100%!important;max-width:none!important;min-height:100vh!important;
   margin:0!important;padding:22px clamp(16px,4.5vw,68px) 76px!important;
-  overflow:hidden;isolation:isolate;position:relative;color:var(--cream)!important;
+  overflow:clip;isolation:isolate;position:relative;color:var(--cream)!important;
   background:radial-gradient(ellipse at 50% -8%,rgba(143,106,48,.22),transparent 42%),linear-gradient(180deg,#0b0a08 0%,#080807 54%,#0c0a07 100%)!important;
   font-family:Georgia,"Times New Roman",serif!important
 }
