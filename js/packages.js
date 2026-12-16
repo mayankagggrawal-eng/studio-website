@@ -83,6 +83,37 @@
   sticky.textContent=lang==='hi'?'WhatsApp पर पूछें':lang==='mr'?'WhatsApp वर विचारा':'Enquire on WhatsApp';
   sticky.setAttribute('aria-label',sticky.textContent);
   root.append(sticky);
+  // Ask the visitor which studio number they want to message on WhatsApp.
+  const enquiryCopy = lang==='hi'
+    ? {title:'WhatsApp पर किस नंबर पर संपर्क करना चाहते हैं?',first:'98345 32026',second:'95183 8106',close:'बंद करें'}
+    : lang==='mr'
+      ? {title:'WhatsApp वर कोणत्या नंबरवर संपर्क करायचा आहे?',first:'98345 32026',second:'95183 8106',close:'बंद करा'}
+      : {title:'Choose a WhatsApp number',first:'98345 32026',second:'95183 8106',close:'Close'};
+  const enquiryDialog=document.createElement('dialog');
+  enquiryDialog.className='pkg-modal pkg-enquiry-modal';
+  enquiryDialog.innerHTML='<div class="pkg-modal-head"><h2></h2><button type="button" class="pkg-modal-close" aria-label="'+enquiryCopy.close+'">×</button></div><div class="pkg-modal-content"><p class="pkg-enquiry-options"></p></div>';
+  root.append(enquiryDialog);
+  enquiryDialog.querySelector('h2').textContent=enquiryCopy.title;
+  enquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>enquiryDialog.close());
+  enquiryDialog.addEventListener('click',e=>{if(e.target===enquiryDialog)enquiryDialog.close();});
+  root.addEventListener('click',e=>{
+    const link=e.target.closest('a[href*="wa.me/"]');
+    if(!link || !root.contains(link)) return;
+    e.preventDefault();
+    const original=new URL(link.href,window.location.href);
+    const options=enquiryDialog.querySelector('.pkg-enquiry-options');
+    options.replaceChildren();
+    [[enquiryCopy.first,'919834532026'],[enquiryCopy.second,'919518338106']].forEach(([label,number])=>{
+      const choice=document.createElement('a');
+      choice.className='pkg-btn';
+      choice.href='https://wa.me/'+number+(original.search||'');
+      choice.target='_blank';choice.rel='noopener noreferrer';
+      choice.textContent=label;
+      choice.addEventListener('click',()=>enquiryDialog.close());
+      options.append(choice);
+    });
+    enquiryDialog.showModal();
+  });
   // Lightweight image viewer: one image at a time, no gallery library or eager downloads.
   const lightbox=document.createElement('dialog');lightbox.className='pkg-modal pkg-lightbox';
   lightbox.innerHTML='<button type="button" class="pkg-lightbox-close" aria-label="'+copy.close+'">×</button><img alt=""><p></p>';
