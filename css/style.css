@@ -6587,3 +6587,46 @@ body.npd-no-back-arrow #npd-site-back {
   text-decoration:none !important;
   white-space:normal !important;
 }
+
+
+/* Contact number layout refinement: consistent, compact number tiles across the site. */
+.contact-container > .contact-box:first-child p{
+  display:inline-flex;
+  width:calc(50% - 7px);
+  min-width:0;
+  box-sizing:border-box;
+  margin:4px 5px 4px 0;
+  padding:9px 7px;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(212,175,55,.24);
+  border-radius:9px;
+  background:rgba(212,175,55,.055);
+  text-align:center;
+}
+.contact-container > .contact-box:first-child p a{
+  display:block;
+  width:100%;
+  padding:2px 0;
+  font-size:clamp(11px,1.05vw,13px);
+  line-height:1.4;
+  overflow-wrap:anywhere;
+  white-space:nowrap;
+}
+.contact-container > .contact-box:first-child h3{
+  margin-top:14px;
+  margin-bottom:7px;
+}
+.contact-container > .contact-box:first-child h3:first-child{margin-top:0}
+@media(max-width:768px){
+  .contact-container > .contact-box:first-child p{
+    width:100%;
+    margin:3px 0;
+    padding:8px 5px;
+  }
+  .contact-container > .contact-box:first-child p a{font-size:11px}
+}
+@media(min-width:769px){
+  .contact-container{align-items:stretch}
+  .contact-box{display:flex;flex-direction:column;justify-content:flex-start}
+}
