@@ -7,9 +7,9 @@
 
   // Internal detail-page Back navigation uses a full document load but must not
   // replay the camera intro. The page loader reads the same one-use flag.
-  let skipIntroOnce = false;
+  let skipIntroOnce = window.__npdSkipIntro === true;
   try {
-    skipIntroOnce = sessionStorage.getItem("npdSkipIntroOnce") === "1";
+    skipIntroOnce = skipIntroOnce || sessionStorage.getItem("npdSkipIntroOnce") === "1";
   } catch (error) {}
 
   if (skipIntroOnce) {
