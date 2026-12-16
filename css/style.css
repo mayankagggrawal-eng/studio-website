@@ -6544,3 +6544,21 @@ body.npd-no-back-arrow #npd-site-back {
 .contact-box a{color:var(--accent);text-decoration:none;font-weight:600;display:inline-block;padding:3px 0}
 .contact-box a:hover,.contact-box a:focus-visible{color:var(--gold);text-decoration:underline}
 .contact-box h3:not(:first-child){margin-top:18px}
+
+
+/* Ensure contact-card CTA labels remain visible above global contact-link styling. */
+.contact-box a.hero-btn,
+.contact-box a.hero-btn:link,
+.contact-box a.hero-btn:visited{
+  color:var(--bg) !important;
+  opacity:1 !important;
+  visibility:visible !important;
+  text-decoration:none !important;
+  -webkit-text-fill-color:var(--bg);
+}
+.contact-box a.hero-btn{
+  position:relative;
+  z-index:1;
+  font-size:15px;
+  line-height:1.3;
+}
