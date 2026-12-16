@@ -530,3 +530,9 @@
 #main-content.npd-packages .pkg-contact-actions strong{color:var(--cream);font:600 12px/1.5 Arial,sans-serif}
 #main-content.npd-packages .pkg-contact-actions a{display:inline-block;width:max-content;max-width:100%;padding:2px 0}
 @media(max-width:420px){#main-content.npd-packages .pkg-contact-actions{grid-template-columns:1fr;gap:12px}}
+
+
+/* WhatsApp enquiry number picker */
+#main-content.npd-packages .pkg-enquiry-modal{width:min(440px,calc(100vw - 28px))}
+#main-content.npd-packages .pkg-enquiry-options{display:grid;grid-template-columns:1fr;gap:12px;margin:0}
+#main-content.npd-packages .pkg-enquiry-options .pkg-btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;box-sizing:border-box}
