@@ -6539,3 +6539,8 @@ body.npd-no-back-arrow #npd-site-back {
     transition: none;
   }
 }
+
+/* Contact actions: clearly separate direct calls from WhatsApp messages */
+.contact-box a{color:var(--accent);text-decoration:none;font-weight:600;display:inline-block;padding:3px 0}
+.contact-box a:hover,.contact-box a:focus-visible{color:var(--gold);text-decoration:underline}
+.contact-box h3:not(:first-child){margin-top:18px}
