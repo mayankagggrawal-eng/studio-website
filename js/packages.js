@@ -8,6 +8,48 @@
     hi: { compare:'तुलना के लिए चुनें', chosen:'चुना गया', tray:'पैकेज की तुलना', action:'अभी तुलना करें', clear:'हटाएँ', close:'बंद करें', limit:'तुलना के लिए अधिकतम दो पैकेज चुनें।', title:'पैकेज की तुलना', wa:'नमस्ते, मुझे ' },
     mr: { compare:'तुलनेसाठी निवडा', chosen:'निवडले', tray:'पॅकेजची तुलना', action:'आता तुलना करा', clear:'काढा', close:'बंद करा', limit:'तुलनेसाठी जास्तीत जास्त दोन पॅकेज निवडा.', title:'पॅकेजची तुलना', wa:'नमस्कार, मला ' }
   }[lang] || { compare:'Select to compare', chosen:'Selected', tray:'Compare packages', action:'Compare now', clear:'Clear', close:'Close', limit:'Choose up to two packages.', title:'Package comparison', wa:'Hello, I would like to enquire about the ' };
+  // Catalogue navigation menu: all major package sections plus language switching.
+  const menuWrap=root.querySelector('.pkg-menu-wrap');
+  if(menuWrap){
+    const toggle=menuWrap.querySelector('.pkg-menu-toggle');
+    const panel=menuWrap.querySelector('.pkg-menu-panel');
+    const links=menuWrap.querySelector('.pkg-menu-links');
+    const menuCopy={
+      en:{overview:'Overview',collections:'Photography Collections',compare:'Compare Packages',addons:'Additional Services',terms:'Terms & Policies',faq:'Frequently Asked Questions',studio:'Our Studio & Contact',gallery:'Photo Gallery',enquiry:'Start an Enquiry'},
+      hi:{overview:'परिचय',collections:'फोटोग्राफी पैकेज',compare:'पैकेज की तुलना',addons:'अतिरिक्त सेवाएँ',terms:'नियम और शर्तें',faq:'अक्सर पूछे जाने वाले सवाल',studio:'हमारा स्टूडियो और संपर्क',gallery:'फोटो गैलरी',enquiry:'पूछताछ करें'},
+      mr:{overview:'आढावा',collections:'फोटोग्राफी पॅकेज',compare:'पॅकेजची तुलना',addons:'अतिरिक्त सेवा',terms:'नियम व अटी',faq:'वारंवार विचारले जाणारे प्रश्न',studio:'आमचा स्टुडिओ आणि संपर्क',gallery:'फोटो गॅलरी',enquiry:'चौकशी करा'}
+    }[lang] || {};
+    const targets=[
+      ['overview','.pkg-hero'],['collections','#collections'],['compare','.pkg-compare'],
+      ['addons','.pkg-addons'],['terms','.pkg-terms'],['faq','.pkg-faq'],
+      ['studio','.pkg-trust'],['gallery','.pkg-gallery'],['enquiry','.pkg-bottom']
+    ];
+    targets.forEach(([key,selector])=>{
+      const target=root.querySelector(selector);
+      if(!target)return;
+      const id=key==='collections'?'collections':'pkg-'+key;
+      target.id=id;
+      const link=document.createElement('a');
+      link.href='#'+id;
+      link.textContent=menuCopy[key]||key;
+      link.addEventListener('click',closeMenu);
+      links.append(link);
+    });
+    const closeMenu=()=>{
+      panel.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      toggle.classList.remove('is-open');
+    };
+    toggle.addEventListener('click',()=>{
+      const opening=panel.hidden;
+      panel.hidden=!opening;
+      toggle.setAttribute('aria-expanded',String(opening));
+      toggle.classList.toggle('is-open',opening);
+    });
+    menuWrap.querySelectorAll('.pkg-menu-language a').forEach(link=>link.addEventListener('click',closeMenu));
+    document.addEventListener('click',event=>{if(!menuWrap.contains(event.target))closeMenu();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMenu();});
+  }
   const cards = Array.from(root.querySelectorAll('.pkg-card'));
   root.querySelectorAll('.pkg-faq-list details').forEach(item => item.addEventListener('toggle', () => {
     if (!item.open) return;
