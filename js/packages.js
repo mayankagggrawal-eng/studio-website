@@ -104,12 +104,15 @@
     const options=enquiryDialog.querySelector('.pkg-enquiry-options');
     options.replaceChildren();
     [[enquiryCopy.first,'919834532026'],[enquiryCopy.second,'919518338106']].forEach(([label,number])=>{
-      const choice=document.createElement('a');
+      const choice=document.createElement('button');
+      choice.type='button';
       choice.className='pkg-btn';
-      choice.href='https://wa.me/'+number+(original.search||'');
-      choice.target='_blank';choice.rel='noopener noreferrer';
       choice.textContent=label;
-      choice.addEventListener('click',()=>enquiryDialog.close());
+      choice.addEventListener('click',()=>{
+        const destination='https://wa.me/'+number+(original.search||'');
+        enquiryDialog.close();
+        window.location.assign(destination);
+      });
       options.append(choice);
     });
     enquiryDialog.showModal();
