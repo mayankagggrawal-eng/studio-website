@@ -208,7 +208,7 @@
         function placePackageBackArrow(button) {
             if (!button) return;
             if (isPackagesPage(location.pathname)) {
-                const heading = document.querySelector('#main-content.npd-packages .pkg-collections-heading');
+                const heading = document.querySelector('#main-content.npd-packages .pkg-breadcrumb');
                 if (heading) {
                     heading.classList.add('pkg-back-heading');
                     if (button.parentElement !== heading) heading.appendChild(button);
