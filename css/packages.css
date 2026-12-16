@@ -594,3 +594,93 @@
   #main-content.npd-packages .pkg-contact-actions>div{padding:10px}
   #main-content.npd-packages .pkg-contact-actions a{font-size:12px}
 }
+
+
+/* Readability pass: raise undersized supporting text without enlarging headings. */
+#main-content.npd-packages .pkg-hero p,
+#main-content.npd-packages .pkg-card>p,
+#main-content.npd-packages .pkg-highlights li,
+#main-content.npd-packages .pkg-card details ul,
+#main-content.npd-packages .pkg-section-heading p,
+#main-content.npd-packages .pkg-trust>p,
+#main-content.npd-packages .pkg-addon,
+#main-content.npd-packages .pkg-terms p,
+#main-content.npd-packages .pkg-faq-list p,
+#main-content.npd-packages .pkg-bottom p,
+#main-content.npd-packages .pkg-note{
+  font-size:clamp(14px,1.05vw,15px);
+  line-height:1.75;
+}
+#main-content.npd-packages .pkg-card summary,
+#main-content.npd-packages .pkg-faq-list summary,
+#main-content.npd-packages .pkg-compare-note,
+#main-content.npd-packages .pkg-terms-grid p,
+#main-content.npd-packages .pkg-compare table{
+  font-size:clamp(13px,.98vw,14px);
+  line-height:1.7;
+}
+#main-content.npd-packages .pkg-badge,
+#main-content.npd-packages .pkg-eyebrow,
+#main-content.npd-packages .pkg-brand small,
+#main-content.npd-packages .pkg-languages a,
+#main-content.npd-packages .pkg-breadcrumb,
+#main-content.npd-packages .pkg-btn,
+#main-content.npd-packages .pkg-compare-select,
+#main-content.npd-packages .pkg-contact,
+#main-content.npd-packages .pkg-contact-actions strong,
+#main-content.npd-packages .pkg-contact-actions a,
+#main-content.npd-packages .pkg-trust-stats span,
+#main-content.npd-packages .pkg-compare-tray,
+#main-content.npd-packages .pkg-sticky-enquiry{
+  font-size:clamp(12px,.9vw,13px);
+  line-height:1.55;
+}
+#main-content.npd-packages .pkg-compare th,
+#main-content.npd-packages .pkg-compare td{font-size:13px;line-height:1.6}
+@media(max-width:760px){
+  #main-content.npd-packages .pkg-hero p,
+  #main-content.npd-packages .pkg-card>p,
+  #main-content.npd-packages .pkg-highlights li,
+  #main-content.npd-packages .pkg-card details ul,
+  #main-content.npd-packages .pkg-section-heading p,
+  #main-content.npd-packages .pkg-trust>p,
+  #main-content.npd-packages .pkg-addon,
+  #main-content.npd-packages .pkg-terms p,
+  #main-content.npd-packages .pkg-faq-list p,
+  #main-content.npd-packages .pkg-bottom p,
+  #main-content.npd-packages .pkg-note{font-size:14px;line-height:1.75}
+  #main-content.npd-packages .pkg-card summary,
+  #main-content.npd-packages .pkg-faq-list summary,
+  #main-content.npd-packages .pkg-compare-note,
+  #main-content.npd-packages .pkg-terms-grid p,
+  #main-content.npd-packages .pkg-compare table{font-size:13px;line-height:1.7}
+  #main-content.npd-packages .pkg-badge,
+  #main-content.npd-packages .pkg-eyebrow,
+  #main-content.npd-packages .pkg-brand small,
+  #main-content.npd-packages .pkg-languages a,
+  #main-content.npd-packages .pkg-breadcrumb,
+  #main-content.npd-packages .pkg-btn,
+  #main-content.npd-packages .pkg-compare-select,
+  #main-content.npd-packages .pkg-contact,
+  #main-content.npd-packages .pkg-contact-actions strong,
+  #main-content.npd-packages .pkg-contact-actions a,
+  #main-content.npd-packages .pkg-trust-stats span,
+  #main-content.npd-packages .pkg-compare-tray,
+  #main-content.npd-packages .pkg-sticky-enquiry{font-size:12px;line-height:1.55}
+  #main-content.npd-packages .pkg-compare th,
+  #main-content.npd-packages .pkg-compare td{font-size:13px;line-height:1.6}
+}
+@media(max-width:420px){
+  #main-content.npd-packages .pkg-card>p,
+  #main-content.npd-packages .pkg-highlights li,
+  #main-content.npd-packages .pkg-card details ul,
+  #main-content.npd-packages .pkg-section-heading p,
+  #main-content.npd-packages .pkg-trust>p,
+  #main-content.npd-packages .pkg-addon,
+  #main-content.npd-packages .pkg-terms p,
+  #main-content.npd-packages .pkg-faq-list p,
+  #main-content.npd-packages .pkg-bottom p,
+  #main-content.npd-packages .pkg-note{font-size:14px}
+  #main-content.npd-packages .pkg-card summary,
+  #main-content.npd-packages .pkg-faq-list summary{font-size:13px}
+}
