@@ -6757,7 +6757,7 @@ body.npd-no-back-arrow #npd-site-back {
 /* Match desktop Packages & Pricing typography with the existing gallery cards. */
 @media (min-width: 601px){
   .gallery-section .desktop-gallery-package .content h2{
-    color:#D4AF37;
+    color:#ffffff;
     font-size:26px;
     font-weight:700;
     letter-spacing:1px;
