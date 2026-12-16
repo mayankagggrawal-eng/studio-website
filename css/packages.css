@@ -684,3 +684,17 @@
   #main-content.npd-packages .pkg-card summary,
   #main-content.npd-packages .pkg-faq-list summary{font-size:13px}
 }
+
+
+/* Brand header alignment: consistent logo and studio-name baseline on desktop and mobile */
+#main-content.npd-packages .pkg-brandbar{align-items:center}
+#main-content.npd-packages .pkg-brand{align-items:center;min-height:54px;line-height:1.25}
+#main-content.npd-packages .pkg-brand img{display:block;flex:0 0 54px;width:54px;height:54px;object-fit:contain;object-position:center}
+#main-content.npd-packages .pkg-brand span{display:flex;flex-direction:column;justify-content:center;min-width:0;line-height:1.25}
+#main-content.npd-packages .pkg-brand small{margin-top:4px;line-height:1.35}
+@media(max-width:760px){
+ #main-content.npd-packages .pkg-brand{min-height:42px;align-items:center}
+ #main-content.npd-packages .pkg-brand img{flex-basis:38px;width:38px;height:38px}
+ #main-content.npd-packages .pkg-brand span{align-self:center;line-height:1.25}
+ #main-content.npd-packages .pkg-brand small{margin-top:3px;line-height:1.3}
+}
