@@ -794,3 +794,42 @@
  #main-content.npd-packages .pkg-brand{max-width:calc(100% - 108px)}
  #main-content.npd-packages .pkg-menu-toggle{min-width:84px;padding:8px;font-size:9px}
 }
+
+
+/* Catalogue menu sizing: match the home navigation drawer and keep labels readable. */
+#main-content.npd-packages .pkg-menu-panel{
+ width:min(300px,calc(100vw - 32px));
+ max-height:70vh;
+ overflow-y:auto;
+}
+#main-content.npd-packages .pkg-menu-links a{
+ min-height:44px;
+ padding:10px 11px;
+ font-size:15px;
+ line-height:1.45;
+}
+#main-content.npd-packages .pkg-menu-kicker{font-size:11px}
+#main-content.npd-packages .pkg-menu-language>span{font-size:10px}
+#main-content.npd-packages .pkg-menu-language .pkg-languages a{font-size:11px}
+@media(max-width:760px){
+ #main-content.npd-packages .pkg-menu-panel{
+  width:min(180px,calc(100vw - 28px));
+  height:50vh;
+  max-height:calc(100vh - 110px);
+  padding:18px 13px;
+  overflow-y:auto;
+ }
+ #main-content.npd-packages .pkg-menu-links{gap:5px}
+ #main-content.npd-packages .pkg-menu-links a{
+  min-height:44px;
+  padding:10px 8px;
+  font-size:14px;
+  line-height:1.4;
+ }
+ #main-content.npd-packages .pkg-menu-links a:before{margin-right:9px}
+ #main-content.npd-packages .pkg-menu-kicker{font-size:10px;line-height:1.5;letter-spacing:.12em}
+ #main-content.npd-packages .pkg-menu-language{gap:7px;flex-wrap:wrap}
+ #main-content.npd-packages .pkg-menu-language>span{font-size:9px}
+ #main-content.npd-packages .pkg-menu-language .pkg-languages{gap:4px}
+ #main-content.npd-packages .pkg-menu-language .pkg-languages a{min-width:32px;padding:8px 5px;font-size:11px}
+}
