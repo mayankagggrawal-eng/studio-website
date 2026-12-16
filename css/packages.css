@@ -41,6 +41,15 @@
 #main-content.npd-packages .pkg-btn:hover{transform:translateY(-2px);background:linear-gradient(135deg,#fff0cf,#d6b16a);box-shadow:0 10px 25px rgba(217,184,117,.16)}
 #main-content.npd-packages .pkg-btn.secondary{background:rgba(10,9,7,.55);color:var(--gold-bright)}
 #main-content.npd-packages .pkg-btn.secondary:hover{background:rgba(217,184,117,.1)}
+/* Match the Select to compare gold touch glow on the two hero actions. */
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn.secondary:hover,
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn.secondary:active,
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn.secondary:focus-visible{
+  border-color:var(--gold);
+  background:rgba(217,184,117,.15);
+  box-shadow:0 0 0 3px rgba(217,184,117,.10),0 0 18px rgba(217,184,117,.22);
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn.secondary{-webkit-tap-highlight-color:transparent;}
 #main-content.npd-packages .pkg-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;margin:66px 0 25px;padding:0 0 17px;border-bottom:1px solid var(--line)}
 #main-content.npd-packages .pkg-intro h2,#main-content.npd-packages .pkg-addons h2,#main-content.npd-packages .pkg-terms h2{margin:0;color:#f4ead8;font-size:clamp(30px,3.5vw,44px);font-weight:400;letter-spacing:-.03em}
 #main-content.npd-packages .pkg-intro p{margin:8px 0 0;color:#b7aa95;font:12px/1.7 Arial,sans-serif;letter-spacing:.1em}
