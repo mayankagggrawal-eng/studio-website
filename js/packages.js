@@ -19,6 +19,11 @@
       hi:{overview:'परिचय',collections:'फोटोग्राफी पैकेज',compare:'पैकेज की तुलना',addons:'अतिरिक्त सेवाएँ',terms:'नियम और शर्तें',faq:'अक्सर पूछे जाने वाले सवाल',studio:'हमारा स्टूडियो और संपर्क',gallery:'फोटो गैलरी',enquiry:'पूछताछ करें'},
       mr:{overview:'आढावा',collections:'फोटोग्राफी पॅकेज',compare:'पॅकेजची तुलना',addons:'अतिरिक्त सेवा',terms:'नियम व अटी',faq:'वारंवार विचारले जाणारे प्रश्न',studio:'आमचा स्टुडिओ आणि संपर्क',gallery:'फोटो गॅलरी',enquiry:'चौकशी करा'}
     }[lang] || {};
+    const closeMenu=()=>{
+      panel.hidden=true;
+      toggle.setAttribute('aria-expanded','false');
+      toggle.classList.remove('is-open');
+    };
     const targets=[
       ['overview','.pkg-hero'],['collections','#collections'],['compare','.pkg-compare'],
       ['addons','.pkg-addons'],['terms','.pkg-terms'],['faq','.pkg-faq'],
@@ -35,11 +40,6 @@
       link.addEventListener('click',closeMenu);
       links.append(link);
     });
-    const closeMenu=()=>{
-      panel.hidden=true;
-      toggle.setAttribute('aria-expanded','false');
-      toggle.classList.remove('is-open');
-    };
     toggle.addEventListener('click',()=>{
       const opening=panel.hidden;
       panel.hidden=!opening;
