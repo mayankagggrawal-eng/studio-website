@@ -201,6 +201,25 @@
         }
 
 
+        function isPackagesPage(pathname) {
+            return (pathname || location.pathname).toLowerCase().endsWith('/packages.html');
+        }
+
+        function placePackageBackArrow(button) {
+            if (!button) return;
+            if (isPackagesPage(location.pathname)) {
+                const heading = document.querySelector('#main-content.npd-packages .pkg-collections-heading');
+                if (heading) {
+                    heading.classList.add('pkg-back-heading');
+                    if (button.parentElement !== heading) heading.appendChild(button);
+                    button.classList.add('pkg-inline-back');
+                    return;
+                }
+            }
+            button.classList.remove('pkg-inline-back');
+            if (button.parentElement !== document.body) document.body.appendChild(button);
+        }
+
         // Prevent the back arrow from appearing on language homepages.
         function enforceHomepageArrowRemoval() {
 
@@ -315,7 +334,7 @@
             });
 
 
-            document.body.appendChild(button);
+            placePackageBackArrow(button);
         }
 
 
@@ -349,6 +368,7 @@
 
             if (existingButton) {
                 existingButton.style.display = "";
+                placePackageBackArrow(existingButton);
             } else {
                 addBackArrow();
             }
