@@ -536,3 +536,61 @@
 #main-content.npd-packages .pkg-enquiry-modal{width:min(440px,calc(100vw - 28px))}
 #main-content.npd-packages .pkg-enquiry-options{display:grid;grid-template-columns:1fr;gap:12px;margin:0}
 #main-content.npd-packages .pkg-enquiry-options .pkg-btn{display:flex;align-items:center;justify-content:center;min-height:48px;width:100%;box-sizing:border-box}
+
+
+/* Refined package contact block: balanced two-column contact groups and number tiles. */
+#main-content.npd-packages .pkg-contact{
+  width:min(100%,560px);
+  box-sizing:border-box;
+  gap:10px;
+  padding:20px clamp(14px,3vw,26px);
+  border:1px solid rgba(212,175,55,.25);
+  border-radius:16px;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(212,175,55,.035));
+}
+#main-content.npd-packages .pkg-contact-actions{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,3vw,24px);
+  width:100%;
+  margin:8px 0 4px;
+}
+#main-content.npd-packages .pkg-contact-actions>div{
+  min-width:0;
+  gap:8px;
+  padding:12px;
+  border:1px solid rgba(212,175,55,.22);
+  border-radius:12px;
+  background:rgba(0,0,0,.18);
+}
+#main-content.npd-packages .pkg-contact-actions strong{
+  font-size:12px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+#main-content.npd-packages .pkg-contact-actions a{
+  display:flex;
+  width:100%;
+  min-height:38px;
+  box-sizing:border-box;
+  align-items:center;
+  justify-content:center;
+  padding:7px 5px;
+  border:1px solid rgba(212,175,55,.2);
+  border-radius:8px;
+  background:rgba(212,175,55,.06);
+  font-size:clamp(11px,1.1vw,13px);
+  line-height:1.35;
+  white-space:nowrap;
+}
+@media(max-width:420px){
+  #main-content.npd-packages .pkg-contact{padding:15px 11px}
+  #main-content.npd-packages .pkg-contact-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #main-content.npd-packages .pkg-contact-actions>div{padding:9px 6px;gap:7px}
+  #main-content.npd-packages .pkg-contact-actions strong{font-size:10px;letter-spacing:0}
+  #main-content.npd-packages .pkg-contact-actions a{font-size:10px;padding:6px 2px}
+}
+@media(max-width:340px){
+  #main-content.npd-packages .pkg-contact-actions{grid-template-columns:1fr}
+  #main-content.npd-packages .pkg-contact-actions>div{padding:10px}
+  #main-content.npd-packages .pkg-contact-actions a{font-size:12px}
+}
