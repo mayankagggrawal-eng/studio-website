@@ -6779,6 +6779,10 @@ body.npd-no-back-arrow #npd-site-back {
 }
 
 
+/* Keep mobile-only menu labels and language shortcuts out of desktop navigation. */
+.header #primary-navigation .home-menu-kicker,
+.header #primary-navigation .home-menu-language{display:none}
+
 /* ==========================================================
    MOBILE HOME MENU — catalogue-inspired styling.
    Deliberately scoped to mobile; desktop navigation is untouched.
