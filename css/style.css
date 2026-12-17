@@ -7012,3 +7012,21 @@ body.npd-no-back-arrow #npd-site-back {
   font-size:11px!important;
  }
 }
+
+
+/* Keep the Home menu control sharp and clickable above the dimming overlay. */
+@media (max-width:760px){
+ .header .home-menu-anchor{
+  position:relative!important;
+  z-index:1201!important;
+ }
+ .header .home-menu-anchor>.pkg-menu-toggle{
+  position:relative!important;
+  z-index:1202!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+ }
+ .header .menu-overlay{z-index:1100!important}
+}
