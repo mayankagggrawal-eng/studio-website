@@ -721,15 +721,6 @@
 }
 
 
-/* Back arrow beside the Packages & Pricing heading on catalogue pages only. */
-#main-content.npd-packages .pkg-collections-heading.pkg-back-heading{position:relative;display:flex;align-items:center;justify-content:space-between;padding-right:54px;min-height:44px}
-#main-content.npd-packages #npd-site-back.pkg-inline-back{position:absolute;top:50%;right:0;left:auto;width:42px;height:42px;transform:translateY(-50%);color:#f2d778;border:1px solid rgba(217,184,117,.42);border-radius:50%;background:rgba(217,184,117,.07)}
-#main-content.npd-packages #npd-site-back.pkg-inline-back:hover{transform:translateY(-50%) translateX(-2px);background:rgba(217,184,117,.14)}
-#main-content.npd-packages #npd-site-back.pkg-inline-back:active{transform:translateY(-50%) scale(.96)}
-#main-content.npd-packages #npd-site-back.pkg-inline-back svg{width:26px;height:26px}
-@media(max-width:768px){#main-content.npd-packages .pkg-collections-heading.pkg-back-heading{padding-right:46px;min-height:38px}#main-content.npd-packages #npd-site-back.pkg-inline-back{width:36px;height:36px}#main-content.npd-packages #npd-site-back.pkg-inline-back svg{width:24px;height:24px}}
-
-
 /* Position the package Back arrow on the Home / Packages & Pricing row. */
 #main-content.npd-packages .pkg-breadcrumb.pkg-back-heading{position:relative;display:flex;align-items:center;justify-content:flex-start;padding-right:54px;min-height:44px;box-sizing:border-box}
 #main-content.npd-packages .pkg-breadcrumb #npd-site-back.pkg-inline-back{position:absolute;top:50%;right:0;left:auto;width:42px;height:42px;transform:translateY(-50%);color:#f2d778;border:1px solid rgba(217,184,117,.42);border-radius:50%;background:rgba(217,184,117,.07)}
