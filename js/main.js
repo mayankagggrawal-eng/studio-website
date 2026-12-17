@@ -336,6 +336,16 @@ document.addEventListener("click", function (event) {
     const navbar = document.querySelector(".navbar");
     const menu = document.querySelector(".menu-toggle");
 
+    // Close the drawer after an in-menu navigation choice as well as outside clicks.
+    const navigationLink = event.target.closest("#primary-navigation a");
+    if (navigationLink && navbar && navbar.classList.contains("active")) {
+        navbar.classList.remove("active");
+        menu?.classList.remove("is-open");
+        document.querySelector(".header .menu-overlay")?.classList.remove("active");
+        menu?.setAttribute("aria-expanded", "false");
+        return;
+    }
+
     if (
         navbar &&
         menu &&
