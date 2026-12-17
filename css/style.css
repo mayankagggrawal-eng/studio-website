@@ -7030,3 +7030,27 @@ body.npd-no-back-arrow #npd-site-back {
  }
  .header .menu-overlay{z-index:1100!important}
 }
+
+/* ===========================================================
+   HOME PAGE — PACKAGE-STYLE SCROLL REVEAL
+   Scoped to page content so loader/logo reveal is unaffected.
+=========================================================== */
+#main-content .reveal{
+  opacity:0;
+  transform:translateY(14px);
+  transition:opacity .45s ease,transform .45s ease;
+  will-change:opacity,transform;
+}
+#main-content .reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+@media(prefers-reduced-motion:reduce){
+  #main-content .reveal,
+  #main-content .reveal.active{
+    opacity:1;
+    transform:none;
+    transition:none;
+    will-change:auto;
+  }
+}
