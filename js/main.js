@@ -167,7 +167,7 @@ function toggleMenu() {
         }
 
         const revealElements = document.querySelectorAll(
-            ".about, .owner, .services, .why-us, .portfolio, .testimonials, .faq, .booking, .contact, .location-section, .footer"
+            ".gallery-section, .hero, .stats, .about, .owner, .services, .services__grid > *, .why-us, .portfolio, .testimonials, .faq, .booking, .contact, .contact-box, .location-section, .footer"
         );
 
         revealElements.forEach(section => {
