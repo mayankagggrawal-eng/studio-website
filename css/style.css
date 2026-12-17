@@ -6860,3 +6860,18 @@ body.npd-no-back-arrow #npd-site-back {
 @media(prefers-reduced-motion:reduce){
  .header .pkg-menu-toggle,.header .pkg-menu-icon i,.header #primary-navigation,.header .menu-overlay{transition:none}
 }
+
+/* Reset legacy hamburger dimensions inherited by the shared home-menu classes. */
+.header .pkg-menu-toggle{
+ width:auto;height:auto;flex-direction:row;z-index:1201;
+}
+.header .pkg-menu-toggle>span{
+ width:auto;height:auto;background:none;border-radius:0;
+}
+.header .pkg-menu-toggle .pkg-menu-icon{
+ display:flex;width:17px;height:auto;flex:0 0 17px;
+ flex-direction:column;align-items:stretch;gap:4px;
+}
+.header .pkg-menu-toggle .pkg-menu-icon i{
+ width:17px;height:1px;flex:0 0 1px;background:#e5c98e;
+}
