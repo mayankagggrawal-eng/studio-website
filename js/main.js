@@ -105,6 +105,8 @@ function toggleMenu() {
 
     const isOpen = navbar.classList.toggle("active");
 
+    menu.classList.toggle("is-open", isOpen);
+    document.querySelector(".header .menu-overlay")?.classList.toggle("active", isOpen);
     menu.setAttribute(
         "aria-expanded",
         isOpen ? "true" : "false"
@@ -343,6 +345,8 @@ document.addEventListener("click", function (event) {
     ) {
 
         navbar.classList.remove("active");
+        menu.classList.remove("is-open");
+        document.querySelector(".header .menu-overlay")?.classList.remove("active");
 
         menu.setAttribute("aria-expanded", "false");
 
@@ -386,6 +390,8 @@ document.addEventListener("keydown", function (event) {
     if (!navbar || !menu || !navbar.classList.contains("active")) return;
 
     navbar.classList.remove("active");
+    menu.classList.remove("is-open");
+    document.querySelector(".header .menu-overlay")?.classList.remove("active");
 
     menu.setAttribute("aria-expanded", "false");
 
