@@ -6962,3 +6962,22 @@ body.npd-no-back-arrow #npd-site-back {
   .header .navbar,
   .header .menu-overlay{transition:none!important}
 }
+
+
+/* Keep the three home-menu bars stacked like the catalogue hamburger icon. */
+.header .menu-toggle{position:relative;padding-left:42px}
+.header .menu-toggle span{
+  position:absolute;
+  left:14px;
+  margin:0;
+}
+.header .menu-toggle span:first-child{top:14px}
+.header .menu-toggle span:nth-child(2){top:22px}
+.header .menu-toggle span:last-child{top:30px}
+@media(max-width:768px){
+  .header .menu-toggle{padding-left:37px}
+  .header .menu-toggle span{left:11px}
+  .header .menu-toggle span:first-child{top:12px}
+  .header .menu-toggle span:nth-child(2){top:20px}
+  .header .menu-toggle span:last-child{top:28px}
+}
