@@ -20,9 +20,10 @@
       mr:{overview:'आढावा',collections:'फोटोग्राफी पॅकेज',compare:'पॅकेजची तुलना',addons:'अतिरिक्त सेवा',terms:'नियम व अटी',faq:'वारंवार विचारले जाणारे प्रश्न',studio:'आमचा स्टुडिओ आणि संपर्क',gallery:'फोटो गॅलरी',enquiry:'चौकशी करा'}
     }[lang] || {};
     const closeMenu=()=>{
-      panel.hidden=true;
+      menuWrap.classList.remove('is-open');
       toggle.setAttribute('aria-expanded','false');
       toggle.classList.remove('is-open');
+      panel.hidden=true;
     };
     const targets=[
       ['overview','.pkg-hero'],['collections','#collections'],['compare','.pkg-compare'],
@@ -40,9 +41,13 @@
       link.addEventListener('click',closeMenu);
       links.append(link);
     });
-    toggle.addEventListener('click',()=>{
-      const opening=panel.hidden;
-      panel.hidden=!opening;
+    toggle.addEventListener('click',event=>{
+      event.preventDefault();
+      event.stopPropagation();
+      const opening=!menuWrap.classList.contains('is-open');
+      if(opening)panel.hidden=false;
+      else panel.hidden=true;
+      menuWrap.classList.toggle('is-open',opening);
       toggle.setAttribute('aria-expanded',String(opening));
       toggle.classList.toggle('is-open',opening);
     });

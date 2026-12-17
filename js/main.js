@@ -105,6 +105,8 @@ function toggleMenu() {
 
     const isOpen = navbar.classList.toggle("active");
 
+    menu.classList.toggle("is-open", isOpen);
+    document.querySelector(".header .menu-overlay")?.classList.toggle("active", isOpen);
     menu.setAttribute(
         "aria-expanded",
         isOpen ? "true" : "false"
@@ -165,7 +167,7 @@ function toggleMenu() {
         }
 
         const revealElements = document.querySelectorAll(
-            ".about, .owner, .services, .why-us, .portfolio, .testimonials, .faq, .booking, .contact, .location-section, .footer"
+            ".gallery-section, .hero, .stats, .about, .owner, .services, .services__grid > *, .why-us, .portfolio, .testimonials, .faq, .booking, .contact, .contact-box, .location-section, .footer"
         );
 
         revealElements.forEach(section => {
@@ -334,6 +336,16 @@ document.addEventListener("click", function (event) {
     const navbar = document.querySelector(".navbar");
     const menu = document.querySelector(".menu-toggle");
 
+    // Close the drawer after an in-menu navigation choice as well as outside clicks.
+    const navigationLink = event.target.closest("#primary-navigation a");
+    if (navigationLink && navbar && navbar.classList.contains("active")) {
+        navbar.classList.remove("active");
+        menu?.classList.remove("is-open");
+        document.querySelector(".header .menu-overlay")?.classList.remove("active");
+        menu?.setAttribute("aria-expanded", "false");
+        return;
+    }
+
     if (
         navbar &&
         menu &&
@@ -343,6 +355,8 @@ document.addEventListener("click", function (event) {
     ) {
 
         navbar.classList.remove("active");
+        menu.classList.remove("is-open");
+        document.querySelector(".header .menu-overlay")?.classList.remove("active");
 
         menu.setAttribute("aria-expanded", "false");
 
@@ -386,6 +400,8 @@ document.addEventListener("keydown", function (event) {
     if (!navbar || !menu || !navbar.classList.contains("active")) return;
 
     navbar.classList.remove("active");
+    menu.classList.remove("is-open");
+    document.querySelector(".header .menu-overlay")?.classList.remove("active");
 
     menu.setAttribute("aria-expanded", "false");
 
