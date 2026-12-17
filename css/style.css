@@ -6880,6 +6880,8 @@ body.npd-no-back-arrow #npd-site-back {
 }
 
 
+.header .home-menu-anchor{display:contents}
+
 /* HOME MENU — align the mobile drawer with the catalogue menu system. */
 @media (max-width:760px){
  .header .home-menu-anchor{display:block;position:relative;flex:0 0 auto}
