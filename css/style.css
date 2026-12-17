@@ -6871,8 +6871,6 @@ body.npd-no-back-arrow #npd-site-back {
 @media(max-width:360px){
  .header .pkg-menu-toggle{min-width:84px;padding:8px}
 }
-@media(prefers-reduced-motion:reduce){
- @media(max-width:760px){
-  .header .pkg-menu-toggle,.header .pkg-menu-icon i,.header #primary-navigation,.header .menu-overlay{transition:none}
- }
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+ .header .pkg-menu-toggle,.header .pkg-menu-icon i,.header #primary-navigation,.header .menu-overlay{transition:none}
 }
