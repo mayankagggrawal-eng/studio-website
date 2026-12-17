@@ -931,3 +931,8 @@ html[lang="mr"] #main-content.npd-packages{--menu-accent:#E16A00}
 @media(max-width:360px){
  #main-content.npd-packages .pkg-menu-panel{width:300px;max-width:85vw;padding:100px 22px 28px}
 }
+
+#main-content.npd-packages .pkg-menu-wrap.is-open:before{
+ content:"";position:fixed;inset:0;background:rgba(0,0,0,.60);
+ backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:-1
+}
