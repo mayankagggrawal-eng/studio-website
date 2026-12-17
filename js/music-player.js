@@ -268,7 +268,13 @@
                 return;
             }
 
-            if (document.getElementById("npd-site-back")) return;
+            const existingBackButton = document.getElementById("npd-site-back");
+            if (existingBackButton) {
+                // Reconcile an already-created arrow when arriving at a package
+                // page; do not leave it at the global fixed position.
+                placePackageBackArrow(existingBackButton);
+                return;
+            }
 
 
             const isServicePage =
