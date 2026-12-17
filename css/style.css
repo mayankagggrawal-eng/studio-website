@@ -6971,3 +6971,44 @@ body.npd-no-back-arrow #npd-site-back {
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
  .header .pkg-menu-toggle,.header .pkg-menu-icon i,.header #primary-navigation,.header .menu-overlay{transition:none}
 }
+
+
+/* FINAL MOBILE MENU SIZE — use the exact catalogue drawer dimensions. */
+@media (max-width:760px){
+ .header #primary-navigation{
+  width:min(180px,calc(100vw - 28px))!important;
+  min-width:0!important;
+  max-width:calc(100vw - 28px)!important;
+  height:50vh!important;
+  max-height:calc(100vh - 110px)!important;
+  padding:18px 13px!important;
+  overflow-y:auto!important;
+ }
+ .header #primary-navigation>a,
+ .header #primary-navigation>a:visited{
+  min-height:44px!important;
+  padding:10px 8px!important;
+  font-size:14px!important;
+  line-height:1.4!important;
+ }
+ .header #primary-navigation .home-menu-kicker{
+  margin:0 0 7px!important;
+  padding:0 0 11px!important;
+  font-size:10px!important;
+  line-height:1.5!important;
+  letter-spacing:.12em!important;
+ }
+ .header #primary-navigation .home-menu-language{
+  gap:7px!important;
+  margin-top:auto!important;
+  padding-top:12px!important;
+ }
+ .header #primary-navigation .home-menu-language>span{font-size:9px!important}
+ .header #primary-navigation .home-menu-language-links{gap:4px!important}
+ .header #primary-navigation .home-menu-language-links a{
+  min-width:32px!important;
+  min-height:29px!important;
+  padding:8px 5px!important;
+  font-size:11px!important;
+ }
+}
