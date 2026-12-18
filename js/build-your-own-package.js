@@ -14,7 +14,7 @@ const groups=[
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const contacts=[{label:'+91 98345 32026',phone:'919834532026'},{label:'+91 95183 38106',phone:'919518338106'}];
 let dialog=null, quantities={}, lastTotal=0;
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261218-2';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261218-3';document.head.append(style);
 function openBuilder(){
  quantities={};lastTotal=0;
  if(dialog)dialog.remove();
@@ -69,10 +69,10 @@ function showContacts(mode){
  const selected=getSelected();const total=selected.reduce((s,x)=>s+x.subtotal,0);
  const lines=[t.enquiry,'',t.selected+':',...selected.map(x=>'- '+x.name+': '+x.qty+' '+t[x.unit]),'','Final estimated amount: '+money(total),'','Please confirm availability, scope and final quotation.'];
  const msg=lines.join('\n');
- const picker=document.createElement('dialog');picker.className='npd-build-dialog';const h=document.createElement('h2');h.textContent=t.choose;picker.append(h);
+ const picker=document.createElement('dialog');picker.className='npd-build-dialog npd-build-contact-picker';const h=document.createElement('h2');h.textContent=t.choose;picker.append(h);
  const list=document.createElement('div');list.className='npd-build-section';
- contacts.forEach(c=>{const a=document.createElement('a');a.className='npd-build-final';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.marginTop='10px';a.style.textDecoration='none';a.textContent=c.label;a.href=mode==='call'?'tel:+'+c.phone:'https://wa.me/'+c.phone+'?text='+encodeURIComponent(msg);if(mode==='message'){a.target='_blank';a.rel='noopener noreferrer'}list.append(a);});
- const back=document.createElement('button');back.type='button';back.className='npd-build-final';back.style.marginTop='14px';back.textContent=t.back;back.addEventListener('click',()=>picker.close());picker.append(list,back);document.body.append(picker);picker.addEventListener('close',()=>picker.remove());picker.showModal();
+ contacts.forEach(c=>{const a=document.createElement('a');a.className='npd-build-contact-option';a.style.display='flex';a.style.alignItems='center';a.style.justifyContent='center';a.style.marginTop='10px';a.style.textDecoration='none';a.textContent=c.label;a.href=mode==='call'?'tel:+'+c.phone:'https://wa.me/'+c.phone+'?text='+encodeURIComponent(msg);if(mode==='message'){a.target='_blank';a.rel='noopener noreferrer'}list.append(a);});
+ const back=document.createElement('button');back.type='button';back.className='npd-build-picker-back';back.style.marginTop='14px';back.textContent=t.back;back.addEventListener('click',()=>picker.close());picker.append(list,back);document.body.append(picker);picker.addEventListener('close',()=>picker.remove());picker.showModal();
 }
 root.addEventListener('click',e=>{if(e.target.closest('[data-build-package]'))openBuilder();});
 })();
