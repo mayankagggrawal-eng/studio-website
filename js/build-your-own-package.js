@@ -18,7 +18,7 @@ const style=document.createElement('link');style.rel='stylesheet';style.href='..
 function openBuilder(){
  quantities={};lastTotal=0;
  if(dialog)dialog.remove();
- dialog=document.createElement('dialog');dialog.className='npd-build-dialog';
+ dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div');const h=document.createElement('h2');h.textContent=t.title;const p=document.createElement('p');p.textContent=t.intro;copy.append(h,p);
  const close=document.createElement('button');close.type='button';close.className='npd-build-close';close.setAttribute('aria-label',t.close);close.textContent='×';close.addEventListener('click',()=>dialog.close());head.append(copy,close);dialog.append(head);
