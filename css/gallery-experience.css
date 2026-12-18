@@ -752,3 +752,139 @@ body.npd-gallery-experience .npd-rate-us-wrap{
   body.npd-gallery-experience .category-btn,
   body.npd-gallery-experience .gallery-item img{animation:none!important;transition:none!important}
 }
+
+
+/* =========================================================
+   V3 — LESS COPY, STRONGER CATEGORY CHOICES
+   Only affects the three gallery experiences.
+========================================================= */
+body.npd-gallery-experience .hero-content>p,
+body.npd-gallery-experience .npd-gallery-category-intro,
+body.npd-gallery-experience .npd-gallery-category-note,
+body.npd-gallery-experience .npd-gallery-collection-heading>p{
+  display:none!important;
+}
+body.npd-gallery-experience .gallery-categories{
+  padding:clamp(28px,4vw,48px) clamp(22px,4vw,58px);
+}
+body.npd-gallery-experience .gallery-categories .section-title{
+  margin:8px 0 0;
+  font-size:clamp(32px,4.2vw,52px);
+}
+body.npd-gallery-experience .category-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:14px;
+  margin:30px 0 0;
+}
+body.npd-gallery-experience .category-btn{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:112px;
+  padding:22px 18px;
+  overflow:hidden;
+  border:1px solid rgba(217,189,130,.34);
+  border-radius:3px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(217,189,130,.13),transparent 68%),
+    linear-gradient(145deg,#1b1915,#0b0b0a 78%);
+  color:#f7edda;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(16px,1.55vw,20px);
+  font-weight:500;
+  line-height:1.35;
+  letter-spacing:.015em;
+  text-align:center;
+  white-space:normal;
+  box-shadow:inset 0 1px rgba(255,255,255,.045),0 12px 28px rgba(0,0,0,.24);
+  transition:border-color .28s ease,background .28s ease,box-shadow .28s ease,transform .28s ease,color .28s ease;
+}
+body.npd-gallery-experience .category-btn:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border:1px solid rgba(217,189,130,.09);
+  pointer-events:none;
+  transition:border-color .28s ease;
+}
+body.npd-gallery-experience .category-btn:after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:12px;
+  width:26px;
+  height:1px;
+  background:#d9bd82;
+  opacity:.62;
+  transform:translateX(-50%);
+  transition:width .28s ease,opacity .28s ease;
+}
+body.npd-gallery-experience .category-btn:hover,
+body.npd-gallery-experience .category-btn.active,
+body.npd-gallery-experience .category-btn[aria-pressed="true"]{
+  border-color:#e3c98f;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(227,201,143,.23),transparent 72%),
+    linear-gradient(145deg,#292319,#100f0c 80%);
+  color:#ffe8b8;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 16px 38px rgba(0,0,0,.42),0 0 22px rgba(217,189,130,.09);
+  transform:translateY(-4px);
+}
+body.npd-gallery-experience .category-btn:hover:before,
+body.npd-gallery-experience .category-btn.active:before,
+body.npd-gallery-experience .category-btn[aria-pressed="true"]:before{
+  border-color:rgba(217,189,130,.28);
+}
+body.npd-gallery-experience .category-btn:hover:after,
+body.npd-gallery-experience .category-btn.active:after,
+body.npd-gallery-experience .category-btn[aria-pressed="true"]:after{
+  width:58px;
+  opacity:1;
+}
+body.npd-gallery-experience .npd-gallery-collection-heading{
+  margin-bottom:28px;
+  padding-bottom:20px;
+}
+@media(max-width:760px){
+  body.npd-gallery-experience .gallery-categories{
+    padding:25px 16px 22px;
+  }
+  body.npd-gallery-experience .gallery-categories .section-title{
+    font-size:clamp(29px,8vw,38px);
+  }
+  body.npd-gallery-experience .category-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+    margin-top:22px;
+    overflow:visible;
+    padding:0;
+  }
+  body.npd-gallery-experience .category-btn{
+    min-width:0;
+    min-height:96px;
+    padding:19px 10px;
+    font-size:15px;
+    white-space:normal;
+  }
+  body.npd-gallery-experience .category-btn:before{inset:5px}
+  body.npd-gallery-experience .category-btn:after{bottom:9px}
+  body.npd-gallery-experience.npd-gallery-events .category-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  body.npd-gallery-experience.npd-gallery-events .category-btn{
+    width:min(100%,340px);
+    justify-self:center;
+  }
+}
+@media(max-width:380px){
+  body.npd-gallery-experience .category-btn{
+    min-height:88px;
+    padding-inline:7px;
+    font-size:13px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body.npd-gallery-experience .category-btn{transition:none}
+}
