@@ -28,7 +28,7 @@ function openBuilder(){
    quantities[id]=0;
    const row=document.createElement('div');row.className='npd-build-row';
    const info=document.createElement('div');const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;
-   const meta=document.createElement('div');meta.className='npd-build-meta';meta.textContent=money(price)+' / '+t[unit];info.append(label,meta);
+   info.append(label);
    const controls=document.createElement('div');controls.className='npd-build-qty';
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);
    const output=document.createElement('output');output.value='0';output.textContent='0';output.setAttribute('aria-label',name+' quantity');
@@ -67,7 +67,7 @@ function getSelected(){
 }
 function showContacts(mode){
  const selected=getSelected();const total=selected.reduce((s,x)=>s+x.subtotal,0);
- const lines=[t.enquiry,'',t.selected+':',...selected.map(x=>'- '+x.name+': '+x.qty+' '+t[x.unit]+' × '+money(x.price)+' = '+money(x.subtotal)),'','Final estimated amount: '+money(total),'','Please confirm availability, scope and final quotation.'];
+ const lines=[t.enquiry,'',t.selected+':',...selected.map(x=>'- '+x.name+': '+x.qty+' '+t[x.unit]),'','Final estimated amount: '+money(total),'','Please confirm availability, scope and final quotation.'];
  const msg=lines.join('\n');
  const picker=document.createElement('dialog');picker.className='npd-build-dialog';const h=document.createElement('h2');h.textContent=t.choose;picker.append(h);
  const list=document.createElement('div');list.className='npd-build-section';
