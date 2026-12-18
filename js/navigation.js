@@ -74,7 +74,71 @@
        UPDATE PAGE HEAD INFORMATION
     ========================================== */
 
-    function updatePageHead(newDocument) {
+    /* ==========================================
+       PAGE-SCOPED GALLERY STYLESHEET FOR PJAX
+    ========================================== */
+
+    async function preparePageStyles(newDocument, targetURL) {
+
+        const selector = 'link[rel="stylesheet"][href*="gallery-experience.css"]';
+        const incomingStylesheet = newDocument.querySelector(selector);
+
+        // Non-gallery destinations do not need the gallery-only stylesheet.
+        if (!incomingStylesheet) return;
+
+        const stylesheetURL = new URL(
+            incomingStylesheet.getAttribute("href"),
+            targetURL.href
+        ).href;
+
+        const alreadyLoaded = Array.from(
+            document.querySelectorAll(selector)
+        ).some(link => link.href === stylesheetURL);
+
+        if (alreadyLoaded) return;
+
+        // Load the destination stylesheet before replacing the visible page.
+        // This prevents the old/global layout from appearing during PJAX swaps.
+        await new Promise((resolve, reject) => {
+
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = stylesheetURL;
+            link.dataset.npdPjaxStylesheet = "gallery-experience";
+
+            link.onload = resolve;
+
+            link.onerror = () => {
+                link.remove();
+                reject(new Error("Gallery stylesheet failed to load: " + stylesheetURL));
+            };
+
+            document.head.appendChild(link);
+
+        });
+
+    }
+
+
+    function updatePageHead(newDocument, targetURL) {
+
+        // Keep the gallery-only stylesheet aligned with the destination page.
+        // The next page's stylesheet has already loaded before the body swap.
+        const galleryStylesheet = newDocument.querySelector(
+            'link[rel="stylesheet"][href*="gallery-experience.css"]'
+        );
+
+        const destinationStylesheetURL = galleryStylesheet
+            ? new URL(galleryStylesheet.getAttribute("href"), targetURL.href).href
+            : null;
+
+        document.querySelectorAll(
+            'link[rel="stylesheet"][href*="gallery-experience.css"]'
+        ).forEach(link => {
+            if (!destinationStylesheetURL || link.href !== destinationStylesheetURL) {
+                link.remove();
+            }
+        });
 
         document.title = newDocument.title;
 
@@ -335,6 +399,10 @@
                 "text/html"
             );
 
+            // Ensure destination gallery CSS is ready before any new page content
+            // becomes visible. If it fails, the existing fallback performs a full load.
+            await preparePageStyles(newDocument, targetURL);
+
 
             // Preserve the existing music button.
 
@@ -437,7 +505,7 @@
 
             // Update page title and metadata.
 
-            updatePageHead(newDocument);
+            updatePageHead(newDocument, targetURL);
 
 
             // Load destination page scripts.
