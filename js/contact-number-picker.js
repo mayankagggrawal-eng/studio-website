@@ -59,6 +59,8 @@
       .filter(Boolean).join(' — ');
   }
 
+  const fromLabel = lang.startsWith('hi') ? 'पूछताछ का स्रोत' : lang.startsWith('mr') ? 'चौकशीचा संदर्भ' : 'Enquiry from';
+
   function whatsappMessage(link) {
     const packageText = packageMessage(link);
     if (packageText) return packageText;
