@@ -14,7 +14,7 @@ const groups=[
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 const contacts=[{label:'+91 98345 32026',phone:'919834532026'},{label:'+91 95183 38106',phone:'919518338106'}];
 let dialog=null, quantities={}, lastTotal=0;
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261218-1';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261218-2';document.head.append(style);
 function openBuilder(){
  quantities={};lastTotal=0;
  if(dialog)dialog.remove();
