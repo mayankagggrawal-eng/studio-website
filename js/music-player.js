@@ -202,22 +202,59 @@
 
 
         function isPackagesPage(pathname) {
-            return (pathname || location.pathname).toLowerCase().endsWith('/packages.html');
+            return /(?:^|\\/)packages(?:\\.html)?\\/?$/i.test(pathname || location.pathname);
         }
 
         function placePackageBackArrow(button) {
             if (!button) return;
-            if (isPackagesPage(location.pathname)) {
-                const heading = document.querySelector('#main-content.npd-packages .pkg-breadcrumb');
-                if (heading) {
-                    heading.classList.add('pkg-back-heading');
-                    if (button.parentElement !== heading) heading.appendChild(button);
-                    button.classList.add('pkg-inline-back');
-                    return;
+
+            // Detect the catalogue by its actual DOM structure as well as its URL.
+            // This avoids leaving the arrow at the global logo-corner position
+            // when production routing or PJAX timing differs from Live Server.
+            const heading = document.querySelector(
+                '#main-content.npd-packages .pkg-breadcrumb, .npd-packages .pkg-breadcrumb'
+            );
+
+            if (heading) {
+                heading.classList.add('pkg-back-heading');
+                button.classList.add('pkg-inline-back');
+                if (button.parentElement !== heading) heading.appendChild(button);
+
+                if (window.__npdPackageArrowObserver) {
+                    window.__npdPackageArrowObserver.disconnect();
+                    window.__npdPackageArrowObserver = null;
                 }
+                return;
             }
+
             button.classList.remove('pkg-inline-back');
-            if (button.parentElement !== document.body) document.body.appendChild(button);
+
+            // If package markup is inserted after this script (PJAX/CDN timing),
+            // move the existing arrow as soon as the breadcrumb becomes available.
+            if (
+                isPackagesPage(location.pathname) &&
+                !window.__npdPackageArrowObserver &&
+                document.documentElement
+            ) {
+                window.__npdPackageArrowObserver = new MutationObserver(function () {
+                    const packageHeading = document.querySelector(
+                        '#main-content.npd-packages .pkg-breadcrumb, .npd-packages .pkg-breadcrumb'
+                    );
+                    if (!packageHeading) return;
+
+                    window.__npdPackageArrowObserver.disconnect();
+                    window.__npdPackageArrowObserver = null;
+                    placePackageBackArrow(button);
+                });
+                window.__npdPackageArrowObserver.observe(
+                    document.documentElement,
+                    { childList: true, subtree: true }
+                );
+            }
+
+            if (button.parentElement !== document.body) {
+                document.body.appendChild(button);
+            }
         }
 
         // Prevent the back arrow from appearing on language homepages.
