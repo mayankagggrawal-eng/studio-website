@@ -95,3 +95,72 @@
  .npd-build-dialog.npd-build-fullpage{padding:16px 15px 0}
  .npd-build-dialog.npd-build-fullpage .npd-build-footer{margin-top:18px}
 }
+
+/* Premium call / WhatsApp actions — balanced sizing for desktop and mobile. */
+.npd-build-dialog .npd-build-contact{
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:16px;
+ margin-top:18px;
+}
+.npd-build-dialog .npd-build-contact button{
+ position:relative;
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ min-width:0;
+ min-height:60px;
+ padding:15px 22px;
+ border:1px solid rgba(232,209,156,.72);
+ border-radius:10px;
+ background:linear-gradient(135deg,#2b2417 0%,#17130d 100%);
+ color:#f5e5bf;
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 8px 22px rgba(0,0,0,.28);
+ font:700 14px/1.35 Inter,Arial,sans-serif;
+ letter-spacing:.055em;
+ text-align:center;
+ transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.npd-build-dialog .npd-build-contact button:first-child:before{
+ content:"☎";
+ font-size:17px;
+ line-height:1;
+}
+.npd-build-dialog .npd-build-contact button:last-child:before{
+ content:"◉";
+ font-size:17px;
+ line-height:1;
+}
+.npd-build-dialog .npd-build-contact button:first-child{
+ background:linear-gradient(135deg,#302719,#17130d);
+}
+.npd-build-dialog .npd-build-contact button:last-child{
+ border-color:rgba(217,184,117,.9);
+ background:linear-gradient(120deg,#b18b42,#e8d19c 55%,#c5a45e);
+ color:#17120a;
+ box-shadow:inset 0 1px rgba(255,255,255,.35),0 9px 24px rgba(177,139,66,.18);
+}
+.npd-build-dialog .npd-build-contact button:hover{
+ transform:translateY(-2px);
+ border-color:#f2dfb5;
+ box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 28px rgba(0,0,0,.38);
+}
+.npd-build-dialog .npd-build-contact button:focus-visible{
+ outline:2px solid #f2dfb5;
+ outline-offset:3px;
+}
+.npd-build-dialog .npd-build-contact button:active{transform:translateY(0) scale(.985)}
+@media(max-width:650px){
+ .npd-build-dialog .npd-build-contact{
+  grid-template-columns:1fr;
+  gap:11px;
+  margin-top:15px;
+ }
+ .npd-build-dialog .npd-build-contact button{
+  min-height:56px;
+  padding:14px 18px;
+  border-radius:9px;
+  font-size:14px;
+  letter-spacing:.045em;
+ }
+}
