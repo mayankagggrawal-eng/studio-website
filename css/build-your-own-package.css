@@ -58,3 +58,40 @@
 @media(max-width:520px){
  #main-content.npd-packages .pkg-grid>.npd-build-card{padding:12px 12px 16px}
 }
+
+
+/* Open the package builder as a true full-screen page on desktop and mobile. */
+.npd-build-dialog.npd-build-fullpage{
+ position:fixed;
+ inset:0;
+ width:100vw;
+ max-width:none;
+ height:100vh;
+ height:100dvh;
+ max-height:none;
+ margin:0;
+ padding:clamp(18px,3vw,36px) clamp(16px,5vw,72px) 0;
+ border:0;
+ border-radius:0;
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head,
+.npd-build-dialog.npd-build-fullpage .npd-build-section,
+.npd-build-dialog.npd-build-fullpage .npd-build-footer{
+ width:min(100%,1100px);
+ margin-left:auto;
+ margin-right:auto;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-footer{
+ bottom:0;
+ margin-top:26px;
+ padding-bottom:max(18px,env(safe-area-inset-bottom));
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head{padding-top:4px}
+.npd-build-dialog.npd-build-fullpage .npd-build-section{margin-top:26px}
+@media(max-width:650px){
+ .npd-build-dialog.npd-build-fullpage{padding:16px 15px 0}
+ .npd-build-dialog.npd-build-fullpage .npd-build-footer{margin-top:18px}
+}
