@@ -3,7 +3,7 @@
   if (document.body.classList.contains('english-page') ||
       document.body.classList.contains('hindi-page') ||
       document.body.classList.contains('marathi-page') ||
-      /(?:^|\\/)home\\.html(?:$|[?#])/i.test(location.pathname)) return;
+      /(?:^|\/)home\.html(?:$|[?#])/i.test(location.pathname)) return;
 
   const numbers = [
     { label: '+91 98345 32026', digits: '919834532026' },
@@ -21,7 +21,7 @@
   let activeMessage = '';
 
   function clean(value) {
-    return (value || '').replace(/\\s+/g, ' ').trim();
+    return (value || '').replace(/\s+/g, ' ').trim();
   }
 
   function packageMessage(link) {
@@ -42,11 +42,11 @@
         ? 'नमस्कार, मला या पॅकेजबद्दल माहिती हवी आहे.'
         : 'Hello, I would like to enquire about this package.';
     return [intro, '', heading + ': ' + name, price, summary,
-      highlights.length ? (lang.startsWith('hi') ? 'मुख्य सुविधाएँ:' : lang.startsWith('mr') ? 'मुख्य सेवा:' : 'Highlights:') + '\\n- ' + highlights.join('\\n- ') : '',
-      details.length ? (lang.startsWith('hi') ? 'पूरी जानकारी:' : lang.startsWith('mr') ? 'संपूर्ण माहिती:' : 'Complete inclusions:') + '\\n- ' + details.join('\\n- ') : '',
+      highlights.length ? (lang.startsWith('hi') ? 'मुख्य सुविधाएँ:' : lang.startsWith('mr') ? 'मुख्य सेवा:' : 'Highlights:') + '\n- ' + highlights.join('\n- ') : '',
+      details.length ? (lang.startsWith('hi') ? 'पूरी जानकारी:' : lang.startsWith('mr') ? 'संपूर्ण माहिती:' : 'Complete inclusions:') + '\n- ' + details.join('\n- ') : '',
       benefits ? benefits : '',
       '', lang.startsWith('hi') ? 'कृपया तारीख की उपलब्धता और बुकिंग की प्रक्रिया बताएँ।' : lang.startsWith('mr') ? 'कृपया तारीख उपलब्धता आणि बुकिंगची प्रक्रिया कळवा.' : 'Please share date availability and the booking process.'
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
   }
 
   function pageContext(link) {
@@ -72,10 +72,10 @@
         : lang.startsWith('mr')
           ? 'नमस्कार, मला या सेवेबद्दल माहिती हवी आहे.'
           : 'Hello, I would like to enquire about this service.') +
-        (context ? '\\n\\nEnquiry from: ' + context : '');
+        (context ? '\n\nEnquiry from: ' + context : '');
     }
     return existing + (context && !existing.toLowerCase().includes(context.toLowerCase())
-      ? '\\n\\nEnquiry from: ' + context : '');
+      ? '\n\nEnquiry from: ' + context : '');
   }
 
   function closePicker() {
