@@ -17,7 +17,6 @@
       : { title: 'Choose a contact number', back: 'Back', call: 'Select to Call', wa: 'Select for WhatsApp' };
 
   let activeDialog = null;
-  let activeLink = null;
   let activeMode = 'whatsapp';
   let activeMessage = '';
 
@@ -90,7 +89,6 @@
   function openPicker(mode, link) {
     closePicker();
     activeMode = mode;
-    activeLink = link;
     activeMessage = mode === 'whatsapp' ? whatsappMessage(link) : '';
     const dialog = document.createElement('dialog');
     dialog.className = 'npd-build-dialog npd-build-contact-picker';
@@ -147,6 +145,10 @@
     if (link.closest('.npd-build-contact-picker')) return;
     const isCall = link.getAttribute('href').toLowerCase().startsWith('tel:');
     event.preventDefault();
+    if (typeof window.gtag === 'function') {
+      try { window.gtag('event', 'contact_click', { method: isCall ? 'Phone' : 'WhatsApp' }); }
+      catch (error) { console.warn('Contact click could not be recorded:', error); }
+    }
     event.stopImmediatePropagation();
     openPicker(isCall ? 'call' : 'whatsapp', link);
   }, true);
