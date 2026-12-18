@@ -130,7 +130,21 @@
   sticky.textContent=lang==='hi'?'WhatsApp पर पूछें':lang==='mr'?'WhatsApp वर विचारा':'Enquire on WhatsApp';
   sticky.setAttribute('aria-label',sticky.textContent);
   root.append(sticky);
-  // Ask the visitor which studio number they want to message on WhatsApp.
+  // Package enquiry: let the visitor choose a phone call or WhatsApp message.
+  const packageEnquiryCopy = lang==='hi'
+    ? {title:'इस पैकेज के बारे में कैसे संपर्क करना चाहेंगे?',call:'अभी कॉल करें',whatsapp:'WhatsApp पर संदेश भेजें',close:'बंद करें'}
+    : lang==='mr'
+      ? {title:'या पॅकेजबद्दल कसा संपर्क साधायचा आहे?',call:'आता कॉल करा',whatsapp:'WhatsApp वर संदेश पाठवा',close:'बंद करा'}
+      : {title:'How would you like to enquire about this package?',call:'Call Now',whatsapp:'Message on WhatsApp',close:'Close'};
+  const packageEnquiryDialog=document.createElement('dialog');
+  packageEnquiryDialog.className='pkg-modal pkg-enquiry-modal';
+  packageEnquiryDialog.innerHTML='<div class="pkg-modal-head"><h2></h2><button type="button" class="pkg-modal-close" aria-label="'+packageEnquiryCopy.close+'">×</button></div><div class="pkg-modal-content"><div class="pkg-enquiry-options"></div></div>';
+  root.append(packageEnquiryDialog);
+  packageEnquiryDialog.querySelector('h2').textContent=packageEnquiryCopy.title;
+  packageEnquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>packageEnquiryDialog.close());
+  packageEnquiryDialog.addEventListener('click',e=>{if(e.target===packageEnquiryDialog)packageEnquiryDialog.close();});
+
+  // Preserve the existing WhatsApp-number chooser for non-package enquiry links.
   const enquiryCopy = lang==='hi'
     ? {title:'WhatsApp पर किस नंबर पर संपर्क करना चाहते हैं?',first:'98345 32026',second:'95183 8106',close:'बंद करें'}
     : lang==='mr'
@@ -144,13 +158,35 @@
   enquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>enquiryDialog.close());
   enquiryDialog.addEventListener('click',e=>{if(e.target===enquiryDialog)enquiryDialog.close();});
   root.addEventListener('click',e=>{
+    const packageLink=e.target.closest('a[data-package-enquiry]');
+    if(packageLink && root.contains(packageLink)){
+      e.preventDefault();
+      const packageName=packageLink.dataset.packageEnquiry || packageLink.closest('.pkg-card')?.querySelector('h3')?.textContent.trim() || '';
+      const message=copy.wa+packageName+(lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.');
+      const options=packageEnquiryDialog.querySelector('.pkg-enquiry-options');
+      options.replaceChildren();
+      [[packageEnquiryCopy.call,'call'],[packageEnquiryCopy.whatsapp,'whatsapp']].forEach(([label,action])=>{
+        const choice=document.createElement('button');
+        choice.type='button';
+        choice.className='pkg-btn';
+        choice.textContent=label;
+        choice.addEventListener('click',()=>{
+          packageEnquiryDialog.close();
+          if(action==='call') window.location.href='tel:+919834532026';
+          else window.location.href='https://wa.me/919834532026?text='+encodeURIComponent(message);
+        });
+        options.append(choice);
+      });
+      packageEnquiryDialog.showModal();
+      return;
+    }
     const link=e.target.closest('a[href*="wa.me/"]');
     if(!link || !root.contains(link)) return;
     e.preventDefault();
     const original=new URL(link.href,window.location.href);
     const options=enquiryDialog.querySelector('.pkg-enquiry-options');
     options.replaceChildren();
-    [[enquiryCopy.first,'919834532026'],[enquiryCopy.second,'919518338106']].forEach(([label,number])=>{
+    [['98345 32026','919834532026'],['95183 8106','919518338106']].forEach(([label,number])=>{
       const choice=document.createElement('button');
       choice.type='button';
       choice.className='pkg-btn';
