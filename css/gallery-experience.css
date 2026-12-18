@@ -159,7 +159,10 @@ body.npd-gallery-experience .category-btn{
   border-radius:2px;
   background:rgba(255,255,255,.035);
   color:rgba(255,255,255,.84);
-  font:600 12px/1.45 inherit;
+  font-family:inherit;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.45;
   letter-spacing:.035em;
   cursor:pointer;
   transition:color .22s ease,border-color .22s ease,background .22s ease,transform .22s ease;
