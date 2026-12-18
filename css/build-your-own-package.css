@@ -1,0 +1,35 @@
+/* Build Your Own Package — premium extension, scoped to the package page. */
+#main-content.npd-packages .npd-build-card{position:relative;overflow:hidden;border-color:rgba(217,184,117,.62);background:linear-gradient(155deg,rgba(37,29,17,.98),rgba(10,10,9,.98) 68%);box-shadow:inset 0 1px rgba(255,255,255,.04),0 18px 48px rgba(0,0,0,.22)}
+#main-content.npd-packages .npd-build-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#d9b875,#fff0c2,#d9b875,transparent)}
+#main-content.npd-packages .npd-build-art{height:190px;margin:0 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:1px solid rgba(217,184,117,.28);background:radial-gradient(ellipse at center,rgba(217,184,117,.17),rgba(10,10,9,.15) 65%),linear-gradient(135deg,#17140e,#090908);color:#e8d19c}
+#main-content.npd-packages .npd-build-art span{font-size:25px;line-height:1}
+#main-content.npd-packages .npd-build-art strong{font:600 54px/1 "Cormorant Garamond",serif;letter-spacing:.16em}
+#main-content.npd-packages .npd-build-art small{font:600 9px/1.5 Inter,Arial,sans-serif;letter-spacing:.24em;color:#b8a47c}
+#main-content.npd-packages .npd-build-card .npd-build-open{width:100%;margin-top:12px;min-height:50px}
+.npd-build-dialog{width:min(760px,calc(100vw - 24px));max-width:760px;max-height:min(88vh,900px);overflow:auto;padding:clamp(16px,3vw,28px);border:1px solid #c9a967;border-radius:16px;background:linear-gradient(155deg,#1c180f,#090909 72%);color:#f4ead5;box-shadow:0 24px 90px #000c}
+.npd-build-dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}
+.npd-build-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(217,184,117,.25)}
+.npd-build-head h2{margin:0;color:#e8d19c;font:600 clamp(25px,4vw,36px)/1.1 "Cormorant Garamond",serif}
+.npd-build-head p{margin:7px 0 0;color:#c8bda7;font:13px/1.6 Inter,Arial,sans-serif}
+.npd-build-close{flex:0 0 38px;width:38px;height:38px;border:1px solid rgba(217,184,117,.4);border-radius:50%;background:transparent;color:#f3dfb5;font-size:23px;cursor:pointer}
+.npd-build-section{margin:20px 0 0}
+.npd-build-section h3{margin:0 0 10px;color:#d9b875;font:600 18px/1.3 "Cormorant Garamond",serif}
+.npd-build-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(217,184,117,.14)}
+.npd-build-name{font:600 13px/1.4 Inter,Arial,sans-serif;color:#f1e6d2}
+.npd-build-meta{margin-top:3px;color:#b9ad98;font:12px/1.4 Inter,Arial,sans-serif}
+.npd-build-qty{display:flex;align-items:center;gap:9px}
+.npd-build-qty button{width:34px;height:34px;border:1px solid rgba(217,184,117,.55);border-radius:8px;background:rgba(217,184,117,.08);color:#f4dfad;font-size:20px;cursor:pointer}
+.npd-build-qty button:disabled{opacity:.35;cursor:not-allowed}
+.npd-build-qty output{min-width:18px;text-align:center;color:#fff;font:600 14px Inter,Arial,sans-serif}
+.npd-build-footer{position:sticky;bottom:-28px;margin:20px calc(clamp(16px,3vw,28px)*-1) calc(clamp(16px,3vw,28px)*-1);padding:16px clamp(16px,3vw,28px) max(16px,env(safe-area-inset-bottom));border-top:1px solid rgba(217,184,117,.28);background:rgba(12,11,9,.97);backdrop-filter:blur(12px)}
+.npd-build-final{width:100%;min-height:50px;border:1px solid #e0c477;border-radius:9px;background:linear-gradient(110deg,#b18b42,#ead39a);color:#17120a;font:700 13px Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.npd-build-total{display:none;margin:0 0 12px;padding:13px;border:1px solid rgba(217,184,117,.42);border-radius:9px;text-align:center;color:#f2dfb5;font:600 24px "Cormorant Garamond",serif}
+.npd-build-total.is-visible{display:block}
+.npd-build-total small{display:block;margin-bottom:3px;color:#b9ad98;font:600 10px Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.npd-build-contact{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.npd-build-contact.is-visible{display:grid}
+.npd-build-contact button{min-height:46px;border:1px solid rgba(217,184,117,.6);border-radius:8px;background:#211b11;color:#f4dfb5;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.npd-build-contact button:hover,.npd-build-qty button:hover{background:rgba(217,184,117,.18)}
+.npd-build-error{display:none;margin:0 0 10px;color:#ffcfb8;text-align:center;font:12px/1.5 Inter,Arial,sans-serif}
+.npd-build-error.is-visible{display:block}
+@media(max-width:520px){.npd-build-dialog{padding:15px}.npd-build-row{gap:8px}.npd-build-name{font-size:12px}.npd-build-meta{font-size:11px}.npd-build-qty{gap:6px}.npd-build-qty button{width:31px;height:33px}.npd-build-footer{bottom:-15px;margin:17px -15px -15px;padding:13px 15px max(13px,env(safe-area-inset-bottom))}.npd-build-contact{grid-template-columns:1fr}.npd-build-art{height:160px}}
