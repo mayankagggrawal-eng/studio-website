@@ -202,7 +202,7 @@
 
 
         function isPackagesPage(pathname) {
-            return /(?:^|\\/)packages(?:\\.html)?\\/?$/i.test(pathname || location.pathname);
+            return (pathname || location.pathname).toLowerCase().endsWith('/packages.html');
         }
 
         function placePackageBackArrow(button) {
