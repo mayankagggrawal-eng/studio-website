@@ -330,3 +330,425 @@ body.npd-gallery-experience .npd-rate-us-wrap{padding:0 20px 54px}
   body.npd-gallery-experience .category-btn,
   body.npd-gallery-experience .gallery-item img{animation:none;transition:none}
 }
+
+
+/* =========================================================
+   EDITORIAL REFINEMENT — premium photographic portfolio
+   Strictly scoped to the three client gallery page types.
+========================================================= */
+body.npd-gallery-experience{
+  --npd-gallery-gold:#d9bd82;
+  --npd-gallery-cream:#f6f0e5;
+  --npd-gallery-muted:rgba(246,240,229,.64);
+  background:#070707;
+}
+body.npd-gallery-experience #main-content{overflow:visible}
+body.npd-gallery-experience .wedding-hero{
+  background-image:url("../assets/services/wedding/s.webp");
+  background-position:center 38%;
+}
+body.npd-gallery-experience .pre-wedding-hero{
+  background-image:url("../assets/services/pre-wedding/p.webp");
+  background-position:center 42%;
+}
+body.npd-gallery-experience .event-hero{
+  background-image:url("../assets/services/events/IMG1.webp");
+  background-position:center 40%;
+}
+body.npd-gallery-experience .wedding-hero,
+body.npd-gallery-experience .pre-wedding-hero,
+body.npd-gallery-experience .event-hero{
+  min-height:clamp(620px,88svh,900px);
+  height:auto;
+  justify-content:flex-start;
+  text-align:left;
+  padding:clamp(90px,12vh,140px) 0 clamp(110px,14vh,160px);
+  background-size:cover;
+  background-repeat:no-repeat;
+  isolation:isolate;
+}
+body.npd-gallery-experience .hero-overlay{
+  z-index:1;
+  background:
+    linear-gradient(90deg,rgba(4,4,4,.88) 0%,rgba(4,4,4,.68) 36%,rgba(4,4,4,.18) 78%,rgba(4,4,4,.08) 100%),
+    linear-gradient(0deg,rgba(4,4,4,.72) 0%,transparent 46%,rgba(4,4,4,.18) 100%);
+}
+body.npd-gallery-experience .hero-content{
+  width:min(1280px,calc(100% - 12vw));
+  max-width:none;
+  margin:0 auto;
+  padding:0;
+  text-align:left;
+  align-items:flex-start;
+  animation:npdGalleryRise .9s cubic-bezier(.2,.7,.2,1) both;
+}
+body.npd-gallery-experience .hero-tag{
+  padding:10px 15px;
+  border:1px solid rgba(217,189,130,.46);
+  border-radius:0;
+  background:rgba(9,9,9,.32);
+  color:#e4c98f;
+  font-size:10px;
+  letter-spacing:.22em;
+  backdrop-filter:blur(5px);
+}
+body.npd-gallery-experience .hero-tag:before{width:22px}
+body.npd-gallery-experience .hero-content h1{
+  max-width:850px;
+  margin:28px 0 20px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(52px,7.2vw,104px);
+  font-weight:400;
+  line-height:1.02;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+  text-shadow:0 4px 30px rgba(0,0,0,.25);
+}
+body.npd-gallery-experience .hero-content h1 span{
+  margin-top:7px;
+  color:#e1c58b;
+  font-style:italic;
+  font-weight:400;
+}
+body.npd-gallery-experience .hero-content>p{
+  max-width:540px;
+  margin:0;
+  color:rgba(255,255,255,.82);
+  font-size:clamp(15px,1.35vw,18px);
+  line-height:1.9;
+}
+body.npd-gallery-experience .hero-btn{
+  min-height:52px;
+  margin-top:32px;
+  padding:0 30px;
+  border:1px solid #e1c58b;
+  border-radius:0;
+  background:#e1c58b;
+  color:#14110b;
+  font-size:11px;
+  letter-spacing:.16em;
+  box-shadow:none;
+}
+body.npd-gallery-experience .hero-btn:hover{
+  background:transparent;
+  color:#f4dfb2;
+  box-shadow:none;
+  transform:translateY(-2px);
+}
+body.npd-gallery-experience .gallery-categories{
+  width:min(1320px,calc(100% - 9vw));
+  margin:-66px auto 0;
+  padding:clamp(30px,4vw,52px) clamp(22px,4vw,64px);
+  border:1px solid rgba(217,189,130,.28);
+  border-top:2px solid rgba(217,189,130,.78);
+  border-radius:0;
+  background:linear-gradient(125deg,rgba(20,19,16,.98),rgba(8,8,8,.98));
+  box-shadow:0 28px 75px rgba(0,0,0,.42);
+  text-align:left;
+  backdrop-filter:blur(14px);
+}
+body.npd-gallery-experience .npd-gallery-kicker{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:10px;
+  letter-spacing:.24em;
+}
+body.npd-gallery-experience .npd-gallery-kicker:after{
+  content:"";
+  width:58px;
+  height:1px;
+  background:rgba(217,189,130,.55);
+}
+body.npd-gallery-experience .gallery-categories .section-title{
+  margin:12px 0 8px;
+  font-size:clamp(30px,3.4vw,46px);
+  line-height:1.12;
+}
+body.npd-gallery-experience .npd-gallery-category-intro{
+  max-width:760px;
+  margin:0;
+  color:#f3ecdf;
+  font-size:clamp(16px,1.5vw,19px);
+  line-height:1.65;
+}
+body.npd-gallery-experience .npd-gallery-category-note{
+  max-width:800px;
+  margin:7px 0 0;
+  color:var(--npd-gallery-muted);
+  font-size:13px;
+  line-height:1.8;
+}
+body.npd-gallery-experience .category-grid{
+  justify-content:flex-start;
+  gap:9px;
+  margin:27px 0 0;
+}
+body.npd-gallery-experience .category-btn{
+  min-height:44px;
+  padding:10px 17px;
+  border:1px solid rgba(217,189,130,.28);
+  border-radius:0;
+  background:transparent;
+  color:rgba(255,255,255,.78);
+  font-size:12px;
+  letter-spacing:.025em;
+}
+body.npd-gallery-experience .category-btn:hover,
+body.npd-gallery-experience .category-btn.active{
+  border-color:#d9bd82;
+  background:rgba(217,189,130,.12);
+  color:#f6e5c1;
+  transform:none;
+}
+body.npd-gallery-experience .category-btn.active:after{display:none}
+body.npd-gallery-experience .wedding-gallery,
+body.npd-gallery-experience .Pre-Wedding-gallery,
+body.npd-gallery-experience .Events-gallery{
+  width:min(1480px,calc(100% - 9vw));
+  margin:0 auto;
+  padding:clamp(64px,8vw,112px) 0 84px;
+}
+body.npd-gallery-experience .npd-gallery-collection-heading{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:start;
+  margin:0 0 34px;
+  padding:0 0 23px;
+  border-bottom:1px solid rgba(217,189,130,.23);
+  text-align:left;
+}
+body.npd-gallery-experience .npd-gallery-collection-heading:after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-1px;
+  width:88px;
+  height:2px;
+  background:#d9bd82;
+}
+body.npd-gallery-experience .npd-gallery-collection-kicker{
+  font-size:10px;
+  letter-spacing:.24em;
+}
+body.npd-gallery-experience .npd-gallery-collection-heading h2{
+  margin:10px 0 8px;
+  color:#f6f0e5;
+  font-size:clamp(29px,3.7vw,48px);
+  font-weight:400;
+  line-height:1.12;
+  letter-spacing:-.025em;
+}
+body.npd-gallery-experience .npd-gallery-collection-heading p{
+  color:rgba(246,240,229,.62);
+  font-size:14px;
+  line-height:1.75;
+}
+body.npd-gallery-experience .gallery-grid{
+  display:block;
+  column-count:4;
+  column-gap:clamp(12px,1.6vw,22px);
+  align-items:initial;
+}
+body.npd-gallery-experience .gallery-item{
+  display:inline-block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  margin:0 0 clamp(12px,1.6vw,22px);
+  padding:0;
+  overflow:hidden;
+  break-inside:avoid;
+  vertical-align:top;
+  border:1px solid rgba(217,189,130,.2);
+  border-radius:3px;
+  background:#0c0c0c;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+  cursor:zoom-in;
+}
+body.npd-gallery-experience .gallery-item img{
+  display:block;
+  width:100%;
+  height:auto!important;
+  max-width:100%;
+  object-fit:contain!important;
+  object-position:center;
+  background:#0b0b0b;
+  transition:filter .3s ease;
+}
+body.npd-gallery-experience .gallery-item:hover{
+  border-color:rgba(217,189,130,.58);
+  box-shadow:0 14px 36px rgba(0,0,0,.4);
+  transform:none;
+}
+body.npd-gallery-experience .gallery-item:hover img{
+  transform:none!important;
+  filter:brightness(1.035);
+}
+body.npd-gallery-experience .gallery-load-sentinel{
+  display:block;
+  min-height:2px;
+  column-span:all;
+}
+body.npd-gallery-experience .gallery-lightbox{
+  z-index:10050;
+  padding:58px 76px;
+  background:rgba(4,4,4,.975);
+  backdrop-filter:blur(10px);
+}
+body.npd-gallery-experience .gallery-lightbox img{
+  display:block;
+  max-width:min(88vw,1600px);
+  max-height:84vh;
+  width:auto;
+  height:auto;
+  border:1px solid rgba(217,189,130,.24);
+  border-radius:2px;
+  object-fit:contain;
+  box-shadow:0 25px 90px rgba(0,0,0,.65);
+}
+body.npd-gallery-experience .gallery-lightbox .close-btn,
+body.npd-gallery-experience .gallery-lightbox .prev-btn,
+body.npd-gallery-experience .gallery-lightbox .next-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:48px;
+  min-width:48px;
+  min-height:48px;
+  border:1px solid rgba(217,189,130,.46);
+  border-radius:50%;
+  background:rgba(15,14,12,.92);
+  color:#f3dfb8;
+  font-size:23px;
+  line-height:1;
+}
+body.npd-gallery-experience .gallery-lightbox .close-btn{top:22px;right:25px}
+body.npd-gallery-experience .gallery-lightbox .prev-btn{left:22px}
+body.npd-gallery-experience .gallery-lightbox .next-btn{right:22px}
+body.npd-gallery-experience .npd-rate-us-wrap{
+  padding:0 20px 58px;
+  text-align:center;
+}
+@media(max-width:1100px){
+  body.npd-gallery-experience .gallery-grid{column-count:3}
+  body.npd-gallery-experience .hero-content{width:calc(100% - 10vw)}
+}
+@media(max-width:760px){
+  body.npd-gallery-experience .wedding-hero,
+  body.npd-gallery-experience .pre-wedding-hero,
+  body.npd-gallery-experience .event-hero{
+    min-height: min(78svh,740px);
+    height:auto;
+    padding:110px 0 104px;
+    background-position:center center;
+  }
+  body.npd-gallery-experience .hero-overlay{
+    background:
+      linear-gradient(90deg,rgba(4,4,4,.78),rgba(4,4,4,.34)),
+      linear-gradient(0deg,rgba(4,4,4,.74),rgba(4,4,4,.1) 68%);
+  }
+  body.npd-gallery-experience .hero-content{
+    width:calc(100% - 42px);
+    padding:0;
+  }
+  body.npd-gallery-experience .hero-tag{
+    padding:8px 11px;
+    font-size:9px;
+    letter-spacing:.15em;
+  }
+  body.npd-gallery-experience .hero-content h1{
+    max-width:100%;
+    margin:22px 0 15px;
+    font-size:clamp(43px,11vw,66px);
+    line-height:1.06;
+    letter-spacing:-.035em;
+  }
+  body.npd-gallery-experience .hero-content>p{
+    max-width:440px;
+    font-size:14px;
+    line-height:1.75;
+  }
+  body.npd-gallery-experience .hero-btn{
+    min-height:48px;
+    margin-top:23px;
+    padding:0 22px;
+    font-size:10px;
+  }
+  body.npd-gallery-experience .gallery-categories{
+    width:calc(100% - 26px);
+    margin:-42px auto 0;
+    padding:25px 18px 23px;
+  }
+  body.npd-gallery-experience .gallery-categories .section-title{
+    font-size:clamp(27px,7vw,35px);
+  }
+  body.npd-gallery-experience .npd-gallery-category-intro{font-size:15px}
+  body.npd-gallery-experience .npd-gallery-category-note{font-size:12px}
+  body.npd-gallery-experience .category-grid{
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(217,189,130,.5) transparent;
+    padding:0 0 8px;
+    margin:20px 0 0;
+  }
+  body.npd-gallery-experience .category-btn{
+    flex:0 0 auto;
+    min-height:43px;
+    max-width:82vw;
+    padding:9px 13px;
+    white-space:nowrap;
+    font-size:11px;
+  }
+  body.npd-gallery-experience .wedding-gallery,
+  body.npd-gallery-experience .Pre-Wedding-gallery,
+  body.npd-gallery-experience .Events-gallery{
+    width:calc(100% - 26px);
+    padding:54px 0 56px;
+  }
+  body.npd-gallery-experience .npd-gallery-collection-heading{margin-bottom:22px;padding-bottom:17px}
+  body.npd-gallery-experience .npd-gallery-collection-heading h2{font-size:clamp(26px,7vw,34px)}
+  body.npd-gallery-experience .npd-gallery-collection-heading p{font-size:12px}
+  body.npd-gallery-experience .gallery-grid{
+    column-count:2;
+    column-gap:9px;
+  }
+  body.npd-gallery-experience .gallery-item{margin-bottom:9px;border-radius:2px}
+  body.npd-gallery-experience .gallery-lightbox{padding:58px 12px 48px}
+  body.npd-gallery-experience .gallery-lightbox img{
+    max-width:96vw;
+    max-height:78svh;
+    border:0;
+  }
+  body.npd-gallery-experience .gallery-lightbox .close-btn{
+    top:12px;
+    right:12px;
+    width:42px;height:42px;min-width:42px;min-height:42px;
+  }
+  body.npd-gallery-experience .gallery-lightbox .prev-btn,
+  body.npd-gallery-experience .gallery-lightbox .next-btn{
+    top:auto;
+    bottom:12px;
+    width:44px;height:44px;min-width:44px;min-height:44px;
+    transform:none;
+  }
+  body.npd-gallery-experience .gallery-lightbox .prev-btn{left:calc(50% - 54px)}
+  body.npd-gallery-experience .gallery-lightbox .next-btn{right:calc(50% - 54px)}
+}
+@media(max-width:380px){
+  body.npd-gallery-experience .gallery-categories{padding-inline:14px}
+  body.npd-gallery-experience .hero-content{width:calc(100% - 34px)}
+  body.npd-gallery-experience .gallery-grid{column-gap:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.npd-gallery-experience .hero-content,
+  body.npd-gallery-experience .hero-btn,
+  body.npd-gallery-experience .category-btn,
+  body.npd-gallery-experience .gallery-item img{animation:none!important;transition:none!important}
+}
