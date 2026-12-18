@@ -21,7 +21,7 @@ function show(card){
  const photoRow=dlg.querySelector('.pc-photo'),videoRow=dlg.querySelector('.pc-video');
  photoRow.innerHTML=fmt(T.photo,6000,'day');videoRow.innerHTML=fmt(T.video,7000,'day');
  const addonBox=dlg.querySelector('.pc-addons');addonBox.innerHTML=addons.map(a=>fmt(a[0],a[1],a[2])).join('');
- function total(){return pkg[1]+(photo-2)*6000+(video-2)*7000+counts.reduce((s,q,i)=>s+(addons[i][1]==null?0:q*addons[i][1]),0)}
+ function total(){const calculated=pkg[1]+(photo-2)*6000+(video-2)*7000+counts.reduce((s,q,i)=>s+(addons[i][1]==null?0:q*addons[i][1]),0);return Math.max(pkg[1],calculated)}
  function refresh(){photoRow.querySelector('output').textContent=photo;videoRow.querySelector('output').textContent=video;addonBox.querySelectorAll('output').forEach((o,i)=>o.textContent=counts[i]);dlg.querySelector('.pc-live-total').textContent=money(total());}
  function bind(row,get,set,min=0){row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{set(Math.max(min,get()+Number(b.dataset.delta)));refresh()}))}
  bind(photoRow,()=>photo,v=>photo=v);bind(videoRow,()=>video,v=>video=v);
