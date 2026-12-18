@@ -1,40 +1,20 @@
 (function(){
 'use strict';
 const root=document.querySelector('.npd-packages');if(!root)return;
-const lang=document.documentElement.lang||'en';
-const T={
-en:{title:'Customize your package',photo:'Photography days',video:'Videography days',addons:'Additional services',final:'View Final Package & Amount',total:'Live estimated total',close:'Close',included:'Original package inclusions (kept as listed)',policy:'Video editing and album remain included and cannot be removed. Day adjustments are calculated at ₹6,000 per photography day and ₹7,000 per videography day. Final scope and availability are confirmed in the written quotation.',quote:'Final package & quotation preview',base:'Selected package price',benefit:'Benefits aligned to the closest package price',qty:'Quantity',amount:'Amount',finalAmount:'Estimated final amount',note:'This is a quotation preview, subject to studio confirmation.'},
-hi:{title:'अपना पैकेज कस्टमाइज़ करें',photo:'फोटोग्राफी के दिन',video:'वीडियोग्राफी के दिन',addons:'अतिरिक्त सेवाएँ',final:'अंतिम पैकेज और राशि देखें',total:'अभी की अनुमानित कुल राशि',close:'बंद करें',included:'मूल पैकेज में शामिल सेवाएँ',policy:'वीडियो एडिटिंग और एल्बम शामिल रहेंगे और हटाए नहीं जा सकते। प्रति फोटोग्राफी दिन ₹6,000 और प्रति वीडियोग्राफी दिन ₹7,000 के हिसाब से राशि बदलेगी। अंतिम सेवाएँ और उपलब्धता लिखित कोटेशन में पक्की होंगी।',quote:'अंतिम पैकेज और कोटेशन',base:'चुने गए पैकेज की कीमत',benefit:'निकटतम कीमत वाले पैकेज के अनुसार लाभ',qty:'मात्रा',amount:'राशि',finalAmount:'अनुमानित अंतिम राशि',note:'यह कोटेशन का पूर्वावलोकन है; स्टूडियो की पुष्टि आवश्यक है।'},
-mr:{title:'तुमचे पॅकेज कस्टमाइझ करा',photo:'फोटोग्राफीचे दिवस',video:'व्हिडिओग्राफीचे दिवस',addons:'अतिरिक्त सेवा',final:'अंतिम पॅकेज आणि रक्कम पहा',total:'सध्याची अंदाजित एकूण रक्कम',close:'बंद करा',included:'मूळ पॅकेजमधील समाविष्ट सेवा',policy:'व्हिडिओ एडिटिंग आणि अल्बम समाविष्ट राहतील; ते काढता येणार नाहीत. प्रत्येक फोटोग्राफी दिवसासाठी ₹6,000 आणि व्हिडिओग्राफी दिवसासाठी ₹7,000 प्रमाणे रक्कम बदलेल. अंतिम सेवा व उपलब्धता लेखी कोटेशनमध्ये निश्चित होतील.',quote:'अंतिम पॅकेज आणि कोटेशन',base:'निवडलेल्या पॅकेजची किंमत',benefit:'जवळच्या किमतीच्या पॅकेजनुसार लाभ',qty:'प्रमाण',amount:'रक्कम',finalAmount:'अंदाजित अंतिम रक्कम',note:'हे कोटेशनचे पूर्वावलोकन आहे; स्टुडिओची पुष्टी आवश्यक आहे.'}
-}[lang]||{};
-const packages=[['Essential',39999],['Classic',89999],['Premium',139999],['Luxury',209999],['Signature Elite',259999]];
-const addons=[['Candid Photography — Standard',8000,'day'],['Candid Photography — Professional',10000,'day'],['Cinematic Wedding Film',18000,'day'],['Drone Shoot',12000,'day'],['Instagram Reel — Standard',5000,'unit'],['Instagram Reel — Premium',10000,'unit'],['LED Screen',15000,'day'],['Photography Only',6000,'day'],['Videography Only',7000,'day'],['Live Streaming',10000,'day'],['Pre-wedding Photography',7000,'day']];
-const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-function show(card){
- const name=card.querySelector('h3').textContent.trim(),pkg=packages.find(p=>p[0]===name);if(!pkg)return;
- const img=card.querySelector('.pkg-card-image img')?.getAttribute('src')||'',incl=Array.from(card.querySelector('details ul')?.children||[]).map(x=>x.textContent.trim());
- const dlg=document.createElement('dialog');dlg.className='pc-dialog';
- let photo=2,video=2;const counts=addons.map(()=>0);
- dlg.innerHTML='<div class="pc-head"><h2></h2><button class="pc-close" type="button" aria-label="Close">×</button></div><div class="pc-body"><div class="pc-package"><img alt=""><div><h3></h3><div class="pc-price"></div><ul class="pc-inclusions"></ul></div></div><section class="pc-section"><h3>'+T.photo+'</h3><div class="pc-photo"></div></section><section class="pc-section"><h3>'+T.video+'</h3><div class="pc-video"></div></section><section class="pc-section"><h3>'+T.addons+'</h3><div class="pc-addons"></div></section><p class="pc-policy"></p><div class="pc-total"><span>'+T.total+'</span><strong class="pc-live-total"></strong></div><button class="pkg-btn pc-final" type="button"></button></div>';
- dlg.querySelector('.pc-head h2').textContent=T.title;dlg.querySelector('img').src=img;dlg.querySelector('img').alt=name+' package';dlg.querySelector('.pc-package h3').textContent=name;dlg.querySelector('.pc-price').textContent=money(pkg[1]);dlg.querySelector('.pc-inclusions').innerHTML=incl.map(x=>'<li></li>').join('');dlg.querySelectorAll('.pc-inclusions li').forEach((li,i)=>li.textContent=incl[i]);dlg.querySelector('.pc-policy').textContent=T.policy;dlg.querySelector('.pc-final').textContent=T.final;
- const fmt=(label,price,qty)=>'<div class="pc-row"><span>'+label+'</span><span class="pc-stepper"><button type="button" data-delta="-1" aria-label="Decrease">−</button><output>0</output><button type="button" data-delta="1" aria-label="Increase">+</button></span></div>';
- const photoRow=dlg.querySelector('.pc-photo'),videoRow=dlg.querySelector('.pc-video');
- photoRow.innerHTML=fmt(T.photo,6000,'day');videoRow.innerHTML=fmt(T.video,7000,'day');
- const addonBox=dlg.querySelector('.pc-addons');addonBox.innerHTML=addons.map(a=>fmt(a[0],a[1],a[2])).join('');
- function total(){const calculated=pkg[1]+(photo-2)*6000+(video-2)*7000+counts.reduce((s,q,i)=>s+(addons[i][1]==null?0:q*addons[i][1]),0);return Math.max(pkg[1],calculated)}
- function refresh(){photoRow.querySelector('output').textContent=photo;videoRow.querySelector('output').textContent=video;addonBox.querySelectorAll('output').forEach((o,i)=>o.textContent=counts[i]);dlg.querySelector('.pc-live-total').textContent=money(total());}
- function bind(row,get,set,min=0){row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{set(Math.max(min,get()+Number(b.dataset.delta)));refresh()}))}
- bind(photoRow,()=>photo,v=>photo=v);bind(videoRow,()=>video,v=>video=v);
- addonBox.querySelectorAll('.pc-row').forEach((row,i)=>bind(row,()=>counts[i],v=>counts[i]=v));
- dlg.querySelector('.pc-close').addEventListener('click',()=>dlg.close());
- dlg.querySelector('.pc-final').addEventListener('click',()=>{
- const amount=total(),closest=packages.reduce((a,b)=>Math.abs(b[1]-amount)<Math.abs(a[1]-amount)?b:a);
- const rows=[['Photography days',photo,photo*6000],['Videography days',video,video*7000],...addons.map((a,i)=>[a[0],counts[i],a[1]==null?null:counts[i]*a[1]]).filter(x=>x[1]>0)];
- const summary=document.createElement('dialog');summary.className='pc-dialog';summary.innerHTML='<div class="pc-head"><h2></h2><button class="pc-close" type="button">×</button></div><div class="pc-body pc-summary"><h3></h3><p></p><table><thead><tr><th>Service</th><th>'+T.qty+'</th></tr></thead><tbody></tbody></table><p class="pc-grand"></p><p></p><button class="pkg-btn pc-final" type="button">WhatsApp quotation request</button></div>';
- summary.querySelector('h2').textContent=T.quote;summary.querySelector('h3').textContent=name;summary.querySelector('.pc-summary>p').textContent=T.base+': '+money(pkg[1]);summary.querySelector('tbody').innerHTML=rows.map(r=>'<tr><td></td><td></td></tr>').join('');summary.querySelectorAll('tbody tr').forEach((tr,i)=>{tr.children[0].textContent=rows[i][0];tr.children[1].textContent=rows[i][1]});summary.querySelector('.pc-grand').textContent=T.finalAmount+': '+money(amount);const closestCard=Array.from(root.querySelectorAll('.pkg-card')).find(x=>x.querySelector('h3')?.textContent.trim()===closest[0]);const benefitText=closestCard?.querySelector('.pkg-special-benefits span')?.textContent.trim()||'';summary.querySelectorAll('.pc-summary>p')[2].textContent=T.benefit+': '+closest[0]+' — '+money(closest[1])+(benefitText?' | '+benefitText:'');summary.querySelectorAll('.pc-summary>p')[3].textContent=T.note;
- summary.querySelector('.pc-close').addEventListener('click',()=>summary.close());summary.querySelector('.pc-final').addEventListener('click',()=>{const quoteOnly=rows.filter(r=>r[2]===null).map(r=>r[0]+' (rate to be confirmed)');const message='Hello, please confirm this customized package quotation: '+name+'. Estimated amount: '+money(amount)+'. Closest package benefits: '+closest[0]+'. Services: '+rows.map(r=>r[0]+' x '+r[1]).join(', ')+(quoteOnly.length?'. Services requiring a separate rate confirmation: '+quoteOnly.join(', '):'');window.open('https://wa.me/919834532026?text='+encodeURIComponent(message),'_blank','noopener')});root.append(summary);summary.showModal();
- });
- refresh();root.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();
-}
-root.addEventListener('click',e=>{const b=e.target.closest('[data-book-now]');if(b){e.preventDefault();show(b.closest('.pkg-card'));}});
+const phone='919834532026';
+root.addEventListener('click',function(event){
+const button=event.target.closest('[data-book-now]');if(!button)return;
+const card=button.closest('.pkg-card');if(!card)return;
+event.preventDefault();
+const name=card.querySelector('h3')?.textContent.trim()||button.dataset.bookNow||'Selected package';
+const price=card.querySelector('.pkg-price')?.innerText.replace(/\s+/g,' ').trim()||'';
+const description=card.querySelector(':scope > p')?.textContent.trim()||'';
+const highlights=Array.from(card.querySelectorAll(':scope > .pkg-highlights > li')).map(x=>x.textContent.trim()).filter(Boolean);
+const details=Array.from(card.querySelectorAll(':scope > details')).flatMap(d=>Array.from(d.querySelectorAll('li')).map(x=>x.textContent.trim())).filter(Boolean);
+const benefits=card.querySelector('.pkg-special-benefits span')?.textContent.trim()||'';
+const lang=(document.documentElement.lang||'en').toLowerCase();
+const intro=lang.startsWith('hi')?'नमस्ते, मुझे इस पैकेज की बुकिंग और उपलब्धता के बारे में जानकारी चाहिए।':lang.startsWith('mr')?'नमस्कार, मला या पॅकेजच्या बुकिंग आणि उपलब्धतेबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking this package and its availability.';
+const lines=[intro,'','Package: '+name,'Package Price: '+price,description?'Details: '+description:'',highlights.length?'Package Highlights:\n- '+highlights.join('\n- '):'',details.length?'Complete Inclusions:\n- '+details.join('\n- '):'',benefits?'Complimentary Studio Benefits: '+benefits:'','Please share availability, booking process and next steps.'];
+window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(lines.filter(Boolean).join('\n')),'_blank','noopener');
+});
 })();
