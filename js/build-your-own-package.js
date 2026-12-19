@@ -124,7 +124,7 @@ function openBuilder(){
 
   const enquiryButton=document.createElement('button');enquiryButton.type='button';enquiryButton.className='pkg-btn npd-build-enquire';enquiryButton.textContent=hi?'इस पैकेज के बारे में पूछें':mr?'या पॅकेजबद्दल चौकशी करा':'Enquire About This Package';
   enquiryButton.addEventListener('click',()=>{
-   const message=[hi?'नमस्ते, मुझे अपना कस्टम पैकेज बुक करने के बारे में जानकारी चाहिए।':mr?'नमस्कार, मला माझे कस्टम पॅकेज बुक करण्याबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking my custom package.','',...lines.map(line=>line.label+' — ₹'+line.amount.toLocaleString('en-IN')),'','Final Package Price: ₹'+total.toLocaleString('en-IN'),customLed?'Custom LED screen: final dimensions and additional rate to be confirmed with the studio.':'','Please share availability, booking process and next steps.'].filter(Boolean).join('\\n');
+   const message=[hi?'नमस्ते, मुझे अपना कस्टम पैकेज बुक करने के बारे में जानकारी चाहिए।':mr?'नमस्कार, मला माझे कस्टम पॅकेज बुक करण्याबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking my custom package.','',...lines.map(line=>line.label+' — ₹'+line.amount.toLocaleString('en-IN')),'','Final Package Price: ₹'+total.toLocaleString('en-IN'),customLed?'Custom LED screen: final dimensions and additional rate to be confirmed with the studio.':'','Please share availability, booking process and next steps.'].filter(Boolean).join('\n');
    root.dispatchEvent(new CustomEvent('npd:open-package-enquiry',{bubbles:true,detail:{message,title:hi?'अपने पैकेज के बारे में पूछताछ':mr?'तुमच्या पॅकेजबद्दल चौकशी':'Custom Package Enquiry'}}));
   });
   quote.append(enquiryButton);
