@@ -7235,134 +7235,104 @@ body.language-page .language-box button:active {
 
 
 /* ==========================================================
-   PREMIUM PRIMARY HERO CTA — BOOK YOUR SHOOT
-   Scoped to the primary hero action; secondary buttons and
-   booking-form submit behavior remain unchanged.
+   SIGNATURE HERO CTA — BOOK YOUR SHOOT
+   High-contrast editorial button; limited to the primary hero CTA.
 ========================================================== */
-.hero-buttons > .hero-btn:not(.secondary-btn) {
+.hero-buttons > a.hero-btn:not(.secondary-btn) {
   position: relative;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 13px;
-  min-height: 58px;
-  min-width: 218px;
-  padding: 15px 25px 15px 29px;
+  gap: 14px;
+  min-width: 246px;
+  min-height: 62px;
+  padding: 14px 20px 14px 22px;
   overflow: hidden;
-  border: 1px solid rgba(246, 220, 157, 0.9);
-  border-radius: 14px;
-  background: linear-gradient(115deg, #f0d89a 0%, #d4af62 46%, #b88a3d 100%);
-  color: #17120a;
+  border: 1px solid rgba(222, 190, 123, .9);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #24211b 0%, #11100e 58%, #292116 100%);
+  color: #f5e8c9;
   font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.035em;
+  font-weight: 700;
+  letter-spacing: .075em;
   line-height: 1.2;
+  text-transform: uppercase;
   text-decoration: none;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
   box-shadow:
-    0 9px 24px rgba(0, 0, 0, 0.34),
-    0 3px 0 rgba(104, 72, 25, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.62),
-    inset 0 -1px 0 rgba(92, 61, 18, 0.24);
-  transition:
-    transform 260ms ease,
-    box-shadow 260ms ease,
-    border-color 260ms ease,
-    filter 260ms ease;
+    0 12px 28px rgba(0, 0, 0, .38),
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    inset 0 0 0 1px rgba(255, 255, 255, .025),
+    0 0 0 4px rgba(212, 175, 55, .07) !important;
+  transition: transform .28s ease, border-color .28s ease, color .28s ease, background .28s ease, box-shadow .28s ease;
 }
-
-.hero-buttons > .hero-btn:not(.secondary-btn)::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -65%;
-  left: -42%;
-  width: 32%;
-  height: 230%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.58),
-    transparent
-  );
-  transform: translateX(-180%) rotate(22deg);
-  transition: transform 720ms cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
+.hero-buttons > a.hero-btn:not(.secondary-btn)::before {
+  content: "✦";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 31px;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(220, 190, 128, .72);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e7cf98, #b68b43);
+  color: #17130c;
+  font-size: 15px;
+  line-height: 1;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, .25);
 }
-
-.hero-buttons > .hero-btn:not(.secondary-btn)::after {
+.hero-buttons > a.hero-btn:not(.secondary-btn)::after {
   content: "↗";
   display: inline-grid;
   place-items: center;
-  flex: 0 0 25px;
-  width: 25px;
-  height: 25px;
-  border: 1px solid rgba(40, 29, 12, 0.26);
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  margin-left: 1px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1;
-  transition: transform 260ms ease, background-color 260ms ease;
+  background: rgba(220, 190, 128, .13);
+  color: #e5c987;
+  font-size: 17px;
+  font-weight: 500;
+  transition: transform .28s ease, background .28s ease;
 }
-
-.hero-buttons > .hero-btn:not(.secondary-btn):hover {
-  transform: translateY(-3px);
-  border-color: #fff0c5;
-  filter: saturate(1.06) brightness(1.04);
+.hero-buttons > a.hero-btn:not(.secondary-btn):hover {
+  transform: translateY(-4px);
+  border-color: #f2dba5;
+  background: linear-gradient(135deg, #332a1b 0%, #17130e 58%, #3a2b17 100%);
+  color: #fff7e5;
   box-shadow:
-    0 15px 32px rgba(0, 0, 0, 0.42),
-    0 4px 0 rgba(104, 72, 25, 0.72),
-    0 0 0 4px rgba(212, 175, 98, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    0 18px 36px rgba(0, 0, 0, .48),
+    0 0 0 5px rgba(212, 175, 55, .12),
+    0 0 24px rgba(212, 175, 55, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .17) !important;
 }
-
-.hero-buttons > .hero-btn:not(.secondary-btn):hover::before {
-  transform: translateX(560%) rotate(22deg);
+.hero-buttons > a.hero-btn:not(.secondary-btn):hover::after {
+  transform: translate(3px, -3px);
+  background: rgba(220, 190, 128, .24);
 }
-
-.hero-buttons > .hero-btn:not(.secondary-btn):hover::after {
-  transform: translate(2px, -2px);
-  background: rgba(255, 255, 255, 0.34);
-}
-
-.hero-buttons > .hero-btn:not(.secondary-btn):focus-visible {
-  outline: 2px solid #fff0c5;
+.hero-buttons > a.hero-btn:not(.secondary-btn):focus-visible {
+  outline: 2px solid #f0d89a;
   outline-offset: 5px;
 }
-
 @media (max-width: 768px) {
-  .hero-buttons > .hero-btn:not(.secondary-btn) {
+  .hero-buttons > a.hero-btn:not(.secondary-btn) {
     width: min(100%, 330px);
     min-width: 0;
-    min-height: 52px;
-    padding: 13px 20px 13px 23px;
-    border-radius: 12px;
-    font-size: 14px;
-    box-shadow:
-      0 5px 14px rgba(0, 0, 0, 0.3),
-      0 2px 0 rgba(104, 72, 25, 0.68),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    min-height: 56px;
+    padding: 11px 16px;
+    gap: 11px;
+    font-size: 13px;
+    letter-spacing: .065em;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .4), 0 0 0 3px rgba(212, 175, 55, .08) !important;
   }
-
-  .hero-buttons > .hero-btn:not(.secondary-btn):hover {
+  .hero-buttons > a.hero-btn:not(.secondary-btn):hover {
     transform: translateY(-2px);
-    box-shadow:
-      0 8px 18px rgba(0, 0, 0, 0.34),
-      0 2px 0 rgba(104, 72, 25, 0.68),
-      inset 0 1px 0 rgba(255, 255, 255, 0.62);
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .hero-buttons > .hero-btn:not(.secondary-btn),
-  .hero-buttons > .hero-btn:not(.secondary-btn)::before,
-  .hero-buttons > .hero-btn:not(.secondary-btn)::after {
+  .hero-buttons > a.hero-btn:not(.secondary-btn),
+  .hero-buttons > a.hero-btn:not(.secondary-btn)::after {
     transition: none !important;
-  }
-
-  .hero-buttons > .hero-btn:not(.secondary-btn)::before {
-    display: none;
   }
 }
