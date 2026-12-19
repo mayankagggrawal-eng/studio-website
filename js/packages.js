@@ -158,7 +158,7 @@
     openPackageEnquiry(detail.message,detail.title);
   });
   root.addEventListener('click',event=>{
-    const trigger=event.target.closest('[data-package-enquiry],.pkg-sticky-enquiry,.pkg-bottom .pkg-btn');
+    const trigger=event.target.closest('[data-package-enquiry],.pkg-sticky-enquiry,.pkg-bottom .pkg-btn,.pkg-consultation');
     if(!trigger)return;
     event.preventDefault();
     let message='';
