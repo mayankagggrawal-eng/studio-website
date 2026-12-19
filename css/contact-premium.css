@@ -19,3 +19,28 @@
 #contact .npd-contact-links a:hover,#contact .npd-contact-links a:focus-visible{border-color:#f0cf70;background:rgba(212,175,55,.17);outline:none}
 #contact .npd-contact-footer{margin-top:31px;color:#a99d80;font:600 9px/1.6 Inter,Arial,sans-serif;letter-spacing:.18em}
 @media(max-width:650px){#contact.contact.npd-contact-premium{padding:48px 17px}#contact.contact.npd-contact-premium:before{inset:8px}#contact .npd-contact-title{font-size:clamp(32px,9vw,44px)}#contact .npd-contact-subtitle{font-size:13px}#contact .npd-contact-rule{margin:22px auto 25px}#contact .npd-contact-options{grid-template-columns:1fr;gap:14px}#contact .npd-contact-card{padding:21px 17px}#contact .npd-contact-icon{width:42px;height:42px;margin-bottom:13px}#contact .npd-contact-card p{min-height:0;margin-bottom:15px}#contact .npd-contact-links a{min-height:48px;font-size:13px}#contact .npd-contact-footer{margin-top:24px;font-size:8px;letter-spacing:.12em}}
+
+
+/* Premium studio location — Google Business Profile + live map */
+#location-map.npd-location-premium{position:relative;isolation:isolate;overflow:hidden;padding:clamp(52px,7vw,88px) clamp(16px,4vw,34px);background:radial-gradient(ellipse at 12% 20%,rgba(212,175,55,.10),transparent 42%),linear-gradient(145deg,#080808,#15120b 58%,#090909);border-top:1px solid rgba(212,175,55,.22)}
+#location-map .npd-location-inner{width:min(100%,1180px);margin:auto}
+#location-map .npd-location-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+#location-map .npd-location-kicker{color:#d4af37;font:600 10px/1.5 Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+#location-map .npd-location-title{margin:13px 0 10px;color:#f8f0dc;font:500 clamp(34px,5vw,56px)/1.1 Georgia,serif}
+#location-map .npd-location-description{margin:0;color:#b9b1a0;font:400 14px/1.8 Inter,Arial,sans-serif}
+#location-map .npd-location-layout{display:grid;grid-template-columns:minmax(270px,.78fr) minmax(0,1.35fr);gap:20px;align-items:stretch}
+#location-map .npd-location-details{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(24px,3vw,38px);border:1px solid rgba(212,175,55,.34);border-radius:15px;background:linear-gradient(145deg,rgba(212,175,55,.11),rgba(255,255,255,.025) 60%,rgba(0,0,0,.2))}
+#location-map .npd-location-pin{display:grid;place-items:center;width:48px;height:48px;margin-bottom:20px;border:1px solid rgba(212,175,55,.48);border-radius:50%;color:#f2d47c;font-size:27px}
+#location-map .npd-location-label{color:#d4af37;font:600 9px/1.6 Inter,Arial,sans-serif;letter-spacing:.16em}
+#location-map .npd-location-details h3{margin:9px 0;color:#fff5df;font:500 29px/1.2 Georgia,serif}
+#location-map .npd-location-address{margin:0 0 16px;color:#e7dcc4;font:500 14px/1.8 Inter,Arial,sans-serif}
+#location-map .npd-location-hours{margin:0 0 24px;color:#b9b1a0;font:400 12px/1.7 Inter,Arial,sans-serif}
+#location-map .npd-location-actions{display:grid;width:100%;gap:10px;margin-top:auto}
+#location-map .npd-location-button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:12px 14px;border:1px solid rgba(212,175,55,.42);border-radius:8px;color:#f7e8c6;text-decoration:none;font:600 12px/1.4 Inter,Arial,sans-serif;background:rgba(212,175,55,.07);transition:background .2s,border-color .2s}
+#location-map .npd-location-button span{color:#f0cf70;font-size:17px}
+#location-map .npd-location-button:hover,#location-map .npd-location-button:focus-visible{border-color:#f0cf70;background:rgba(212,175,55,.17);outline:none}
+#location-map .npd-location-primary{background:linear-gradient(110deg,rgba(212,175,55,.23),rgba(212,175,55,.09));border-color:rgba(240,207,112,.68)}
+#location-map .npd-location-note{margin:18px 0 0;color:#93876e;font:500 9px/1.5 Inter,Arial,sans-serif;letter-spacing:.12em}
+#location-map .npd-location-map-wrap{min-width:0;min-height:420px;overflow:hidden;border:1px solid rgba(212,175,55,.4);border-radius:15px;background:#111;box-shadow:0 18px 45px rgba(0,0,0,.28)}
+#location-map .npd-location-map-wrap iframe{display:block;width:100%;height:100%;min-height:420px;filter:saturate(.82) contrast(1.02)}
+@media(max-width:760px){#location-map.npd-location-premium{padding:48px 17px}#location-map .npd-location-heading{margin-bottom:24px}#location-map .npd-location-description{font-size:13px}#location-map .npd-location-layout{grid-template-columns:1fr;gap:14px}#location-map .npd-location-details{padding:22px 18px}#location-map .npd-location-pin{width:42px;height:42px;margin-bottom:14px}#location-map .npd-location-details h3{font-size:26px}#location-map .npd-location-map-wrap,#location-map .npd-location-map-wrap iframe{min-height:340px;height:340px}}
