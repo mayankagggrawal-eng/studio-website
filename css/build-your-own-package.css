@@ -459,3 +459,104 @@
 .npd-build-dialog .npd-build-quote-close:hover{background:rgba(217,184,117,.25);border-color:#e8d19c;transform:rotate(90deg)}
 .npd-build-dialog .npd-build-quote-close:focus-visible{outline:2px solid #f4dfb5;outline-offset:3px}
 @media(max-width:520px){.npd-build-dialog .npd-build-quote-head h3{padding-left:42px;padding-right:42px}.npd-build-dialog .npd-build-quote-close{width:36px;height:36px;font-size:26px}}
+
+
+/* Premium opening header — intentionally scoped to the top header only */
+.npd-build-dialog.npd-build-fullpage .npd-build-head{
+ position:relative;
+ isolation:isolate;
+ align-items:center;
+ gap:clamp(14px,2.5vw,28px);
+ margin:0 0 25px;
+ padding:clamp(23px,3.2vw,38px) clamp(18px,3vw,34px) clamp(21px,2.8vw,30px);
+ overflow:hidden;
+ border:1px solid rgba(218,185,119,.42);
+ border-radius:15px;
+ background:radial-gradient(ellipse at 12% 0%,rgba(190,151,77,.2),transparent 52%),linear-gradient(120deg,rgba(35,28,17,.98),rgba(13,13,12,.97) 68%,rgba(29,23,15,.98));
+ box-shadow:inset 0 1px 0 rgba(255,244,214,.08),0 12px 32px rgba(0,0,0,.2);
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head:before{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:0;
+ left:clamp(18px,3vw,34px);
+ width:76px;
+ height:2px;
+ background:linear-gradient(90deg,#a9823c,#f0d99f,transparent);
+ box-shadow:0 0 14px rgba(232,209,156,.35);
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ right:76px;
+ bottom:-62px;
+ width:180px;
+ height:180px;
+ border:1px solid rgba(217,184,117,.12);
+ border-radius:50%;
+ box-shadow:0 0 0 16px rgba(217,184,117,.025),0 0 0 34px rgba(217,184,117,.018);
+ pointer-events:none;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head>div:first-child{min-width:0;max-width:790px}
+.npd-build-dialog.npd-build-fullpage .npd-build-head h2{
+ display:flex;
+ flex-direction:column;
+ gap:9px;
+ color:#f0dba9;
+ font:600 clamp(30px,4.2vw,46px)/1.02 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:.012em;
+ text-shadow:0 2px 18px rgba(217,184,117,.12);
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head h2:before{
+ content:"PERSONALISED PHOTOGRAPHY EXPERIENCE";
+ display:block;
+ color:#b99a61;
+ font:700 9px/1.2 Inter,Arial,sans-serif;
+ letter-spacing:.25em;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-head p{
+ max-width:650px;
+ margin:12px 0 0;
+ color:#d2c5ad;
+ font:400 clamp(12px,1.15vw,14px)/1.75 Inter,Arial,sans-serif;
+ letter-spacing:.012em;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-close{
+ position:relative;
+ z-index:1;
+ flex:0 0 43px;
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border:1px solid rgba(232,209,156,.5);
+ border-radius:50%;
+ background:linear-gradient(145deg,rgba(232,209,156,.13),rgba(0,0,0,.28));
+ color:#f2dfb5;
+ font:300 27px/1 Arial,sans-serif;
+ box-shadow:0 4px 15px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.08);
+ transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-close:hover{
+ transform:rotate(90deg);
+ border-color:#f0dba9;
+ background:rgba(190,151,77,.22);
+}
+.npd-build-dialog.npd-build-fullpage .npd-build-close:focus-visible{outline:2px solid #f0dba9;outline-offset:4px}
+@media(max-width:600px){
+ .npd-build-dialog.npd-build-fullpage .npd-build-head{
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:20px;
+  padding:22px 14px 19px;
+  border-radius:12px;
+ }
+ .npd-build-dialog.npd-build-fullpage .npd-build-head:before{left:14px;width:58px}
+ .npd-build-dialog.npd-build-fullpage .npd-build-head h2{gap:8px;font-size:clamp(27px,8vw,35px);line-height:1.05}
+ .npd-build-dialog.npd-build-fullpage .npd-build-head h2:before{font-size:8px;letter-spacing:.17em}
+ .npd-build-dialog.npd-build-fullpage .npd-build-head p{margin-top:10px;font-size:11px;line-height:1.65}
+ .npd-build-dialog.npd-build-fullpage .npd-build-close{flex-basis:35px;width:35px;height:35px;font-size:23px}
+ .npd-build-dialog.npd-build-fullpage .npd-build-head:after{right:26px;width:120px;height:120px}
+}
