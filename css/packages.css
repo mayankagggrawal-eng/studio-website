@@ -901,3 +901,29 @@
  #main-content.npd-packages .pkg-card-actions{gap:8px;margin-top:10px;}
  #main-content.npd-packages .pkg-card-actions .pkg-btn{min-height:48px;padding:12px 9px;font-size:10px;letter-spacing:.06em;}
 }
+
+
+/* Single shared enquiry modal: premium contact-card layout with only Call and WhatsApp. */
+#main-content.npd-packages .pkg-enquiry-modal{
+  width:min(560px,calc(100vw - 28px));
+  max-width:none;
+}
+#main-content.npd-packages .pkg-enquiry-contact{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+#main-content.npd-packages .pkg-enquiry-contact .pkg-contact-actions{margin:0}
+#main-content.npd-packages .pkg-enquiry-contact .pkg-contact-actions a{text-decoration:none}
+#main-content.npd-packages .npd-build-enquire{width:100%;margin-top:16px;cursor:pointer}
+@media(max-width:420px){
+  #main-content.npd-packages .pkg-enquiry-modal{width:calc(100vw - 20px);padding:14px}
+  #main-content.npd-packages .pkg-enquiry-contact .pkg-contact-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  #main-content.npd-packages .pkg-enquiry-contact .pkg-contact-actions>div{padding:10px 7px}
+  #main-content.npd-packages .pkg-enquiry-contact .pkg-contact-actions a{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+}
