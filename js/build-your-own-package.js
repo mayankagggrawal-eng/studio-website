@@ -32,7 +32,7 @@ function openBuilder(){
    const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;renderSummary();};
    plus.addEventListener('click',()=>{quantities[id]++;update();});
    minus.addEventListener('click',()=>{quantities[id]=Math.max(0,quantities[id]-1);update();});
-   controls.append(minus,output,plus);row.append(label,controls);section.append(row);
+   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);row.append(label,controls);section.append(row);
   });
   dialog.append(section);
  });
