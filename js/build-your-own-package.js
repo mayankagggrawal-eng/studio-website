@@ -89,7 +89,9 @@ function openBuilder(){
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  const quote=document.createElement('section');quote.className='npd-build-quote';quote.hidden=true;dialog.append(quote);
  const footer=document.createElement('div');footer.className='npd-build-footer';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(finalButton);dialog.append(footer);
+ function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
  function renderSummary(){
+  if(!quote.hidden)closeQuote();
   const selected=[];
   groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(tier==='standard'?t.standard:t.premium));
@@ -109,13 +111,15 @@ function openBuilder(){
   if(editing==='yes'){const amount=rates[tier==='standard'?'editingStandard':'editingPremium'];total+=amount;lines.push({label:t.editing+' — '+(tier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
   if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;return;}
+  const quoteHead=document.createElement('div');quoteHead.className='npd-build-quote-head';
   const heading=document.createElement('h3');heading.textContent=hi?'आपका पैकेज':mr?'तुमचे पॅकेज':'YOUR PACKAGE';
+  const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
   const list=document.createElement('div');list.className='npd-build-quote-list';
   lines.forEach(line=>{const row=document.createElement('div');row.className='npd-build-quote-line';const name=document.createElement('span');name.textContent=line.label;const price=document.createElement('strong');price.textContent='₹'+line.amount.toLocaleString('en-IN');row.append(name,price);list.append(row);});
   const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total';
   const totalLabel=document.createElement('strong');totalLabel.textContent=hi?'फाइनल पैकेज कीमत':mr?'अंतिम पॅकेज किंमत':'FINAL PACKAGE PRICE';
   const totalPrice=document.createElement('strong');totalPrice.textContent='₹'+total.toLocaleString('en-IN');totalRow.append(totalLabel,totalPrice);
-  quote.replaceChildren(heading,list,totalRow);
+  quote.replaceChildren(quoteHead,list,totalRow);
   if(customLed){const note=document.createElement('p');note.className='npd-build-quote-note';note.textContent=hi?'कृपया ध्यान दें: कस्टम साइज़ LED स्क्रीन की कीमत ऊपर दिए गए कुल में शामिल नहीं है। साइज़ तय होने के बाद स्टूडियो अलग कीमत बताएगा। अतिरिक्त राशि आपके पैकेज में जोड़ दी जाएगी।':mr?'कृपया लक्षात घ्या: कस्टम साइज LED स्क्रीनची किंमत वरील एकूण रकमेत समाविष्ट नाही. साइज निश्चित झाल्यानंतर स्टुडिओ स्वतंत्र दर कळवेल. अतिरिक्त रक्कम तुमच्या पॅकेजमध्ये जोडली जाईल.':'Please note: The price of the custom-size LED screen is not included in the above total. The studio will confirm its separate price after finalising the dimensions. The additional amount will be added to your package.';quote.append(note);}
   summary.hidden=true;finalButton.hidden=true;quote.hidden=false;
  });
