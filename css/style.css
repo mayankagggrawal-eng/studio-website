@@ -7056,21 +7056,23 @@ body.npd-no-back-arrow #npd-site-back {
 }
 
 /* ==========================================================
-   CINEMATIC + ROYAL LUXURY LANGUAGE SCREEN — SECOND PASS
-   Only applies to the standalone language-selection page.
+   LANGUAGE SELECTION — CONSOLIDATED LAYOUT
+   Scoped to the language screen; preserves the existing hero
+   background, visibility animation and language-button hooks.
 ========================================================== */
 body.language-page {
+  min-height: 100vh;
   background:
-    linear-gradient(180deg, rgba(3,3,3,.78) 0%, rgba(3,3,3,.58) 45%, rgba(3,3,3,.82) 100%),
-    linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.16) 50%, rgba(0,0,0,.48)),
+    linear-gradient(180deg, rgba(3,3,3,.76), rgba(3,3,3,.62) 48%, rgba(3,3,3,.82)),
+    linear-gradient(90deg, rgba(0,0,0,.34), transparent 50%, rgba(0,0,0,.34)),
     url("/assets/hero/hero.webp") center 42% / cover no-repeat,
     #050505;
   background-attachment: scroll;
 }
 
 body.language-page::before {
-  border-color: rgba(230,195,104,.25);
-  box-shadow: inset 0 0 70px rgba(0,0,0,.28), 0 0 35px rgba(0,0,0,.22);
+  border-color: rgba(224, 204, 160, .16);
+  box-shadow: inset 0 0 70px rgba(0,0,0,.24);
 }
 
 body.language-page::after {
@@ -7078,329 +7080,155 @@ body.language-page::after {
 }
 
 body.language-page .language-box {
-  width: min(880px, 100%);
-  padding: clamp(30px, 4.5vw, 52px) clamp(22px, 5vw, 58px);
-  background:
-    linear-gradient(135deg, rgba(8,8,8,.91), rgba(12,11,8,.86) 52%, rgba(5,5,5,.93));
-  border: 1px solid rgba(224,190,101,.58);
-  border-radius: 18px;
-  box-shadow:
-    0 30px 100px rgba(0,0,0,.72),
-    0 0 0 5px rgba(212,175,55,.045),
-    0 0 55px rgba(212,175,55,.12),
-    inset 0 1px 0 rgba(255,244,205,.14);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  justify-items: stretch;
+  gap: 0 16px;
+  width: min(720px, calc(100% - 36px));
+  max-width: 720px;
+  padding: clamp(30px, 4.5vw, 48px) clamp(22px, 5vw, 52px);
+  background: linear-gradient(145deg, rgba(9,9,9,.91), rgba(15,14,12,.86) 54%, rgba(7,7,7,.93));
+  border: 1px solid rgba(210, 190, 145, .34);
+  border-radius: 14px;
+  box-shadow: 0 26px 76px rgba(0,0,0,.66), inset 0 1px 0 rgba(255,255,255,.075);
+  text-align: center;
 }
 
 body.language-page .language-box::before {
-  width: min(270px, 48%);
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #b88b2e, #fff0b4, #d4af37, transparent);
-  box-shadow: 0 0 22px rgba(212,175,55,.58);
-}
-
-body.language-page .npd-language-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 104px;
-  height: 104px;
-  margin: 0 auto 19px;
-  padding: 7px;
-  border: 1px solid rgba(224,190,101,.65);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212,175,55,.13), rgba(0,0,0,.76) 72%);
-  box-shadow: 0 0 0 5px rgba(212,175,55,.055), 0 8px 30px rgba(0,0,0,.5), 0 0 28px rgba(212,175,55,.13);
-}
-
-body.language-page .npd-language-brand img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-body.language-page .language-box h3 {
-  margin-bottom: 17px;
-  color: #ead18a;
-  text-shadow: 0 2px 14px rgba(212,175,55,.2);
-}
-
-body.language-page .language-box h1 {
-  margin-bottom: 13px;
-  font-size: clamp(28px, 4vw, 41px);
-  letter-spacing: .018em;
-  text-shadow: 0 3px 24px rgba(0,0,0,.8);
-}
-
-body.language-page .language-box p {
-  margin-bottom: 28px;
-  color: #d6c9a9;
-  letter-spacing: .2em;
-}
-
-body.language-page .language-box button {
-  min-height: 108px;
-  border-color: rgba(224,190,101,.55);
-  border-radius: 11px;
-  background:
-    linear-gradient(145deg, rgba(212,175,55,.15), rgba(255,255,255,.035) 48%, rgba(0,0,0,.28));
-  box-shadow: inset 0 1px 0 rgba(255,245,210,.09), 0 12px 30px rgba(0,0,0,.3);
-}
-
-body.language-page .language-box button:hover,
-body.language-page .language-box button:focus-visible {
-  border-color: #f4dc91;
-  background: linear-gradient(145deg, rgba(212,175,55,.29), rgba(212,175,55,.09));
-  box-shadow: 0 16px 36px rgba(0,0,0,.42), 0 0 28px rgba(212,175,55,.2), inset 0 1px 0 rgba(255,248,220,.16);
-}
-
-@media (max-width: 600px) {
-  body.language-page {
-    background:
-      linear-gradient(180deg, rgba(3,3,3,.72), rgba(3,3,3,.72)),
-      url("/assets/hero/hero.webp") center / cover no-repeat,
-      #050505;
-  }
-
-  body.language-page .language-box {
-    padding: 31px 19px 25px;
-  }
-
-  body.language-page .npd-language-brand {
-    width: 82px;
-    height: 82px;
-    margin-bottom: 15px;
-  }
-
-  body.language-page .language-box h3 {
-    font-size: 17px;
-    margin-bottom: 14px;
-  }
-
-  body.language-page .language-box h1 {
-    font-size: clamp(25px, 7vw, 33px);
-  }
-
-  body.language-page .language-box p {
-    margin-bottom: 22px;
-  }
-
-  body.language-page .language-box button {
-    min-height: 73px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  body.language-page .language-box {
-    transition: none !important;
-  }
-}
-
-
-/* LANGUAGE SCREEN — button alignment and responsive layout refinement */
-body.language-page .language-box button {
-  box-sizing: border-box;
-  width: 30%;
-  min-width: 0;
-  margin: 0 1%;
-  padding-inline: 10px;
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-body.language-page .language-box button:last-child {
-  margin-right: 1%;
-}
-
-@media (max-width: 760px) {
-  body.language-page .language-box button {
-    display: flex;
-    width: 100%;
-    min-height: 72px;
-    margin: 0 0 12px;
-  }
-
-  body.language-page .language-box button:last-child {
-    margin-bottom: 0;
-  }
-}
-
-@media (min-width: 761px) {
-  body.language-page .language-box button {
-    min-height: 112px;
-  }
-}
-
-
-/* LANGUAGE SCREEN — clearer standalone brand mark */
-body.language-page .npd-language-brand {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(118px, 13vw, 146px);
-  height: clamp(118px, 13vw, 146px);
-  margin: 2px auto 22px;
-  padding: 8px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(221,199,153,.8), transparent);
   box-shadow: none;
-  isolation: isolate;
-}
-
-body.language-page .npd-language-brand::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  z-index: -1;
-  border: 1px solid rgba(224,190,101,.58);
-  border-radius: 50%;
-  box-shadow: 0 0 0 6px rgba(212,175,55,.045), 0 0 34px rgba(212,175,55,.12);
-}
-
-body.language-page .npd-language-brand::after {
-  content: "EST. 2005  •  BOISAR";
-  position: absolute;
-  left: 50%;
-  bottom: -14px;
-  transform: translateX(-50%);
-  width: max-content;
-  color: rgba(225,201,145,.72);
-  font: 8px/1.2 "Segoe UI", sans-serif;
-  letter-spacing: .24em;
-  white-space: nowrap;
-}
-
-body.language-page .npd-language-brand img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: screen;
-  filter: drop-shadow(0 5px 18px rgba(218,174,91,.24));
-}
-
-body.language-page .language-box h1 {
-  margin-top: 12px;
-  margin-bottom: 15px;
-  font-size: clamp(27px, 3.8vw, 39px);
-  line-height: 1.2;
-}
-
-@media (max-width: 600px) {
-  body.language-page .npd-language-brand {
-    width: 108px;
-    height: 108px;
-    margin-bottom: 20px;
-  }
-
-  body.language-page .npd-language-brand::before {
-    inset: 7px;
-  }
-
-  body.language-page .npd-language-brand::after {
-    bottom: -12px;
-    font-size: 7px;
-    letter-spacing: .2em;
-  }
-
-  body.language-page .language-box h1 {
-    margin-top: 10px;
-    font-size: clamp(24px, 6.5vw, 31px);
-  }
-}
-
-
-/* LANGUAGE SELECTION — refined button system, third pass */
-body.language-page .language-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  column-gap: 14px;
-  row-gap: 0;
 }
 
 body.language-page .language-box h3,
 body.language-page .language-box h1,
 body.language-page .language-box p {
-  flex: 0 0 100%;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+body.language-page .language-box h3 {
+  margin: 0 0 14px;
+  color: #d9c69c;
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+
+body.language-page .language-box h1 {
+  margin: 0 0 12px;
+  color: #f5f0e6;
+  font-size: clamp(27px, 3.8vw, 39px);
+  line-height: 1.18;
+  letter-spacing: .012em;
+  text-shadow: 0 3px 20px rgba(0,0,0,.7);
+  overflow-wrap: normal;
+}
+
+body.language-page .language-box p {
+  margin: 0 0 27px;
+  color: rgba(235,226,207,.78);
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: .2em;
+  text-transform: uppercase;
 }
 
 body.language-page .language-box button {
-  position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(33.333% - 10px);
+  box-sizing: border-box;
+  width: 100%;
   min-width: 0;
-  min-height: 82px;
+  min-height: 66px;
   margin: 0;
-  padding: 18px 12px;
-  overflow: hidden;
-  border: 1px solid rgba(222, 194, 132, .42);
-  border-radius: 9px;
+  padding: 14px 10px;
+  border: 1px solid rgba(218,201,166,.42);
+  border-radius: 7px;
   background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
-  color: #f4ead2;
-  font: 600 18px/1.25 "Segoe UI", sans-serif;
-  letter-spacing: .035em;
-  text-shadow: 0 1px 8px rgba(0,0,0,.55);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 9px 22px rgba(0,0,0,.22);
+  color: #eee5d3;
+  font: 600 17px/1.25 "Segoe UI", sans-serif;
+  letter-spacing: .025em;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.055), 0 8px 20px rgba(0,0,0,.2);
   cursor: pointer;
-  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
 
 body.language-page .language-box button::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 34px;
-  height: 2px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #d8bb78, transparent);
-  opacity: .8;
-  transition: width .25s ease, opacity .25s ease;
+  content: none;
 }
 
 body.language-page .language-box button:hover,
 body.language-page .language-box button:focus-visible {
-  transform: translateY(-3px);
-  border-color: rgba(235, 211, 157, .88);
-  background: linear-gradient(145deg, rgba(190,151,75,.2), rgba(255,255,255,.055));
-  color: #fff5dc;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 13px 28px rgba(0,0,0,.36), 0 0 20px rgba(212,175,55,.09);
+  transform: translateY(-2px);
+  border-color: rgba(231,213,174,.82);
+  background: linear-gradient(145deg, rgba(190,169,126,.17), rgba(255,255,255,.045));
+  color: #fff8e9;
+  box-shadow: 0 11px 24px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.1);
   outline: none;
 }
 
-body.language-page .language-box button:hover::before,
-body.language-page .language-box button:focus-visible::before {
-  width: 68px;
-  opacity: 1;
-}
-
 body.language-page .language-box button:active {
-  transform: translateY(-1px);
+  transform: translateY(0);
 }
 
 @media (max-width: 760px) {
+  body.language-page {
+    background:
+      linear-gradient(180deg, rgba(3,3,3,.72), rgba(3,3,3,.76)),
+      url("/assets/hero/hero.webp") center / cover no-repeat,
+      #050505;
+  }
+
   body.language-page .language-box {
-    row-gap: 11px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    width: min(440px, calc(100% - 30px));
+    padding: 30px 22px 25px;
+    border-radius: 12px;
+  }
+
+  body.language-page .language-box h3 {
+    margin-bottom: 13px;
+    font-size: 15px;
+  }
+
+  body.language-page .language-box h1 {
+    margin-bottom: 10px;
+    font-size: clamp(24px, 7vw, 32px);
+  }
+
+  body.language-page .language-box p {
+    margin-bottom: 21px;
+    font-size: 11px;
+    letter-spacing: .16em;
   }
 
   body.language-page .language-box button {
-    width: 100%;
-    min-height: 62px;
-    margin: 0;
-    padding: 14px 16px;
-    font-size: 17px;
+    min-height: 58px;
+    margin-top: 10px;
+    padding: 13px 16px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  body.language-page .language-box {
+    width: calc(100% - 24px);
+    padding: 26px 17px 21px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.language-page .language-box button,
-  body.language-page .language-box button::before {
-    transition: none;
+  body.language-page .language-box,
+  body.language-page .language-box button {
+    transition: none !important;
   }
 }
