@@ -437,3 +437,16 @@
  .npd-build-dialog .npd-build-edit-tiers{gap:7px;padding:4px}
  .npd-build-dialog .npd-build-tier{min-height:46px;padding:10px 8px;font-size:11px}
 }
+
+
+/* Final package quotation — shown only after the customer requests the price. */
+.npd-build-dialog .npd-build-quote{width:min(100%,1100px);margin:28px auto 42px;padding:clamp(18px,3vw,34px);border:1px solid rgba(217,184,117,.55);border-radius:15px;background:linear-gradient(145deg,rgba(42,33,19,.98),rgba(10,10,9,.98) 75%);box-shadow:0 18px 48px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.05)}
+.npd-build-dialog .npd-build-quote[hidden]{display:none}
+.npd-build-dialog .npd-build-quote h3{margin:0 0 22px;padding-bottom:15px;border-bottom:1px solid rgba(217,184,117,.3);color:#e8d19c;font:600 clamp(27px,4vw,38px)/1.1 "Cormorant Garamond",serif;letter-spacing:.07em;text-align:center}
+.npd-build-dialog .npd-build-quote-list{display:grid;gap:0}
+.npd-build-dialog .npd-build-quote-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(217,184,117,.14);color:#eee2cb;font:500 13px/1.55 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-quote-line strong{color:#e8d19c;font-size:14px;white-space:nowrap}
+.npd-build-dialog .npd-build-quote-total{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:20px;padding:19px 17px;border:1px solid rgba(232,209,156,.65);border-radius:9px;background:linear-gradient(110deg,rgba(177,139,66,.22),rgba(217,184,117,.07));color:#f4dfb5;font:700 clamp(14px,2vw,18px)/1.4 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-quote-total strong:last-child{color:#fff0c5;font-size:clamp(21px,3vw,29px);white-space:nowrap}
+.npd-build-dialog .npd-build-quote-note{margin:17px 0 0;padding:14px 16px;border-left:3px solid #d9b875;border-radius:0 8px 8px 0;background:rgba(217,184,117,.09);color:#e7d8b8;font:12px/1.75 Inter,Arial,sans-serif}
+@media(max-width:520px){.npd-build-dialog .npd-build-quote{margin:20px auto 30px;padding:16px 13px}.npd-build-dialog .npd-build-quote-line{gap:10px;font-size:12px}.npd-build-dialog .npd-build-quote-line strong{font-size:12px}.npd-build-dialog .npd-build-quote-total{align-items:flex-start;flex-direction:column;gap:7px;padding:15px 13px}}
