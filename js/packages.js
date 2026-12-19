@@ -144,62 +144,6 @@
   packageEnquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>packageEnquiryDialog.close());
   packageEnquiryDialog.addEventListener('click',e=>{if(e.target===packageEnquiryDialog)packageEnquiryDialog.close();});
 
-  // Preserve the existing WhatsApp-number chooser for non-package enquiry links.
-  const enquiryCopy = lang==='hi'
-    ? {title:'WhatsApp पर किस नंबर पर संपर्क करना चाहते हैं?',first:'98345 32026',second:'95183 8106',close:'बंद करें'}
-    : lang==='mr'
-      ? {title:'WhatsApp वर कोणत्या नंबरवर संपर्क करायचा आहे?',first:'98345 32026',second:'95183 8106',close:'बंद करा'}
-      : {title:'Choose a WhatsApp number',first:'98345 32026',second:'95183 8106',close:'Close'};
-  const enquiryDialog=document.createElement('dialog');
-  enquiryDialog.className='pkg-modal pkg-enquiry-modal';
-  enquiryDialog.innerHTML='<div class="pkg-modal-head"><h2></h2><button type="button" class="pkg-modal-close" aria-label="'+enquiryCopy.close+'">×</button></div><div class="pkg-modal-content"><p class="pkg-enquiry-options"></p></div>';
-  root.append(enquiryDialog);
-  enquiryDialog.querySelector('h2').textContent=enquiryCopy.title;
-  enquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>enquiryDialog.close());
-  enquiryDialog.addEventListener('click',e=>{if(e.target===enquiryDialog)enquiryDialog.close();});
-  root.addEventListener('click',e=>{
-    const packageLink=e.target.closest('a[data-package-enquiry]');
-    if(packageLink && root.contains(packageLink)){
-      e.preventDefault();
-      const packageName=packageLink.dataset.packageEnquiry || packageLink.closest('.pkg-card')?.querySelector('h3')?.textContent.trim() || '';
-      const message=copy.wa+packageName+(lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.');
-      const options=packageEnquiryDialog.querySelector('.pkg-enquiry-options');
-      options.replaceChildren();
-      [[packageEnquiryCopy.call,'call'],[packageEnquiryCopy.whatsapp,'whatsapp']].forEach(([label,action])=>{
-        const choice=document.createElement('button');
-        choice.type='button';
-        choice.className='pkg-btn';
-        choice.textContent=label;
-        choice.addEventListener('click',()=>{
-          packageEnquiryDialog.close();
-          if(action==='call') window.location.href='tel:+919834532026';
-          else window.location.href='https://wa.me/919834532026?text='+encodeURIComponent(message);
-        });
-        options.append(choice);
-      });
-      packageEnquiryDialog.showModal();
-      return;
-    }
-    const link=e.target.closest('a[href*="wa.me/"]');
-    if(!link || !root.contains(link)) return;
-    e.preventDefault();
-    const original=new URL(link.href,window.location.href);
-    const options=enquiryDialog.querySelector('.pkg-enquiry-options');
-    options.replaceChildren();
-    [['98345 32026','919834532026'],['95183 8106','919518338106']].forEach(([label,number])=>{
-      const choice=document.createElement('button');
-      choice.type='button';
-      choice.className='pkg-btn';
-      choice.textContent=label;
-      choice.addEventListener('click',()=>{
-        const destination='https://wa.me/'+number+(original.search||'');
-        enquiryDialog.close();
-        window.location.assign(destination);
-      });
-      options.append(choice);
-    });
-    enquiryDialog.showModal();
-  });
   // Lightweight image viewer: one image at a time, no gallery library or eager downloads.
   const lightbox=document.createElement('dialog');lightbox.className='pkg-modal pkg-lightbox';
   lightbox.innerHTML='<button type="button" class="pkg-lightbox-close" aria-label="'+copy.close+'">×</button><img alt=""><p></p>';
