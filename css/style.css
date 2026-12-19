@@ -7232,3 +7232,137 @@ body.language-page .language-box button:active {
     transition: none !important;
   }
 }
+
+
+/* ==========================================================
+   PREMIUM PRIMARY HERO CTA — BOOK YOUR SHOOT
+   Scoped to the primary hero action; secondary buttons and
+   booking-form submit behavior remain unchanged.
+========================================================== */
+.hero-buttons > .hero-btn:not(.secondary-btn) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 58px;
+  min-width: 218px;
+  padding: 15px 25px 15px 29px;
+  overflow: hidden;
+  border: 1px solid rgba(246, 220, 157, 0.9);
+  border-radius: 14px;
+  background: linear-gradient(115deg, #f0d89a 0%, #d4af62 46%, #b88a3d 100%);
+  color: #17120a;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 9px 24px rgba(0, 0, 0, 0.34),
+    0 3px 0 rgba(104, 72, 25, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    inset 0 -1px 0 rgba(92, 61, 18, 0.24);
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease,
+    filter 260ms ease;
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -65%;
+  left: -42%;
+  width: 32%;
+  height: 230%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.58),
+    transparent
+  );
+  transform: translateX(-180%) rotate(22deg);
+  transition: transform 720ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn)::after {
+  content: "↗";
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(40, 29, 12, 0.26);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  transition: transform 260ms ease, background-color 260ms ease;
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn):hover {
+  transform: translateY(-3px);
+  border-color: #fff0c5;
+  filter: saturate(1.06) brightness(1.04);
+  box-shadow:
+    0 15px 32px rgba(0, 0, 0, 0.42),
+    0 4px 0 rgba(104, 72, 25, 0.72),
+    0 0 0 4px rgba(212, 175, 98, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn):hover::before {
+  transform: translateX(560%) rotate(22deg);
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn):hover::after {
+  transform: translate(2px, -2px);
+  background: rgba(255, 255, 255, 0.34);
+}
+
+.hero-buttons > .hero-btn:not(.secondary-btn):focus-visible {
+  outline: 2px solid #fff0c5;
+  outline-offset: 5px;
+}
+
+@media (max-width: 768px) {
+  .hero-buttons > .hero-btn:not(.secondary-btn) {
+    width: min(100%, 330px);
+    min-width: 0;
+    min-height: 52px;
+    padding: 13px 20px 13px 23px;
+    border-radius: 12px;
+    font-size: 14px;
+    box-shadow:
+      0 5px 14px rgba(0, 0, 0, 0.3),
+      0 2px 0 rgba(104, 72, 25, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .hero-buttons > .hero-btn:not(.secondary-btn):hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 8px 18px rgba(0, 0, 0, 0.34),
+      0 2px 0 rgba(104, 72, 25, 0.68),
+      inset 0 1px 0 rgba(255, 255, 255, 0.62);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-buttons > .hero-btn:not(.secondary-btn),
+  .hero-buttons > .hero-btn:not(.secondary-btn)::before,
+  .hero-buttons > .hero-btn:not(.secondary-btn)::after {
+    transition: none !important;
+  }
+
+  .hero-buttons > .hero-btn:not(.secondary-btn)::before {
+    display: none;
+  }
+}
