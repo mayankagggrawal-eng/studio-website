@@ -233,3 +233,29 @@
  .npd-build-contact-picker h2{margin-bottom:18px}
  .npd-build-contact-picker .npd-build-contact-option{min-height:56px;margin-bottom:10px}
 }
+
+
+/* Package six — service selection and video-editing choice, with no pricing UI. */
+.npd-build-dialog .npd-build-edit-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.npd-build-dialog .npd-build-edit-toggle,.npd-build-dialog .npd-build-tier{
+ min-height:48px;padding:12px 18px;border:1px solid rgba(217,184,117,.55);border-radius:9px;
+ background:linear-gradient(135deg,#211b11,#11100d);color:#f4dfb5;
+ font:700 13px Inter,Arial,sans-serif;letter-spacing:.06em;cursor:pointer;
+}
+.npd-build-dialog .npd-build-edit-toggle[aria-pressed="true"],
+.npd-build-dialog .npd-build-tier[aria-pressed="true"]{
+ border-color:#f2dfb5;background:linear-gradient(120deg,#b18b42,#e8d19c 55%,#c5a45e);color:#17120a;
+ box-shadow:0 8px 22px rgba(177,139,66,.16)
+}
+.npd-build-dialog .npd-build-edit-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.npd-build-dialog .npd-build-edit-tiers[hidden]{display:none}
+.npd-build-dialog .npd-build-summary{width:min(100%,1100px);margin:28px auto 40px;padding:20px;border:1px solid rgba(217,184,117,.3);border-radius:12px;background:rgba(217,184,117,.045)}
+.npd-build-dialog .npd-build-summary h3{margin:0 0 12px;color:#d9b875;font:600 20px/1.3 "Cormorant Garamond",serif}
+.npd-build-dialog .npd-build-summary-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.npd-build-dialog .npd-build-summary-list>p{grid-column:1/-1;margin:0;color:#c8bda7;font:13px/1.6 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-summary-item{padding:10px 12px;border:1px solid rgba(217,184,117,.16);border-radius:7px;color:#f1e6d2;background:rgba(0,0,0,.18);font:12px/1.5 Inter,Arial,sans-serif}
+@media(max-width:600px){
+ .npd-build-dialog .npd-build-summary-list{grid-template-columns:1fr}
+ .npd-build-dialog .npd-build-edit-choices,.npd-build-dialog .npd-build-edit-tiers{gap:8px}
+ .npd-build-dialog .npd-build-edit-toggle,.npd-build-dialog .npd-build-tier{min-height:46px;padding:11px 10px}
+}
