@@ -3,7 +3,7 @@
 const root=document.querySelector('.npd-packages');if(!root)return;
 const lang=(document.documentElement.lang||'en').toLowerCase();
 const hi=lang.startsWith('hi'),mr=lang.startsWith('mr');
-const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील',width:'चौड़ाई',height:'ऊँचाई'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील',width:'रुंदी',height:'उंची'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels',width:'Width',height:'Height'};
+const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील',width:'चौड़ाई',height:'ऊँचाई',ledSize:'कस्टमाइज़ साइज़',ledInfo:'8 × 12 फीट से बड़ा LED स्क्रीन साइज़ उपलब्ध है। कस्टम साइज़ चुनने के बाद स्टूडियो से साइज़ फाइनल करना होगा। उसके बाद आपको अलग से रेट बताया जाएगा। कस्टम साइज़ का अतिरिक्त शुल्क आपके पैकेज में जोड़कर कुल कीमत बताई जाएगी।'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील',width:'रुंदी',height:'उंची',ledSize:'कस्टमाइझ साइज',ledInfo:'8 × 12 फूटपेक्षा मोठ्या LED स्क्रीनचे साइज उपलब्ध आहेत. कस्टम साइज निवडल्यानंतर स्टुडिओसोबत साइज निश्चित करावा लागेल. त्यानंतर तुम्हाला वेगळे दर सांगितले जातील. कस्टम साइजचे अतिरिक्त शुल्क पॅकेजमध्ये जोडून एकूण किंमत कळवली जाईल.'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels',width:'Width',height:'Height',ledSize:'CUSTOMISE SIZE',ledInfo:'LED screen sizes larger than 8 × 12 ft are available. After you select a custom size, the final dimensions must be confirmed with the studio. The rate will be shared separately after the size is finalised. Any additional custom-size charge will be added to your package, and we will then confirm your package total.'};
 const groups=[
 {title:t.coverage,items:[['photoStd','Photography — Standard','day'],['photoPro','Photography — Professional','day'],['videoStd','Videography — Standard','day'],['videoPro','Videography — Professional','day'],['candidStd','Candid Photography — Standard','day'],['candidPro','Candid Photography — Professional','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
@@ -26,18 +26,22 @@ function openBuilder(){
    const row=document.createElement('div');row.className='npd-build-row';
    if(id==='led')row.classList.add('npd-build-led-row');
    const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;
-   let ledSize=null;
+   let ledSize=null,ledCustom=false,ledInfo=null,ledCustomButton=null;
    if(id==='led'){
+    label.textContent='LED Screen — 8 × 12 ft';
     ledSize=document.createElement('div');ledSize.className='npd-build-led-size';
-    [[t.width,'width'],[t.height,'height']].forEach(([caption,dimension])=>{
-     const field=document.createElement('label');field.className='npd-build-led-field';
-     const fieldName=document.createElement('span');fieldName.textContent=caption;
-     const input=document.createElement('input');input.type='number';input.min=dimension==='width'?'8':'12';input.step='1';input.inputMode='numeric';input.value=dimension==='width'?'8':'12';input.setAttribute('aria-label',caption+' in feet');
-     input.addEventListener('input',()=>{const minimum=dimension==='width'?8:12;const raw=input.value;if(raw===''){if(dimension==='width')ledWidth='';else ledHeight='';renderSummary();return;}const parsed=Math.floor(Number(raw));const valid=Number.isFinite(parsed)?Math.max(minimum,parsed):minimum;input.value=String(valid);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
-     input.addEventListener('blur',()=>{const minimum=dimension==='width'?8:12;const value=Math.max(minimum,Math.floor(Number(input.value)||minimum));input.value=String(value);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
-     const suffix=document.createElement('span');suffix.className='npd-build-led-ft';suffix.textContent='ft';
-     field.append(fieldName,input,suffix);ledSize.append(field);
+    ledCustomButton=document.createElement('button');ledCustomButton.type='button';ledCustomButton.className='npd-build-led-custom-button';ledCustomButton.textContent=t.ledSize;
+    ledInfo=document.createElement('p');ledInfo.className='npd-build-led-info';ledInfo.textContent=t.ledInfo;ledInfo.hidden=true;
+    ledCustomButton.setAttribute('aria-pressed','false');
+    ledCustomButton.addEventListener('click',()=>{
+     ledCustom=!ledCustom;
+     ledCustomButton.setAttribute('aria-pressed',String(ledCustom));
+     ledCustomButton.textContent=ledCustom?t.ledSize:'8 × 12 ft';
+     label.textContent=ledCustom?'LED Screen':'LED Screen — 8 × 12 ft';
+     ledInfo.hidden=!ledCustom;
+     renderSummary();
     });
+    ledSize.append(ledCustomButton,ledInfo);
    }
    const controls=document.createElement('div');controls.className='npd-build-qty';
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);minus.disabled=true;
@@ -84,7 +88,7 @@ function openBuilder(){
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  function renderSummary(){
   const selected=[];
-  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='led'&&(ledWidth||ledHeight))detail+=' — '+(ledWidth||'—')+' × '+(ledHeight||'—')+' ft';selected.push(detail);}}));
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(tier==='standard'?t.standard:t.premium));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
