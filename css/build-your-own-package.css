@@ -450,3 +450,12 @@
 .npd-build-dialog .npd-build-quote-total strong:last-child{color:#fff0c5;font-size:clamp(21px,3vw,29px);white-space:nowrap}
 .npd-build-dialog .npd-build-quote-note{margin:17px 0 0;padding:14px 16px;border-left:3px solid #d9b875;border-radius:0 8px 8px 0;background:rgba(217,184,117,.09);color:#e7d8b8;font:12px/1.75 Inter,Arial,sans-serif}
 @media(max-width:520px){.npd-build-dialog .npd-build-quote{margin:20px auto 30px;padding:16px 13px}.npd-build-dialog .npd-build-quote-line{gap:10px;font-size:12px}.npd-build-dialog .npd-build-quote-line strong{font-size:12px}.npd-build-dialog .npd-build-quote-total{align-items:flex-start;flex-direction:column;gap:7px;padding:15px 13px}}
+
+
+/* Final quotation header and always-available close control */
+.npd-build-dialog .npd-build-quote-head{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;margin-bottom:18px}
+.npd-build-dialog .npd-build-quote-head h3{flex:1;margin:0;padding:0 48px 15px;text-align:center}
+.npd-build-dialog .npd-build-quote-close{position:absolute;top:0;right:0;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(232,209,156,.55);border-radius:50%;background:rgba(217,184,117,.12);color:#f4dfb5;font:300 29px/1 Arial,sans-serif;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.npd-build-dialog .npd-build-quote-close:hover{background:rgba(217,184,117,.25);border-color:#e8d19c;transform:rotate(90deg)}
+.npd-build-dialog .npd-build-quote-close:focus-visible{outline:2px solid #f4dfb5;outline-offset:3px}
+@media(max-width:520px){.npd-build-dialog .npd-build-quote-head h3{padding-left:42px;padding-right:42px}.npd-build-dialog .npd-build-quote-close{width:36px;height:36px;font-size:26px}}
