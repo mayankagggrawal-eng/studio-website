@@ -72,7 +72,7 @@ function openBuilder(){
  albumInput.addEventListener('change',()=>{albumEnabled=albumInput.checked;if(!albumEnabled)albumQty=0;else if(albumQty===0)albumQty=1;updateAlbum();});
  albumPlus.addEventListener('click',()=>{if(albumEnabled){albumQty++;updateAlbum();}});
  albumMinus.addEventListener('click',()=>{albumQty=Math.max(0,albumQty-1);updateAlbum();});
- albumSection.append(albumControls,albumTiers);dialog.append(albumSection);updateAlbum();
+ albumSection.append(albumControls,albumTiers);dialog.append(albumSection);
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  function renderSummary(){
   const selected=[];
@@ -83,6 +83,7 @@ function openBuilder(){
   if(!selected.length){const empty=document.createElement('p');empty.textContent=t.none;summaryList.append(empty);return;}
   selected.forEach(value=>{const item=document.createElement('div');item.className='npd-build-summary-item';item.textContent=value;summaryList.append(item);});
  }
+ updateAlbum();
  setEditing(false);
  document.body.append(dialog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
 }
