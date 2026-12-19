@@ -3,16 +3,16 @@
 const root=document.querySelector('.npd-packages');if(!root)return;
 const lang=(document.documentElement.lang||'en').toLowerCase();
 const hi=lang.startsWith('hi'),mr=lang.startsWith('mr');
-const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels'};
+const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील',width:'चौड़ाई',height:'ऊँचाई'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील',width:'रुंदी',height:'उंची'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels',width:'Width',height:'Height'};
 const groups=[
 {title:t.coverage,items:[['photoStd','Photography — Standard','day'],['photoPro','Photography — Professional','day'],['videoStd','Videography — Standard','day'],['videoPro','Videography — Professional','day'],['candidStd','Candid Photography — Standard','day'],['candidPro','Candid Photography — Professional','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelStd','Instagram Reel — Standard','reel'],['reelPro','Instagram Reel — Premium','reel']]}
 ];
-let quantities={},editing='no',dialog=null;
+let quantities={},editing='no',dialog=null,ledWidth='',ledHeight='';
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261219-onoff';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';if(dialog)dialog.remove();
+ quantities={};editing='no';ledWidth='';ledHeight='';if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -24,7 +24,20 @@ function openBuilder(){
   group.items.forEach(([id,name,unit])=>{
    quantities[id]=0;
    const row=document.createElement('div');row.className='npd-build-row';
+   if(id==='led')row.classList.add('npd-build-led-row');
    const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;
+   let ledSize=null;
+   if(id==='led'){
+    ledSize=document.createElement('div');ledSize.className='npd-build-led-size';
+    [[t.width,'width'],[t.height,'height']].forEach(([caption,dimension])=>{
+     const field=document.createElement('label');field.className='npd-build-led-field';
+     const fieldName=document.createElement('span');fieldName.textContent=caption;
+     const input=document.createElement('input');input.type='number';input.min='0.5';input.step='0.5';input.inputMode='decimal';input.placeholder='0';input.setAttribute('aria-label',caption+' in feet');
+     input.addEventListener('input',()=>{if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
+     const suffix=document.createElement('span');suffix.className='npd-build-led-ft';suffix.textContent='ft';
+     field.append(fieldName,input,suffix);ledSize.append(field);
+    });
+   }
    const controls=document.createElement('div');controls.className='npd-build-qty';
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);minus.disabled=true;
    const output=document.createElement('output');output.value='0';output.textContent='0';output.setAttribute('aria-label',name+' quantity');
@@ -32,7 +45,7 @@ function openBuilder(){
    const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;renderSummary();};
    plus.addEventListener('click',()=>{quantities[id]++;update();});
    minus.addEventListener('click',()=>{quantities[id]=Math.max(0,quantities[id]-1);update();});
-   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);row.append(label,controls);section.append(row);
+   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledSize)row.append(label,ledSize,controls);else row.append(label,controls);section.append(row);
   });
   dialog.append(section);
  });
@@ -70,7 +83,7 @@ function openBuilder(){
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  function renderSummary(){
   const selected=[];
-  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id])selected.push(name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel));}));
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='led'&&(ledWidth||ledHeight))detail+=' — '+(ledWidth||'—')+' × '+(ledHeight||'—')+' ft';selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(tier==='standard'?t.standard:t.premium));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
