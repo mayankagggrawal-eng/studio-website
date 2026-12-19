@@ -303,3 +303,27 @@
  .npd-build-dialog .npd-build-led-size{grid-column:1;grid-row:2}
  .npd-build-dialog .npd-build-led-row .npd-build-qty{grid-column:1;grid-row:3;justify-self:start}
 }
+
+
+/* LED Screen — standard size and custom-size studio confirmation. */
+.npd-build-dialog .npd-build-led-row{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(12px,2vw,24px)}
+.npd-build-dialog .npd-build-led-size{display:flex;align-items:center;justify-content:flex-start;min-width:0}
+.npd-build-dialog .npd-build-led-custom-button{min-height:36px;padding:8px 13px;border:1px solid rgba(217,184,117,.62);border-radius:7px;background:linear-gradient(135deg,rgba(217,184,117,.16),rgba(20,17,12,.92));color:#e8d19c;font:700 10px/1.25 Inter,Arial,sans-serif;letter-spacing:.055em;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.npd-build-dialog .npd-build-led-custom-button:hover,.npd-build-dialog .npd-build-led-custom-button[aria-pressed="true"]{border-color:#f2dfb5;background:linear-gradient(120deg,#b18b42,#e8d19c 55%,#c5a45e);color:#17120a}
+.npd-build-dialog .npd-build-led-custom-button:focus-visible{outline:2px solid #f2dfb5;outline-offset:3px}
+.npd-build-dialog .npd-build-led-info{grid-column:1/-1;max-width:620px;margin:10px 0 2px;padding:12px 14px;border-left:2px solid #d9b875;border-radius:0 7px 7px 0;background:rgba(217,184,117,.075);color:#e5d7ba;font:12px/1.7 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-led-info[hidden]{display:none}
+@media(max-width:760px){
+ .npd-build-dialog .npd-build-led-row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+ .npd-build-dialog .npd-build-led-row .npd-build-name{grid-column:1/-1}
+ .npd-build-dialog .npd-build-led-size{grid-column:1;grid-row:2}
+ .npd-build-dialog .npd-build-led-row .npd-build-qty{grid-column:2;grid-row:2;justify-self:end}
+ .npd-build-dialog .npd-build-led-info{grid-column:1/-1;grid-row:3}
+ .npd-build-dialog .npd-build-led-custom-button{min-height:34px;padding:8px 10px;font-size:9px}
+}
+@media(max-width:380px){
+ .npd-build-dialog .npd-build-led-row{grid-template-columns:1fr}
+ .npd-build-dialog .npd-build-led-size{grid-column:1;grid-row:2}
+ .npd-build-dialog .npd-build-led-row .npd-build-qty{grid-column:1;grid-row:3;justify-self:start}
+ .npd-build-dialog .npd-build-led-info{grid-row:4}
+}
