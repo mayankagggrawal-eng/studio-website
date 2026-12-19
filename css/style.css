@@ -7310,3 +7310,97 @@ body.language-page .language-box h1 {
     font-size: clamp(24px, 6.5vw, 31px);
   }
 }
+
+
+/* LANGUAGE SELECTION — refined button system, third pass */
+body.language-page .language-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  column-gap: 14px;
+  row-gap: 0;
+}
+
+body.language-page .language-box h3,
+body.language-page .language-box h1,
+body.language-page .language-box p {
+  flex: 0 0 100%;
+}
+
+body.language-page .language-box button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(33.333% - 10px);
+  min-width: 0;
+  min-height: 82px;
+  margin: 0;
+  padding: 18px 12px;
+  overflow: hidden;
+  border: 1px solid rgba(222, 194, 132, .42);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.018));
+  color: #f4ead2;
+  font: 600 18px/1.25 "Segoe UI", sans-serif;
+  letter-spacing: .035em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 9px 22px rgba(0,0,0,.22);
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+
+body.language-page .language-box button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 34px;
+  height: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #d8bb78, transparent);
+  opacity: .8;
+  transition: width .25s ease, opacity .25s ease;
+}
+
+body.language-page .language-box button:hover,
+body.language-page .language-box button:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(235, 211, 157, .88);
+  background: linear-gradient(145deg, rgba(190,151,75,.2), rgba(255,255,255,.055));
+  color: #fff5dc;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 13px 28px rgba(0,0,0,.36), 0 0 20px rgba(212,175,55,.09);
+  outline: none;
+}
+
+body.language-page .language-box button:hover::before,
+body.language-page .language-box button:focus-visible::before {
+  width: 68px;
+  opacity: 1;
+}
+
+body.language-page .language-box button:active {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  body.language-page .language-box {
+    row-gap: 11px;
+  }
+
+  body.language-page .language-box button {
+    width: 100%;
+    min-height: 62px;
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.language-page .language-box button,
+  body.language-page .language-box button::before {
+    transition: none;
+  }
+}
