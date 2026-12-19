@@ -9,10 +9,10 @@ const groups=[
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelStd','Instagram Reel — Standard','reel'],['reelPro','Instagram Reel — Premium','reel']]}
 ];
-let quantities={},editing='no',dialog=null,ledWidth='12',ledHeight='8';
+let quantities={},editing='no',dialog=null,ledWidth='8',ledHeight='12';
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261219-onoff';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';ledWidth='12';ledHeight='8';if(dialog)dialog.remove();
+ quantities={};editing='no';ledWidth='8';ledHeight='12';if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -32,9 +32,9 @@ function openBuilder(){
     [[t.width,'width'],[t.height,'height']].forEach(([caption,dimension])=>{
      const field=document.createElement('label');field.className='npd-build-led-field';
      const fieldName=document.createElement('span');fieldName.textContent=caption;
-     const input=document.createElement('input');input.type='number';input.min=dimension==='width'?'12':'8';input.step='1';input.inputMode='numeric';input.value=dimension==='width'?'12':'8';input.setAttribute('aria-label',caption+' in feet');
-     input.addEventListener('input',()=>{const minimum=dimension==='width'?12:8;const raw=input.value;if(raw===''){if(dimension==='width')ledWidth='';else ledHeight='';renderSummary();return;}const parsed=Math.floor(Number(raw));const valid=Number.isFinite(parsed)?Math.max(minimum,parsed):minimum;input.value=String(valid);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
-     input.addEventListener('blur',()=>{const minimum=dimension==='width'?12:8;const value=Math.max(minimum,Math.floor(Number(input.value)||minimum));input.value=String(value);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
+     const input=document.createElement('input');input.type='number';input.min=dimension==='width'?'8':'12';input.step='1';input.inputMode='numeric';input.value=dimension==='width'?'8':'12';input.setAttribute('aria-label',caption+' in feet');
+     input.addEventListener('input',()=>{const minimum=dimension==='width'?8:12;const raw=input.value;if(raw===''){if(dimension==='width')ledWidth='';else ledHeight='';renderSummary();return;}const parsed=Math.floor(Number(raw));const valid=Number.isFinite(parsed)?Math.max(minimum,parsed):minimum;input.value=String(valid);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
+     input.addEventListener('blur',()=>{const minimum=dimension==='width'?8:12;const value=Math.max(minimum,Math.floor(Number(input.value)||minimum));input.value=String(value);if(dimension==='width')ledWidth=input.value;else ledHeight=input.value;renderSummary();});
      const suffix=document.createElement('span');suffix.className='npd-build-led-ft';suffix.textContent='ft';
      field.append(fieldName,input,suffix);ledSize.append(field);
     });
