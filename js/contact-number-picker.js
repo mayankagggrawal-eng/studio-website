@@ -114,7 +114,7 @@
         } else {
           const destination = new URL(option.href);
           destination.searchParams.set('text', activeMessage);
-          window.open(destination.toString(), '_blank', 'noopener,noreferrer');
+          window.location.assign(destination.toString());
         }
         closePicker();
       });
