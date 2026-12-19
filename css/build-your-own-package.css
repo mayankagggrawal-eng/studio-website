@@ -280,3 +280,26 @@
 /* Clear unit label beside every plus/minus quantity control. */
 .npd-build-dialog .npd-build-unit{display:inline-flex;align-items:center;justify-content:center;min-width:48px;margin-left:3px;padding:6px 8px;border:1px solid rgba(217,184,117,.3);border-radius:6px;background:rgba(217,184,117,.08);color:#d9b875;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
 @media(max-width:520px){.npd-build-dialog .npd-build-unit{min-width:42px;padding:6px 5px;font-size:8px;letter-spacing:.08em}}
+
+
+/* LED Screen custom dimensions — compact, aligned before quantity controls. */
+.npd-build-dialog .npd-build-led-row{grid-template-columns:minmax(180px,1fr) auto auto;gap:clamp(12px,2vw,24px)}
+.npd-build-dialog .npd-build-led-size{display:flex;align-items:center;gap:10px;min-width:0}
+.npd-build-dialog .npd-build-led-field{display:flex;align-items:center;gap:6px;color:#cdbb94;font:600 10px/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;white-space:nowrap}
+.npd-build-dialog .npd-build-led-field input{width:66px;height:36px;min-width:0;padding:0 7px;border:1px solid rgba(217,184,117,.48);border-radius:7px;outline:none;background:rgba(0,0,0,.3);color:#fff1d1;font:600 13px Inter,Arial,sans-serif;text-align:center}
+.npd-build-dialog .npd-build-led-field input:focus{border-color:#e8d19c;box-shadow:0 0 0 2px rgba(217,184,117,.14)}
+.npd-build-dialog .npd-build-led-field input::placeholder{color:#82765f}
+.npd-build-dialog .npd-build-led-ft{color:#d9b875;font:700 10px Inter,Arial,sans-serif}
+@media(max-width:760px){
+ .npd-build-dialog .npd-build-led-row{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+ .npd-build-dialog .npd-build-led-row .npd-build-name{grid-column:1/-1}
+ .npd-build-dialog .npd-build-led-size{grid-column:1;grid-row:2;gap:8px}
+ .npd-build-dialog .npd-build-led-row .npd-build-qty{grid-column:2;grid-row:2;justify-self:end}
+ .npd-build-dialog .npd-build-led-field{gap:4px;font-size:9px}
+ .npd-build-dialog .npd-build-led-field input{width:56px;height:34px;padding:0 4px;font-size:12px}
+}
+@media(max-width:380px){
+ .npd-build-dialog .npd-build-led-row{grid-template-columns:1fr}
+ .npd-build-dialog .npd-build-led-size{grid-column:1;grid-row:2}
+ .npd-build-dialog .npd-build-led-row .npd-build-qty{grid-column:1;grid-row:3;justify-self:start}
+}
