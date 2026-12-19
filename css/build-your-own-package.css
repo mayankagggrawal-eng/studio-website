@@ -275,3 +275,8 @@
 
 /* Album ON/OFF quantity visibility */
 .npd-build-dialog .npd-build-qty[hidden]{display:none!important}
+
+
+/* Clear unit label beside every plus/minus quantity control. */
+.npd-build-dialog .npd-build-unit{display:inline-flex;align-items:center;justify-content:center;min-width:48px;margin-left:3px;padding:6px 8px;border:1px solid rgba(217,184,117,.3);border-radius:6px;background:rgba(217,184,117,.08);color:#d9b875;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
+@media(max-width:520px){.npd-build-dialog .npd-build-unit{min-width:42px;padding:6px 5px;font-size:8px;letter-spacing:.08em}}
