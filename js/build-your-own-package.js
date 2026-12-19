@@ -3,7 +3,7 @@
 const root=document.querySelector('.npd-packages');if(!root)return;
 const lang=(document.documentElement.lang||'en').toLowerCase();
 const hi=lang.startsWith('hi'),mr=lang.startsWith('mr');
-const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए YES या NO चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी YES किंवा NO निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. For Video Editing, choose YES or NO.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels'};
+const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए YES या NO चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',on:'ON',off:'OFF',standard:'Standard',premium:'Premium',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी YES किंवा NO निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'ON',off:'OFF',standard:'Standard',premium:'Premium',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. For Video Editing, choose YES or NO.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels'};
 const groups=[
 {title:t.coverage,items:[['photo','Photography Only','day'],['video','Videography Only','day'],['candidStd','Candid Photography — Standard','day'],['candidPro','Candid Photography — Professional','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
@@ -39,16 +39,18 @@ function openBuilder(){
  const editSection=document.createElement('section');editSection.className='npd-build-section npd-build-editing';
  const editTitle=document.createElement('h3');editTitle.textContent=t.editing;editSection.append(editTitle);
  const editChoices=document.createElement('div');editChoices.className='npd-build-edit-choices';
- const yes=document.createElement('button'),no=document.createElement('button');
- [yes,no].forEach(b=>{b.type='button';b.className='npd-build-edit-toggle';});
- yes.textContent=t.yes;no.textContent=t.no;
+ const switchWrap=document.createElement('label');switchWrap.className='npd-build-switch-wrap';
+ const switchText=document.createElement('span');switchText.className='npd-build-switch-state';switchText.textContent=t.off;
+ const switchInput=document.createElement('input');switchInput.type='checkbox';switchInput.className='npd-build-switch-input';switchInput.setAttribute('role','switch');switchInput.setAttribute('aria-label',t.editing);switchInput.checked=false;
+ const switchTrack=document.createElement('span');switchTrack.className='npd-build-switch-track';switchTrack.setAttribute('aria-hidden','true');
+ switchWrap.append(switchText,switchInput,switchTrack);editChoices.append(switchWrap);
  const tiers=document.createElement('div');tiers.className='npd-build-edit-tiers';tiers.hidden=true;
  let tier='standard';
  const tierButtons=[['standard',t.standard],['premium',t.premium]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier';b.textContent=label;b.setAttribute('aria-pressed',String(value===tier));b.addEventListener('click',()=>{tier=value;tierButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===tier)));renderSummary();});b.dataset.tier=value;return b;});
  tierButtons.forEach(b=>tiers.append(b));
- function setEditing(value){editing=value;yes.setAttribute('aria-pressed',String(value==='yes'));no.setAttribute('aria-pressed',String(value==='no'));tiers.hidden=value!=='yes';renderSummary();}
- yes.addEventListener('click',()=>setEditing('yes'));no.addEventListener('click',()=>setEditing('no'));
- editChoices.append(yes,no);editSection.append(editChoices,tiers);dialog.append(editSection);
+ function setEditing(enabled){editing=enabled?'yes':'no';switchInput.checked=enabled;switchText.textContent=enabled?t.on:t.off;switchWrap.classList.toggle('is-on',enabled);tiers.hidden=!enabled;renderSummary();}
+ switchInput.addEventListener('change',()=>setEditing(switchInput.checked));
+ editSection.append(editChoices,tiers);dialog.append(editSection);
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  function renderSummary(){
   const selected=[];
