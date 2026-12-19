@@ -10,7 +10,7 @@ const groups=[
 {title:t.extras,items:[['albumStd','Album — Standard','event'],['albumBest','Album — Best Album','event'],['reelStd','Instagram Reel — Standard','reel'],['reelPro','Instagram Reel — Premium','reel']]}
 ];
 let quantities={},editing='no',dialog=null;
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261219-package-six';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261219-onoff';document.head.append(style);
 function openBuilder(){
  quantities={};editing='no';if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
