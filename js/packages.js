@@ -130,39 +130,51 @@
   sticky.textContent=lang==='hi'?'WhatsApp पर पूछें':lang==='mr'?'WhatsApp वर विचारा':'Enquire on WhatsApp';
   sticky.setAttribute('aria-label',sticky.textContent);
   root.append(sticky);
-  // Ask the visitor which studio number they want to message on WhatsApp.
-  const enquiryCopy = lang==='hi'
-    ? {title:'WhatsApp पर किस नंबर पर संपर्क करना चाहते हैं?',first:'98345 32026',second:'95183 8106',close:'बंद करें'}
+  // One centered enquiry modal shared by ready-made and custom packages.
+  const enquiryWords = lang==='hi'
+    ? {title:'हमसे कैसे संपर्क करना चाहेंगे?',call:'कॉल करें',whatsapp:'WhatsApp पर संदेश भेजें',close:'बंद करें'}
     : lang==='mr'
-      ? {title:'WhatsApp वर कोणत्या नंबरवर संपर्क करायचा आहे?',first:'98345 32026',second:'95183 8106',close:'बंद करा'}
-      : {title:'Choose a WhatsApp number',first:'98345 32026',second:'95183 8106',close:'Close'};
+      ? {title:'आमच्याशी कसा संपर्क साधायचा आहे?',call:'कॉल करा',whatsapp:'WhatsApp वर संदेश पाठवा',close:'बंद करा'}
+      : {title:'How would you like to contact us?',call:'Call',whatsapp:'Message on WhatsApp',close:'Close'};
   const enquiryDialog=document.createElement('dialog');
   enquiryDialog.className='pkg-modal pkg-enquiry-modal';
-  enquiryDialog.innerHTML='<div class="pkg-modal-head"><h2></h2><button type="button" class="pkg-modal-close" aria-label="'+enquiryCopy.close+'">×</button></div><div class="pkg-modal-content"><p class="pkg-enquiry-options"></p></div>';
+  enquiryDialog.innerHTML='<div class="pkg-enquiry-shell"><div class="pkg-enquiry-topline"><span>NEW PRATIBHA DIGITAL STUDIO</span><button type="button" class="pkg-modal-close" aria-label="'+enquiryWords.close+'">×</button></div><div class="pkg-enquiry-intro"><span class="pkg-enquiry-kicker">PERSONAL ENQUIRY DESK</span><h2></h2><p>Choose your preferred way to connect with our studio. Our team will help you with the next steps.</p><span class="pkg-enquiry-rule"></span></div><div class="pkg-enquiry-options"><section class="pkg-enquiry-option pkg-enquiry-call"><span class="pkg-enquiry-option-icon" aria-hidden="true">☎</span><span class="pkg-enquiry-option-kicker">SPEAK TO OUR TEAM</span><h3>'+enquiryWords.call+'</h3><p>Talk directly with our studio on either number.</p><a data-enquiry-call="919834532026">+91 98345 32026 <span>↗</span></a><a data-enquiry-call="919518338106">+91 95183 38106 <span>↗</span></a></section><section class="pkg-enquiry-option pkg-enquiry-whatsapp"><span class="pkg-enquiry-option-icon" aria-hidden="true">◉</span><span class="pkg-enquiry-option-kicker">SEND US A MESSAGE</span><h3>'+enquiryWords.whatsapp+'</h3><p>Start a WhatsApp chat with your package details.</p><a data-enquiry-message="919834532026">+91 98345 32026 <span>↗</span></a><a data-enquiry-message="919518338106">+91 95183 38106 <span>↗</span></a></section></div><div class="pkg-enquiry-footer"><span>WE LOOK FORWARD TO HEARING FROM YOU</span><span>BOISAR · MAHARASHTRA</span></div></div>';
   root.append(enquiryDialog);
-  enquiryDialog.querySelector('h2').textContent=enquiryCopy.title;
   enquiryDialog.querySelector('.pkg-modal-close').addEventListener('click',()=>enquiryDialog.close());
   enquiryDialog.addEventListener('click',e=>{if(e.target===enquiryDialog)enquiryDialog.close();});
-  root.addEventListener('click',e=>{
-    const link=e.target.closest('a[href*="wa.me/"]');
-    if(!link || !root.contains(link)) return;
-    e.preventDefault();
-    const original=new URL(link.href,window.location.href);
-    const options=enquiryDialog.querySelector('.pkg-enquiry-options');
-    options.replaceChildren();
-    [[enquiryCopy.first,'919834532026'],[enquiryCopy.second,'919518338106']].forEach(([label,number])=>{
-      const choice=document.createElement('button');
-      choice.type='button';
-      choice.className='pkg-btn';
-      choice.textContent=label;
-      choice.addEventListener('click',()=>{
-        const destination='https://wa.me/'+number+(original.search||'');
-        enquiryDialog.close();
-        window.location.assign(destination);
-      });
-      options.append(choice);
+  let activeEnquiryMessage='';
+  function openPackageEnquiry(message,title){
+    activeEnquiryMessage=message||copy.wa+'photography package.';
+    enquiryDialog.querySelector('h2').textContent=title||enquiryWords.title;
+    enquiryDialog.querySelectorAll('[data-enquiry-call]').forEach(link=>{link.href='tel:+'+link.dataset.enquiryCall;});
+    enquiryDialog.querySelectorAll('[data-enquiry-message]').forEach(link=>{
+      link.href='https://wa.me/'+link.dataset.enquiryMessage+'?text='+encodeURIComponent(activeEnquiryMessage);
+      link.target='_blank';link.rel='noopener noreferrer';
     });
-    enquiryDialog.showModal();
+    if(!enquiryDialog.open)enquiryDialog.showModal();
+  }
+  root.addEventListener('npd:open-package-enquiry',event=>{
+    const detail=event.detail||{};
+    openPackageEnquiry(detail.message,detail.title);
+  });
+  root.addEventListener('click',event=>{
+    const trigger=event.target.closest('[data-package-enquiry],.pkg-sticky-enquiry,.pkg-bottom .pkg-btn,.pkg-consultation');
+    if(!trigger)return;
+    event.preventDefault();
+    let message='';
+    let title=enquiryWords.title;
+    const card=trigger.closest('.pkg-card');
+    if(card){
+      const name=card.querySelector('h3')?.textContent.trim()||trigger.dataset.packageEnquiry||'Selected package';
+      const price=card.querySelector('.pkg-price')?.innerText.replace(/\s+/g,' ').trim()||'';
+      const description=card.querySelector(':scope > p')?.textContent.trim()||'';
+      const inclusions=Array.from(card.querySelectorAll(':scope > .pkg-highlights > li, :scope > details li')).map(item=>item.textContent.trim()).filter(Boolean);
+      message=[copy.wa+name+(lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.'),'',price?'Package Price: '+price:'',description,'Package Inclusions:',...inclusions.map(item=>'• '+item),'Please share availability, booking process and next steps.'].filter(Boolean).join('\n');
+      title=name+' — '+enquiryWords.title;
+    }else{
+      message=copy.wa+(lang==='en'?'photography packages and booking.':lang==='hi'?'फोटोग्राफी पैकेज और बुकिंग की जानकारी चाहिए।':'फोटोग्राफी पॅकेज आणि बुकिंगची माहिती हवी आहे.');
+    }
+    openPackageEnquiry(message,title);
   });
   // Lightweight image viewer: one image at a time, no gallery library or eager downloads.
   const lightbox=document.createElement('dialog');lightbox.className='pkg-modal pkg-lightbox';
