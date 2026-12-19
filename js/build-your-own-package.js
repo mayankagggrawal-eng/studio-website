@@ -98,6 +98,27 @@ function openBuilder(){
   if(!selected.length){const empty=document.createElement('p');empty.textContent=t.none;summaryList.append(empty);return;}
   selected.forEach(value=>{const item=document.createElement('div');item.className='npd-build-summary-item';item.textContent=value;summaryList.append(item);});
  }
+ finalButton.addEventListener('click',()=>{
+  const lines=[];let total=0,customLed=false;
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{
+   const qty=quantities[id]||0;if(!qty)return;
+   const amount=rates[id]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
+   const label=id==='led'?(ledCustom?'LED Screen — Custom size':'LED Screen — 8 × 12 ft'):name;
+   lines.push({label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
+  }));
+  if(editing==='yes'){const amount=rates[tier==='standard'?'editingStandard':'editingPremium'];total+=amount;lines.push({label:t.editing+' — '+(tier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
+  if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
+  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;return;}
+  const heading=document.createElement('h3');heading.textContent=hi?'आपका पैकेज':mr?'तुमचे पॅकेज':'YOUR PACKAGE';
+  const list=document.createElement('div');list.className='npd-build-quote-list';
+  lines.forEach(line=>{const row=document.createElement('div');row.className='npd-build-quote-line';const name=document.createElement('span');name.textContent=line.label;const price=document.createElement('strong');price.textContent='₹'+line.amount.toLocaleString('en-IN');row.append(name,price);list.append(row);});
+  const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total';
+  const totalLabel=document.createElement('strong');totalLabel.textContent=hi?'फाइनल पैकेज कीमत':mr?'अंतिम पॅकेज किंमत':'FINAL PACKAGE PRICE';
+  const totalPrice=document.createElement('strong');totalPrice.textContent='₹'+total.toLocaleString('en-IN');totalRow.append(totalLabel,totalPrice);
+  quote.replaceChildren(heading,list,totalRow);
+  if(customLed){const note=document.createElement('p');note.className='npd-build-quote-note';note.textContent=hi?'कृपया ध्यान दें: कस्टम साइज़ LED स्क्रीन की कीमत ऊपर दिए गए कुल में शामिल नहीं है। साइज़ तय होने के बाद स्टूडियो अलग कीमत बताएगा। अतिरिक्त राशि आपके पैकेज में जोड़ दी जाएगी।':mr?'कृपया लक्षात घ्या: कस्टम साइज LED स्क्रीनची किंमत वरील एकूण रकमेत समाविष्ट नाही. साइज निश्चित झाल्यानंतर स्टुडिओ स्वतंत्र दर कळवेल. अतिरिक्त रक्कम तुमच्या पॅकेजमध्ये जोडली जाईल.':'Please note: The price of the custom-size LED screen is not included in the above total. The studio will confirm its separate price after finalising the dimensions. The additional amount will be added to your package.';quote.append(note);}
+  summary.hidden=true;finalButton.hidden=true;quote.hidden=false;
+ });
  updateAlbum();
  setEditing(false);
  document.body.append(dialog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
