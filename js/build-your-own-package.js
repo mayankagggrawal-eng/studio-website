@@ -121,6 +121,13 @@ function openBuilder(){
   const totalPrice=document.createElement('strong');totalPrice.textContent='₹'+total.toLocaleString('en-IN');totalRow.append(totalLabel,totalPrice);
   quote.replaceChildren(quoteHead,list,totalRow);
   if(customLed){const note=document.createElement('p');note.className='npd-build-quote-note';note.textContent=hi?'कृपया ध्यान दें: कस्टम साइज़ LED स्क्रीन की कीमत ऊपर दिए गए कुल में शामिल नहीं है। साइज़ तय होने के बाद स्टूडियो अलग कीमत बताएगा। अतिरिक्त राशि आपके पैकेज में जोड़ दी जाएगी।':mr?'कृपया लक्षात घ्या: कस्टम साइज LED स्क्रीनची किंमत वरील एकूण रकमेत समाविष्ट नाही. साइज निश्चित झाल्यानंतर स्टुडिओ स्वतंत्र दर कळवेल. अतिरिक्त रक्कम तुमच्या पॅकेजमध्ये जोडली जाईल.':'Please note: The price of the custom-size LED screen is not included in the above total. The studio will confirm its separate price after finalising the dimensions. The additional amount will be added to your package.';quote.append(note);}
+
+  const enquiryButton=document.createElement('button');enquiryButton.type='button';enquiryButton.className='pkg-btn npd-build-enquire';enquiryButton.textContent=hi?'इस पैकेज के बारे में पूछें':mr?'या पॅकेजबद्दल चौकशी करा':'Enquire About This Package';
+  enquiryButton.addEventListener('click',()=>{
+   const message=[hi?'नमस्ते, मुझे अपना कस्टम पैकेज बुक करने के बारे में जानकारी चाहिए।':mr?'नमस्कार, मला माझे कस्टम पॅकेज बुक करण्याबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking my custom package.','',...lines.map(line=>line.label+' — ₹'+line.amount.toLocaleString('en-IN')),'','Final Package Price: ₹'+total.toLocaleString('en-IN'),customLed?'Custom LED screen: final dimensions and additional rate to be confirmed with the studio.':'','Please share availability, booking process and next steps.'].filter(Boolean).join('\\n');
+   root.dispatchEvent(new CustomEvent('npd:open-package-enquiry',{bubbles:true,detail:{message,title:hi?'अपने पैकेज के बारे में पूछताछ':mr?'तुमच्या पॅकेजबद्दल चौकशी':'Custom Package Enquiry'}}));
+  });
+  quote.append(enquiryButton);
   summary.hidden=true;finalButton.hidden=true;quote.hidden=false;
  });
  updateAlbum();
