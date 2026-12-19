@@ -166,10 +166,10 @@
     const card=trigger.closest('.pkg-card');
     if(card){
       const name=card.querySelector('h3')?.textContent.trim()||trigger.dataset.packageEnquiry||'Selected package';
-      const price=card.querySelector('.pkg-price')?.innerText.replace(/\\s+/g,' ').trim()||'';
+      const price=card.querySelector('.pkg-price')?.innerText.replace(/\s+/g,' ').trim()||'';
       const description=card.querySelector(':scope > p')?.textContent.trim()||'';
       const inclusions=Array.from(card.querySelectorAll(':scope > .pkg-highlights > li, :scope > details li')).map(item=>item.textContent.trim()).filter(Boolean);
-      message=[copy.wa+name+(lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.'),'',price?'Package Price: '+price:'',description,'Package Inclusions:',...inclusions.map(item=>'• '+item),'Please share availability, booking process and next steps.'].filter(Boolean).join('\\n');
+      message=[copy.wa+name+(lang==='en'?' package.':lang==='hi'?' पैकेज के बारे में जानकारी चाहिए।':' पॅकेजबद्दल माहिती हवी आहे.'),'',price?'Package Price: '+price:'',description,'Package Inclusions:',...inclusions.map(item=>'• '+item),'Please share availability, booking process and next steps.'].filter(Boolean).join('\n');
       title=name+' — '+enquiryWords.title;
     }else{
       message=copy.wa+(lang==='en'?'photography packages and booking.':lang==='hi'?'फोटोग्राफी पैकेज और बुकिंग की जानकारी चाहिए।':'फोटोग्राफी पॅकेज आणि बुकिंगची माहिती हवी आहे.');
