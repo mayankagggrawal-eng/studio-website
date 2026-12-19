@@ -560,3 +560,16 @@
  .npd-build-dialog.npd-build-fullpage .npd-build-close{flex-basis:35px;width:35px;height:35px;font-size:23px}
  .npd-build-dialog.npd-build-fullpage .npd-build-head:after{right:26px;width:120px;height:120px}
 }
+
+
+/* Contact number chooser must stay a compact modal, never inherit the full-page builder layout. */
+.npd-build-dialog.npd-build-contact-picker:not(.npd-build-fullpage){
+ position:fixed;
+ inset:0;
+ width:min(460px,calc(100vw - 32px));
+ max-width:460px;
+ height:max-content;
+ max-height:min(82dvh,680px);
+ margin:auto;
+ overflow-y:auto;
+}
