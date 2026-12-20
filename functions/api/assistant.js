@@ -178,6 +178,32 @@ export async function onRequestPost({request,env}){
  if(/best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज/i.test(message)){
   return reply({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
  }
+
+ const navIntent=/(where|where can|kahan|kidhar|kaha|kaise dek|dekh|milega|milenge|find|location|menu|navigate|open|page|कहाँ|कहां|किधर|कसे|कुठे|दिसेल)/i.test(message);
+ if(packageIntent&&navIntent){
+  return reply({answer:useMarathi?"मुख्य वेबसाइट मेनू → पॅकेजेस आणि किंमत येथे जा. तिथे पाच निश्चित पॅकेजेस आणि त्यांची तुलना आहे. स्वतःचे पॅकेज तयार करण्यासाठी याच पेजवरील “Build Your Own Package” बटण निवडा.":"Website ke main menu par jaiye → Packages & Pricing. Wahan 5 fixed packages aur unka comparison milega. Apna custom package banane ke liye isi page par “Build Your Own Package” button dabaiye.",model:"verified-site-navigation"});
+ }
+ if(/how many|number of.*photo|photo count|edited photo|kitne photo|kitni photo|फोटो.*कितने|कितने फोटो|फोटो की संख्या/i.test(message)){
+  return reply({answer:useMarathi?"एडिट केलेल्या फोटोंची ठराविक संख्या वेबसाइटवर दिलेली नाही. ती निवडलेल्या पॅकेज, कार्यक्रमाचा कालावधी आणि कव्हरेजवर अवलंबून असते. स्टुडिओ टीम तुमच्या कोटेशनमध्ये अपेक्षित संख्या स्पष्ट करेल.":"Website par edited photos ki koi fixed sankhya publish nahi hai. Ye selected package, event duration aur coverage par depend karti hai. Studio team quotation ke saath expected count confirm karegi.",model:"verified-homepage-faq"});
+ }
+ if(/delivery|deliver|kab mile|kitne din|how long|timeline|डिलिव्हरी|कधी मिळ|किती दिवस/i.test(message)){
+  return reply({answer:useMarathi?"फोटो आणि व्हिडिओची डिलिव्हरी कार्यक्रम, एडिटिंगचे काम आणि निवडलेल्या सेवांवर अवलंबून असते. वेबसाइटवर ठराविक दिवसांची हमी दिलेली नाही; अपेक्षित वेळ स्टुडिओ टीम तुमच्याशी निश्चित करेल.":"Edited photos aur videos ki delivery event, editing workload aur selected deliverables par depend karti hai. Website par fixed number of days ki guarantee nahi di gayi; expected timeline studio team confirm karegi.",model:"verified-homepage-faq"});
+ }
+ if(/travel|outside boisar|outstation|india|boisar ke bahar|दूसरे शहर|बोईसर के बाहर|प्रवास|बोईसरबाहेर/i.test(message)){
+  return reply({answer:useMarathi?"होय. स्टुडिओ बोईसरच्या बाहेर, भारतातील इतर ठिकाणीही Wedding, Pre-Wedding आणि Event assignments करतो. प्रवास, जेवण आणि राहण्याचा खर्च ठिकाणानुसार आधी ठरवला जातो.":"Haan. Studio Boisar ke bahar aur India ke alag-alag locations par Wedding, Pre-Wedding aur Event shoots karta hai. Travel, food aur stay ka kharcha venue ke hisaab se pehle discuss aur confirm hota hai.",model:"verified-homepage-faq"});
+ }
+ if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
+  return reply({answer:useMarathi?"मुख्य मेनू → Booking → Plan Your Shoot येथे जा. नाव, फोन नंबर, शूटचा प्रकार, ठिकाण आणि तारीख भरा; हवे असल्यास अतिरिक्त माहिती द्या आणि Send Booking Enquiry दाबा. ही enquiry आहे—तारीख आणि टीमची उपलब्धता स्टुडिओकडून लेखी निश्चित झाल्यावरच बुकिंग अंतिम समजा.":"Menu → Booking → Plan Your Shoot par jaiye. Apna naam, phone number, shoot type, event location aur date bhariye; optional details add karke Send Booking Enquiry dabaiye. Ye enquiry hai—booking tabhi final samjhein jab studio date aur team availability written mein confirm kare.",model:"verified-homepage-faq"});
+ }
+ if(/studio.*(address|location|where)|address|directions|visit.*studio|studio kaha|studio kahan|पता|पत्ता|स्टुडिओ कुठे/i.test(message)){
+  return reply({answer:useMarathi?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. स्टुडिओ दररोज सकाळी 09:00 ते रात्री 09:00 पर्यंत सुरू असतो. भेट देण्यापूर्वी कॉल किंवा WhatsApp करा.":"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. Studio roz 09:00 AM se 09:00 PM tak khula rehta hai. Visit karne se pehle call ya WhatsApp kar lijiye.",model:"verified-studio-data"});
+ }
+ if(/phone|call|whatsapp|contact number|mobile number|number kya|फोन नंबर|संपर्क क्रमांक/i.test(message)){
+  return reply({answer:"Studio se call ya WhatsApp par sampark karein: +91 98345 32026 ya +91 95183 38106. Email: studioboisar@gmail.com.",model:"verified-studio-data"});
+ }
+ if(/competitor|other studio|another studio|dusre studio|दूसरे स्टूडियो|इतर स्टुडिओ/i.test(message)&&/(compar|compare|price|rate|better|सस्ता|तुलना)/i.test(message)){
+  return reply({answer:useMarathi?"इतर स्टुडिओंचे सत्यापित दर किंवा सेवा या वेबसाइटच्या डेटामध्ये नाहीत, त्यामुळे अचूक तुलना करता येणार नाही. दुसऱ्या स्टुडिओची माहिती दिल्यास उपलब्ध तपशीलांची तुलना करण्यात मदत करू शकतो.":"Website ke paas doosre studios ke verified prices ya services ka data nahi hai, isliye main unke saath factual comparison nahi bana sakta. Aap unka quotation/details share karenge toh main side-by-side comparison kar sakta hoon.",model:"verified-data-limitation"});
+ }
  const system=`You are the official New Pratibha Digital Studio website assistant. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.
 
 ANSWER QUALITY AND STYLE:
