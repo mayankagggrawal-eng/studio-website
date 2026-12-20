@@ -135,4 +135,9 @@ function openBuilder(){
  document.body.append(dialog);dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
 }
 root.addEventListener('click',e=>{if(e.target.closest('[data-build-package]'))openBuilder();});
+if(window.location.hash==='#build-your-own-package'){
+ const openFromHash=()=>{const trigger=root.querySelector('[data-build-package]');if(trigger)trigger.click();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openFromHash,{once:true});
+ else requestAnimationFrame(openFromHash);
+}
 })();
