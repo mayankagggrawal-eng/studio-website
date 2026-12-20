@@ -20,15 +20,24 @@ let musicWasPlayingBeforeAssistant=false;
 function pauseMusicForAssistant(){
  const audio=window.studioAudio;
  musicWasPlayingBeforeAssistant=!!audio&&!audio.paused;
- if(musicWasPlayingBeforeAssistant)audio.pause();
+ // Lock the music controller before pausing so visibility/autoplay handlers
+ // cannot restart music while the assistant panel is open.
+ window.npdAiAssistantOpen=true;
+ if(audio)audio.pause();
 }
 function resumeMusicAfterAssistant(){
- if(!musicWasPlayingBeforeAssistant)return;
+ window.npdAiAssistantOpen=false;
+ const shouldResume=musicWasPlayingBeforeAssistant;
  musicWasPlayingBeforeAssistant=false;
  let musicPreference=null;
  try{musicPreference=sessionStorage.getItem("studioMusicState");}catch(error){}
  const audio=window.studioAudio;
- if(musicPreference==="on"&&audio&&audio.paused)audio.play().catch(()=>{});
+ // Resume only if it was playing before AI opened and the user preference
+ // is still ON. A previously-OFF soundtrack is never started automatically.
+ if(shouldResume&&musicPreference==="on"&&audio&&audio.paused){
+  if(typeof window.studioResumeMusic==="function")window.studioResumeMusic();
+  else audio.play().catch(()=>{});
+ }
 }
 function open(){pauseMusicForAssistant();panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();}
 function shut(){panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
