@@ -120,7 +120,7 @@ export async function onRequestPost({request,env}){
 
 
  const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|[.,!?]|$)/i.test(message);
- const devanagari=/[\\u0900-\\u097F]/.test(message);
+ const devanagari=/[\u0900-\u097F]/.test(message);
  const marathiScriptHints=/(आहे|आहेत|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे)/.test(message);
  const useMarathi=lang==="mr"||(devanagari&&marathiScriptHints);
  const useHindi=lang==="hi"||romanHindi||(devanagari&&!useMarathi);
