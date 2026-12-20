@@ -56,7 +56,7 @@ DEDICATED GALLERIES:
 - Wedding: Menu → Gallery → Wedding, or Menu → Services → Wedding Photography → View Gallery. English categories: Bride Portraits, Groom Portraits, Couple Portraits, Wedding Ceremony. Hindi labels: दुल्हन के खास पल, दूल्हे के खास पल, दूल्हा-दुल्हन की खूबसूरत तस्वीरें, शादी की रस्में. Marathi labels: नवरीचे खास क्षण, नवरदेवाचे खास क्षण, नवरी-नवरदेवाचे सुंदर फोटो, लग्नातील विधी.
 - Pre-Wedding: Menu → Gallery → Pre-Wedding, or Menu → Services → Pre-Wedding Photography → View Gallery. English categories: Mehendi, Haldi, Engagement, Portraits. Hindi labels: मेहंदी के खास पल, हल्दी के खास पल, सगाई के खास पल, खूबसूरत पोर्ट्रेट. Marathi labels: मेहंदीचे खास क्षण, हळदीचे खास क्षण, साखरपुड्याचे खास क्षण, सुंदर पोर्ट्रेट.
 - Events: Menu → Gallery → Events, or Menu → Services → Event Photography → View Gallery. Includes a Maternity Shoot category (Hindi/Marathi pages use the same category label).
-- Album Design: home page → Gallery → Album Design card. The Album Design service card's "Explore Album Options" currently leads to Packages & Pricing; do not claim it opens a dedicated album gallery.
+- Album Design: home page → Gallery → Album Design card opens the dedicated Album Design page. The mobile-only Album Design service card “Explore Album Options” leads to Packages & Pricing.
 - Dedicated gallery pages use category filters and a photo lightbox. Do not promise a category/photo exists unless verified.
 
 PACKAGES PAGE:
@@ -195,7 +195,7 @@ export async function onRequestPost({request,env}){
  }
 
  const navIntent=/(where|where can|kahan|kidhar|kaha|kaise dek|dekh|milega|milenge|find|location|menu|navigate|open|page|कहाँ|कहां|किधर|कसे|कुठे|दिसेल)/i.test(message);
- if(packageIntent&&navIntent){
+ if((packageIntent||builderIntent)&&navIntent){
   return reply({answer:useMarathi?"मुख्य वेबसाइट मेनू → पॅकेजेस आणि किंमत येथे जा. तिथे पाच निश्चित पॅकेजेस आणि त्यांची तुलना आहे. स्वतःचे पॅकेज तयार करण्यासाठी याच पेजवरील “Build Your Own Package” बटण निवडा.":"Website ke main menu par jaiye → Packages & Pricing. Wahan 5 fixed packages aur unka comparison milega. Apna custom package banane ke liye isi page par “Build Your Own Package” button dabaiye.",model:"verified-site-navigation"});
  }
  if(/how many|number of.*photo|photo count|edited photo|kitne photo|kitni photo|फोटो.*कितने|कितने फोटो|फोटो की संख्या/i.test(message)){
