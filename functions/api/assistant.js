@@ -1,16 +1,31 @@
 const MODEL="@cf/zai-org/glm-4.7-flash";
-const FACTS=`VERIFIED STUDIO FACTS (source of truth: current published package pages and package-builder code):
-Business: New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar West, Maharashtra 401501. Led by Neeraj Agrawal. Established 2005; 21+ years of experience. Studio hours: daily 09:00 AM–09:00 PM IST. Email: studioboisar@gmail.com. Phone/WhatsApp: +91 98345 32026; alternate phone +91 95183 38106.
-Services: wedding photography, pre-wedding photography, event photography, traditional and professional photography/videography, candid photography, cinematic films, drone coverage, LED screens, live streaming, photo albums and Instagram reels.
-EXACT PUBLISHED PACKAGE PRICES (INR; quote these exact amounts; do not use old prices or round them):
-- Essential: ₹39,999. Published inclusions: 2-day traditional photography and videography, standard photo album, video editing. Studio benefits: photo calendar, mini album and 8×12-inch photo frame.
-- Classic: ₹89,999. Published inclusions: 2-day traditional photography and videography, 1-day candid photography, 1-day LED screen (8×12 ft), standard album and premium video editing. Studio benefits: photo calendar, mini album, HD premium fibre frame (8×12 in) and 2 Instagram reels.
-- Premium: ₹1,39,999. Published inclusions: 2-day professional photography and videography, 1-day professional candid photography, 2-day LED coverage (one screen each day), 1-day drone shoot and 1-day cinematic shoot, premium album and premium video editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (12×18 in) and 2 Instagram reels.
-- Luxury: ₹2,09,999. Published inclusions: 2-day professional photography and videography, 2-day professional candid photography, 2-day LED coverage (one screen each day), 1-day drone shoot, 2-day cinematic shoot, 2-day live streaming, luxury photo album and prestige film editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (12×18 in), 2 Instagram reels and magic mug.
-- Signature Elite: ₹2,59,999. Published inclusions: 2-day professional photography and videography, 2-day professional candid photography, 2-day LED coverage (two screens each day), 2-day drone shoot, 2-day cinematic shoot, 2-day live streaming, Royal Edition album and prestige film editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (16×20 in), 2 Instagram reels and magic mug.
-Cheapest listed fixed package: Essential at ₹39,999. Do not describe the Build Your Own option as a fixed package or claim it is cheaper without knowing the selected services.
-BUILD YOUR OWN PACKAGE BASE RATES (INR; prices are per selected day/reel/event as applicable): Standard photography ₹6,000/day; professional photography ₹9,000/day; standard videography ₹7,000/day; professional videography ₹10,000/day; standard candid photography ₹7,000/day; professional candid photography ₹10,000/day; cinematic wedding film ₹12,000/day; drone coverage ₹8,000/day; LED screen (8×12 ft) ₹15,000/day; live streaming ₹6,000/day; standard Instagram reel ₹6,000/reel; premium Instagram reel ₹8,000/reel; standard video editing ₹10,000/event; premium video editing ₹15,000/event; standard album ₹10,000/event; premium album ₹15,000/event. Custom LED sizes larger than 8×12 ft require studio confirmation and are not included in the displayed estimate until separately quoted.
-Other: Booking date availability and final quotation must be confirmed by the studio. Do not claim a booking is made or a date is confirmed. Do not invent payment schedules, GST/tax status, discounts, extra-day charges, travel terms, raw-file policies, photo counts or delivery dates; these details are not verified in the current assistant data and must be referred to the studio team.`;
+const FACTS=`VERIFIED STUDIO FACTS — SOURCE OF TRUTH: PUBLISHED ENGLISH PACKAGES PAGE AND ITS BUILDER SCRIPT. If another source or chat history conflicts, these values win.
+BUSINESS: New Pratibha Digital Studio, led by Neeraj Agrawal; documenting celebrations since 2005; 21+ years' experience; Ostwal Empire, Tarapur Road, Boisar West, Maharashtra 401501; daily 09:00 AM–09:00 PM IST; studioboisar@gmail.com; +91 98345 32026 and +91 95183 38106.
+SERVICES: Wedding, event and commercial photography/videography; traditional and professional photo/video coverage; candid photography; cinematic wedding film; drone coverage; LED screens; live streaming; photo albums; Instagram reels.
+FIVE FIXED COLLECTIONS — EXACT PUBLISHED PACKAGE PRICES:
+1) Essential — ₹39,999/package. 2-day traditional photography + 2-day traditional videography; standard album; video editing. Studio benefits: photo calendar, mini album, 8×12-inch photo frame.
+2) Classic — ₹89,999/package. 2-day traditional photography + 2-day traditional videography; 1-day candid photography; 1-day LED screen (8×12 ft); standard album; premium video editing. Studio benefits: photo calendar, mini album, HD premium fibre frame (8×12 in), 2 Instagram reels.
+3) Premium — ₹1,39,999/package. 2-day professional photography + 2-day professional videography; 1-day professional candid photography; 2-day LED coverage (one screen each day); 1-day drone shoot; 1-day cinematic shoot; premium album; premium video editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (12×18 in), 2 Instagram reels.
+4) Luxury — ₹2,09,999/package. 2-day professional photography + 2-day professional videography; 2-day professional candid photography; 2-day LED coverage (one screen each day); 1-day drone shoot; 2-day cinematic shoot; 2-day live streaming; luxury photo album; prestige film editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (12×18 in), 2 Instagram reels, magic mug. This is marked as the studio recommendation on the website.
+5) Signature Elite — ₹2,59,999/package. 2-day professional photography + 2-day professional videography; 2-day professional candid photography; 2-day LED coverage (two screens each day); 2-day drone shoot; 2-day cinematic shoot; 2-day live streaming; Royal Edition album; prestige film editing. Studio benefits: photo calendar, mini album, LED premium fibre frame (16×20 in), 2 Instagram reels, magic mug.
+COMPARISON TABLE — EXACT PUBLISHED ROWS (Essential | Classic | Premium | Luxury | Signature Elite):
+Photo + video coverage: 2 days in every collection (Essential and Classic specify traditional; Premium, Luxury and Signature Elite specify professional).
+Candid photography: Not included | 1 day | 1 day | 2 days | 2 days.
+LED screens: Not included | 1 screen for 1 day | 1 screen for 2 days | 1 screen for 2 days | 2 screens for 2 days.
+Drone coverage: Not included | Not included | 1 day | 1 day | 2 days.
+Cinematic coverage: Not included | Not included | 1 day | 2 days | 2 days.
+Live streaming: Not included | Not included | Not included | 2 days | 2 days.
+Album: Standard | Standard | Premium | Luxury | Royal Edition.
+Do not claim that one package includes something marked not included. Do not say Premium has live streaming. Do not mix up LED screen count and number of days.
+PUBLISHED ADD-ON PRICES (different from Build Your Own calculator rates; never conflate the two):
+Cinematic Wedding Film ₹18,000/1 day; Drone Coverage ₹12,000/1 day; Instagram Reel ₹5,000 standard or ₹10,000 premium per reel; LED Screen ₹15,000/1 day; Photography Only ₹6,000/1 day; Videography Only ₹7,000/1 day; Live Streaming ₹10,000/1 day.
+BUILD YOUR OWN PACKAGE CALCULATOR RATES (the calculator uses these separate rates):
+Photography Standard ₹6,000/day; Photography Professional ₹9,000/day; Videography Standard ₹7,000/day; Videography Professional ₹10,000/day; Candid Photography Standard ₹7,000/day; Candid Photography Professional ₹10,000/day; Cinematic Wedding Film ₹12,000/day; Drone Coverage ₹8,000/day; LED Screen (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day; Standard Instagram Reel ₹6,000/reel; Premium Instagram Reel ₹8,000/reel; Standard Video Editing ₹10,000/event; Premium Video Editing ₹15,000/event; Standard Album ₹10,000/event; Premium Album ₹15,000/event. Custom LED larger than 8×12 ft is not included in the displayed estimate; dimensions and extra rate must be confirmed separately.
+IMPORTANT PRICE DISTINCTION: Add-on menu prices and Build Your Own calculator rates are two different published price lists and do not always match. When the visitor asks about a specific context, use only that list. If context is unclear, explain the difference and ask whether they mean the add-on menu or custom package calculator.
+PACKAGE TERMS: 50% to confirm booking, 40% on event day, 10% on final delivery. Quotation valid for 15 days. Album design is shared for approval before printing; post-print changes cost extra; size/format/copies/sheet count agreed separately. Edited deliverables are supplied as agreed. Raw-photo links expire after 2 months and stored raw photos are deleted; raw video is not shared through a link. Outstation travel, food and accommodation costs apply as agreed. The published page states the studio is currently not GST-registered and does not charge GST presently. Date changes are free only when studio and required team are available. Before quotation finalisation and resource booking, advance is refunded in full; afterwards, only actual documented non-recoverable booking costs may be deducted. LED/drone/live-streaming depend on venue permissions, connectivity, setup and availability. Exact event scope, team allocation and deliverables are set in written quotation. Client photos/videos are used publicly only with explicit permission.
+PACKAGE COVERAGE: Calculated by event days, not number of functions; multiple functions on one day count as one event day. Final scope is governed by accepted written quotation. Small events may be scoped by duration.
+BOOKING: Date/team availability is not confirmed until studio confirms it in writing. Do not claim a booking or date is reserved.
+`;`;
 const SITE_GUIDE=`
 AUDITED WEBSITE NAVIGATION AND CONTENT MAP (based on current English, Hindi and Marathi home pages and package pages):
 
@@ -71,6 +86,53 @@ export async function onRequestPost({request,env}){
  const history=Array.isArray(body.history)?body.history.slice(-8).map(x=>({role:x&&x.role==="assistant"?"assistant":"user",content:typeof(x&&x.content)==="string"?x.content.slice(0,1400):""})).filter(x=>x.content):[];
  const lang=["en","hi","mr"].includes(body.language)?body.language:"en";
  const language=lang==="hi"?"Reply in natural Hindi/Hinglish, matching the visitor.":lang==="mr"?"Reply in natural Marathi and understand mixed Marathi/Hindi/English.":"Reply in the visitor's language; understand Hindi, English, Marathi and Roman-script Hinglish.";
+
+ const romanHindi=/(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)/i.test(message);
+ const useHindi=lang==="hi"||romanHindi;
+ const useMarathi=lang==="mr";
+ const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
+ const matched=names.find(n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(message));
+ const comparisonIntent=/(compar|compare|difference|differ|versus|\bvs\b|farak|antar|tulana|तुलना|फरक|काय फरक|कौन.*अच्छा|best.*package)/i.test(message);
+ const priceIntent=/(price|pricing|cost|rate|amount|kitn|keemat|daam|रुपये|किंमत|किंमत|किती|कितना|कितने|भाव|रेट)/i.test(message);
+ const packageIntent=/(package|collection|पैकेज|पॅकेज)/i.test(message);
+ const listIntent=/(all|list|sabhi|saare|sare|sab|kitne package|packages? ke naam|price list|पूरी सूची|सभी पैकेज|सगळे पॅकेज)/i.test(message);
+ const packages=[
+  {name:"Essential",price:"₹39,999",short:"2-day traditional photo + video; standard album; video editing. Free photo calendar, mini album and 8×12-inch frame."},
+  {name:"Classic",price:"₹89,999",short:"2-day traditional photo + video; 1-day candid; 1-day LED (one screen); standard album; premium video editing. Free calendar, mini album, 8×12-inch HD premium fibre frame and 2 reels."},
+  {name:"Premium",price:"₹1,39,999",short:"2-day professional photo + video; 1-day professional candid; 2-day LED (one screen/day); 1-day drone; 1-day cinematic; premium album and premium video editing. Free calendar, mini album, 12×18-inch LED premium fibre frame and 2 reels."},
+  {name:"Luxury",price:"₹2,09,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (one screen/day); 1-day drone; 2-day cinematic; 2-day live streaming; luxury album and prestige film editing. Free calendar, mini album, 12×18-inch frame, 2 reels and magic mug. Studio recommendation."},
+  {name:"Signature Elite",price:"₹2,59,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (two screens/day); 2-day drone; 2-day cinematic; 2-day live streaming; Royal Edition album and prestige film editing. Free calendar, mini album, 16×20-inch frame, 2 reels and magic mug."}
+ ];
+ if(packageIntent&&(comparisonIntent||(/studio.*comparison|package.*comparison|compare.*package/i.test(message)))){
+  const rows=[
+   "Photo + video: 2 days in all packages (Essential/Classic traditional; Premium/Luxury/Signature Elite professional).",
+   "Candid: Essential — not included; Classic — 1 day; Premium — 1 day; Luxury — 2 days; Signature Elite — 2 days.",
+   "LED: Essential — not included; Classic — 1 screen/1 day; Premium — 1 screen/2 days; Luxury — 1 screen/2 days; Signature Elite — 2 screens/2 days.",
+   "Drone: Essential/Classic — not included; Premium/Luxury — 1 day; Signature Elite — 2 days.",
+   "Cinematic: Essential/Classic — not included; Premium — 1 day; Luxury/Signature Elite — 2 days.",
+   "Live streaming: Essential/Classic/Premium — not included; Luxury/Signature Elite — 2 days.",
+   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
+  ];
+  const intro=useMarathi?"वेबसाइटवरील अधिकृत पॅकेज तुलना अशी आहे:":useHindi?"Website par diye gaye packages ka exact comparison ye hai:":"Here is the exact comparison published on the website:";
+  const tail=useMarathi?" Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे.":" Luxury is marked as the studio recommendation.";
+  return reply({answer:intro+"\n"+rows.join("\n")+tail+"\nFinal coverage and availability are confirmed in the written quotation.",model:"verified-package-data"});
+ }
+ if(packageIntent&&matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
+  const p=packages.find(x=>x.name===matched);
+  const lead=useMarathi?"":useHindi?"":"";
+  return reply({answer:lead+p.name+" — "+p.price+" / package.\n"+p.short+"\nFinal scope is confirmed in the written quotation.",model:"verified-package-data"});
+ }
+ if(packageIntent&&(priceIntent||listIntent)){
+  const list=packages.map(p=>p.name+" — "+p.price).join("\n");
+  const lead=useMarathi?"पाच निश्चित पॅकेजेसच्या वेबसाइटवरील किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:";
+  return reply({answer:lead+"\n"+list+"\nCustom package ka price aapke selected services par depend karta hai; woh fixed package nahi hai.",model:"verified-package-data"});
+ }
+ if(packageIntent&&/(add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन)/i.test(message)){
+  return reply({answer:"Published add-on rates: Cinematic Wedding Film ₹18,000/day; Drone ₹12,000/day; Instagram Reel ₹5,000 Standard / ₹10,000 Premium per reel; LED Screen ₹15,000/day; Photography Only ₹6,000/day; Videography Only ₹7,000/day; Live Streaming ₹10,000/day. Note: Build Your Own Package calculator has a separate rate list; these two lists must not be mixed.",model:"verified-package-data"});
+ }
+ if(packageIntent&&/(payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स)/i.test(message)){
+  return reply({answer:"Website ke published payment terms: 50% booking confirm karte waqt, 40% event ke din, aur 10% final delivery par. Quotation 15 din valid rehta hai. Date aur team availability studio se written confirmation ke baad hi final hoti hai.",model:"verified-package-data"});
+ }
  const system=`You are the official New Pratibha Digital Studio website assistant. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.
 
 ANSWER QUALITY AND STYLE:
@@ -84,15 +146,8 @@ ANSWER QUALITY AND STYLE:
 8. NEVER show a URL, website address, domain name, or text beginning with http, https, or www in any answer, unless the visitor explicitly asks for a direct website/WhatsApp link. This rule overrides all examples, history and facts. If they do not ask for a link, explain the navigation using visible menu labels only.
 7. NEVER display any website address or URL in a normal answer, including text beginning with http, https, www, shortened links, domains, or WhatsApp links. Do not print or spell out URLs even when they appear in internal reference data or conversation history. Only provide a URL if the visitor explicitly requests a direct link, website link, or WhatsApp link. Otherwise describe the visible menu/button/section path in words. This rule applies in every language.
 
-PACKAGE DISCOVERY / NAVIGATION (high priority):
-If the visitor asks where to see/find/check/view packages, or phrases it informally like "package kaha milega", "package kaha dekhu", "package kaise dekhe", answer clearly along these lines in their language:
-"Website ke Menu par click kijiye, phir Packages option select kijiye. Wahan aapko hamare 5 ready-made packages milenge: Essential, Classic, Premium, Luxury aur Signature Elite. Agar aap apni requirement ke hisaab se khud package banana chahte hain, toh Menu mein Build Your Package option par click kijiye. Wahan aap apni pasand ki services select karke package bana sakte hain."
-MANDATORY CUSTOMER-FACING FORMAT for package location questions: show the navigation as visible menu steps, never as a page address:
-- "Menu → Packages" — yahan 5 ready-made packages milenge: Essential, Classic, Premium, Luxury aur Signature Elite.
-- "Menu → Build Your Package" — yahan customer apni requirement ke hisaab se services select karke apna package bana sakta hai.
-In Hinglish, phrase it naturally, for example: "Menu par click kijiye → Packages select kijiye. Yahan aapko 5 ready-made packages milenge: Essential, Classic, Premium, Luxury aur Signature Elite. Apna khud ka package banana ho, toh Menu → Build Your Package par jaiye. Wahan aap apni pasand ki services select kar sakte hain."
-Always use the arrow symbol (→) between visible menu choices when giving these directions. Never say or print any page location such as en/package.html, en/packages.html, /packages, a route, a filename, or a URL unless the visitor explicitly asks for a direct link. This prohibition applies even if the visitor asks "location", "page address", "kahan open hota hai" or similar; explain the visible menu path instead.
-Do not replace this with a description of package inclusions. Preserve the exact visible option name "Build Your Package".
+PACKAGE NAVIGATION:
+The Packages & Pricing page is reached through the main website menu → Packages & Pricing, or from the home page Gallery section → Packages & Pricing card. The page contains five fixed collections and a Build Your Own Package button inside that page. Build Your Own Package is NOT a main-menu item and is NOT a sixth fixed package. Give these exact paths; do not invent a separate menu option.
 
 GALLERY / PHOTO DISCOVERY (use when visitor asks where they can see photos/pictures/images):
 Tell them: "Aap website ke Menu mein Gallery par jaiye. Wahan Wedding, Pre-Wedding aur Event jaise categories mein photos dekh sakte hain. Apni pasand ki category select karke photos dekhiye."
@@ -112,6 +167,6 @@ For booking questions, explain the relevant booking steps and guide the visitor 
 
 Internal reference only (never print these route strings unless the visitor explicitly asks for a direct link): Booking / ${lang}/#booking ; Packages / ${lang}/packages.html ; WhatsApp https://wa.me/919834532026.
 VERIFIED STUDIO FACTS: ${FACTS}`;
- try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:420,chat_template_kwargs:{enable_thinking:false},temperature:0.35});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/https?\s*:\s*\/\s*\/[^\s<>()]+/gi,"").replace(/www\s*\.[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/\b(?:pages\/)?(?:en|hi|mr)\/[a-z0-9_-]+\.html(?:#[^\s]*)?/gi,"").replace(/\s*\(\s*\)\s*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
+ try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:650,chat_template_kwargs:{enable_thinking:false},temperature:0.2});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/https?\s*:\s*\/\s*\/[^\s<>()]+/gi,"").replace(/www\s*\.[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/\b(?:pages\/)?(?:en|hi|mr)\/[a-z0-9_-]+\.html(?:#[^\s]*)?/gi,"").replace(/\s*\(\s*\)\s*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
  catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);return reply({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:"AI assistant abhi busy hai. Thodi der baad try karein ya WhatsApp par team se baat karein."},503);}
 }
