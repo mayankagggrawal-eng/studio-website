@@ -23,6 +23,16 @@ BUILD YOUR OWN PACKAGE CALCULATOR RATES (the calculator uses these separate rate
 Photography Standard ₹6,000/day; Photography Professional ₹9,000/day; Videography Standard ₹7,000/day; Videography Professional ₹10,000/day; Candid Photography Standard ₹7,000/day; Candid Photography Professional ₹10,000/day; Cinematic Wedding Film ₹12,000/day; Drone Coverage ₹8,000/day; LED Screen (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day; Standard Instagram Reel ₹6,000/reel; Premium Instagram Reel ₹8,000/reel; Standard Video Editing ₹10,000/event; Premium Video Editing ₹15,000/event; Standard Album ₹10,000/event; Premium Album ₹15,000/event. Custom LED larger than 8×12 ft is not included in the displayed estimate; dimensions and extra rate must be confirmed separately.
 IMPORTANT PRICE DISTINCTION: Add-on menu prices and Build Your Own calculator rates are two different published price lists and do not always match. When the visitor asks about a specific context, use only that list. If context is unclear, explain the difference and ask whether they mean the add-on menu or custom package calculator.
 PACKAGE TERMS: 50% to confirm booking, 40% on event day, 10% on final delivery. Quotation valid for 15 days. Album design is shared for approval before printing; post-print changes cost extra; size/format/copies/sheet count agreed separately. Edited deliverables are supplied as agreed. Raw-photo links expire after 2 months and stored raw photos are deleted; raw video is not shared through a link. Outstation travel, food and accommodation costs apply as agreed. The published page states the studio is currently not GST-registered and does not charge GST presently. Date changes are free only when studio and required team are available. Before quotation finalisation and resource booking, advance is refunded in full; afterwards, only actual documented non-recoverable booking costs may be deducted. LED/drone/live-streaming depend on venue permissions, connectivity, setup and availability. Exact event scope, team allocation and deliverables are set in written quotation. Client photos/videos are used publicly only with explicit permission.
+HOMEPAGE FAQ — VERIFIED ANSWERS:
+1. Reserve a shoot date: share event type, date and location through the Plan Your Shoot booking form. Team discusses availability and suitable package. The home FAQ says date is confirmed once booking advance is received; package terms also require date/team/scope to be confirmed in writing. Never claim availability before studio confirmation.
+2. Payment schedule: 50% at booking, 40% on event day, 10% at final delivery; package-specific terms are confirmed before booking.
+3. Travel: studio accepts wedding, pre-wedding and event assignments beyond Boisar, including locations across India. Travel/stay requirements and costs are discussed based on venue; package terms say outstation travel, food and accommodation costs apply as agreed.
+4. Package inclusions depend on selected package; direct customers to Packages & Pricing and its comparison.
+5. Edited photo count depends on selected package, event duration and coverage; no fixed count is published in the homepage FAQ.
+6. Delivery time depends on event, editing workload and deliverables; expected timeline is confirmed with the client. Do not invent a number of days.
+7. Custom packages/additional coverage can be discussed; availability and charges must be confirmed.
+8. Studio visits are welcome in Boisar; call or WhatsApp before visiting.
+BOOKING FORM: Plan Your Shoot fields include name, phone number, shoot type, event location, event date and optional additional details. Shoot types: Wedding Photography, Pre-Wedding Shoot, Baby Shoot, Maternity Shoot, Birthday Event, Corporate Event, Portrait Photography, Other Event. Sending the enquiry is not the same as a confirmed booking.
 PACKAGE COVERAGE: Calculated by event days, not number of functions; multiple functions on one day count as one event day. Final scope is governed by accepted written quotation. Small events may be scoped by duration.
 BOOKING: Date/team availability is not confirmed until studio confirms it in writing. Do not claim a booking or date is reserved.
 `;
@@ -55,6 +65,18 @@ PACKAGES PAGE:
 - Build Your Own Package is a custom selection flow on the Packages & Pricing page, not a sixth fixed package or a separate top-level menu item.
 - Full catalogue PDF is available on Packages & Pricing using "Download Full Catalogue PDF" (translated equivalents in Hindi/Marathi). Never expose its file path or raw link.
 
+HOMEPAGE FAQ AND BOOKING DETAILS:
+- FAQ location: home page → Frequently Asked Questions (not a main-menu item). It answers: date reservation; 50/40/10 payment; outstation travel across India; package inclusions; edited photo count; delivery timeline; package customization/add-ons; studio visit.
+- No exact edited-photo count or fixed delivery duration is published in the FAQ. Explain that both depend on package, event duration, coverage and editing workload; team confirms expected timeline.
+- Booking path: Menu → Booking → Plan Your Shoot. Form fields: Your Name, Phone Number, Select Shoot Type, Event Location, Event Date, Additional Details (Optional), then Send Booking Enquiry. Shoot types: Wedding Photography, Pre-Wedding Shoot, Baby Shoot, Maternity Shoot, Birthday Event, Corporate Event, Portrait Photography, Other Event.
+- A submitted enquiry is not a confirmed booking. Date/team availability and final scope must be confirmed by the studio; published payment terms are 50% at booking, 40% event day, 10% final delivery.
+- Contact: call or WhatsApp +91 98345 32026 / +91 95183 38106; email studioboisar@gmail.com. Visit: Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. Open daily 09:00 AM–09:00 PM. Call/WhatsApp before visiting.
+- Outstation assignments: wedding, pre-wedding and event shoots beyond Boisar, including across India; travel/stay requirements and costs are discussed according to venue.
+- No fixed edited-photo count or guaranteed delivery-day count is published. Never invent either.
+- Album Design: dedicated page is reached through the Album Design gallery/service card; it showcases premium album design and a Luxury Design collection with an Explore Albums action. Do not invent album prices or sizes; these are agreed separately.
+- Packages page has its own internal catalogue menu with Overview, Photography Collections, Compare Packages, Additional Services, Terms & Policies, Frequently Asked Questions, Our Studio & Contact, Photo Gallery and Start an Enquiry. These are sections within the package page, not the main home navigation.
+- Main home menu also includes Rate Us. FAQ is a home-page section, not a main-menu link.
+- If a visitor asks to compare New Pratibha Digital Studio with a different photography studio, explain that verified competitor pricing/features are not in the website data; do not invent competitor comparisons.
 VISIBLE LANGUAGE LABELS:
 - English: Gallery, About, Services, Packages & Pricing, Portfolio, Booking, Contact, Location.
 - Hindi: गैलरी, हमारे बारे में, सेवाएँ, पैकेज और कीमत, गैलरी (portfolio nav label is currently "गैलरी"), बुकिंग, संपर्क, लोकेशन.
@@ -81,6 +103,7 @@ export async function onRequestPost({request,env}){
  if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED",message:"AI service abhi connect nahi hua hai. Cloudflare Pages mein Workers AI binding 'AI' add karke redeploy karna hoga."},503);
  if(Number(request.headers.get("Content-Length")||0)>12000)return reply({error:"Request too large."},413);
  let body;try{body=await request.json();}catch{return reply({error:"Invalid request."},400);}
+ if(JSON.stringify(body).length>16000)return reply({error:"Request too large."},413);
  const message=typeof body.message==="string"?body.message.trim():"";
  if(!message||message.length>1400)return reply({error:"Please enter a message under 1,400 characters."},400);
  const history=Array.isArray(body.history)?body.history.slice(-8).map(x=>({role:x&&x.role==="assistant"?"assistant":"user",content:typeof(x&&x.content)==="string"?x.content.slice(0,1400):""})).filter(x=>x.content):[];
