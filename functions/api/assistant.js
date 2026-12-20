@@ -119,7 +119,7 @@ export async function onRequestPost({request,env}){
  const language=lang==="hi"?"Reply in natural Hindi/Hinglish, matching the visitor.":lang==="mr"?"Reply in natural Marathi and understand mixed Marathi/Hindi/English.":"Reply in the visitor's language; understand Hindi, English, Marathi and Roman-script Hinglish.";
 
 
- const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|$)/i.test(message);
+ const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|[.,!?]|$)/i.test(message);
  const useHindi=lang==="hi"||romanHindi;
  const useMarathi=lang==="mr";
  const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
