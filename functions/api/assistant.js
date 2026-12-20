@@ -87,14 +87,16 @@ export async function onRequestPost({request,env}){
  const lang=["en","hi","mr"].includes(body.language)?body.language:"en";
  const language=lang==="hi"?"Reply in natural Hindi/Hinglish, matching the visitor.":lang==="mr"?"Reply in natural Marathi and understand mixed Marathi/Hindi/English.":"Reply in the visitor's language; understand Hindi, English, Marathi and Roman-script Hinglish.";
 
+
  const romanHindi=/(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)/i.test(message);
  const useHindi=lang==="hi"||romanHindi;
  const useMarathi=lang==="mr";
  const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
  const matched=names.find(n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(message));
  const comparisonIntent=/(compar|compare|difference|differ|versus|\bvs\b|farak|antar|tulana|तुलना|फरक|काय फरक|कौन.*अच्छा|best.*package)/i.test(message);
- const priceIntent=/(price|pricing|cost|rate|amount|kitn|keemat|daam|रुपये|किंमत|किंमत|किती|कितना|कितने|भाव|रेट)/i.test(message);
+ const priceIntent=/(price|pricing|cost|rate|amount|kitn|keemat|daam|रुपये|किंमत|किती|कितना|कितने|भाव|रेट)/i.test(message);
  const packageIntent=/(package|collection|पैकेज|पॅकेज)/i.test(message);
+ const builderIntent=/(build your own|custom package|customi[sz]|apna package|khud.*package|calculator|अपना पैकेज|कस्टम पैकेज|स्वतः.*पॅकेज)/i.test(message);
  const listIntent=/(all|list|sabhi|saare|sare|sab|kitne package|packages? ke naam|price list|पूरी सूची|सभी पैकेज|सगळे पॅकेज)/i.test(message);
  const packages=[
   {name:"Essential",price:"₹39,999",short:"2-day traditional photo + video; standard album; video editing. Free photo calendar, mini album and 8×12-inch frame."},
@@ -103,9 +105,26 @@ export async function onRequestPost({request,env}){
   {name:"Luxury",price:"₹2,09,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (one screen/day); 1-day drone; 2-day cinematic; 2-day live streaming; luxury album and prestige film editing. Free calendar, mini album, 12×18-inch frame, 2 reels and magic mug. Studio recommendation."},
   {name:"Signature Elite",price:"₹2,59,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (two screens/day); 2-day drone; 2-day cinematic; 2-day live streaming; Royal Edition album and prestige film editing. Free calendar, mini album, 16×20-inch frame, 2 reels and magic mug."}
  ];
- if(packageIntent&&(comparisonIntent||(/studio.*comparison|package.*comparison|compare.*package/i.test(message)))){
-  const rows=[
-   "Photo + video: 2 days in all packages (Essential/Classic traditional; Premium/Luxury/Signature Elite professional).",
+ const intro=useMarathi?"वेबसाइटवरील अचूक माहिती:":useHindi?"Website par di gayi exact jankari:":"Exact information published on the website:";
+ if(packageIntent&&comparisonIntent){
+  const rows=useMarathi?[
+   "फोटो + व्हिडिओ: सर्व पॅकेजमध्ये 2 दिवस; Essential/Classic मध्ये Traditional आणि Premium पुढील पॅकेजमध्ये Professional.",
+   "Candid: Essential — नाही; Classic — 1 दिवस; Premium — 1 दिवस; Luxury — 2 दिवस; Signature Elite — 2 दिवस.",
+   "LED: Essential — नाही; Classic — 1 स्क्रीन/1 दिवस; Premium — 1 स्क्रीन/2 दिवस; Luxury — 1 स्क्रीन/2 दिवस; Signature Elite — 2 स्क्रीन/2 दिवस.",
+   "Drone: Essential/Classic — नाही; Premium/Luxury — 1 दिवस; Signature Elite — 2 दिवस.",
+   "Cinematic: Essential/Classic — नाही; Premium — 1 दिवस; Luxury/Signature Elite — 2 दिवस.",
+   "Live streaming: Essential/Classic/Premium — नाही; Luxury/Signature Elite — 2 दिवस.",
+   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
+  ]:useHindi?[
+   "Photo + Video: sabhi packages mein 2 din; Essential/Classic mein Traditional aur Premium se aage Professional.",
+   "Candid: Essential — nahi; Classic — 1 din; Premium — 1 din; Luxury — 2 din; Signature Elite — 2 din.",
+   "LED: Essential — nahi; Classic — 1 screen/1 din; Premium — 1 screen/2 din; Luxury — 1 screen/2 din; Signature Elite — 2 screens/2 din.",
+   "Drone: Essential/Classic — nahi; Premium/Luxury — 1 din; Signature Elite — 2 din.",
+   "Cinematic: Essential/Classic — nahi; Premium — 1 din; Luxury/Signature Elite — 2 din.",
+   "Live Streaming: Essential/Classic/Premium — nahi; Luxury/Signature Elite — 2 din.",
+   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
+  ]:[
+   "Photo + video: 2 days in all packages; Essential/Classic are Traditional, Premium and above are Professional.",
    "Candid: Essential — not included; Classic — 1 day; Premium — 1 day; Luxury — 2 days; Signature Elite — 2 days.",
    "LED: Essential — not included; Classic — 1 screen/1 day; Premium — 1 screen/2 days; Luxury — 1 screen/2 days; Signature Elite — 2 screens/2 days.",
    "Drone: Essential/Classic — not included; Premium/Luxury — 1 day; Signature Elite — 2 days.",
@@ -113,25 +132,28 @@ export async function onRequestPost({request,env}){
    "Live streaming: Essential/Classic/Premium — not included; Luxury/Signature Elite — 2 days.",
    "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
   ];
-  const intro=useMarathi?"वेबसाइटवरील अधिकृत पॅकेज तुलना अशी आहे:":useHindi?"Website par diye gaye packages ka exact comparison ye hai:":"Here is the exact comparison published on the website:";
-  const tail=useMarathi?" Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे.":" Luxury is marked as the studio recommendation.";
-  return reply({answer:intro+"\n"+rows.join("\n")+tail+"\nFinal coverage and availability are confirmed in the written quotation.",model:"verified-package-data"});
+  return reply({answer:intro+"\n"+rows.join("\n")+"\n"+(useMarathi?"Luxury हे वेबसाइटवर स्टुडिओची शिफारस म्हणून दाखवले आहे.":useHindi?"Luxury ko website par studio recommendation bataya gaya hai.":"Luxury is marked as the studio recommendation.")+" Final coverage written quotation mein confirm hoti hai.",model:"verified-package-data"});
+ }
+ if(packageIntent&&builderIntent&&priceIntent){
+  const lines=["Photography Standard ₹6,000/day; Professional ₹9,000/day","Videography Standard ₹7,000/day; Professional ₹10,000/day","Candid Standard ₹7,000/day; Professional ₹10,000/day","Cinematic Film ₹12,000/day; Drone ₹8,000/day; LED (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day","Instagram Reel Standard ₹6,000/reel; Premium ₹8,000/reel","Video Editing Standard ₹10,000/event; Premium ₹15,000/event","Album Standard ₹10,000/event; Premium ₹15,000/event"];
+  return reply({answer:(useHindi?"Build Your Own Package calculator ke rates ye hain:":useMarathi?"Build Your Own Package कॅल्क्युलेटरचे दर:":"Build Your Own Package calculator rates:")+"\n"+lines.join("\n")+"\nCustom LED size ka extra charge is estimate mein included nahi hota; studio se separately confirm hota hai. Ye calculator rates published add-on rates se alag hain.",model:"verified-package-data"});
+ }
+ if(packageIntent&&/(add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन)/i.test(message)){
+  return reply({answer:(useHindi?"Website par listed add-on rates:":useMarathi?"वेबसाइटवरील अतिरिक्त सेवांचे दर:":"Published add-on rates:")+" Cinematic Wedding Film ₹18,000/day; Drone ₹12,000/day; Instagram Reel ₹5,000 Standard / ₹10,000 Premium per reel; LED Screen ₹15,000/day; Photography Only ₹6,000/day; Videography Only ₹7,000/day; Live Streaming ₹10,000/day. Dhyan rahe: Build Your Own calculator ke rates alag hain.",model:"verified-package-data"});
  }
  if(packageIntent&&matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
   const p=packages.find(x=>x.name===matched);
-  const lead=useMarathi?"":useHindi?"":"";
-  return reply({answer:lead+p.name+" — "+p.price+" / package.\n"+p.short+"\nFinal scope is confirmed in the written quotation.",model:"verified-package-data"});
+  return reply({answer:p.name+" — "+p.price+" / package.\n"+(useHindi?"Ismein ye coverage aur benefits hain: ":useMarathi?"यामध्ये या सेवा आणि फायदे आहेत: ":"Included coverage and benefits: ")+p.short+"\n"+(useHindi?"Final scope written quotation mein confirm hota hai.":"Final scope is confirmed in the written quotation."),model:"verified-package-data"});
  }
  if(packageIntent&&(priceIntent||listIntent)){
   const list=packages.map(p=>p.name+" — "+p.price).join("\n");
-  const lead=useMarathi?"पाच निश्चित पॅकेजेसच्या वेबसाइटवरील किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:";
-  return reply({answer:lead+"\n"+list+"\nCustom package ka price aapke selected services par depend karta hai; woh fixed package nahi hai.",model:"verified-package-data"});
- }
- if(packageIntent&&/(add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन)/i.test(message)){
-  return reply({answer:"Published add-on rates: Cinematic Wedding Film ₹18,000/day; Drone ₹12,000/day; Instagram Reel ₹5,000 Standard / ₹10,000 Premium per reel; LED Screen ₹15,000/day; Photography Only ₹6,000/day; Videography Only ₹7,000/day; Live Streaming ₹10,000/day. Note: Build Your Own Package calculator has a separate rate list; these two lists must not be mixed.",model:"verified-package-data"});
+  return reply({answer:(useMarathi?"पाच निश्चित पॅकेजेसच्या अचूक किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:")+"\n"+list+"\n"+(useHindi?"Custom package ki ek fixed price nahi hai; selected services ke hisaab se estimate banta hai.":"A custom package has no single fixed price; its estimate depends on the selected services."),model:"verified-package-data"});
  }
  if(packageIntent&&/(payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स)/i.test(message)){
-  return reply({answer:"Website ke published payment terms: 50% booking confirm karte waqt, 40% event ke din, aur 10% final delivery par. Quotation 15 din valid rehta hai. Date aur team availability studio se written confirmation ke baad hi final hoti hai.",model:"verified-package-data"});
+  return reply({answer:"Published payment terms: 50% booking confirm karte waqt, 40% event ke din, aur 10% final delivery par. Quotation 15 din valid rehta hai. Date aur team availability studio se written confirmation ke baad hi final hoti hai.",model:"verified-package-data"});
+ }
+ if(packageIntent&&/(best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज)/i.test(message)){
+  return reply({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
  }
  const system=`You are the official New Pratibha Digital Studio website assistant. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.
 
