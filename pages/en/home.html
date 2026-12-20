@@ -145,6 +145,7 @@
   }
   </script>
   <link rel="stylesheet" href="../../css/contact-premium.css">
+  <link rel="stylesheet" href="../../css/booking-premium.css?v=20261220">
 </head>
 
 
@@ -872,50 +873,40 @@
     </div>
   </section>
 
-  <!-- Booking -->
-  <section class="booking" id="booking">
-    <h2 class="section-title">Book Your Shoot</h2>
-    <div class="booking-box">
-      <div class="input-group">
-        <input type="text" id="name" required>
-        <label for="name">Your Name</label>
+  <!-- Premium Booking Experience -->
+  <section class="booking npd-booking-premium" id="booking" aria-labelledby="npd-booking-title">
+    <div class="npd-booking-shell">
+      <div class="npd-booking-intro">
+        <span class="npd-booking-kicker"><span aria-hidden="true"></span> LET'S CREATE SOMETHING TIMELESS</span>
+        <h2 id="npd-booking-title">Your Story Deserves<br><em>To Be Remembered.</em></h2>
+        <p class="npd-booking-lead">Tell us what you are planning. Our photography team will help you shape the right shoot experience for your occasion.</p>
+        <div class="npd-booking-divider" aria-hidden="true"></div>
+        <div class="npd-booking-trust">
+          <div><strong>21+</strong><span>Years of experience</span></div>
+          <div><strong>Since 2005</strong><span>Capturing your moments</span></div>
+        </div>
+        <p class="npd-booking-note"><span aria-hidden="true">✦</span> Personal attention. Thoughtful planning. Timeless photographs.</p>
       </div>
-      <div class="input-group">
-        <input type="tel" id="phone" inputmode="tel" autocomplete="tel" required>
-        <label for="phone">Phone Number</label>
+      <div class="npd-booking-panel">
+        <div class="npd-booking-panel-head">
+          <div><span class="npd-booking-step">YOUR BOOKING ENQUIRY</span><h3>Plan Your Shoot</h3><p>Share a few details to get started.</p></div>
+          <span class="npd-booking-mark" aria-hidden="true">NPD</span>
+        </div>
+        <div class="booking-box npd-booking-form">
+          <div class="input-group"><input type="text" id="name" autocomplete="name" required><label for="name">Your Name</label></div>
+          <div class="input-group"><input type="tel" id="phone" inputmode="tel" autocomplete="tel" required><label for="phone">Phone Number</label></div>
+          <div class="input-group npd-booking-wide">
+            <select id="event" aria-label="Select shoot type" required>
+              <option value="">Select Shoot Type</option><option>Wedding Photography</option><option>Pre-Wedding Shoot</option><option>Baby Shoot</option><option>Maternity Shoot</option><option>Birthday Event</option><option>Corporate Event</option><option>Portrait Photography</option><option>Other</option>
+            </select>
+          </div>
+          <div class="input-group"><input type="text" id="location" autocomplete="street-address" required><label for="location">Event Location</label></div>
+          <div class="input-group"><input type="date" id="date" required><label for="date" class="date-label">Event Date</label></div>
+          <div class="input-group npd-booking-wide"><input type="text" id="message"><label for="message">Additional Details (Optional)</label></div>
+          <button type="button" data-action="send-whatsapp" class="hero-btn npd-booking-submit"><span>Send Booking Enquiry</span><span aria-hidden="true">↗</span></button>
+          <p class="npd-booking-privacy"><span aria-hidden="true">◉</span> Choose Call or WhatsApp to continue.</p>
+        </div>
       </div>
-      <div class="input-group">
-
-        <select id="event" aria-label="Select shoot type" required>
-          <option value="">Select Shoot Type</option>
-          <option>Wedding Photography</option>
-          <option>Pre-Wedding Shoot</option>
-          <option>Baby Shoot</option>
-          <option>Maternity Shoot</option>
-          <option>Birthday Event</option>
-          <option>Corporate Event</option>
-          <option>Portrait Photography</option>
-           <option>Other</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <input type="text" id="location" required>
-        <label for="location">Event Location</label>
-      </div>
-      <div class="input-group">
-        <input type="text" id="message">
-        <label for="message">Additional Details</label>
-      </div>
-
-
-      <div class="input-group">
-        <input type="date" id="date" required>
-        <label for="date" class="date-label">Events--Date</label>
-      </div>
-
-
-
-      <button type="button" data-action="send-whatsapp" class="hero-btn">Submit on WhatsApp</button>
     </div>
   </section>
 
@@ -1051,6 +1042,7 @@
   </a>
 
   <script src="../../js/main.js"></script>
+  <script src="../../js/booking-enquiry-modal.js?v=20261220"></script>
  <script src="../../js/music-player.js"></script>
  <script src="../../js/navigation.js?v=20261218-gallery-css-pjax-v1" defer></script>
  <script type="module" src="../../js/camera-loader.js?v=20261216d"></script>
