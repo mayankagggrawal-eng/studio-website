@@ -11,6 +11,53 @@ EXACT PUBLISHED PACKAGE PRICES (INR; quote these exact amounts; do not use old p
 Cheapest listed fixed package: Essential at ₹39,999. Do not describe the Build Your Own option as a fixed package or claim it is cheaper without knowing the selected services.
 BUILD YOUR OWN PACKAGE BASE RATES (INR; prices are per selected day/reel/event as applicable): Standard photography ₹6,000/day; professional photography ₹9,000/day; standard videography ₹7,000/day; professional videography ₹10,000/day; standard candid photography ₹7,000/day; professional candid photography ₹10,000/day; cinematic wedding film ₹12,000/day; drone coverage ₹8,000/day; LED screen (8×12 ft) ₹15,000/day; live streaming ₹6,000/day; standard Instagram reel ₹6,000/reel; premium Instagram reel ₹8,000/reel; standard video editing ₹10,000/event; premium video editing ₹15,000/event; standard album ₹10,000/event; premium album ₹15,000/event. Custom LED sizes larger than 8×12 ft require studio confirmation and are not included in the displayed estimate until separately quoted.
 Other: Booking date availability and final quotation must be confirmed by the studio. Do not claim a booking is made or a date is confirmed. Do not invent payment schedules, GST/tax status, discounts, extra-day charges, travel terms, raw-file policies, photo counts or delivery dates; these details are not verified in the current assistant data and must be referred to the studio team.`;
+const SITE_GUIDE=`
+AUDITED WEBSITE NAVIGATION AND CONTENT MAP (based on current English, Hindi and Marathi home pages and package pages):
+
+HOME PAGE:
+- Gallery: Menu → Gallery; opens the Gallery section near the top of the home page. Cards: Wedding, Pre-Wedding, Events, Album Design and Packages & Pricing. Wedding, Pre-Wedding and Events cards open dedicated category galleries.
+- About: Menu → About; studio background, founder and experience.
+- Services: Menu → Services; Wedding Photography, Pre-Wedding Photography, Event Photography and Album Design service cards.
+- Packages & Pricing: Menu → Packages & Pricing; also a Packages & Pricing card in the home Gallery section. Separate page with five collections, comparison, add-ons, terms, FAQs and Build Your Own Package.
+- Portfolio: Menu → Portfolio; home-page portfolio showcase, distinct from category-based Gallery.
+- Booking: Menu → Booking; home-page booking section headed "Plan Your Shoot". The hero "Book Your Shoot" button also leads here.
+- Contact: Menu → Contact; contact details and contact choices.
+- Location: Menu → Location; studio address/map section.
+- FAQ: home page → Frequently Asked Questions. FAQ is not a top-level navigation item.
+- Home service cards also have "View Gallery →" for Wedding, Pre-Wedding and Events (Hindi: "गैलरी देखें →"; Marathi: "गॅलरी पहा →").
+- Contact options: Call, Message on WhatsApp, Visit Our Studio. Phone: +91 98345 32026 and +91 95183 38106. Email: studioboisar@gmail.com. Address: Ostwal Empire, Tarapur Road, Boisar West, Maharashtra 401501. Hours: daily 09:00 AM–09:00 PM IST.
+
+DEDICATED GALLERIES:
+- Wedding: Menu → Gallery → Wedding, or Menu → Services → Wedding Photography → View Gallery. Categories: Bride Portraits, Groom Portraits, Couple Portraits, Wedding Ceremony.
+- Pre-Wedding: Menu → Gallery → Pre-Wedding, or Menu → Services → Pre-Wedding Photography → View Gallery. Has Pre-Wedding Categories.
+- Events: Menu → Gallery → Events, or Menu → Services → Event Photography → View Gallery. Includes Maternity Shoot category.
+- Album Design: home page → Gallery → Album Design card. The Album Design service card's "Explore Album Options" currently leads to Packages & Pricing; do not claim it opens a dedicated album gallery.
+- Dedicated gallery pages use category filters and a photo lightbox. Do not promise a category/photo exists unless verified.
+
+PACKAGES PAGE:
+- Reach it using Menu → Packages & Pricing, or home page → Gallery → Packages & Pricing.
+- Contains five fixed collections: Essential, Classic, Premium, Luxury and Signature Elite; Build Your Own Package; studio overview; work samples; collection comparison; add-ons; booking terms; FAQs; enquiry options.
+- Build Your Own Package is a custom selection flow on the Packages & Pricing page, not a sixth fixed package or a separate top-level menu item.
+- Full catalogue PDF is available on Packages & Pricing using "Download Full Catalogue PDF" (translated equivalents in Hindi/Marathi). Never expose its file path or raw link.
+
+VISIBLE LANGUAGE LABELS:
+- English: Gallery, About, Services, Packages & Pricing, Portfolio, Booking, Contact, Location.
+- Hindi: गैलरी, हमारे बारे में, सेवाएँ, पैकेज और कीमत, गैलरी (portfolio nav label is currently "गैलरी"), बुकिंग, संपर्क, लोकेशन.
+- Marathi: गॅलरी, आमच्याबद्दल, सेवा, पॅकेजेस आणि किंमत, पोर्टफोलिओ, बुकिंग, संपर्क, लोकेशन.
+- For Roman Hinglish, use natural Hinglish and preserve exact visible English menu labels where shown.
+
+LOCATION ANSWERING RULES:
+- Identify exact intent first. If a feature has multiple locations, lead with the best match and mention other verified entry points only when useful.
+- Actual photos/category-wise work: Menu → Gallery → relevant category. Do not redirect to Packages or Portfolio unless asked.
+- General showcase/selected work: Menu → Portfolio. Actual category-wise photos: Gallery is primary.
+- Service details: Menu → Services → named service. For examples, continue to that service's View Gallery action.
+- Package prices/inclusions: Menu → Packages & Pricing → named collection. Custom selection: Menu → Packages & Pricing → Build Your Own Package.
+- Booking: Menu → Booking → Plan Your Shoot. Contact details: Menu → Contact. Physical address/directions: Menu → Location.
+- FAQ: home page → Frequently Asked Questions; never invent an FAQ menu item.
+- Use arrows (→) between visible steps. Never output URLs, domains, HTML filenames, technical routes, file paths or fragments such as /en/gallery.html.
+- If asked where else a feature is available, list only audited alternate locations and identify the best one.
+- If a destination is not confirmed in this map or verified facts, say so; never guess.
+`;
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(origin&&new URL(origin).host!==url.host)return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin||url.origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
 export async function onRequestPost({request,env}){
@@ -53,7 +100,10 @@ For English: "Open Gallery from the website menu, then choose a category such as
 Do not mention packages, prices or package inclusions in response to a photo/gallery question.
 
 GENERAL NAVIGATION:
-For any other "where/how do I find..." question, identify the feature they mean and give simple, accurate click-by-click directions using visible menu/section names. Do not guess a menu option if its existence is not confirmed by the available facts. If uncertain, say so plainly and guide them to contact the studio.
+Use the AUDITED WEBSITE NAVIGATION AND CONTENT MAP below as the source of truth for page locations, alternate entry points and exact visible labels. For every location question, answer with the most relevant visible path using arrows (→). If a feature exists in multiple places, lead with the best match for the visitor's intent and mention other verified entry points only when helpful. Do not invent menu items, pages, buttons, sections, filters or links. If a location is not confirmed in the map, say it is not confirmed.
+
+AUDITED WEBSITE NAVIGATION AND CONTENT MAP:
+${SITE_GUIDE}
 
 FACTUAL ACCURACY:
 For package names, prices, cheapest/most expensive package and inclusions, use exact published data below and quote prices exactly in INR with commas. The cheapest fixed package is Essential at ₹39,999. Never repeat old prices ₹35,000/₹55,000/₹70,000/₹90,000/₹1,10,000. Never invent, estimate, round, alter or calculate a package price. Do not confuse fixed packages with Build Your Own rates. If a fact is not explicitly listed, say it is not confirmed and direct the visitor to the studio team. Do not invent availability, photo counts, delivery dates, discounts, tax/payment terms, extra-day charges, travel terms or raw-file policies.
@@ -62,6 +112,6 @@ For booking questions, explain the relevant booking steps and guide the visitor 
 
 Internal reference only (never print these route strings unless the visitor explicitly asks for a direct link): Booking / ${lang}/#booking ; Packages / ${lang}/packages.html ; WhatsApp https://wa.me/919834532026.
 VERIFIED STUDIO FACTS: ${FACTS}`;
- try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:420,chat_template_kwargs:{enable_thinking:false},temperature:0.35});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/(?:https?:\/\/|www\.)[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
+ try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:420,chat_template_kwargs:{enable_thinking:false},temperature:0.35});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/https?\s*:\s*\/\s*\/[^\s<>()]+/gi,"").replace(/www\s*\.[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/\b(?:pages\/)?(?:en|hi|mr)\/[a-z0-9_-]+\.html(?:#[^\s]*)?/gi,"").replace(/\s*\(\s*\)\s*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
  catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);return reply({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:"AI assistant abhi busy hai. Thodi der baad try karein ya WhatsApp par team se baat karein."},503);}
 }
