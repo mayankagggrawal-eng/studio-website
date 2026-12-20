@@ -1043,3 +1043,14 @@
   #main-content.npd-packages .pkg-enquiry-option{padding:15px 11px}
   #main-content.npd-packages .pkg-enquiry-option>a{font-size:12px}
 }
+
+
+/* Mobile-only concise Packages hero copy; desktop content remains unchanged. */
+@media(max-width:760px){
+ #main-content.npd-packages .pkg-hero .pkg-eyebrow{display:none}
+ #main-content.npd-packages .pkg-hero .pkg-desktop-copy{display:none}
+ #main-content.npd-packages .pkg-hero .pkg-mobile-copy{display:block}
+}
+@media(min-width:761px){
+ #main-content.npd-packages .pkg-hero .pkg-mobile-copy{display:none}
+}
