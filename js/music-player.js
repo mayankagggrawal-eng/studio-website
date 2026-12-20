@@ -460,7 +460,7 @@
 
         window.studioAudio.loop = true;
 
-        window.studioAudio.volume = 0.48;
+        window.studioAudio.volume = 0.50;
 
         // Do not download music while it is switched OFF.
         window.studioAudio.preload =
