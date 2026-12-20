@@ -627,6 +627,11 @@
 
     async function playMusic() {
 
+        if (window.npdAiAssistantOpen) {
+            updateMusicButton();
+            return;
+        }
+
         try {
 
             // Save ON preference before attempting playback.
@@ -694,6 +699,13 @@
         if (!button) return;
 
 
+        // Keep music locked OFF until the AI assistant is closed.
+        if (window.npdAiAssistantOpen) {
+            event.preventDefault();
+            updateMusicButton();
+            return;
+        }
+
         // Toggle playback without resetting saved position.
         if (!audio.paused) {
 
@@ -749,7 +761,7 @@
 
 
             // Resume only if the visitor's preference is ON.
-            if (readStorage(STORAGE_KEY) === "on") {
+            if (readStorage(STORAGE_KEY) === "on" && !window.npdAiAssistantOpen) {
 
                 window.studioResumeMusic();
 
@@ -802,7 +814,7 @@
 
     window.studioResumeMusic = async function () {
 
-        if (readStorage(STORAGE_KEY) !== "on") {
+        if (window.npdAiAssistantOpen || readStorage(STORAGE_KEY) !== "on") {
 
             updateMusicButton();
 
@@ -867,6 +879,7 @@
 
             if (
                 readStorage(STORAGE_KEY) === "on" &&
+                !window.npdAiAssistantOpen &&
                 audio.paused
             ) {
                 window.studioResumeMusic();
@@ -1067,7 +1080,7 @@
 
     function resumeOnUserGesture(event) {
 
-        if (readStorage(STORAGE_KEY) !== "on") {
+        if (window.npdAiAssistantOpen || readStorage(STORAGE_KEY) !== "on") {
             return;
         }
 
