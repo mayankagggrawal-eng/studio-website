@@ -1,0 +1,42 @@
+/* Premium booking section — all selectors scoped to #booking. */
+#booking.npd-booking-premium{position:relative;isolation:isolate;overflow:hidden;padding:clamp(64px,8vw,112px) clamp(18px,5vw,76px);text-align:left;background:radial-gradient(ellipse at 12% 45%,rgba(212,175,55,.105),transparent 42%),radial-gradient(ellipse at 88% 8%,rgba(212,175,55,.055),transparent 34%),linear-gradient(135deg,#090909 0%,#11100d 52%,#080808 100%);border-top:1px solid rgba(212,175,55,.16);border-bottom:1px solid rgba(212,175,55,.13)}
+#booking.npd-booking-premium:before,#booking.npd-booking-premium:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid rgba(212,175,55,.13);border-radius:50%}
+#booking.npd-booking-premium:before{width:420px;height:420px;right:-190px;top:-210px}
+#booking.npd-booking-premium:after{width:280px;height:280px;right:-120px;top:-140px;border-color:rgba(212,175,55,.08)}
+.npd-booking-shell{width:min(1160px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(34px,6vw,82px)}
+.npd-booking-intro{max-width:470px;padding:16px 0}
+.npd-booking-kicker,.npd-booking-step{display:inline-flex;align-items:center;gap:10px;color:#d8b85b;font-size:10px;font-weight:700;letter-spacing:.2em;line-height:1.5}
+.npd-booking-kicker>span{width:23px;height:1px;background:#d4af37;box-shadow:0 0 10px rgba(212,175,55,.45)}
+.npd-booking-intro h2{margin:24px 0 18px;color:#f6f1e6;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,4.5vw,64px);font-weight:500;letter-spacing:-.045em;line-height:1.08}
+.npd-booking-intro h2 em{color:#d8b85b;font-weight:500}
+.npd-booking-lead{max-width:410px;margin:0;color:rgba(245,241,231,.68);font-size:15px;line-height:1.85}
+.npd-booking-divider{width:min(100%,330px);height:1px;margin:34px 0 25px;background:linear-gradient(90deg,rgba(212,175,55,.7),rgba(212,175,55,0))}
+.npd-booking-trust{display:flex;flex-wrap:wrap;gap:30px}
+.npd-booking-trust>div{display:grid;gap:6px}
+.npd-booking-trust strong{color:#e4c66d;font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:500;letter-spacing:-.02em}
+.npd-booking-trust span{color:rgba(245,241,231,.52);font-size:10px;letter-spacing:.09em;text-transform:uppercase}
+.npd-booking-note{display:flex;align-items:center;gap:9px;margin:32px 0 0;color:rgba(245,241,231,.56);font-size:12px;line-height:1.6}
+.npd-booking-note span{color:#d4af37;font-size:15px}
+.npd-booking-panel{min-width:0;padding:clamp(23px,3vw,38px);border:1px solid rgba(212,175,55,.3);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),#11110f;box-shadow:0 28px 80px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.045)}
+.npd-booking-panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:26px}
+.npd-booking-panel-head h3{margin:9px 0 5px;color:#f5f0e5;font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,2.5vw,32px);font-weight:500;letter-spacing:-.025em}
+.npd-booking-panel-head p{margin:0;color:rgba(245,241,231,.52);font-size:12px;line-height:1.6}
+.npd-booking-mark{display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border:1px solid rgba(212,175,55,.45);border-radius:50%;color:#d8b85b;font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.08em}
+#booking .booking-box.npd-booking-form{width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;border:0;border-radius:0;background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;text-align:left}
+#booking .npd-booking-form .input-group{min-width:0;min-height:54px}
+#booking .npd-booking-form .npd-booking-wide{grid-column:1/-1}
+#booking .npd-booking-form input,#booking .npd-booking-form select{box-sizing:border-box;width:100%;min-width:0;min-height:54px;padding:16px 14px;border:1px solid rgba(226,207,151,.22);border-radius:10px;outline:none;background:rgba(0,0,0,.24);color:#f5f0e5;font:inherit;font-size:14px;transition:border-color .2s ease,background-color .2s ease}
+#booking .npd-booking-form select{color:rgba(245,240,229,.82);cursor:pointer}
+#booking .npd-booking-form select option{color:#f5f0e5;background:#171613}
+#booking .npd-booking-form input:focus,#booking .npd-booking-form select:focus{border-color:rgba(216,184,91,.8);background:rgba(0,0,0,.38)}
+#booking .npd-booking-form .input-group label{color:rgba(245,240,229,.48);background:#151410;font-size:12px}
+#booking .npd-booking-form input:focus+label,#booking .npd-booking-form input:valid+label{color:#d8b85b}
+#booking .npd-booking-form input[type=date]{color-scheme:dark}
+#booking .npd-booking-submit{grid-column:1/-1;width:100%;min-height:56px;margin:3px 0 0;padding:14px 20px;display:flex;align-items:center;justify-content:center;gap:14px;border:1px solid #e0c46e;border-radius:10px;background:linear-gradient(105deg,#b88e2e,#e2c66d 52%,#b88e2e);color:#17130a;font-size:13px;font-weight:800;letter-spacing:.045em;cursor:pointer;transition:transform .2s ease,background-position .25s ease;background-size:180% 100%;background-position:0 50%}
+#booking .npd-booking-submit:hover{transform:translateY(-2px);background-position:100% 50%}
+#booking .npd-booking-submit span:last-child{font-size:18px;line-height:1}
+.npd-booking-privacy{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;margin:-7px 0 0;color:rgba(245,241,231,.43);font-size:11px;line-height:1.5;text-align:center}
+.npd-booking-privacy span{color:#d8b85b}
+@media(max-width:900px){.npd-booking-shell{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:28px}.npd-booking-intro h2{font-size:clamp(35px,5vw,48px)}.npd-booking-panel{padding:23px 19px}}
+@media(max-width:700px){#booking.npd-booking-premium{padding:58px 16px 64px}.npd-booking-shell{grid-template-columns:minmax(0,1fr);gap:30px}.npd-booking-intro{max-width:560px;padding:0}.npd-booking-intro h2{margin:18px 0 13px;font-size:clamp(37px,10vw,49px)}.npd-booking-lead{font-size:13px;line-height:1.75}.npd-booking-divider{margin:23px 0 18px}.npd-booking-trust{gap:23px}.npd-booking-trust strong{font-size:22px}.npd-booking-note{margin-top:20px;font-size:11px}.npd-booking-panel{padding:22px 16px;border-radius:17px}.npd-booking-panel-head{margin-bottom:21px}#booking .booking-box.npd-booking-form{grid-template-columns:minmax(0,1fr);gap:17px}#booking .npd-booking-form .npd-booking-wide,#booking .npd-booking-submit,.npd-booking-privacy{grid-column:1}#booking .npd-booking-form input,#booking .npd-booking-form select{min-height:52px;font-size:16px}}
+@media(prefers-reduced-motion:reduce){#booking .npd-booking-form input,#booking .npd-booking-form select,#booking .npd-booking-submit{transition:none}#booking .npd-booking-submit:hover{transform:none}}
