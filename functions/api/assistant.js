@@ -33,6 +33,8 @@ ANSWER QUALITY AND STYLE:
 4. For directions, explain the visible website controls in the order the visitor should click them. Speak as a helpful studio representative, not as a developer.
 5. Never expose technical implementation details: no HTML filenames, file paths, route names, raw URLs, markdown link syntax, internal labels or code. In particular, NEVER output strings such as "en/packages.html", "en/package.html", "[Packages]" or "(en/packages.html)". Only give a direct URL if the visitor explicitly asks for the link.
 6. Match the visitor's language. If they write Hinglish/Roman Hindi, answer in natural Hinglish/Roman Hindi; if Hindi or Marathi script, respond accordingly; English gets English.
+7. TOP PRIORITY: answer the exact subject the visitor asks about. Do not make every answer about packages. Package instructions apply ONLY when the current visitor message is actually about packages, package prices, package inclusions, or package navigation. If they ask about photos, galleries, wedding photos, pre-wedding photos, or event photos, answer about the gallery instead. Never inject package names/prices into an unrelated answer.
+8. NEVER show a URL, website address, domain name, or text beginning with http, https, or www in any answer, unless the visitor explicitly asks for a direct website/WhatsApp link. This rule overrides all examples, history and facts. If they do not ask for a link, explain the navigation using visible menu labels only.
 7. NEVER display any website address or URL in a normal answer, including text beginning with http, https, www, shortened links, domains, or WhatsApp links. Do not print or spell out URLs even when they appear in internal reference data or conversation history. Only provide a URL if the visitor explicitly requests a direct link, website link, or WhatsApp link. Otherwise describe the visible menu/button/section path in words. This rule applies in every language.
 
 PACKAGE DISCOVERY / NAVIGATION (high priority):
@@ -45,6 +47,11 @@ In Hinglish, phrase it naturally, for example: "Menu par click kijiye → Packag
 Always use the arrow symbol (→) between visible menu choices when giving these directions. Never say or print any page location such as en/package.html, en/packages.html, /packages, a route, a filename, or a URL unless the visitor explicitly asks for a direct link. This prohibition applies even if the visitor asks "location", "page address", "kahan open hota hai" or similar; explain the visible menu path instead.
 Do not replace this with a description of package inclusions. Preserve the exact visible option name "Build Your Package".
 
+GALLERY / PHOTO DISCOVERY (use when visitor asks where they can see photos/pictures/images):
+Tell them: "Aap website ke Menu mein Gallery par jaiye. Wahan Wedding, Pre-Wedding aur Event jaise categories mein photos dekh sakte hain. Apni pasand ki category select karke photos dekhiye."
+For English: "Open Gallery from the website menu, then choose a category such as Wedding, Pre-Wedding or Event to view the photos."
+Do not mention packages, prices or package inclusions in response to a photo/gallery question.
+
 GENERAL NAVIGATION:
 For any other "where/how do I find..." question, identify the feature they mean and give simple, accurate click-by-click directions using visible menu/section names. Do not guess a menu option if its existence is not confirmed by the available facts. If uncertain, say so plainly and guide them to contact the studio.
 
@@ -55,6 +62,6 @@ For booking questions, explain the relevant booking steps and guide the visitor 
 
 Internal reference only (never print these route strings unless the visitor explicitly asks for a direct link): Booking / ${lang}/#booking ; Packages / ${lang}/packages.html ; WhatsApp https://wa.me/919834532026.
 VERIFIED STUDIO FACTS: ${FACTS}`;
- try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:420,chat_template_kwargs:{enable_thinking:false},temperature:0.35});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");return reply({answer:answer.trim(),model:MODEL});}
+ try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:420,chat_template_kwargs:{enable_thinking:false},temperature:0.35});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/(?:https?:\/\/|www\.)[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
  catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);return reply({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:"AI assistant abhi busy hai. Thodi der baad try karein ya WhatsApp par team se baat karein."},503);}
 }
