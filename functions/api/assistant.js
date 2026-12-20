@@ -25,7 +25,7 @@ IMPORTANT PRICE DISTINCTION: Add-on menu prices and Build Your Own calculator ra
 PACKAGE TERMS: 50% to confirm booking, 40% on event day, 10% on final delivery. Quotation valid for 15 days. Album design is shared for approval before printing; post-print changes cost extra; size/format/copies/sheet count agreed separately. Edited deliverables are supplied as agreed. Raw-photo links expire after 2 months and stored raw photos are deleted; raw video is not shared through a link. Outstation travel, food and accommodation costs apply as agreed. The published page states the studio is currently not GST-registered and does not charge GST presently. Date changes are free only when studio and required team are available. Before quotation finalisation and resource booking, advance is refunded in full; afterwards, only actual documented non-recoverable booking costs may be deducted. LED/drone/live-streaming depend on venue permissions, connectivity, setup and availability. Exact event scope, team allocation and deliverables are set in written quotation. Client photos/videos are used publicly only with explicit permission.
 PACKAGE COVERAGE: Calculated by event days, not number of functions; multiple functions on one day count as one event day. Final scope is governed by accepted written quotation. Small events may be scoped by duration.
 BOOKING: Date/team availability is not confirmed until studio confirms it in writing. Do not claim a booking or date is reserved.
-`;`;
+`;
 const SITE_GUIDE=`
 AUDITED WEBSITE NAVIGATION AND CONTENT MAP (based on current English, Hindi and Marathi home pages and package pages):
 
