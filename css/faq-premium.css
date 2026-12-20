@@ -1,0 +1,97 @@
+/* ==========================================================
+   NPD PREMIUM FAQ — accessible native disclosure accordion
+   Scoped to homepage FAQ only.
+========================================================== */
+.npd-faq-premium {
+  --npd-faq-accent: var(--accent, #D4AF37);
+  position: relative;
+  isolation: isolate;
+  padding: clamp(68px, 8vw, 112px) clamp(18px, 4vw, 48px);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 18%, color-mix(in srgb, var(--npd-faq-accent) 10%, transparent), transparent 38%),
+    linear-gradient(180deg, rgba(255,255,255,.018), rgba(0,0,0,.16));
+}
+.npd-faq-shell { width: min(1180px, 100%); margin: 0 auto; }
+.npd-faq-heading { max-width: 720px; margin: 0 auto 46px; text-align: center; }
+.npd-faq-kicker {
+  display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px;
+  color: var(--npd-faq-accent); font-size: 10px; font-weight: 700;
+  letter-spacing: .2em; line-height: 1.5; text-transform: uppercase;
+}
+.npd-faq-kicker::before, .npd-faq-kicker::after {
+  content: ""; width: 25px; height: 1px; background: currentColor; opacity: .65;
+}
+.npd-faq-premium .npd-faq-heading .section-title {
+  margin: 0 0 14px; font-size: clamp(30px, 4vw, 46px); line-height: 1.16;
+}
+.npd-faq-heading > p {
+  max-width: 590px; margin: 0 auto; color: var(--muted, #b9b9b9);
+  font-size: 15px; line-height: 1.75;
+}
+.npd-faq-layout { display: grid; grid-template-columns: minmax(170px, .62fr) minmax(0, 1.8fr); gap: clamp(24px, 5vw, 68px); align-items: start; }
+.npd-faq-aside {
+  position: sticky; top: 110px; min-height: 300px; display: flex;
+  flex-direction: column; justify-content: space-between; align-items: flex-start;
+  padding: 24px 0; border-top: 1px solid color-mix(in srgb, var(--npd-faq-accent) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--npd-faq-accent) 24%, transparent);
+}
+.npd-faq-index { color: var(--npd-faq-accent); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.npd-faq-index i { padding: 0 7px; opacity: .5; font-style: normal; }
+.npd-faq-bigmark {
+  color: transparent; font-family: Georgia, serif; font-size: clamp(130px, 17vw, 210px);
+  font-weight: 400; line-height: .9; -webkit-text-stroke: 1px color-mix(in srgb, var(--npd-faq-accent) 65%, transparent);
+  opacity: .72;
+}
+.npd-faq-aside-note { color: var(--muted, #aaa); font-size: 9px; font-weight: 700; letter-spacing: .2em; line-height: 1.9; }
+.npd-faq-list { display: grid; grid-template-columns: 1fr; gap: 11px; min-width: 0; }
+.npd-faq-premium .npd-faq-item {
+  min-width: 0; min-height: 0; margin: 0; padding: 0; text-align: left;
+  border: 1px solid rgba(255,255,255,.095); border-radius: 13px;
+  background: linear-gradient(110deg, rgba(255,255,255,.045), rgba(255,255,255,.018));
+  box-shadow: 0 8px 24px rgba(0,0,0,.12); backdrop-filter: none;
+  transition: border-color .25s ease, background .25s ease, box-shadow .25s ease;
+}
+.npd-faq-premium .npd-faq-item:hover {
+  transform: none; border-color: color-mix(in srgb, var(--npd-faq-accent) 45%, transparent);
+  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+}
+.npd-faq-item[open] {
+  border-color: color-mix(in srgb, var(--npd-faq-accent) 58%, transparent);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--npd-faq-accent) 8%, rgba(255,255,255,.025)), rgba(255,255,255,.018));
+}
+.npd-faq-item summary {
+  display: grid; grid-template-columns: 38px minmax(0,1fr) 22px; gap: 14px;
+  align-items: center; min-height: 76px; padding: 17px 21px; cursor: pointer;
+  list-style: none; color: var(--text, #f5f2e9); outline: none;
+}
+.npd-faq-item summary::-webkit-details-marker { display: none; }
+.npd-faq-item summary:focus-visible { outline: 2px solid var(--npd-faq-accent); outline-offset: 3px; border-radius: 10px; }
+.npd-faq-number { color: var(--npd-faq-accent); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.npd-faq-question { font-size: 16px; font-weight: 600; line-height: 1.5; }
+.npd-faq-plus { position: relative; width: 20px; height: 20px; border: 1px solid color-mix(in srgb, var(--npd-faq-accent) 55%, transparent); border-radius: 50%; }
+.npd-faq-plus::before, .npd-faq-plus::after {
+  content: ""; position: absolute; top: 9px; left: 5px; width: 8px; height: 1px; background: var(--npd-faq-accent); transition: transform .2s ease;
+}
+.npd-faq-plus::after { transform: rotate(90deg); }
+.npd-faq-item[open] .npd-faq-plus::after { transform: rotate(0); }
+.npd-faq-answer { padding: 0 57px 22px 73px; animation: npdFaqReveal .22s ease both; }
+.npd-faq-answer p { margin: 0; color: var(--muted, #b9b9b9); font-size: 14px; line-height: 1.85; }
+@keyframes npdFaqReveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .npd-faq-premium { padding: 58px 15px; }
+  .npd-faq-heading { margin-bottom: 30px; }
+  .npd-faq-heading > p { font-size: 13px; line-height: 1.65; }
+  .npd-faq-layout { grid-template-columns: 1fr; gap: 18px; }
+  .npd-faq-aside { position: static; min-height: 0; padding: 0 0 13px; flex-direction: row; align-items: center; border-top: 0; }
+  .npd-faq-bigmark { font-size: 54px; line-height: .8; }
+  .npd-faq-aside-note { text-align: right; font-size: 8px; }
+  .npd-faq-list { gap: 9px; }
+  .npd-faq-item summary { grid-template-columns: 27px minmax(0,1fr) 19px; gap: 10px; min-height: 68px; padding: 14px 13px; }
+  .npd-faq-question { font-size: 14px; line-height: 1.45; }
+  .npd-faq-answer { padding: 0 15px 17px 50px; }
+  .npd-faq-answer p { font-size: 12.5px; line-height: 1.7; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .npd-faq-premium *, .npd-faq-premium *::before, .npd-faq-premium *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
