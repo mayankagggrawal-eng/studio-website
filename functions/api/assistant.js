@@ -109,6 +109,26 @@ export async function onRequestPost({request,env}){
  const url=new URL(request.url),origin=request.headers.get("Origin");
  if(origin&&new URL(origin).host!==url.host)return reply({error:"Origin not allowed."},403);
  if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED",message:"AI service abhi connect nahi hua hai. Cloudflare Pages mein Workers AI binding 'AI' add karke redeploy karna hoga."},503);
+ if((request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")){
+  if(Number(request.headers.get("Content-Length")||0)>2500000)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
+  try{
+   const form=await request.formData(),file=form.get("audio"),lang=["en","hi","mr"].includes(form.get("language"))?form.get("language"):"en";
+   if(!(file instanceof File)||!file.size)return reply({error:"No voice recording was received."},400);
+   if(file.size>2000000)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
+   if(!["audio/webm","audio/ogg","audio/mp4","audio/wav","audio/mpeg"].includes((file.type||"").split(";")[0].toLowerCase()))return reply({error:"This audio format is not supported. Please try another browser."},415);
+   const bytes=new Uint8Array(await file.arrayBuffer());
+   let binary="";
+   for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,offset+0x8000));
+   const audio=btoa(binary);
+   const result=await env.AI.run("@cf/openai/whisper-large-v3-turbo",{audio,task:"transcribe",language:lang});
+   const transcript=typeof result?.text==="string"?result.text.trim():"";
+   if(!transcript)return reply({error:"No speech was detected. Please try speaking a little closer to the microphone."},422);
+   return reply({text:transcript,model:"@cf/openai/whisper-large-v3-turbo"});
+  }catch(error){
+   console.error("NPD voice transcription error:",error?.name,error?.message);
+   return reply({error:"VOICE_TRANSCRIPTION_FAILED",message:"Voice transcription is temporarily unavailable. Please type your question and try again later."},503);
+  }
+ }
  if(Number(request.headers.get("Content-Length")||0)>12000)return reply({error:"Request too large."},413);
  let body;try{body=await request.json();}catch{return reply({error:"Invalid request."},400);}
  if(JSON.stringify(body).length>16000)return reply({error:"Request too large."},413);
