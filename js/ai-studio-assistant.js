@@ -16,7 +16,22 @@ const mic=make("button","npd-ai-action npd-ai-mic"),sendButton=make("button","np
 const status=make("div","npd-ai-status"),disclaimer=make("div","npd-ai-disclaimer",words.disclaimer);panel.append(head,messages,quick,status,form,disclaimer);document.body.append(launch,panel);
 const history=[];const add=(text,who)=>{const b=make("div","npd-ai-msg "+who,text);messages.append(b);messages.scrollTop=messages.scrollHeight;};
 add(words.welcome,"assistant");
-function open(){panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();}function shut(){panel.hidden=true;launch.setAttribute("aria-expanded","false");launch.focus();}
+let musicWasPlayingBeforeAssistant=false;
+function pauseMusicForAssistant(){
+ const audio=window.studioAudio;
+ musicWasPlayingBeforeAssistant=!!audio&&!audio.paused;
+ if(musicWasPlayingBeforeAssistant)audio.pause();
+}
+function resumeMusicAfterAssistant(){
+ if(!musicWasPlayingBeforeAssistant)return;
+ musicWasPlayingBeforeAssistant=false;
+ let musicPreference=null;
+ try{musicPreference=sessionStorage.getItem("studioMusicState");}catch(error){}
+ const audio=window.studioAudio;
+ if(musicPreference==="on"&&audio&&audio.paused)audio.play().catch(()=>{});
+}
+function open(){pauseMusicForAssistant();panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();}
+function shut(){panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
 launch.addEventListener("click",()=>panel.hidden?open():shut());close.addEventListener("click",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)shut();});
 async function send(value){const message=(value||input.value).trim();if(!message||sendButton.disabled)return;add(message,"user");input.value="";status.textContent=words.busy;sendButton.disabled=true;mic.disabled=true;
 try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:lang,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.message||words.failed);add(data.answer,"assistant");history.push({role:"user",content:message},{role:"assistant",content:data.answer});history.splice(0,Math.max(0,history.length-8));}
