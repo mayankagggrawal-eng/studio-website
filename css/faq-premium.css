@@ -104,7 +104,7 @@
 .npd-faq-search:focus-visible { border-color:var(--npd-faq-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--npd-faq-accent) 17%,transparent); }
 .npd-faq-search-icon { position:absolute; left:17px; top:50%; transform:translateY(-50%); color:var(--npd-faq-accent); pointer-events:none; }
 .npd-faq-filters { display:flex; flex-wrap:wrap; gap:8px; }
-.npd-faq-filter { min-height:36px; padding:8px 13px; color:var(--muted,#bbb); background:transparent; border:1px solid rgba(255,255,255,.14); border-radius:999px; font:600 11px/1.2 inherit; cursor:pointer; transition:color .2s ease,border-color .2s ease,background .2s ease; }
+.npd-faq-filter { min-height:36px; padding:8px 13px; color:var(--muted,#bbb); background:transparent; border:1px solid rgba(255,255,255,.14); border-radius:999px; font-family:inherit; font-size:11px; font-weight:600; line-height:1.2; cursor:pointer; transition:color .2s ease,border-color .2s ease,background .2s ease; }
 .npd-faq-filter[aria-pressed="true"], .npd-faq-filter:hover { color:var(--npd-faq-accent); border-color:var(--npd-faq-accent); background:color-mix(in srgb,var(--npd-faq-accent) 9%,transparent); }
 .npd-faq-empty { padding:22px; text-align:center; color:var(--muted,#aaa); border:1px dashed rgba(255,255,255,.2); border-radius:12px; }
 .npd-faq-contact { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin:24px 0 0; padding:20px 22px; border:1px solid color-mix(in srgb,var(--npd-faq-accent) 35%,transparent); border-radius:14px; background:linear-gradient(100deg,color-mix(in srgb,var(--npd-faq-accent) 8%,transparent),rgba(255,255,255,.02)); }
