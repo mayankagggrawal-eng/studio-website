@@ -3,6 +3,23 @@
   "use strict";
   const root = document.querySelector(".npd-faq-premium");
   if (!root) return;
+
+  // Keep one FAQ answer open at a time; start with every answer collapsed.
+  const faqItems = Array.from(root.querySelectorAll(".npd-faq-item"));
+  faqItems.forEach(item => item.removeAttribute("open"));
+  root.addEventListener("click", event => {
+    const summary = event.target.closest(".npd-faq-item > summary");
+    if (!summary || !root.contains(summary)) return;
+    const currentItem = summary.parentElement;
+    window.setTimeout(() => {
+      if (currentItem.open) {
+        faqItems.forEach(item => {
+          if (item !== currentItem) item.open = false;
+        });
+      }
+    }, 0);
+  });
+
   const lang = (document.documentElement.lang || "en").slice(0,2).toLowerCase();
   const copy = {
     en: { help:"Still have a question?", note:"Talk to our team and get clarity before you book.", contact:"Ask us on WhatsApp", message:"Hello, I have a question about your photography services." },
