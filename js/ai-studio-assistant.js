@@ -46,12 +46,13 @@ async function startRecording(){
   recordingStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   const mime=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
   recorder=mime?new MediaRecorder(recordingStream,{mimeType:mime}):new MediaRecorder(recordingStream);
+  const activeRecorder=recorder;
   const chunks=[];
-  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-  recorder.onerror=()=>{status.textContent=words.voiceFailed;cleanupRecording();};
-  recorder.onstop=()=>{
+  activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  activeRecorder.onerror=()=>{status.textContent=words.voiceFailed;if(activeRecorder.state==="recording")activeRecorder.stop();};
+  activeRecorder.onstop=()=>{
    clearTimeout(recordingTimer);
-   const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+   const blob=new Blob(chunks,{type:activeRecorder.mimeType||"audio/webm"});
    cleanupRecording();
    if(!blob.size){status.textContent=words.voiceFailed;return;}
    if(blob.size>1900000){status.textContent=words.voiceFailed;return;}
