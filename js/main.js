@@ -561,10 +561,18 @@ document.addEventListener("contextmenu", function (event) {
 });
 
 
-// Copy, cut and paste block.
+// Copy, cut and paste remain blocked site-wide.
+// Exception: allow clipboard actions only inside the AI assistant input.
 ["copy", "cut", "paste"].forEach(function (type) {
 
     document.addEventListener(type, function (event) {
+
+        const target = event.target;
+        const aiInput = target && target.closest
+            ? target.closest(".npd-ai-panel input, .npd-ai-panel textarea")
+            : null;
+
+        if (aiInput) return;
 
         event.preventDefault();
 
@@ -588,10 +596,20 @@ document.addEventListener("keydown", function (event) {
 
     const mod = event.ctrlKey || event.metaKey;
 
+    const aiInput = event.target && event.target.closest
+        ? event.target.closest(".npd-ai-panel input, .npd-ai-panel textarea")
+        : null;
+    const allowedAiClipboardShortcut =
+        aiInput && mod && !event.altKey && !event.shiftKey &&
+        ["a", "c", "x", "v"].includes(key);
+
     if (
-        (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) ||
-        key === "f12" ||
-        (mod && event.shiftKey && ["i", "j", "c"].includes(key))
+        !allowedAiClipboardShortcut &&
+        (
+            (mod && ["a", "c", "x", "v", "s", "u", "p"].includes(key)) ||
+            key === "f12" ||
+            (mod && event.shiftKey && ["i", "j", "c"].includes(key))
+        )
     ) {
 
         event.preventDefault();
