@@ -28,9 +28,9 @@ HOME PAGE:
 - Contact options: Call, Message on WhatsApp, Visit Our Studio. Phone: +91 98345 32026 and +91 95183 38106. Email: studioboisar@gmail.com. Address: Ostwal Empire, Tarapur Road, Boisar West, Maharashtra 401501. Hours: daily 09:00 AM–09:00 PM IST.
 
 DEDICATED GALLERIES:
-- Wedding: Menu → Gallery → Wedding, or Menu → Services → Wedding Photography → View Gallery. Categories: Bride Portraits, Groom Portraits, Couple Portraits, Wedding Ceremony.
-- Pre-Wedding: Menu → Gallery → Pre-Wedding, or Menu → Services → Pre-Wedding Photography → View Gallery. Has Pre-Wedding Categories.
-- Events: Menu → Gallery → Events, or Menu → Services → Event Photography → View Gallery. Includes Maternity Shoot category.
+- Wedding: Menu → Gallery → Wedding, or Menu → Services → Wedding Photography → View Gallery. English categories: Bride Portraits, Groom Portraits, Couple Portraits, Wedding Ceremony. Hindi labels: दुल्हन के खास पल, दूल्हे के खास पल, दूल्हा-दुल्हन की खूबसूरत तस्वीरें, शादी की रस्में. Marathi labels: नवरीचे खास क्षण, नवरदेवाचे खास क्षण, नवरी-नवरदेवाचे सुंदर फोटो, लग्नातील विधी.
+- Pre-Wedding: Menu → Gallery → Pre-Wedding, or Menu → Services → Pre-Wedding Photography → View Gallery. English categories: Mehendi, Haldi, Engagement, Portraits. Hindi labels: मेहंदी के खास पल, हल्दी के खास पल, सगाई के खास पल, खूबसूरत पोर्ट्रेट. Marathi labels: मेहंदीचे खास क्षण, हळदीचे खास क्षण, साखरपुड्याचे खास क्षण, सुंदर पोर्ट्रेट.
+- Events: Menu → Gallery → Events, or Menu → Services → Event Photography → View Gallery. Includes a Maternity Shoot category (Hindi/Marathi pages use the same category label).
 - Album Design: home page → Gallery → Album Design card. The Album Design service card's "Explore Album Options" currently leads to Packages & Pricing; do not claim it opens a dedicated album gallery.
 - Dedicated gallery pages use category filters and a photo lightbox. Do not promise a category/photo exists unless verified.
 
