@@ -129,7 +129,7 @@ export async function onRequestPost({request,env}){
   {name:"Signature Elite",price:"₹2,59,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (two screens/day); 2-day drone; 2-day cinematic; 2-day live streaming; Royal Edition album and prestige film editing. Free calendar, mini album, 16×20-inch frame, 2 reels and magic mug."}
  ];
  const intro=useMarathi?"वेबसाइटवरील अचूक माहिती:":useHindi?"Website par di gayi exact jankari:":"Exact information published on the website:";
- if(comparisonIntent&&(packageIntent||matched)){
+ if(comparisonIntent&&(packageIntent||matched||(/studio/i.test(message)&&!/(other|another|competitor|dusre|दूसरे|इतर)/i.test(message)))){
   const rows=useMarathi?[
    "फोटो + व्हिडिओ: सर्व पॅकेजमध्ये 2 दिवस; Essential/Classic मध्ये Traditional आणि Premium पुढील पॅकेजमध्ये Professional.",
    "Candid: Essential — नाही; Classic — 1 दिवस; Premium — 1 दिवस; Luxury — 2 दिवस; Signature Elite — 2 दिवस.",
@@ -156,6 +156,21 @@ export async function onRequestPost({request,env}){
    "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
   ];
   return reply({answer:intro+"\n"+rows.join("\n")+"\n"+(useMarathi?"Luxury हे वेबसाइटवर स्टुडिओची शिफारस म्हणून दाखवले आहे.":useHindi?"Luxury ko website par studio recommendation bataya gaya hai.":"Luxury is marked as the studio recommendation.")+" Final coverage written quotation mein confirm hoti hai.",model:"verified-package-data"});
+ }
+
+ if(priceIntent&&/(drone|cinematic|instagram reel|\\breel\\b|\\bled\\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
+  const introRate=useHindi?"Is service ke website par do alag pricing contexts hain:":useMarathi?"या सेवेचे वेबसाइटवर दोन वेगवेगळे दर-संदर्भ आहेत:":"The website publishes two different pricing contexts for this service:";
+  let detail="";
+  if(/drone/i.test(message))detail="Add-on: ₹12,000/day. Build Your Own calculator: ₹8,000/day.";
+  else if(/cinematic/i.test(message))detail="Add-on Cinematic Wedding Film: ₹18,000/day. Build Your Own calculator: ₹12,000/day.";
+  else if(/instagram|\\breel\\b/i.test(message))detail="Add-on: Standard ₹5,000/reel, Premium ₹10,000/reel. Build Your Own calculator: Standard ₹6,000/reel, Premium ₹8,000/reel.";
+  else if(/\\bled\\b/i.test(message))detail="Add-on: ₹15,000/day. Build Your Own calculator (8×12 ft): ₹15,000/day. Custom larger sizes are quoted separately.";
+  else if(/photography only/i.test(message))detail="Add-on Photography Only: ₹6,000/day. Build Your Own calculator: Standard ₹6,000/day, Professional ₹9,000/day.";
+  else if(/videography only/i.test(message))detail="Add-on Videography Only: ₹7,000/day. Build Your Own calculator: Standard ₹7,000/day, Professional ₹10,000/day.";
+  else if(/live streaming/i.test(message))detail="Add-on: ₹10,000/day. Build Your Own calculator: ₹6,000/day.";
+  else if(/video editing/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event.";
+  else if(/album/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event. Album size, format, copies and sheet count are agreed separately.";
+  return reply({answer:introRate+"\\n"+detail+"\\n"+(useHindi?"Aap Add-on rate pooch rahe hain ya Build Your Own calculator ka rate?":useMarathi?"तुम्हाला Add-on दर हवा आहे की Build Your Own calculator चा दर?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate."),model:"verified-price-context"});
  }
  if(builderIntent&&priceIntent){
   const lines=["Photography Standard ₹6,000/day; Professional ₹9,000/day","Videography Standard ₹7,000/day; Professional ₹10,000/day","Candid Standard ₹7,000/day; Professional ₹10,000/day","Cinematic Film ₹12,000/day; Drone ₹8,000/day; LED (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day","Instagram Reel Standard ₹6,000/reel; Premium ₹8,000/reel","Video Editing Standard ₹10,000/event; Premium ₹15,000/event","Album Standard ₹10,000/event; Premium ₹15,000/event"];
