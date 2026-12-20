@@ -120,8 +120,10 @@ export async function onRequestPost({request,env}){
 
 
  const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|[.,!?]|$)/i.test(message);
- const useHindi=lang==="hi"||romanHindi;
- const useMarathi=lang==="mr";
+ const devanagari=/[\\u0900-\\u097F]/.test(message);
+ const marathiScriptHints=/(आहे|आहेत|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे)/.test(message);
+ const useMarathi=lang==="mr"||(devanagari&&marathiScriptHints);
+ const useHindi=lang==="hi"||romanHindi||(devanagari&&!useMarathi);
  const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
  const matched=names.find(n=>new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i").test(message));
  const comparisonIntent=/(compar|compare|difference|differ|versus|\bvs\b|farak|antar|tulana|तुलना|फरक|काय फरक|कौन.*अच्छा|best.*package)/i.test(message);
