@@ -29,7 +29,7 @@
 <link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/" />
 <link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/" />
 <link rel="alternate" hreflang="x-default" href="https://studio-website-d42.pages.dev/" />
-  <link rel="stylesheet" href="../../css/contact-premium.css">
+  <link rel="stylesheet" href="../../css/contact-premium.css">\n  <link rel="stylesheet" href="../../css/booking-premium.css?v=20261220">
 </head>
 
 <body class="hindi-page npd-no-back-arrow">
@@ -1186,87 +1186,41 @@ FAQ
 </section>
 <!-- Booking -->
 
-<section class="booking" id="booking">
-
-    <h2 class="section-title">अपना शूट बुक करें</h2>
-
-    <div class="booking-box">
-
-        <div class="input-group">
-            <input type="text" id="name" required>
-        <label for="name">आपका नाम</label>
-        </div>
-
-        <div class="input-group">
-            <input type="tel" id="phone" inputmode="tel" autocomplete="tel" required>
-        <label for="phone">मोबाइल नंबर</label>
-        </div>
-
-        <div class="input-group">
-
-            <label for="event" class="select-label">
-                शूट का प्रकार
-            </label>
-
-            <select id="event" aria-label="शूट का प्रकार चुनें" required>
-
-                <option value="">शूट का प्रकार चुनें</option>
-
-                <option>शादी की फोटोग्राफी</option>
-
-                <option>प्री-वेडिंग शूट</option>
-
-                <option>बेबी फोटोशूट</option>
-
-                <option>मैटरनिटी शूट</option>
-
-                <option>जन्मदिन समारोह</option>
-
-                <option>ऑफिस के कार्यक्रम</option>
-
-                <option>पोर्ट्रेट फोटोग्राफी</option>
-
-                <option>कुछ और</option>
-
-            </select>
-
-        </div>
-
-        <div class="input-group">
-
-            <input type="text" id="location" required>
-        <label for="location">शूट की जगह</label>
-
-        </div>
-
-        <div class="input-group">
-
-            <input type="text" id="message">
-        <label for="message">कुछ और बताना चाहते हैं?</label>
-
-        </div>
-
-        <div class="input-group">
-
-            <input type="date" id="date" required>
-        <label for="date" class="date-label">
-
-                शूट की तारीख
-
-            </label>
-
-        </div>
-
-        <button
-            type="button" data-action="send-whatsapp"
-            class="hero-btn">
-
-            WhatsApp पर भेजें
-
-        </button>
-
+<!-- Premium Booking Experience -->
+<section class="booking npd-booking-premium" id="booking" aria-labelledby="npd-booking-title">
+  <div class="npd-booking-shell">
+    <div class="npd-booking-intro">
+      <span class="npd-booking-kicker"><span aria-hidden="true"></span> आइए, आपकी यादों को खास बनाएं</span>
+      <h2 id="npd-booking-title">आपकी कहानी<br><em>यादगार होनी चाहिए।</em></h2>
+      <p class="npd-booking-lead">आप किस खास मौके की तैयारी कर रहे हैं, हमें बताएं। हमारी फोटोग्राफी टीम आपके लिए सही शूट और उसकी योजना बनाने में मदद करेगी।</p>
+      <div class="npd-booking-divider" aria-hidden="true"></div>
+      <div class="npd-booking-trust">
+        <div><strong>२१+</strong><span>वर्षों का अनुभव</span></div>
+        <div><strong>२००५ से</strong><span>आपके खास पलों को संजो रहे हैं</span></div>
+      </div>
+      <p class="npd-booking-note"><span aria-hidden="true">✦</span> व्यक्तिगत ध्यान। बेहतर योजना। हमेशा याद रहने वाली तस्वीरें।</p>
     </div>
-
+    <div class="npd-booking-panel">
+      <div class="npd-booking-panel-head">
+        <div><span class="npd-booking-step">आपकी बुकिंग की जानकारी</span><h3>अपने शूट की योजना बनाएं</h3><p>शुरुआत करने के लिए कुछ जानकारी दें।</p></div>
+        <span class="npd-booking-mark" aria-hidden="true">NPD</span>
+      </div>
+      <div class="booking-box npd-booking-form">
+        <div class="input-group"><input type="text" id="name" autocomplete="name" required><label for="name">आपका नाम</label></div>
+        <div class="input-group"><input type="tel" id="phone" inputmode="tel" autocomplete="tel" required><label for="phone">मोबाइल नंबर</label></div>
+        <div class="input-group npd-booking-wide">
+          <select id="event" aria-label="शूट का प्रकार चुनें" required>
+            <option value="">शूट का प्रकार चुनें</option><option>शादी की फोटोग्राफी</option><option>प्री-वेडिंग शूट</option><option>बेबी फोटोशूट</option><option>मैटरनिटी शूट</option><option>जन्मदिन समारोह</option><option>कॉर्पोरेट कार्यक्रम</option><option>पोर्ट्रेट फोटोग्राफी</option><option>कुछ और</option>
+          </select>
+        </div>
+        <div class="input-group"><input type="text" id="location" autocomplete="street-address" required><label for="location">शूट की जगह</label></div>
+        <div class="input-group"><input type="date" id="date" required><label for="date" class="date-label">शूट की तारीख</label></div>
+        <div class="input-group npd-booking-wide"><input type="text" id="message"><label for="message">अन्य जानकारी (वैकल्पिक)</label></div>
+        <button type="button" data-action="send-whatsapp" class="hero-btn npd-booking-submit"><span>बुकिंग की जानकारी भेजें</span><span aria-hidden="true">↗</span></button>
+        <p class="npd-booking-privacy"><span aria-hidden="true">◉</span> आगे बढ़ने के लिए कॉल या WhatsApp चुनें।</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- Contact -->
@@ -1522,7 +1476,7 @@ aria-label="WhatsApp पर चैट करें">
 
 </a>
 
-<script src="../../js/main.js"></script>
+<script src="../../js/main.js"></script>\n<script src="../../js/booking-enquiry-modal.js?v=20261220"></script>
 <script src="../../js/music-player.js"></script>
 
 <script src="../../js/navigation.js?v=20261218-gallery-css-pjax-v1" defer></script>
