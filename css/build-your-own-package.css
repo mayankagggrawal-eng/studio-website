@@ -1035,3 +1035,34 @@
  #main-content.npd-packages .npd-build-card .npd-build-open,
  #main-content.npd-packages .npd-build-card .npd-build-open span{transition:none}
 }
+
+
+/* Complete visual redesign: custom package becomes a distinct interactive experience card. */
+#main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:18px 30px;align-items:center;padding:24px 30px 28px;border:1px solid rgba(232,209,156,.8);border-radius:14px;background:radial-gradient(ellipse at 16% 55%,rgba(174,132,54,.19),transparent 48%),linear-gradient(115deg,#17130d 0%,#0b0b0a 54%,#17130d 100%);box-shadow:0 22px 60px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);}
+#main-content.npd-packages .npd-build-card>.npd-build-badge{grid-column:1/-1;justify-self:start;position:static;margin:0;padding:7px 12px;border:1px solid rgba(232,209,156,.52);border-radius:999px;background:rgba(217,184,117,.1);color:#f0dba9;font-size:9px;letter-spacing:.16em;}
+#main-content.npd-packages .npd-build-visual{position:relative;min-height:300px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;border:1px solid rgba(217,184,117,.36);border-radius:10px;background:radial-gradient(ellipse at 50% 48%,rgba(205,164,83,.2),transparent 55%),linear-gradient(145deg,#242016,#090908 72%);color:#f1dfb9;isolation:isolate;}
+#main-content.npd-packages .npd-build-visual:before,#main-content.npd-packages .npd-build-visual:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(217,184,117,.19);border-radius:50%;width:245px;height:245px;right:-65px;top:12px;box-shadow:0 0 0 18px rgba(217,184,117,.025),0 0 0 38px rgba(217,184,117,.02)}
+#main-content.npd-packages .npd-build-visual:after{width:155px;height:155px;right:-20px;top:57px;border-color:rgba(232,209,156,.28)}
+#main-content.npd-packages .npd-build-visual-top{display:flex;justify-content:space-between;align-items:center;color:#c9b17e;font:700 9px Inter,Arial,sans-serif;letter-spacing:.2em}
+#main-content.npd-packages .npd-build-visual-top b{font-size:22px;color:#f3d994}
+#main-content.npd-packages .npd-build-visual-title{margin:22px 0 0;font:500 clamp(32px,4vw,52px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:.025em;text-shadow:0 5px 25px #000}
+#main-content.npd-packages .npd-build-visual-title span{display:block;color:#e8c77e;font-style:italic}
+#main-content.npd-packages .npd-build-visual-orbit{position:absolute;right:35px;top:82px;width:130px;height:130px;border:1px solid rgba(232,209,156,.48);border-radius:50%;display:grid;place-items:center;color:#f5dfa9}
+#main-content.npd-packages .npd-build-visual-orbit>span{font-size:48px;line-height:1;filter:drop-shadow(0 0 12px rgba(232,209,156,.55))}
+#main-content.npd-packages .npd-build-visual-orbit small{position:absolute;bottom:-19px;white-space:nowrap;color:#c8b17f;font:700 8px Inter,Arial,sans-serif;letter-spacing:.16em}
+#main-content.npd-packages .npd-orbit-dot{position:absolute;top:11px;right:20px;width:8px;height:8px;border-radius:50%;background:#f2d58d;box-shadow:0 0 16px #e7c16b}
+#main-content.npd-packages .npd-build-visual-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:32px}
+#main-content.npd-packages .npd-build-visual-steps span{padding:9px 7px;border-top:1px solid rgba(217,184,117,.42);background:linear-gradient(180deg,rgba(217,184,117,.07),transparent);color:#e8d9b9;font:700 8px/1.45 Inter,Arial,sans-serif;letter-spacing:.08em;text-align:center;white-space:nowrap}
+#main-content.npd-packages .npd-build-visual-steps b{display:block;margin-bottom:3px;color:#d9b875;font-size:10px}
+#main-content.npd-packages .npd-build-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#main-content.npd-packages .npd-build-content h3{margin:0 0 8px;color:#f4e5c4;font:600 clamp(30px,3.4vw,42px)/1.08 "Cormorant Garamond",Georgia,serif}
+#main-content.npd-packages .npd-build-content .npd-build-promise{margin:0 0 10px;color:#e8c77e;font:600 clamp(16px,1.8vw,20px)/1.4 "Cormorant Garamond",Georgia,serif}
+#main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){margin:0 0 12px;color:#d0c5b1;font-size:13px;line-height:1.75}
+#main-content.npd-packages .npd-build-content .pkg-highlights{width:100%;margin:0 0 15px;padding:0;list-style:none}
+#main-content.npd-packages .npd-build-content .pkg-highlights li{position:relative;padding:7px 0 7px 22px;border-bottom:1px solid rgba(217,184,117,.12);color:#e6dcc9;font-size:12px;line-height:1.5}
+#main-content.npd-packages .npd-build-content .pkg-highlights li:before{content:"✓";position:absolute;left:0;color:#e8c77e;font-weight:800}
+#main-content.npd-packages .npd-build-content .npd-build-open{width:100%;min-height:56px;margin:2px 0 0;border:1px solid #f0dba9;border-radius:7px;background:linear-gradient(105deg,#a77d35,#f1d99b 48%,#b48b46);color:#17120a;font-size:13px;font-weight:900;letter-spacing:.11em;box-shadow:0 8px 28px rgba(190,148,65,.22),inset 0 1px rgba(255,255,255,.6);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+#main-content.npd-packages .npd-build-content .npd-build-open:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 14px 34px rgba(190,148,65,.32),inset 0 1px rgba(255,255,255,.7)}
+#main-content.npd-packages .npd-build-microcopy{margin:10px auto 0;color:#b9a77f;font:700 8px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-align:center}
+@media(max-width:760px){#main-content.npd-packages .pkg-grid>.npd-build-card{grid-template-columns:1fr;gap:14px;padding:15px 14px 18px}#main-content.npd-packages .npd-build-visual{min-height:245px;padding:18px}#main-content.npd-packages .npd-build-visual-title{font-size:39px;margin-top:18px}#main-content.npd-packages .npd-build-visual-orbit{right:23px;top:67px;width:100px;height:100px}#main-content.npd-packages .npd-build-visual-orbit>span{font-size:38px}#main-content.npd-packages .npd-build-visual-steps span{font-size:7px;padding:8px 3px;letter-spacing:.035em}#main-content.npd-packages .npd-build-content h3{font-size:32px}#main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){font-size:13px}}
+@media(prefers-reduced-motion:reduce){#main-content.npd-packages .npd-build-content .npd-build-open{transition:none}}
