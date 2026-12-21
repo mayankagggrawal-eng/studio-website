@@ -1189,3 +1189,6 @@
  #main-content.npd-packages .npd-build-content .npd-build-open{transition:none}
 }
 
+
+/* Remove both circular overlays from the Build Your Package photo. */
+#main-content.npd-packages .npd-build-visual-orbit{display:none!important}
