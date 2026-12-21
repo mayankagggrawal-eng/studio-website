@@ -144,6 +144,7 @@ function openBuilder(){
    window.setTimeout(()=>overlay.remove(),5800);
   }
   function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
+  function scrollToQuote(){requestAnimationFrame(()=>{quote.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
  function renderSummary(){
   if(!quote.hidden)closeQuote();
   const selected=[];
@@ -165,7 +166,7 @@ function openBuilder(){
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
-  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;playPackageCelebration();return;}
+  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;scrollToQuote();playPackageCelebration();return;}
   const quoteHead=document.createElement('div');quoteHead.className='npd-build-quote-head';
   const heading=document.createElement('h3');heading.textContent=hi?'आपका पैकेज':mr?'तुमचे पॅकेज':'YOUR PACKAGE';
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
@@ -226,6 +227,7 @@ function openBuilder(){
   });
   quote.append(enquiryButton);
   summary.hidden=true;finalButton.hidden=true;quote.hidden=false;
+  scrollToQuote();
   playPackageCelebration();
  });
  updateAlbum();
