@@ -1224,3 +1224,20 @@
   #main-content.npd-packages .pkg-hero .npd-package-cta:before,
   #main-content.npd-packages .pkg-hero .npd-package-cta-arrow{transition:none}
 }
+
+
+/* Prevent legacy package-button hover/active rules from turning CTAs dark on touch. */
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:hover,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:active,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:focus,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:focus-visible{
+  background:linear-gradient(112deg,#8c6428 0%,#d6b36d 27%,#f6e5b6 51%,#c39a50 76%,#8c6428 100%)!important;
+  background-size:210% 100%!important;
+  color:#171108!important;
+  border-color:rgba(255,231,176,.92)!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:active{
+  transform:translateY(-1px) scale(.99);
+  box-shadow:0 10px 28px rgba(190,148,65,.25),inset 0 1px rgba(255,255,255,.72);
+}
