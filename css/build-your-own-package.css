@@ -1192,3 +1192,9 @@
 
 /* Remove both circular overlays from the Build Your Package photo. */
 #main-content.npd-packages .npd-build-visual-orbit{display:none!important}
+
+/* Remove any remaining circular decoration from the Build Your Package image panel. */
+#main-content.npd-packages .npd-build-visual:before,
+#main-content.npd-packages .npd-build-visual:after,
+#main-content.npd-packages .npd-build-visual-orbit,
+#main-content.npd-packages .npd-orbit-dot{display:none!important;content:none!important;box-shadow:none!important}
