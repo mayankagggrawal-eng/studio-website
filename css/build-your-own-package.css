@@ -803,3 +803,20 @@
  .npd-build-dialog .npd-build-drone-day-controls{gap:5px}
  .npd-build-dialog .npd-build-drone-hint{flex-basis:100%;max-width:100%}
 }
+
+/* Final layout guard: keep drone day boxes in a separate half-width lane. */
+.npd-build-dialog .npd-build-drone-days{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;gap:8px;width:50%;max-width:50%;min-width:0;margin-left:auto}
+.npd-build-dialog .npd-build-drone-day-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:7px;width:100%;max-width:100%;min-width:0}
+.npd-build-dialog .npd-build-drone-day{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;max-width:100%;min-width:0;padding:6px 7px;box-sizing:border-box}
+.npd-build-dialog .npd-build-drone-day>strong{flex:0 0 auto}
+.npd-build-dialog .npd-build-drone-day-controls{display:flex;flex:0 0 auto;gap:3px;white-space:nowrap}
+.npd-build-dialog .npd-build-drone-day-controls button{width:24px;height:24px;min-height:24px}
+.npd-build-dialog .npd-build-drone-add-day{justify-self:start;max-width:100%}
+.npd-build-dialog .npd-build-drone-hint{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere;text-align:left}
+@media(max-width:650px){
+ .npd-build-dialog .npd-build-drone-days{width:100%;max-width:100%;margin-left:0}
+ .npd-build-dialog .npd-build-drone-day-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .npd-build-dialog .npd-build-drone-day{gap:4px;padding:6px 5px}
+ .npd-build-dialog .npd-build-drone-day-controls{gap:2px}
+ .npd-build-dialog .npd-build-drone-day-controls button{width:23px;height:23px;min-height:23px}
+}
