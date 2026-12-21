@@ -13,7 +13,7 @@ const groups=[
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[];
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-celebration-duration3';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-premium-discount1';document.head.append(style);
 function openBuilder(){
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
@@ -174,10 +174,13 @@ function openBuilder(){
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
   const list=document.createElement('div');list.className='npd-build-quote-list';
   lines.forEach(line=>{const row=document.createElement('div');row.className='npd-build-quote-line';const name=document.createElement('span');name.textContent=line.label;row.append(name);list.append(row);});
-  const offerEligible=total>0&&total<=100000;
+  const highValueDiscount=total>130000;
+  const offerEligible=(total>0&&total<=100000)||highValueDiscount;
   let regularPrice=total;
   let offerPrice=total;
-  if(total>0&&total<=50000){
+  if(highValueDiscount){
+   regularPrice=Math.round(total/0.8);
+  }else if(total>0&&total<=50000){
    regularPrice=total+4000;
    offerPrice=Math.max(0,total-1);
   }else if(total<=70000&&total>50000){
@@ -188,7 +191,8 @@ function openBuilder(){
   const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total npd-build-price-card';
   const priceIntro=document.createElement('div');priceIntro.className='npd-build-price-intro';
   const congrats=document.createElement('span');congrats.className='npd-build-congrats';congrats.textContent=hi?'बधाई हो!':mr?'अभिनंदन!':'CONGRATULATIONS!';
-  const priceTitle=document.createElement('span');priceTitle.className='npd-build-price-title';priceTitle.textContent=hi?'आपके पैकेज के लिए स्टूडियो ऑफर':mr?'तुमच्या पॅकेजसाठी स्टुडिओ ऑफर':'YOUR EXCLUSIVE STUDIO OFFER';
+  const priceTitle=document.createElement('span');priceTitle.className='npd-build-price-title';priceTitle.textContent=highValueDiscount?(hi?'आपके लिए खास 20% स्टूडियो डिस्काउंट':mr?'तुमच्यासाठी खास 20% स्टुडिओ सवलत':'EXCLUSIVE 20% STUDIO DISCOUNT'):(hi?'आपके पैकेज के लिए स्टूडियो ऑफर':mr?'तुमच्या पॅकेजसाठी स्टुडिओ ऑफर':'YOUR EXCLUSIVE STUDIO OFFER');
+  if(highValueDiscount){const badge=document.createElement('span');badge.className='npd-build-discount-badge';badge.textContent=hi?'20% की खास छूट':mr?'20% खास सवलत':'20% OFF';priceIntro.append(badge);}
   priceIntro.append(congrats,priceTitle);
   const regularWrap=document.createElement('div');regularWrap.className='npd-build-regular-wrap';
   const regularLabel=document.createElement('span');regularLabel.textContent=hi?'नियमित कीमत':mr?'नियमित किंमत':'REGULAR PRICE';
@@ -196,7 +200,7 @@ function openBuilder(){
   regularWrap.append(regularLabel,regularValue);
   const offerLabel=document.createElement('span');offerLabel.className='npd-build-offer-label';offerLabel.textContent=hi?'आपकी खास कीमत':mr?'तुमची खास किंमत':'YOUR SPECIAL PRICE';
   const offerValue=document.createElement('strong');offerValue.className='npd-build-offer-price';offerValue.textContent='₹'+offerPrice.toLocaleString('en-IN');
-  const offerMessage=document.createElement('p');offerMessage.className='npd-build-offer-message';offerMessage.textContent=hi?'बधाई हो! New Pratibha Digital Studio की ओर से आपके चुने हुए पैकेज पर एक खास स्टूडियो ऑफर।':mr?'अभिनंदन! New Pratibha Digital Studio कडून तुमच्या निवडलेल्या पॅकेजवर खास स्टुडिओ ऑफर.':'Congratulations! New Pratibha Digital Studio has unlocked a special studio offer on your selected package.';
+  const offerMessage=document.createElement('p');offerMessage.className='npd-build-offer-message';offerMessage.textContent=highValueDiscount?(hi?'आपने स्टूडियो की बेहतरीन सेवाएँ चुनी हैं। इसलिए आपको नियमित कीमत पर सीधे 20% की छूट दी जा रही है।':mr?'तुम्ही स्टुडिओच्या सर्वोत्तम सेवा निवडल्या आहेत. त्यामुळे नियमित किमतीवर तुम्हाला थेट 20% सवलत दिली जात आहे.':'You have chosen our best studio services, so we are giving you a 20% discount on the regular price.'):(hi?'बधाई हो! New Pratibha Digital Studio की ओर से आपके चुने हुए पैकेज पर एक खास स्टूडियो ऑफर।':mr?'अभिनंदन! New Pratibha Digital Studio कडून तुमच्या निवडलेल्या पॅकेजवर खास स्टुडिओ ऑफर.':'Congratulations! New Pratibha Digital Studio has unlocked a special studio offer on your selected package.');
   if(!offerEligible){regularWrap.hidden=true;offerLabel.textContent=hi?'फाइनल पैकेज कीमत':mr?'अंतिम पॅकेज किंमत':'FINAL PACKAGE PRICE';offerMessage.textContent=hi?'आपके चुने हुए पैकेज की कुल कीमत।':mr?'तुमच्या निवडलेल्या पॅकेजची एकूण किंमत.':'The total price for your selected package.';}
   totalRow.append(priceIntro,regularWrap,offerLabel,offerValue,offerMessage);
   const offerLayout=document.createElement('div');offerLayout.className='npd-build-offer-layout';
@@ -206,7 +210,7 @@ function openBuilder(){
   const contactCopy=document.createElement('p');contactCopy.textContent=hi?'हमें अपनी जरूरतें और बजट बताइए। आपकी चुनी हुई सेवाओं और इवेंट की जरूरतों को ध्यान में रखकर स्टूडियो आपके लिए सबसे बेहतर संभव कीमत तय करने की कोशिश करेगा। अतिरिक्त छूट उपलब्धता और चुनी गई सेवाओं के अनुसार मिल सकती है।':mr?'तुमच्या गरजा आणि बजेट आम्हाला सांगा. निवडलेल्या सेवा आणि इव्हेंटच्या गरजा लक्षात घेऊन स्टुडिओ तुमच्यासाठी शक्य तितकी चांगली किंमत देण्याचा प्रयत्न करेल. अतिरिक्त सवलत निवडलेल्या सेवा आणि उपलब्धतेनुसार मिळू शकते.':'Tell us what you need and the budget you have in mind. We’ll review your selected services and event requirements, then work out the best possible price for you. An additional discount may be available depending on your service selection and requirements.';
   const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';contactHint.textContent=hi?'कॉल या WhatsApp — जो तरीका आपको सुविधाजनक लगे।':mr?'कॉल किंवा WhatsApp — तुम्हाला जो मार्ग सोयीचा वाटेल.':'Call or WhatsApp — choose whichever is more convenient for you.';
   const contactActions=document.createElement('div');contactActions.className='npd-build-contact-actions';
-  const messageText=[hi?'नमस्ते, मैं अपने कस्टम पैकेज के लिए बेहतर कीमत जानना चाहता/चाहती हूँ।':mr?'नमस्कार, मला माझ्या कस्टम पॅकेजसाठी अधिक चांगली किंमत जाणून घ्यायची आहे.':'Hello, I would like to discuss the best possible price for my custom package.','',...lines.map(line=>line.label),'','Current package offer: ₹'+offerPrice.toLocaleString('en-IN'),'Please consider my requirements and let me know if any additional discount is possible.'].join('\\n');
+  const messageText=[hi?'नमस्ते, मैं अपने कस्टम पैकेज के लिए बेहतर कीमत जानना चाहता/चाहती हूँ।':mr?'नमस्कार, मला माझ्या कस्टम पॅकेजसाठी अधिक चांगली किंमत जाणून घ्यायची आहे.':'Hello, I would like to discuss the best possible price for my custom package.','',...lines.map(line=>line.label),'',highValueDiscount?'Regular price: ₹'+regularPrice.toLocaleString('en-IN')+' | 20% discount':'','Current package offer: ₹'+offerPrice.toLocaleString('en-IN'),'Please consider my requirements and let me know if any additional discount is possible.'].filter(Boolean).join('\\n');
   function addContactChooser(kind,titleText,numbers){
    const group=document.createElement('div');group.className='npd-build-contact-choice';
    const trigger=document.createElement('button');trigger.type='button';trigger.className='npd-build-contact-trigger '+(kind==='call'?'npd-build-contact-call':'npd-build-contact-whatsapp');trigger.textContent=titleText;trigger.setAttribute('aria-expanded','false');
