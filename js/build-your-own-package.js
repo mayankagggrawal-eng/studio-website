@@ -7,15 +7,18 @@ const hi=lang.startsWith('hi'),mr=lang.startsWith('mr');
 const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',professional:'Professional',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील',width:'चौड़ाई',height:'ऊँचाई',ledSize:'कस्टमाइज़ साइज़',ledInfo:'8 × 12 फीट से बड़ा LED स्क्रीन साइज़ उपलब्ध है। कस्टम साइज़ चुनने के बाद स्टूडियो से साइज़ फाइनल करना होगा। उसके बाद आपको अलग से रेट बताया जाएगा। कस्टम साइज़ का अतिरिक्त शुल्क आपके पैकेज में जोड़कर कुल कीमत बताई जाएगी।'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील',width:'रुंदी',height:'उंची',ledSize:'कस्टमाइझ साइज',ledInfo:'8 × 12 फूटपेक्षा मोठ्या LED स्क्रीनचे साइज उपलब्ध आहेत. कस्टम साइज निवडल्यानंतर स्टुडिओसोबत साइज निश्चित करावा लागेल. त्यानंतर तुम्हाला वेगळे दर सांगितले जातील. कस्टम साइजचे अतिरिक्त शुल्क पॅकेजमध्ये जोडून एकूण किंमत कळवली जाईल.'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels',width:'Width',height:'Height',ledSize:'CUSTOMISE SIZE',ledInfo:'LED screen sizes larger than 8 × 12 ft are available. After you select a custom size, the final dimensions must be confirmed with the studio. The rate will be shared separately after the size is finalised. Any additional custom-size charge will be added to your package, and we will then confirm your package total.'};
 t.reset=hi?'सब रीसेट करें':mr?'सर्व रीसेट करा':'RESET ALL';
 t.droneCount=hi?'ड्रोन की संख्या':mr?'ड्रोनची संख्या':'NO. OF DRONES';
+t.ledCount=hi?'LED स्क्रीन की संख्या':mr?'LED स्क्रीनची संख्या':'NO. OF LED SCREENS';
+t.ledHint=hi?'हर दिन के लिए LED स्क्रीन की संख्या अलग चुनें। प्रति स्क्रीन प्रति दिन ₹18,000।':mr?'प्रत्येक दिवसासाठी LED स्क्रीनची संख्या वेगळी निवडा. प्रति स्क्रीन प्रति दिवस ₹18,000.':'Choose the number of LED screens separately for each day.';
+t.ledAddDay=hi?'＋ दिन जोड़ें':mr?'＋ दिवस जोडा':'＋ ADD DAY';
 const groups=[
 {title:t.coverage,items:[['photoStd','Photography — Standard','day'],['photoPro','Photography — Professional','day'],['videoStd','Videography — Standard','day'],['videoPro','Videography — Professional','day'],['candidStd','Candid Photography — Standard','day'],['candidPro','Candid Photography — Professional','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
-let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[];
+let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[],ledDayCounts=[];
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-premium-discount1';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];if(dialog)dialog.remove();
+ quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];ledDayCounts=[];if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -29,9 +32,9 @@ function openBuilder(){
   group.items.forEach(([id,name,unit,detail])=>{
    quantities[id]=0;
    const row=document.createElement('div');row.className='npd-build-row';
-   if(id==='led')row.classList.add('npd-build-led-row');
+   if(id==='led')row.classList.add('npd-build-drone-row','npd-build-led-day-row');
    const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;if(detail){const meta=document.createElement('div');meta.className='npd-build-meta';meta.textContent=detail;label.append(meta);}
-   let ledSize=null,ledInfo=null,ledCustomButton=null,droneDaysWrap=null;
+   let ledSize=null,ledInfo=null,ledCustomButton=null,droneDaysWrap=null,ledDaysWrap=null;
    if(id==='led'){
     label.textContent='LED Screen — 8 × 12 ft';
     ledSize=document.createElement('div');ledSize.className='npd-build-led-size';
@@ -40,13 +43,42 @@ function openBuilder(){
     ledCustomButton.setAttribute('aria-pressed','false');
     ledCustomButton.addEventListener('click',()=>{
      ledCustom=!ledCustom;
+     if(ledCustom){ledDayCounts=[];quantities.led=1;ledDaysWrap.hidden=true;}
+     else{quantities.led=ledDayCounts.length;ledDaysWrap.hidden=false;}
      ledCustomButton.setAttribute('aria-pressed',String(ledCustom));
      ledCustomButton.textContent=ledCustom?t.ledSize:'8 × 12 ft';
-     label.textContent=ledCustom?'LED Screen':'LED Screen — 8 × 12 ft';
+     label.firstChild.textContent=ledCustom?'LED Screen':'LED Screen — 8 × 12 ft';
      ledInfo.hidden=!ledCustom;
+     renderLedDays();
      renderSummary();
     });
     ledSize.append(ledCustomButton,ledInfo);
+    label.append(ledSize);
+    ledDaysWrap=document.createElement('div');ledDaysWrap.className='npd-build-drone-days npd-build-led-days';
+    const ledDayRows=document.createElement('div');ledDayRows.className='npd-build-drone-day-list';
+    const ledAddDay=document.createElement('button');ledAddDay.type='button';ledAddDay.className='npd-build-drone-add-day';ledAddDay.textContent=t.ledAddDay;
+    const ledHint=document.createElement('span');ledHint.className='npd-build-drone-hint';ledHint.textContent=t.ledHint;
+    function renderLedDays(){
+     ledDayRows.replaceChildren();
+     ledDayCounts.forEach((count,index)=>{
+      const day=document.createElement('div');day.className='npd-build-drone-day';
+      const dayName=document.createElement('strong');dayName.textContent=(hi?'दिन ':mr?'दिवस ':'DAY ')+(index+1);
+      const dayControls=document.createElement('div');dayControls.className='npd-build-qty npd-build-drone-day-controls';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.disabled=count<=1;minus.setAttribute('aria-label','Decrease LED screens for day '+(index+1));
+      const value=document.createElement('output');value.value=value.textContent=String(count);value.setAttribute('aria-label','LED screens for day '+(index+1));
+      const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase LED screens for day '+(index+1));
+      const remove=document.createElement('button');remove.type='button';remove.className='npd-build-drone-remove-day';remove.textContent='×';remove.setAttribute('aria-label','Remove day '+(index+1));
+      minus.addEventListener('click',()=>{ledDayCounts[index]=Math.max(1,ledDayCounts[index]-1);renderLedDays();renderSummary();});
+      plus.addEventListener('click',()=>{ledDayCounts[index]++;renderLedDays();renderSummary();});
+      remove.addEventListener('click',()=>{ledDayCounts.splice(index,1);quantities.led=ledDayCounts.length;renderLedDays();renderSummary();});
+      dayControls.append(minus,value,plus,remove);day.append(dayName,dayControls);ledDayRows.append(day);
+     });
+     quantities.led=ledDayCounts.length;
+     ledAddDay.disabled=ledDayCounts.length>=25;
+    }
+    ledAddDay.addEventListener('click',()=>{if(ledDayCounts.length<25){ledDayCounts.push(1);renderLedDays();renderSummary();}});
+    ledDaysWrap.append(ledDayRows,ledAddDay,ledHint);
+    ledDaysWrap.hidden=false;
    }
    if(id==='cinematic'){const choices=document.createElement('div');choices.className='npd-build-cinematic-options';[['nonEdited',t.nonEdited],['edited',t.edited]].forEach(([value,text])=>{const button=document.createElement('button');button.type='button';button.className='npd-build-tier';button.textContent=text;button.setAttribute('aria-pressed',String(value===cinematicMode));button.addEventListener('click',()=>{cinematicMode=value;choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));renderSummary();});choices.append(button);});label.append(choices);}
    const controls=document.createElement('div');controls.className='npd-build-qty';
@@ -83,7 +115,7 @@ function openBuilder(){
    const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;syncDependentChoices();renderSummary();};
    plus.addEventListener('click',()=>{quantities[id]++;update();});
    minus.addEventListener('click',()=>{quantities[id]=Math.max(0,quantities[id]-1);update();});
-   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledSize)row.append(label,ledSize,controls);else if(droneDaysWrap)row.append(label,droneDaysWrap);else row.append(label,controls);section.append(row);
+   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledDaysWrap)row.append(label,ledDaysWrap);else if(droneDaysWrap)row.append(label,droneDaysWrap);else row.append(label,controls);section.append(row);
   });
   dialog.append(section);
  });
@@ -148,7 +180,7 @@ function openBuilder(){
  function renderSummary(){
   if(!quote.hidden)closeQuote();
   const selected=[];
-  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');if(id==='drone')detail+=' — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(' · ');selected.push(detail);}}));
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail=ledCustom?'LED Screen — Custom size (final dimensions and rate to be confirmed with studio)':'LED Screen — 8 × 12 ft — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(' · ');if(id==='drone')detail+=' — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(' · ');selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(editingQuality==='standard'?t.standard:t.professional)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
@@ -160,11 +192,12 @@ function openBuilder(){
  finalButton.addEventListener('click',()=>{
   const lines=[];let total=0,customLed=false;
   if((quantities.drone||0)>0&&!droneDayCounts.length)return;
+   if((quantities.led||0)>0&&!ledCustom&&!ledDayCounts.length)return;
   groups.forEach(g=>g.items.forEach(([id,name,unit])=>{
    const qty=quantities[id]||0;if(!qty)return;
-   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const droneDayRates=[0,10000,18000,27000];const amount=id==='drone'?droneDayCounts.reduce((sum,count)=>sum+droneDayRates[count],0):rates[rateKey]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
-   const label=id==='drone'?'Drone Coverage — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(', '):id==='led'?(ledCustom?'LED Screen — Custom size':'LED Screen — 8 × 12 ft'):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
-   lines.push({label:id==='drone'?label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
+   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const droneDayRates=[0,10000,18000,27000];const amount=id==='drone'?droneDayCounts.reduce((sum,count)=>sum+droneDayRates[count],0):id==='led'?(ledCustom?0:ledDayCounts.reduce((sum,count)=>sum+count*rates.led,0)):rates[rateKey]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
+   const label=id==='drone'?'Drone Coverage — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(', '):id==='led'?(ledCustom?'LED Screen — Custom size (rate to be confirmed)':'LED Screen — 8 × 12 ft — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(', ')):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
+   lines.push({label:(id==='drone'||id==='led')?label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
