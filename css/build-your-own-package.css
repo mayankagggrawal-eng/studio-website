@@ -769,8 +769,8 @@
 
 
 /* Compact day-wise drone selector */
-.npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr);gap:10px}
-.npd-build-dialog .npd-build-drone-days{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;min-width:0}
+.npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr) auto;gap:10px 18px;align-items:center}
+.npd-build-dialog .npd-build-drone-days{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:9px 12px;min-width:0}
 .npd-build-dialog .npd-build-drone-day-list{display:flex;flex-wrap:wrap;gap:8px}
 .npd-build-dialog .npd-build-drone-day{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid rgba(217,184,117,.25);border-radius:8px;background:rgba(217,184,117,.055)}
 .npd-build-dialog .npd-build-drone-day>strong{color:#d9b875;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
