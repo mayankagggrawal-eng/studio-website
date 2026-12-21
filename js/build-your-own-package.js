@@ -43,10 +43,13 @@ function openBuilder(){
     ledCustomButton.setAttribute('aria-pressed','false');
     ledCustomButton.addEventListener('click',()=>{
      ledCustom=!ledCustom;
+     if(ledCustom){ledDayCounts=[];quantities.led=1;ledDaysWrap.hidden=true;}
+     else{quantities.led=ledDayCounts.length;ledDaysWrap.hidden=false;}
      ledCustomButton.setAttribute('aria-pressed',String(ledCustom));
      ledCustomButton.textContent=ledCustom?t.ledSize:'8 × 12 ft';
      label.firstChild.textContent=ledCustom?'LED Screen':'LED Screen — 8 × 12 ft';
      ledInfo.hidden=!ledCustom;
+     renderLedDays();
      renderSummary();
     });
     ledSize.append(ledCustomButton,ledInfo);
@@ -75,6 +78,7 @@ function openBuilder(){
     }
     ledAddDay.addEventListener('click',()=>{if(ledDayCounts.length<25){ledDayCounts.push(1);renderLedDays();renderSummary();}});
     ledDaysWrap.append(ledDayRows,ledAddDay,ledHint);
+    ledDaysWrap.hidden=false;
    }
    if(id==='cinematic'){const choices=document.createElement('div');choices.className='npd-build-cinematic-options';[['nonEdited',t.nonEdited],['edited',t.edited]].forEach(([value,text])=>{const button=document.createElement('button');button.type='button';button.className='npd-build-tier';button.textContent=text;button.setAttribute('aria-pressed',String(value===cinematicMode));button.addEventListener('click',()=>{cinematicMode=value;choices.querySelectorAll('button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));renderSummary();});choices.append(button);});label.append(choices);}
    const controls=document.createElement('div');controls.className='npd-build-qty';
@@ -176,7 +180,7 @@ function openBuilder(){
  function renderSummary(){
   if(!quote.hidden)closeQuote();
   const selected=[];
-  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft')+' — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(' · ');if(id==='drone')detail+=' — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(' · ');selected.push(detail);}}));
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail=ledCustom?'LED Screen — Custom size (final dimensions and rate to be confirmed with studio)':'LED Screen — 8 × 12 ft — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(' · ');if(id==='drone')detail+=' — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(' · ');selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(editingQuality==='standard'?t.standard:t.professional)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
@@ -188,11 +192,11 @@ function openBuilder(){
  finalButton.addEventListener('click',()=>{
   const lines=[];let total=0,customLed=false;
   if((quantities.drone||0)>0&&!droneDayCounts.length)return;
-   if((quantities.led||0)>0&&!ledDayCounts.length)return;
+   if((quantities.led||0)>0&&!ledCustom&&!ledDayCounts.length)return;
   groups.forEach(g=>g.items.forEach(([id,name,unit])=>{
    const qty=quantities[id]||0;if(!qty)return;
-   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const droneDayRates=[0,10000,18000,27000];const amount=id==='drone'?droneDayCounts.reduce((sum,count)=>sum+droneDayRates[count],0):id==='led'?ledDayCounts.reduce((sum,count)=>sum+count*rates.led,0):rates[rateKey]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
-   const label=id==='drone'?'Drone Coverage — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(', '):id==='led'?'LED Screen — '+(ledCustom?'Custom size':'8 × 12 ft')+' — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(', '):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
+   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const droneDayRates=[0,10000,18000,27000];const amount=id==='drone'?droneDayCounts.reduce((sum,count)=>sum+droneDayRates[count],0):id==='led'?(ledCustom?0:ledDayCounts.reduce((sum,count)=>sum+count*rates.led,0)):rates[rateKey]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
+   const label=id==='drone'?'Drone Coverage — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(', '):id==='led'?(ledCustom?'LED Screen — Custom size (rate to be confirmed)':'LED Screen — 8 × 12 ft — '+ledDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' screen'+(count>1?'s':'')).join(', ')):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
    lines.push({label:(id==='drone'||id==='led')?label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
