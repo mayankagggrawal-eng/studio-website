@@ -128,7 +128,7 @@ function openBuilder(){
  const albumNote=document.createElement('p');albumNote.className='npd-build-album-note';albumNote.textContent='30 Sheets · 399 + 1 Photos';albumSection.append(albumControls,albumTiers,albumNote);dialog.append(albumSection);
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  const quote=document.createElement('section');quote.className='npd-build-quote';quote.hidden=true;dialog.append(quote);
- const footer=document.createElement('div');footer.className='npd-build-footer';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(finalButton);dialog.append(footer);
+ const footer=document.createElement('div');footer.className='npd-build-footer';const selectionHint=document.createElement('p');selectionHint.className='npd-build-selection-hint';selectionHint.textContent=hi?'पहले कम से कम एक सेवा चुनें, फिर अपना फाइनल पैकेज देखें।':mr?'कृपया आधी किमान एक सेवा निवडा, त्यानंतर तुमचे अंतिम पॅकेज पाहा.':'Please select at least one service first to view your final package.';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.disabled=true;finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(selectionHint,finalButton);dialog.append(footer);
  function playPackageCelebration(){
    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    dialog.querySelector('.npd-build-celebration')?.remove();
@@ -152,6 +152,8 @@ function openBuilder(){
   if(editing==='yes')selected.push(t.editing+' — '+(editingQuality==='standard'?t.standard:t.professional)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
+  finalButton.disabled=selected.length===0;
+  selectionHint.hidden=selected.length>0;
   if(!selected.length){const empty=document.createElement('p');empty.textContent=t.none;summaryList.append(empty);return;}
   selected.forEach(value=>{const item=document.createElement('div');item.className='npd-build-summary-item';item.textContent=value;summaryList.append(item);});
  }
@@ -166,7 +168,7 @@ function openBuilder(){
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
-  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;scrollToQuote();playPackageCelebration();return;}
+  if(!lines.length)return;
   const quoteHead=document.createElement('div');quoteHead.className='npd-build-quote-head';
   const heading=document.createElement('h3');heading.textContent=hi?'आपका पैकेज':mr?'तुमचे पॅकेज':'YOUR PACKAGE';
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
