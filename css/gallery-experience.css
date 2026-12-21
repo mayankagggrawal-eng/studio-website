@@ -946,3 +946,20 @@ body.npd-gallery-experience .npd-gallery-collection-heading{
   .npd-hero-actions .npd-package-cta,.npd-hero-actions .npd-package-cta:before,
   .npd-package-cta-arrow{transition:none}
 }
+
+
+/* Keep both hero actions aligned as a balanced pair, including narrow phones. */
+@media(max-width:520px){
+  .npd-hero-actions{display:flex;flex-direction:row;align-items:stretch;flex-wrap:nowrap;gap:12px;width:100%}
+  .npd-hero-actions .npd-package-cta{flex:1 1 0;min-width:0;width:0;padding:0 10px;gap:8px;white-space:normal}
+  .npd-package-cta-copy{min-width:0;font-size:9px;line-height:1.25}
+  .npd-package-cta-copy small{font-size:7px;letter-spacing:.055em;white-space:normal}
+}
+@media(max-width:350px){
+  .npd-hero-actions{flex-direction:row;align-items:stretch;gap:8px}
+  .npd-hero-actions .npd-package-cta{flex:1 1 0;width:0;padding:0 7px;gap:6px;min-height:50px}
+  .npd-package-cta-icon{width:20px;height:20px;flex-basis:20px;font-size:11px}
+  .npd-package-cta-copy{font-size:8px}
+  .npd-package-cta-copy small{font-size:6px;letter-spacing:.02em}
+  .npd-package-cta-arrow{font-size:15px}
+}
