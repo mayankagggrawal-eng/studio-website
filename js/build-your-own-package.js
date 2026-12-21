@@ -8,7 +8,7 @@ const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro
 t.reset=hi?'सब रीसेट करें':mr?'सर्व रीसेट करा':'RESET ALL';
 t.droneCount=hi?'ड्रोन की संख्या':mr?'ड्रोनची संख्या':'NO. OF DRONES';
 t.ledCount=hi?'LED स्क्रीन की संख्या':mr?'LED स्क्रीनची संख्या':'NO. OF LED SCREENS';
-t.ledHint=hi?'हर दिन के लिए LED स्क्रीन की संख्या अलग चुनें। प्रति स्क्रीन प्रति दिन ₹18,000।':mr?'प्रत्येक दिवसासाठी LED स्क्रीनची संख्या वेगळी निवडा. प्रति स्क्रीन प्रति दिवस ₹18,000.':'Choose the number of LED screens separately for each day. ₹18,000 per screen per day.';
+t.ledHint=hi?'हर दिन के लिए LED स्क्रीन की संख्या अलग चुनें। प्रति स्क्रीन प्रति दिन ₹18,000।':mr?'प्रत्येक दिवसासाठी LED स्क्रीनची संख्या वेगळी निवडा. प्रति स्क्रीन प्रति दिवस ₹18,000.':'Choose the number of LED screens separately for each day.';
 t.ledAddDay=hi?'＋ दिन जोड़ें':mr?'＋ दिवस जोडा':'＋ ADD DAY';
 const groups=[
 {title:t.coverage,items:[['photoStd','Photography — Standard','day'],['photoPro','Photography — Professional','day'],['videoStd','Videography — Standard','day'],['videoPro','Videography — Professional','day'],['candidStd','Candid Photography — Standard','day'],['candidPro','Candid Photography — Professional','day']]},
