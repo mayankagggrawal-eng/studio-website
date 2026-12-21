@@ -743,3 +743,28 @@
 @media(max-width:619px){
  .npd-build-dialog .npd-build-dependency-hint{font-size:10px;padding:8px 9px}
 }
+
+
+/* Drone quantity selector and builder-wide reset action. */
+.npd-build-dialog.npd-build-fullpage .npd-build-header-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.npd-build-dialog .npd-build-reset{min-height:40px;padding:0 14px;border:1px solid rgba(232,209,156,.48);border-radius:8px;background:rgba(217,184,117,.09);color:#f0dba9;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.1em;cursor:pointer;transition:background .2s,border-color .2s}
+.npd-build-dialog .npd-build-reset:hover{background:rgba(217,184,117,.2);border-color:#e8d19c}
+.npd-build-dialog .npd-build-reset:focus-visible{outline:2px solid #f0dba9;outline-offset:3px}
+.npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(10px,2vw,22px)}
+.npd-build-dialog .npd-build-drone-count{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:112px}
+.npd-build-dialog .npd-build-drone-count-label{color:#cdb98f;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;text-align:center}
+.npd-build-dialog .npd-build-drone-count-controls{gap:6px}
+.npd-build-dialog .npd-build-drone-count-controls button{width:30px;height:30px}
+.npd-build-dialog .npd-build-drone-count-controls output{min-width:16px}
+.npd-build-dialog .npd-build-drone-hint{max-width:140px;color:#e8d19c;font:500 9px/1.4 Inter,Arial,sans-serif;text-align:center}
+.npd-build-dialog .npd-build-drone-hint[hidden]{display:none}
+@media(max-width:650px){
+ .npd-build-dialog.npd-build-fullpage .npd-build-header-actions{gap:6px}
+ .npd-build-dialog .npd-build-reset{min-height:35px;padding:0 9px;font-size:8px;letter-spacing:.06em}
+ .npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .npd-build-dialog .npd-build-drone-row .npd-build-name{grid-column:1/-1}
+ .npd-build-dialog .npd-build-drone-count{grid-column:1;grid-row:2;align-items:flex-start;min-width:0}
+ .npd-build-dialog .npd-build-drone-count-label{text-align:left}
+ .npd-build-dialog .npd-build-drone-hint{text-align:left}
+ .npd-build-dialog .npd-build-drone-row>.npd-build-qty{grid-column:2;grid-row:2;justify-self:end}
+}
