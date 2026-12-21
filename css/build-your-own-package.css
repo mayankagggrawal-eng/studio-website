@@ -981,3 +981,57 @@
 .npd-build-dialog .npd-build-led-days{align-self:start}
 
 .npd-build-dialog .npd-build-led-days[hidden]{display:none!important}
+
+
+/* Focused attention treatment for the existing Build Your Package card. */
+#main-content.npd-packages .npd-build-card{
+ border-color:rgba(232,209,156,.82);
+ box-shadow:inset 0 1px rgba(255,255,255,.05),0 20px 54px rgba(0,0,0,.28),0 0 0 1px rgba(217,184,117,.08);
+}
+#main-content.npd-packages .npd-build-card:after{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:-45% auto -45% -38%;
+ width:28%;
+ pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,244,210,.16),transparent);
+ transform:translateX(-180%) rotate(16deg);
+ animation:npdBuildCardShine 1.35s ease-out .45s 1 both;
+}
+#main-content.npd-packages .npd-build-card>*{position:relative;z-index:1}
+#main-content.npd-packages .npd-build-card .npd-build-badge{
+ border-color:rgba(242,223,181,.72);
+ background:linear-gradient(110deg,rgba(177,139,66,.22),rgba(232,209,156,.12));
+ color:#f0dba9;
+ letter-spacing:.16em;
+}
+#main-content.npd-packages .npd-build-card .npd-build-promise{
+ margin:0 0 7px;
+ color:#e8d19c;
+ font:600 clamp(15px,1.6vw,18px)/1.4 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:.025em;
+}
+#main-content.npd-packages .npd-build-card .npd-build-open{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ border-color:#f0dba9;
+ background:linear-gradient(110deg,#b18b42,#ead39a 52%,#c5a45e);
+ color:#17120a;
+ font-weight:800;
+ letter-spacing:.075em;
+ box-shadow:inset 0 1px rgba(255,255,255,.42),0 8px 24px rgba(177,139,66,.2);
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+#main-content.npd-packages .npd-build-card .npd-build-open span{font-size:19px;line-height:1;transition:transform .2s ease}
+#main-content.npd-packages .npd-build-card .npd-build-open:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1px rgba(255,255,255,.5),0 12px 30px rgba(177,139,66,.28)}
+#main-content.npd-packages .npd-build-card .npd-build-open:hover span{transform:translateX(4px)}
+#main-content.npd-packages .npd-build-card .npd-build-open:focus-visible{outline:2px solid #fff0c2;outline-offset:4px}
+@keyframes npdBuildCardShine{0%{transform:translateX(-180%) rotate(16deg);opacity:0}18%{opacity:1}100%{transform:translateX(650%) rotate(16deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #main-content.npd-packages .npd-build-card:after{animation:none;display:none}
+ #main-content.npd-packages .npd-build-card .npd-build-open,
+ #main-content.npd-packages .npd-build-card .npd-build-open span{transition:none}
+}
