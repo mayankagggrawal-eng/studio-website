@@ -125,9 +125,17 @@ function openBuilder(){
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
   const list=document.createElement('div');list.className='npd-build-quote-list';
   lines.forEach(line=>{const row=document.createElement('div');row.className='npd-build-quote-line';const name=document.createElement('span');name.textContent=line.label;row.append(name);list.append(row);});
-  const offerEligible=total<=50000;
-  const regularPrice=offerEligible?total+4000:total;
-  const offerPrice=offerEligible?Math.max(0,total-1):total;
+  const offerEligible=total>0&&total<=100000;
+  let regularPrice=total;
+  let offerPrice=total;
+  if(total>0&&total<=50000){
+   regularPrice=total+4000;
+   offerPrice=Math.max(0,total-1);
+  }else if(total<=70000&&total>50000){
+   offerPrice=Math.max(0,total-7000);
+  }else if(total<=100000&&total>70000){
+   offerPrice=Math.max(0,total-8000);
+  }
   const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total npd-build-price-card';
   const priceIntro=document.createElement('div');priceIntro.className='npd-build-price-intro';
   const congrats=document.createElement('span');congrats.className='npd-build-congrats';congrats.textContent=hi?'बधाई हो!':mr?'अभिनंदन!':'CONGRATULATIONS!';
