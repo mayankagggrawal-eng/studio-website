@@ -10,10 +10,10 @@ const groups=[
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
-let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited';
+let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false;
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-dependent-options';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';if(dialog)dialog.remove();
+ quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -27,7 +27,7 @@ function openBuilder(){
    const row=document.createElement('div');row.className='npd-build-row';
    if(id==='led')row.classList.add('npd-build-led-row');
    const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;if(detail){const meta=document.createElement('div');meta.className='npd-build-meta';meta.textContent=detail;label.append(meta);}
-   let ledSize=null,ledCustom=false,ledInfo=null,ledCustomButton=null;
+   let ledSize=null,ledInfo=null,ledCustomButton=null;
    if(id==='led'){
     label.textContent='LED Screen — 8 × 12 ft';
     ledSize=document.createElement('div');ledSize.className='npd-build-led-size';
