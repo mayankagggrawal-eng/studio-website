@@ -13,7 +13,7 @@ const groups=[
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[];
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-drone-redesign3';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-celebration-duration2';document.head.append(style);
 function openBuilder(){
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
@@ -135,13 +135,13 @@ function openBuilder(){
    const overlay=document.createElement('div');overlay.className='npd-build-celebration';overlay.setAttribute('aria-hidden','true');
    const positions=[['18%','22%'],['50%','15%'],['82%','24%'],['32%','48%'],['70%','46%']];
    positions.forEach(([left,top],burstIndex)=>{
-    const burst=document.createElement('span');burst.className='npd-build-firework';burst.style.left=left;burst.style.top=top;burst.style.setProperty('--burst-delay',(burstIndex*110)+'ms');
+    const burst=document.createElement('span');burst.className='npd-build-firework';burst.style.left=left;burst.style.top=top;burst.style.setProperty('--burst-delay',(burstIndex*250)+'ms');
     for(let i=0;i<16;i++){const spark=document.createElement('i');spark.style.setProperty('--angle',(i*22.5)+'deg');spark.style.setProperty('--distance',(42+(i%3)*13)+'px');burst.append(spark);}
     overlay.append(burst);
    });
-   for(let i=0;i<26;i++){const piece=document.createElement('i');piece.className='npd-build-confetti';piece.style.left=((i*37)%100)+'%';piece.style.setProperty('--fall-delay',(i%9)*75+'ms');piece.style.setProperty('--fall-duration',(1500+(i%5)*180)+'ms');piece.style.setProperty('--fall-rotate',(180+(i%4)*180)+'deg');overlay.append(piece);}
+   for(let i=0;i<26;i++){const piece=document.createElement('i');piece.className='npd-build-confetti';piece.style.left=((i*37)%100)+'%';piece.style.setProperty('--fall-delay',(i%9)*120+'ms');piece.style.setProperty('--fall-duration',(2800+(i%5)*250)+'ms');piece.style.setProperty('--fall-rotate',(180+(i%4)*180)+'deg');overlay.append(piece);}
    dialog.append(overlay);
-   window.setTimeout(()=>overlay.remove(),3300);
+   window.setTimeout(()=>overlay.remove(),5800);
   }
   function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
  function renderSummary(){
