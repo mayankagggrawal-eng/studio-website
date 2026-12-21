@@ -573,3 +573,8 @@
  margin:auto;
  overflow-y:auto;
 }
+
+
+/* Compact, accessible variant selector for cinematic editing choices. */
+.npd-build-dialog .npd-build-cinematic-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.npd-build-dialog .npd-build-cinematic-options .npd-build-tier{min-height:38px;padding:9px 13px;font-size:11px;letter-spacing:.035em}
