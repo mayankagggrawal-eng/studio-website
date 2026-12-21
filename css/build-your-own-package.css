@@ -631,3 +631,5 @@
  .npd-build-dialog .npd-build-pendrive-tier{min-height:30px;padding:6px 9px;font-size:9px}
  .npd-build-dialog .npd-build-album-note{font-size:9px}
 }
+
+.npd-build-dialog .npd-build-album-note{grid-column:1/-1}
