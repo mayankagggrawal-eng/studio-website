@@ -120,15 +120,29 @@ function openBuilder(){
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
   const list=document.createElement('div');list.className='npd-build-quote-list';
   lines.forEach(line=>{const row=document.createElement('div');row.className='npd-build-quote-line';const name=document.createElement('span');name.textContent=line.label;row.append(name);list.append(row);});
-  const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total';
-  const totalLabel=document.createElement('strong');totalLabel.textContent=hi?'फाइनल पैकेज कीमत':mr?'अंतिम पॅकेज किंमत':'FINAL PACKAGE PRICE';
-  const totalPrice=document.createElement('strong');totalPrice.textContent='₹'+total.toLocaleString('en-IN');totalRow.append(totalLabel,totalPrice);
+  const offerEligible=total<=50000;
+  const regularPrice=offerEligible?total+4000:total;
+  const offerPrice=offerEligible?Math.max(0,total-1):total;
+  const totalRow=document.createElement('div');totalRow.className='npd-build-quote-total npd-build-price-card';
+  const priceIntro=document.createElement('div');priceIntro.className='npd-build-price-intro';
+  const congrats=document.createElement('span');congrats.className='npd-build-congrats';congrats.textContent=hi?'बधाई हो!':mr?'अभिनंदन!':'CONGRATULATIONS!';
+  const priceTitle=document.createElement('span');priceTitle.className='npd-build-price-title';priceTitle.textContent=hi?'आपके पैकेज के लिए स्टूडियो ऑफर':mr?'तुमच्या पॅकेजसाठी स्टुडिओ ऑफर':'YOUR EXCLUSIVE STUDIO OFFER';
+  priceIntro.append(congrats,priceTitle);
+  const regularWrap=document.createElement('div');regularWrap.className='npd-build-regular-wrap';
+  const regularLabel=document.createElement('span');regularLabel.textContent=hi?'नियमित कीमत':mr?'नियमित किंमत':'REGULAR PRICE';
+  const regularValue=document.createElement('del');regularValue.className='npd-build-regular-price';regularValue.textContent='₹'+regularPrice.toLocaleString('en-IN');
+  regularWrap.append(regularLabel,regularValue);
+  const offerLabel=document.createElement('span');offerLabel.className='npd-build-offer-label';offerLabel.textContent=hi?'आपकी खास कीमत':mr?'तुमची खास किंमत':'YOUR SPECIAL PRICE';
+  const offerValue=document.createElement('strong');offerValue.className='npd-build-offer-price';offerValue.textContent='₹'+offerPrice.toLocaleString('en-IN');
+  const offerMessage=document.createElement('p');offerMessage.className='npd-build-offer-message';offerMessage.textContent=hi?'बधाई हो! New Pratibha Digital Studio की ओर से आपके चुने हुए पैकेज पर एक खास स्टूडियो ऑफर।':mr?'अभिनंदन! New Pratibha Digital Studio कडून तुमच्या निवडलेल्या पॅकेजवर खास स्टुडिओ ऑफर.':'Congratulations! New Pratibha Digital Studio has unlocked a special studio offer on your selected package.';
+  if(!offerEligible){regularWrap.hidden=true;offerLabel.textContent=hi?'फाइनल पैकेज कीमत':mr?'अंतिम पॅकेज किंमत':'FINAL PACKAGE PRICE';offerMessage.textContent=hi?'आपके चुने हुए पैकेज की कुल कीमत।':mr?'तुमच्या निवडलेल्या पॅकेजची एकूण किंमत.':'The total price for your selected package.';}
+  totalRow.append(priceIntro,regularWrap,offerLabel,offerValue,offerMessage);
   quote.replaceChildren(quoteHead,list,totalRow);
   if(customLed){const note=document.createElement('p');note.className='npd-build-quote-note';note.textContent=hi?'कृपया ध्यान दें: कस्टम साइज़ LED स्क्रीन की कीमत ऊपर दिए गए कुल में शामिल नहीं है। साइज़ तय होने के बाद स्टूडियो अलग कीमत बताएगा। अतिरिक्त राशि आपके पैकेज में जोड़ दी जाएगी।':mr?'कृपया लक्षात घ्या: कस्टम साइज LED स्क्रीनची किंमत वरील एकूण रकमेत समाविष्ट नाही. साइज निश्चित झाल्यानंतर स्टुडिओ स्वतंत्र दर कळवेल. अतिरिक्त रक्कम तुमच्या पॅकेजमध्ये जोडली जाईल.':'Please note: The price of the custom-size LED screen is not included in the above total. The studio will confirm its separate price after finalising the dimensions. The additional amount will be added to your package.';quote.append(note);}
 
   const enquiryButton=document.createElement('button');enquiryButton.type='button';enquiryButton.className='pkg-btn npd-build-enquire';enquiryButton.textContent=hi?'इस पैकेज के बारे में पूछें':mr?'या पॅकेजबद्दल चौकशी करा':'Enquire About This Package';
   enquiryButton.addEventListener('click',()=>{
-   const message=[hi?'नमस्ते, मुझे अपना कस्टम पैकेज बुक करने के बारे में जानकारी चाहिए।':mr?'नमस्कार, मला माझे कस्टम पॅकेज बुक करण्याबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking my custom package.','',...lines.map(line=>line.label),'','Final Package Price: ₹'+total.toLocaleString('en-IN'),customLed?'Custom LED screen: final dimensions and additional rate to be confirmed with the studio.':'','Please share availability, booking process and next steps.'].filter(Boolean).join('\n');
+   const message=[hi?'नमस्ते, मुझे अपना कस्टम पैकेज बुक करने के बारे में जानकारी चाहिए।':mr?'नमस्कार, मला माझे कस्टम पॅकेज बुक करण्याबद्दल माहिती हवी आहे.':'Hello, I would like to enquire about booking my custom package.','',...lines.map(line=>line.label),'','Final Package Price: ₹'+offerPrice.toLocaleString('en-IN'),customLed?'Custom LED screen: final dimensions and additional rate to be confirmed with the studio.':'','Please share availability, booking process and next steps.'].filter(Boolean).join('\n');
    root.dispatchEvent(new CustomEvent('npd:open-package-enquiry',{bubbles:true,detail:{message,title:hi?'अपने पैकेज के बारे में पूछताछ':mr?'तुमच्या पॅकेजबद्दल चौकशी':'Custom Package Enquiry'}}));
   });
   quote.append(enquiryButton);
