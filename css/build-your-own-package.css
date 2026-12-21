@@ -711,3 +711,15 @@
  .npd-build-dialog .npd-build-contact-card p{font-size:11px;line-height:1.75}
  .npd-build-dialog .npd-build-contact-actions a{min-height:44px}
 }
+
+
+/* Expandable two-number contact choices for call and WhatsApp actions. */
+.npd-build-dialog .npd-build-contact-actions{align-items:stretch}
+.npd-build-dialog .npd-build-contact-choice{position:relative;display:flex;flex:1 1 150px;flex-direction:column;gap:7px;min-width:0}
+.npd-build-dialog .npd-build-contact-trigger{width:100%;min-height:44px;padding:10px 12px;border-radius:7px;cursor:pointer;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.07em;text-align:center}
+.npd-build-dialog .npd-build-contact-trigger[aria-expanded="true"]{box-shadow:0 0 0 2px rgba(232,209,156,.2)}
+.npd-build-dialog .npd-build-contact-numbers{display:grid;gap:6px;padding:8px;border:1px solid rgba(217,184,117,.32);border-radius:8px;background:rgba(5,5,4,.72)}
+.npd-build-dialog .npd-build-contact-numbers[hidden]{display:none}
+.npd-build-dialog .npd-build-contact-numbers a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:8px 10px;border:1px solid rgba(217,184,117,.2);border-radius:6px;background:rgba(217,184,117,.07);color:#f1dfb9;text-decoration:none;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.035em}
+.npd-build-dialog .npd-build-contact-numbers a:hover,.npd-build-dialog .npd-build-contact-numbers a:focus-visible{border-color:#e8d19c;background:rgba(217,184,117,.16);color:#fff0c5;outline:none}
+@media(max-width:720px){.npd-build-dialog .npd-build-contact-choice{flex-basis:100%}.npd-build-dialog .npd-build-contact-numbers a{min-height:42px;font-size:13px}}
