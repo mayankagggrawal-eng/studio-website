@@ -35,9 +35,7 @@
 @media(max-width:520px){.npd-build-dialog{padding:15px}.npd-build-row{gap:8px}.npd-build-name{font-size:12px}.npd-build-meta{font-size:11px}.npd-build-qty{gap:6px}.npd-build-qty button{width:31px;height:33px}.npd-build-footer{bottom:-15px;margin:17px -15px -15px;padding:13px 15px max(13px,env(safe-area-inset-bottom))}.npd-build-contact{grid-template-columns:1fr}.npd-build-art{height:160px}}
 
 /* Align the custom package card with the five catalogue cards at every breakpoint. */
-#main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:5/span 2;min-width:0;display:flex;flex-direction:column;padding:22px 27px 25px}
-#main-content.npd-packages .pkg-grid>.pkg-card:nth-child(4){grid-column:1/span 2}
-#main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:3/span 2;width:auto;justify-self:stretch}
+ #main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:1/span 2;min-width:0;display:flex;flex-direction:column;padding:22px 27px 25px}
 #main-content.npd-packages .npd-build-card .npd-build-art{width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:220px;margin:0 0 18px;border-radius:6px}
 #main-content.npd-packages .npd-build-card .npd-build-open{margin-top:auto;width:100%;min-height:54px}
 @media(max-width:1050px){
