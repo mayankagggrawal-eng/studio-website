@@ -8,7 +8,7 @@ const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro
 const groups=[
 {title:t.coverage,items:[['photoStd','Photo Stand — Standard','day'],['photoPro','Photo Stand — Pro','day'],['videoStd','Video Stand — Standard','day'],['videoPro','Video Stand — Pro','day'],['candidStd','Candid — Standard','day'],['candidPro','Candid — Pro','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
-{title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours'],['reelPremium','Instagram Premium — Big Event','reel','Full day']]}
+{title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited';
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-rate-options';document.head.append(style);
