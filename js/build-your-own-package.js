@@ -1,19 +1,19 @@
 (function(){
 'use strict';
 const root=document.querySelector('.npd-packages');if(!root)return;
-const rates={photoStd:4500,photoPro:6000,videoStd:4500,videoPro:6000,candidStd:6000,candidPro:8000,cinematicNonEdited:14000,cinematicEdited:18000,drone:10000,led:18000,live:8000,reelSmall:4000,reelPremium:10000,editingWithPendrive:4000,editingWithoutPendrive:3000,albumStandard:9000,albumPremium:14000};
+const rates={photoStd:4500,photoPro:6000,videoStd:4500,videoPro:6000,candidStd:6000,candidPro:8000,cinematicNonEdited:14000,cinematicEdited:18000,drone:10000,led:18000,live:8000,reelSmall:4000,reelPremium:10000,editingStandard:3000,editingPremium:5000,pendriveExtra:1000,albumStandard:9000,albumPremium:14000};
 const lang=(document.documentElement.lang||'en').toLowerCase();
 const hi=lang.startsWith('hi'),mr=lang.startsWith('mr');
 const t=hi?{title:'अपना पैकेज खुद बनाएँ',intro:'अपनी जरूरत के अनुसार सेवाएँ चुनें। हर सेवा की मात्रा + और − से तय करें। वीडियो एडिटिंग के लिए हाँ या नहीं चुनें।',coverage:'फोटोग्राफी और वीडियो कवरेज',film:'फिल्ममेकिंग और विशेष सेवाएँ',extras:'एल्बम और सोशल मीडिया',editing:'वीडियो एडिटिंग',album:'एल्बम',on:'हाँ',off:'नहीं',yes:'हाँ',no:'नहीं',standard:'Standard',premium:'Premium',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'बंद करें',selected:'आपकी चुनी गई सेवाएँ',none:'अभी कोई सेवा नहीं चुनी गई है।',unitDay:'दिन',unitEvent:'इवेंट',unitReel:'रील',width:'चौड़ाई',height:'ऊँचाई',ledSize:'कस्टमाइज़ साइज़',ledInfo:'8 × 12 फीट से बड़ा LED स्क्रीन साइज़ उपलब्ध है। कस्टम साइज़ चुनने के बाद स्टूडियो से साइज़ फाइनल करना होगा। उसके बाद आपको अलग से रेट बताया जाएगा। कस्टम साइज़ का अतिरिक्त शुल्क आपके पैकेज में जोड़कर कुल कीमत बताई जाएगी।'}:mr?{title:'तुमचे पॅकेज स्वतः तयार करा',intro:'तुमच्या गरजेनुसार सेवा निवडा. प्रत्येक सेवेची संख्या + आणि − ने ठरवा. व्हिडिओ एडिटिंगसाठी हो किंवा नाही निवडा.',coverage:'फोटोग्राफी आणि व्हिडिओ कव्हरेज',film:'फिल्ममेकिंग आणि विशेष सेवा',extras:'अल्बम आणि सोशल मीडिया',editing:'व्हिडिओ एडिटिंग',on:'होय',off:'नाही',yes:'होय',no:'नाही',standard:'Standard',premium:'Premium',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'बंद करा',selected:'तुमच्या निवडलेल्या सेवा',none:'अजून कोणतीही सेवा निवडलेली नाही.',unitDay:'दिवस',unitEvent:'इव्हेंट',unitReel:'रील',width:'रुंदी',height:'उंची',ledSize:'कस्टमाइझ साइज',ledInfo:'8 × 12 फूटपेक्षा मोठ्या LED स्क्रीनचे साइज उपलब्ध आहेत. कस्टम साइज निवडल्यानंतर स्टुडिओसोबत साइज निश्चित करावा लागेल. त्यानंतर तुम्हाला वेगळे दर सांगितले जातील. कस्टम साइजचे अतिरिक्त शुल्क पॅकेजमध्ये जोडून एकूण किंमत कळवली जाईल.'}:{title:'Build Your Own Package',intro:'Choose the services you need. Adjust each service quantity with + and −. Choose Yes or No for Video Editing.',coverage:'Photography & Video Coverage',film:'Filmmaking & Special Coverage',extras:'Albums & Social Media',editing:'Video Editing',album:'Album',on:'YES',off:'NO',yes:'YES',no:'NO',standard:'Standard',premium:'Premium',pro:'Pro',small:'Small',nonEdited:'Non-Edited',edited:'Edited',withPendrive:'With Pendrive',withoutPendrive:'Without Pendrive',smallReelInfo:'Minimum 2–3 hours',premiumReelInfo:'Full day · Big event',close:'Close',selected:'Your Selected Services',none:'No services selected yet.',unitDay:'days',unitEvent:'events',unitReel:'reels',width:'Width',height:'Height',ledSize:'CUSTOMISE SIZE',ledInfo:'LED screen sizes larger than 8 × 12 ft are available. After you select a custom size, the final dimensions must be confirmed with the studio. The rate will be shared separately after the size is finalised. Any additional custom-size charge will be added to your package, and we will then confirm your package total.'};
 const groups=[
-{title:t.coverage,items:[['photoStd','Photo Stand — Standard','day'],['photoPro','Photo Stand — Pro','day'],['videoStd','Video Stand — Standard','day'],['videoPro','Video Stand — Pro','day'],['candidStd','Candid — Standard','day'],['candidPro','Candid — Pro','day']]},
+{title:t.coverage,items:[['photoStd','Photo Stand — Standard','day'],['photoPro','Photo Stand — Professional','day'],['videoStd','Video Stand — Standard','day'],['videoPro','Video Stand — Professional','day'],['candidStd','Candid — Standard','day'],['candidPro','Candid — Professional','day']]},
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
-let quantities={},editing='no',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited';
+let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited';
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-rate-options';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';if(dialog)dialog.remove();
+ quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -64,10 +64,13 @@ function openBuilder(){
  const switchInput=document.createElement('input');switchInput.type='checkbox';switchInput.className='npd-build-switch-input';switchInput.setAttribute('role','switch');switchInput.setAttribute('aria-label',t.editing);switchInput.checked=false;
  const switchTrack=document.createElement('span');switchTrack.className='npd-build-switch-track';switchTrack.setAttribute('aria-hidden','true');
  switchWrap.append(switchText,switchInput,switchTrack);editChoices.append(switchWrap);
- const tiers=document.createElement('div');tiers.className='npd-build-edit-tiers';tiers.hidden=true;
- let tier='withPendrive';
- const tierButtons=[['withPendrive',t.withPendrive],['withoutPendrive',t.withoutPendrive]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier';b.textContent=label;b.setAttribute('aria-pressed',String(value===tier));b.addEventListener('click',()=>{tier=value;tierButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===tier)));renderSummary();});b.dataset.tier=value;return b;});
- tierButtons.forEach(b=>tiers.append(b));
+ const tiers=document.createElement('div');tiers.className='npd-build-edit-tiers npd-build-quality-tiers';tiers.hidden=true;
+ const qualityButtons=[['standard',t.standard],['premium',t.premium]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier npd-build-quality-tier';b.textContent=label;b.dataset.tier=value;b.setAttribute('aria-pressed',String(value===editingQuality));b.addEventListener('click',()=>{editingQuality=value;qualityButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===editingQuality)));renderSummary();});return b;});
+ qualityButtons.forEach(b=>tiers.append(b));
+ const pendriveWrap=document.createElement('div');pendriveWrap.className='npd-build-pendrive-options';
+ const pendriveLabel=document.createElement('span');pendriveLabel.className='npd-build-pendrive-label';pendriveLabel.textContent='Pendrive';
+ const pendriveButtons=[['withPendrive',t.withPendrive],['withoutPendrive',t.withoutPendrive]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier npd-build-pendrive-tier';b.textContent=label;b.dataset.tier=value;b.setAttribute('aria-pressed',String(value===pendrive));b.addEventListener('click',()=>{pendrive=value;pendriveButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===pendrive)));renderSummary();});return b;});
+ pendriveButtons.forEach(b=>pendriveWrap.append(b));tiers.append(pendriveWrap);
  function setEditing(enabled){editing=enabled?'yes':'no';switchInput.checked=enabled;switchText.textContent=enabled?t.yes:t.no;switchWrap.classList.toggle('is-on',enabled);tiers.hidden=!enabled;renderSummary();}
  switchInput.addEventListener('change',()=>setEditing(switchInput.checked));
  editSection.append(editChoices,tiers);dialog.append(editSection);
@@ -86,7 +89,7 @@ function openBuilder(){
  albumTierButtons.forEach(b=>albumTiers.append(b));
  function updateAlbum(){albumState.textContent=albumEnabled?t.yes:t.no;albumSwitch.classList.toggle('is-on',albumEnabled);albumTiers.hidden=!albumEnabled;renderSummary();}
  albumInput.addEventListener('change',()=>{albumEnabled=albumInput.checked;updateAlbum();});
- albumSection.append(albumControls,albumTiers);dialog.append(albumSection);
+ const albumNote=document.createElement('p');albumNote.className='npd-build-album-note';albumNote.textContent='30 Sheets · 399 + 1 Photos';albumSection.append(albumControls,albumTiers,albumNote);dialog.append(albumSection);
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  const quote=document.createElement('section');quote.className='npd-build-quote';quote.hidden=true;dialog.append(quote);
  const footer=document.createElement('div');footer.className='npd-build-footer';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(finalButton);dialog.append(footer);
@@ -95,7 +98,7 @@ function openBuilder(){
   if(!quote.hidden)closeQuote();
   const selected=[];
   groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');selected.push(detail);}}));
-  if(editing==='yes')selected.push(t.editing+' — '+(tier==='withPendrive'?t.withPendrive:t.withoutPendrive));
+  if(editing==='yes')selected.push(t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
   if(!selected.length){const empty=document.createElement('p');empty.textContent=t.none;summaryList.append(empty);return;}
@@ -109,7 +112,7 @@ function openBuilder(){
    const label=id==='led'?(ledCustom?'LED Screen — Custom size':'LED Screen — 8 × 12 ft'):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
    lines.push({label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
   }));
-  if(editing==='yes'){const amount=rates[tier==='withPendrive'?'editingWithPendrive':'editingWithoutPendrive'];total+=amount;lines.push({label:t.editing+' — '+(tier==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
+  if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
   if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;return;}
   const quoteHead=document.createElement('div');quoteHead.className='npd-build-quote-head';
