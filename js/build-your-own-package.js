@@ -72,9 +72,9 @@ function openBuilder(){
       controls.append(minus,value,plus,remove);day.append(dayName,controls);dayRows.append(day);
      });
      quantities.drone=droneDayCounts.length;
-     addDay.disabled=droneDayCounts.length>=10;
+     addDay.disabled=droneDayCounts.length>=25;
     }
-    addDay.addEventListener('click',()=>{if(droneDayCounts.length<10){droneDayCounts.push(1);renderDroneDays();renderSummary();}});
+    addDay.addEventListener('click',()=>{if(droneDayCounts.length<25){droneDayCounts.push(1);renderDroneDays();renderSummary();}});
     droneDaysWrap.append(dayRows,addDay,hint);
    }
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);minus.disabled=true;
