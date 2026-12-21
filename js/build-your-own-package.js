@@ -129,7 +129,21 @@ function openBuilder(){
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  const quote=document.createElement('section');quote.className='npd-build-quote';quote.hidden=true;dialog.append(quote);
  const footer=document.createElement('div');footer.className='npd-build-footer';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(finalButton);dialog.append(footer);
- function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
+ function playPackageCelebration(){
+   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   dialog.querySelector('.npd-build-celebration')?.remove();
+   const overlay=document.createElement('div');overlay.className='npd-build-celebration';overlay.setAttribute('aria-hidden','true');
+   const positions=[['18%','22%'],['50%','15%'],['82%','24%'],['32%','48%'],['70%','46%']];
+   positions.forEach(([left,top],burstIndex)=>{
+    const burst=document.createElement('span');burst.className='npd-build-firework';burst.style.left=left;burst.style.top=top;burst.style.setProperty('--burst-delay',(burstIndex*110)+'ms');
+    for(let i=0;i<16;i++){const spark=document.createElement('i');spark.style.setProperty('--angle',(i*22.5)+'deg');spark.style.setProperty('--distance',(42+(i%3)*13)+'px');burst.append(spark);}
+    overlay.append(burst);
+   });
+   for(let i=0;i<26;i++){const piece=document.createElement('i');piece.className='npd-build-confetti';piece.style.left=((i*37)%100)+'%';piece.style.setProperty('--fall-delay',(i%9)*75+'ms');piece.style.setProperty('--fall-duration',(1500+(i%5)*180)+'ms');piece.style.setProperty('--fall-rotate',(180+(i%4)*180)+'deg');overlay.append(piece);}
+   dialog.append(overlay);
+   window.setTimeout(()=>overlay.remove(),3300);
+  }
+  function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
  function renderSummary(){
   if(!quote.hidden)closeQuote();
   const selected=[];
@@ -151,7 +165,7 @@ function openBuilder(){
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
-  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;return;}
+  if(!lines.length){const msg=document.createElement('p');msg.className='npd-build-quote-empty';msg.textContent=t.none;quote.replaceChildren(msg);summary.hidden=true;finalButton.hidden=true;quote.hidden=false;playPackageCelebration();return;}
   const quoteHead=document.createElement('div');quoteHead.className='npd-build-quote-head';
   const heading=document.createElement('h3');heading.textContent=hi?'आपका पैकेज':mr?'तुमचे पॅकेज':'YOUR PACKAGE';
   const quoteClose=document.createElement('button');quoteClose.type='button';quoteClose.className='npd-build-quote-close';quoteClose.textContent='×';quoteClose.setAttribute('aria-label',t.close);quoteClose.addEventListener('click',closeQuote);quoteHead.append(heading,quoteClose);
