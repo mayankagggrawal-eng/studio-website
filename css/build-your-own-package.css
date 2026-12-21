@@ -633,3 +633,38 @@
 }
 
 .npd-build-dialog .npd-build-album-note{grid-column:1/-1}
+
+
+/* Promotional package price card — premium hierarchy and responsive layout. */
+.npd-build-dialog .npd-build-price-card{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin-top:22px;
+ padding:clamp(20px,3.6vw,34px) clamp(15px,3vw,28px);
+ border:1px solid rgba(232,209,156,.72);
+ border-radius:13px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(205,166,86,.2),transparent 62%),linear-gradient(145deg,rgba(48,37,20,.98),rgba(13,12,10,.99) 72%);
+ box-shadow:0 16px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+ text-align:center;
+}
+.npd-build-dialog .npd-build-price-intro{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:5px}
+.npd-build-dialog .npd-build-congrats{color:#f0d99f;font:700 11px/1.3 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.npd-build-dialog .npd-build-price-title{color:#f5ead4;font:600 clamp(20px,3vw,27px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.035em}
+.npd-build-dialog .npd-build-regular-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;color:#b9aa8e;font:600 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.12em}
+.npd-build-dialog .npd-build-regular-price{color:#c8bda7;font:500 17px/1.2 Inter,Arial,sans-serif;text-decoration-thickness:1.5px;text-decoration-color:#d9b875}
+.npd-build-dialog .npd-build-offer-label{margin-top:5px;color:#d9b875;font:700 10px/1.3 Inter,Arial,sans-serif;letter-spacing:.2em}
+.npd-build-dialog .npd-build-offer-price{color:#fff0c5;font:600 clamp(38px,7vw,58px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.015em;text-shadow:0 3px 24px rgba(217,184,117,.18)}
+.npd-build-dialog .npd-build-offer-message{max-width:590px;margin:8px auto 0;color:#e3d5ba;font:400 12px/1.75 Inter,Arial,sans-serif}
+@media(max-width:520px){
+ .npd-build-dialog .npd-build-price-card{gap:8px;margin-top:16px;padding:22px 14px}
+ .npd-build-dialog .npd-build-congrats{font-size:9px;letter-spacing:.17em}
+ .npd-build-dialog .npd-build-price-title{font-size:22px}
+ .npd-build-dialog .npd-build-regular-wrap{gap:7px;font-size:9px}
+ .npd-build-dialog .npd-build-regular-price{font-size:15px}
+ .npd-build-dialog .npd-build-offer-label{font-size:9px}
+ .npd-build-dialog .npd-build-offer-price{font-size:43px}
+ .npd-build-dialog .npd-build-offer-message{font-size:11px;line-height:1.65}
+}
