@@ -1053,3 +1053,191 @@
 
 
 
+
+
+/* Package hero actions — match the premium Explore Gallery CTA */
+#main-content.npd-packages .pkg-hero .pkg-actions{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  flex-wrap:nowrap;
+  gap:16px;
+  width:100%;
+  max-width:1040px;
+  margin:30px auto 0;
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn{
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  flex:1 1 0;
+  min-width:0;
+  min-height:62px;
+  width:auto;
+  padding:13px 17px;
+  overflow:hidden;
+  border:1px solid rgba(222,190,123,.9);
+  border-radius:999px;
+  background:linear-gradient(135deg,#24211b 0%,#11100e 58%,#292116 100%);
+  color:#f5e8c9;
+  font:700 13px/1.25 Arial,sans-serif;
+  letter-spacing:.065em;
+  text-align:center;
+  text-transform:uppercase;
+  text-decoration:none;
+  box-shadow:0 12px 28px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.025),0 0 0 4px rgba(212,175,55,.07)!important;
+  transition:transform .28s ease,border-color .28s ease,color .28s ease,background .28s ease,box-shadow .28s ease;
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn::before{
+  content:"✦";
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+  border:1px solid rgba(220,190,128,.72);
+  border-radius:50%;
+  background:linear-gradient(145deg,#e7cf98,#b68b43);
+  color:#17130c;
+  font-size:14px;
+  line-height:1;
+  box-shadow:0 2px 9px rgba(0,0,0,.25);
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn::after{
+  content:"↗";
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 25px;
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:rgba(220,190,128,.13);
+  color:#e5c987;
+  font-size:16px;
+  font-weight:500;
+  transition:transform .28s ease,background .28s ease;
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn:hover{
+  transform:translateY(-4px);
+  border-color:#f2dba5;
+  background:linear-gradient(135deg,#332a1b 0%,#17130e 58%,#3a2b17 100%);
+  color:#fff7e5;
+  box-shadow:0 18px 36px rgba(0,0,0,.48),0 0 0 5px rgba(212,175,55,.12),0 0 24px rgba(212,175,55,.2),inset 0 1px 0 rgba(255,255,255,.17)!important;
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn:hover::after{
+  transform:translate(3px,-3px);
+  background:rgba(220,190,128,.24);
+}
+#main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn:focus-visible{
+  outline:2px solid #f0d89a;
+  outline-offset:5px;
+}
+@media(max-width:900px){
+  #main-content.npd-packages .pkg-hero .pkg-actions{gap:12px}
+  #main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn{font-size:11px;letter-spacing:.045em;padding:12px 11px}
+}
+@media(max-width:640px){
+  #main-content.npd-packages .pkg-hero .pkg-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    max-width:380px;
+    margin-top:24px;
+  }
+  #main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn{
+    width:100%;
+    min-height:56px;
+    padding:11px 16px;
+    font-size:12px;
+    letter-spacing:.055em;
+  }
+  #main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn,
+  #main-content.npd-packages .pkg-hero .pkg-actions .pkg-btn::after{transition:none!important}
+}
+
+
+/* Match the exact gold CTA treatment used by Explore Gallery on service cards. */
+#main-content.npd-packages .pkg-hero .npd-package-actions{
+  display:flex;align-items:stretch;justify-content:center;flex-wrap:nowrap;
+  gap:13px;width:100%;max-width:1120px;margin:28px auto 0;
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+  gap:11px;flex:1 1 0;min-width:0;min-height:58px;width:auto;margin:0;padding:0 18px;
+  overflow:hidden;border:1px solid rgba(255,231,176,.92);border-radius:3px;
+  background:linear-gradient(112deg,#8c6428 0%,#d6b36d 27%,#f6e5b6 51%,#c39a50 76%,#8c6428 100%);
+  background-size:210% 100%;color:#171108;text-decoration:none;
+  font:900 11px/1.2 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-align:left;
+  box-shadow:0 10px 28px rgba(190,148,65,.25),inset 0 1px rgba(255,255,255,.72);
+  transition:transform .24s ease,box-shadow .24s ease,background-position .45s ease,filter .24s ease;
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:before{
+  content:"";position:absolute;z-index:-1;top:-70%;left:-45%;width:34%;height:240%;
+  transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+  transition:left .65s cubic-bezier(.2,.7,.2,1);
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:hover{
+  transform:translateY(-3px);background-position:100% 0;filter:brightness(1.07);
+  color:#171108;
+  box-shadow:0 16px 38px rgba(190,148,65,.38),0 0 0 3px rgba(235,207,148,.12),inset 0 1px rgba(255,255,255,.8);
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:hover:before{left:125%}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:active{transform:translateY(-1px) scale(.99)}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:focus-visible{outline:2px solid #fff0c2;outline-offset:5px}
+#main-content.npd-packages .pkg-hero .npd-package-cta-icon{
+  display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;
+  border:1px solid rgba(48,32,8,.35);border-radius:50%;
+  background:rgba(255,248,226,.32);font-size:14px;line-height:1;
+}
+#main-content.npd-packages .pkg-hero .npd-package-cta-copy{display:grid;gap:3px;min-width:0;text-align:left}
+#main-content.npd-packages .pkg-hero .npd-package-cta-copy small{
+  font:700 8px/1.2 Arial,sans-serif;letter-spacing:.14em;opacity:.78;
+}
+#main-content.npd-packages .pkg-hero .npd-package-cta-arrow{
+  flex:0 0 auto;font-size:20px;line-height:1;transition:transform .22s ease;
+}
+#main-content.npd-packages .pkg-hero .npd-package-cta:hover .npd-package-cta-arrow{transform:translateX(4px)}
+@media(max-width:900px){
+  #main-content.npd-packages .pkg-hero .npd-package-actions{gap:10px}
+  #main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta{
+    gap:8px;padding:0 11px;font-size:10px;letter-spacing:.055em;
+  }
+  #main-content.npd-packages .pkg-hero .npd-package-cta-copy small{font-size:7px;letter-spacing:.07em}
+}
+@media(max-width:640px){
+  #main-content.npd-packages .pkg-hero .npd-package-actions{
+    display:grid;grid-template-columns:minmax(0,1fr);gap:11px;max-width:390px;margin:23px auto 0;
+  }
+  #main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta{
+    width:100%;min-height:54px;padding:0 17px;gap:11px;font-size:10px;letter-spacing:.09em;
+  }
+  #main-content.npd-packages .pkg-hero .npd-package-cta-copy small{font-size:8px;letter-spacing:.12em}
+}
+@media(prefers-reduced-motion:reduce){
+  #main-content.npd-packages .pkg-hero .npd-package-cta,
+  #main-content.npd-packages .pkg-hero .npd-package-cta:before,
+  #main-content.npd-packages .pkg-hero .npd-package-cta-arrow{transition:none}
+}
+
+
+/* Prevent legacy package-button hover/active rules from turning CTAs dark on touch. */
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:hover,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:active,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:focus,
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:focus-visible{
+  background:linear-gradient(112deg,#8c6428 0%,#d6b36d 27%,#f6e5b6 51%,#c39a50 76%,#8c6428 100%)!important;
+  background-size:210% 100%!important;
+  color:#171108!important;
+  border-color:rgba(255,231,176,.92)!important;
+  -webkit-tap-highlight-color:transparent;
+}
+#main-content.npd-packages .pkg-hero .npd-package-actions .npd-package-cta:active{
+  transform:translateY(-1px) scale(.99);
+  box-shadow:0 10px 28px rgba(190,148,65,.25),inset 0 1px rgba(255,255,255,.72);
+}
