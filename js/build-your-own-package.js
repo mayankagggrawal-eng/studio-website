@@ -12,10 +12,10 @@ const groups=[
 {title:t.film,items:[['cinematic','Cinematic Wedding Film','day'],['drone','Drone Coverage','day'],['led','LED Screen','day'],['live','Live Streaming','day']]},
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
-let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneCount=0;
+let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[];
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-dependent-options';document.head.append(style);
 function openBuilder(){
- quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneCount=0;if(dialog)dialog.remove();
+ quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
@@ -31,7 +31,7 @@ function openBuilder(){
    const row=document.createElement('div');row.className='npd-build-row';
    if(id==='led')row.classList.add('npd-build-led-row');
    const label=document.createElement('div');label.className='npd-build-name';label.textContent=name;if(detail){const meta=document.createElement('div');meta.className='npd-build-meta';meta.textContent=detail;label.append(meta);}
-   let ledSize=null,ledInfo=null,ledCustomButton=null,droneCountWrap=null,droneCountHint=null;
+   let ledSize=null,ledInfo=null,ledCustomButton=null,droneDaysWrap=null;
    if(id==='led'){
     label.textContent='LED Screen — 8 × 12 ft';
     ledSize=document.createElement('div');ledSize.className='npd-build-led-size';
@@ -52,17 +52,30 @@ function openBuilder(){
    const controls=document.createElement('div');controls.className='npd-build-qty';
    if(id==='drone'){
     row.classList.add('npd-build-drone-row');
-    droneCountWrap=document.createElement('div');droneCountWrap.className='npd-build-drone-count';
-    const droneCountLabel=document.createElement('span');droneCountLabel.className='npd-build-drone-count-label';droneCountLabel.textContent=t.droneCount;
-    const droneCountControls=document.createElement('div');droneCountControls.className='npd-build-qty npd-build-drone-count-controls';
-    const droneMinus=document.createElement('button');droneMinus.type='button';droneMinus.textContent='−';droneMinus.disabled=true;droneMinus.setAttribute('aria-label','Decrease number of drones');
-    const droneOutput=document.createElement('output');droneOutput.value=droneOutput.textContent='0';droneOutput.setAttribute('aria-label','Number of drones');
-    const dronePlus=document.createElement('button');dronePlus.type='button';dronePlus.textContent='+';dronePlus.setAttribute('aria-label','Increase number of drones');
-    droneCountHint=document.createElement('span');droneCountHint.className='npd-build-drone-hint';droneCountHint.hidden=true;droneCountHint.textContent=hi?'ड्रोन की संख्या चुनें।':mr?'ड्रोनची संख्या निवडा.':'Select the number of drones.';
-    const updateDroneCount=()=>{droneOutput.value=droneOutput.textContent=String(droneCount);droneMinus.disabled=droneCount===0;droneCountHint.hidden=true;renderSummary();};
-    droneMinus.addEventListener('click',()=>{droneCount=Math.max(0,droneCount-1);updateDroneCount();});
-    dronePlus.addEventListener('click',()=>{droneCount++;updateDroneCount();});
-    droneCountControls.append(droneMinus,droneOutput,dronePlus);droneCountWrap.append(droneCountLabel,droneCountControls,droneCountHint);
+    droneDaysWrap=document.createElement('div');droneDaysWrap.className='npd-build-drone-days';
+    const dayRows=document.createElement('div');dayRows.className='npd-build-drone-day-list';
+    const addDay=document.createElement('button');addDay.type='button';addDay.className='npd-build-drone-add-day';addDay.textContent=hi?'＋ दिन जोड़ें':mr?'＋ दिवस जोडा':'＋ ADD DAY';
+    const hint=document.createElement('span');hint.className='npd-build-drone-hint';hint.textContent=hi?'हर दिन के लिए ड्रोन अलग चुनें':mr?'प्रत्येक दिवसासाठी ड्रोन वेगळे निवडा':'Select drones separately for each day';
+    function renderDroneDays(){
+     dayRows.replaceChildren();
+     droneDayCounts.forEach((count,index)=>{
+      const day=document.createElement('div');day.className='npd-build-drone-day';
+      const dayName=document.createElement('strong');dayName.textContent=(hi?'दिन ':mr?'दिवस ':'DAY ')+(index+1);
+      const controls=document.createElement('div');controls.className='npd-build-qty npd-build-drone-day-controls';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.disabled=count<=1;minus.setAttribute('aria-label','Decrease drones for day '+(index+1));
+      const value=document.createElement('output');value.value=value.textContent=String(count);value.setAttribute('aria-label','Drones for day '+(index+1));
+      const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.disabled=count>=3;plus.setAttribute('aria-label','Increase drones for day '+(index+1));
+      const remove=document.createElement('button');remove.type='button';remove.className='npd-build-drone-remove-day';remove.textContent='×';remove.setAttribute('aria-label','Remove day '+(index+1));
+      minus.addEventListener('click',()=>{droneDayCounts[index]=Math.max(1,droneDayCounts[index]-1);renderDroneDays();renderSummary();});
+      plus.addEventListener('click',()=>{droneDayCounts[index]=Math.min(3,droneDayCounts[index]+1);renderDroneDays();renderSummary();});
+      remove.addEventListener('click',()=>{droneDayCounts.splice(index,1);quantities.drone=droneDayCounts.length;renderDroneDays();renderSummary();});
+      controls.append(minus,value,plus,remove);day.append(dayName,controls);dayRows.append(day);
+     });
+     quantities.drone=droneDayCounts.length;
+     addDay.disabled=droneDayCounts.length>=10;
+    }
+    addDay.addEventListener('click',()=>{if(droneDayCounts.length<10){droneDayCounts.push(1);renderDroneDays();renderSummary();}});
+    droneDaysWrap.append(dayRows,addDay,hint);
    }
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);minus.disabled=true;
    const output=document.createElement('output');output.value='0';output.textContent='0';output.setAttribute('aria-label',name+' quantity');
@@ -70,7 +83,7 @@ function openBuilder(){
    const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;syncDependentChoices();renderSummary();};
    plus.addEventListener('click',()=>{quantities[id]++;update();});
    minus.addEventListener('click',()=>{quantities[id]=Math.max(0,quantities[id]-1);update();});
-   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledSize)row.append(label,ledSize,controls);else if(droneCountWrap)row.append(label,droneCountWrap,controls);else row.append(label,controls);section.append(row);
+   const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledSize)row.append(label,ledSize,controls);else if(droneDaysWrap)row.append(label,droneDaysWrap);else row.append(label,controls);section.append(row);
   });
   dialog.append(section);
  });
@@ -120,7 +133,7 @@ function openBuilder(){
  function renderSummary(){
   if(!quote.hidden)closeQuote();
   const selected=[];
-  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');if(id==='drone')detail+=' — '+droneCount+' drone(s)';selected.push(detail);}}));
+  groups.forEach(g=>g.items.forEach(([id,name,unit])=>{if(quantities[id]){let detail=name+' — '+quantities[id]+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel);if(id==='cinematic')detail+=' — '+(cinematicMode==='edited'?t.edited:t.nonEdited);if(id==='led')detail+=' — '+(ledCustom?'Custom size (final dimensions and rate to be confirmed with studio)':'8 × 12 ft');if(id==='drone')detail+=' — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(' · ');selected.push(detail);}}));
   if(editing==='yes')selected.push(t.editing+' — '+(editingQuality==='standard'?t.standard:t.professional)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive));
   if(albumEnabled)selected.push(t.album+' — '+(albumTier==='standard'?t.standard:t.premium));
   summaryList.replaceChildren();
@@ -129,12 +142,12 @@ function openBuilder(){
  }
  finalButton.addEventListener('click',()=>{
   const lines=[];let total=0,customLed=false;
-  if((quantities.drone||0)>0&&droneCount===0){if(droneCountHint)droneCountHint.hidden=false;droneCountWrap?.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if((quantities.drone||0)>0&&!droneDayCounts.length)return;
   groups.forEach(g=>g.items.forEach(([id,name,unit])=>{
    const qty=quantities[id]||0;if(!qty)return;
-   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const amount=rates[rateKey]*qty*(id==='drone'?droneCount:1);total+=amount;if(id==='led'&&ledCustom)customLed=true;
-   const label=id==='drone'?'Drone Coverage — '+droneCount+' drone(s)':id==='led'?(ledCustom?'LED Screen — Custom size':'LED Screen — 8 × 12 ft'):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
-   lines.push({label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
+   const rateKey=id==='cinematic'?(cinematicMode==='edited'?'cinematicEdited':'cinematicNonEdited'):id;const droneDayRates=[0,10000,18000,27000];const amount=id==='drone'?droneDayCounts.reduce((sum,count)=>sum+droneDayRates[count],0):rates[rateKey]*qty;total+=amount;if(id==='led'&&ledCustom)customLed=true;
+   const label=id==='drone'?'Drone Coverage — '+droneDayCounts.map((count,index)=>'Day '+(index+1)+': '+count+' drone'+(count>1?'s':'')).join(', '):id==='led'?(ledCustom?'LED Screen — Custom size':'LED Screen — 8 × 12 ft'):id==='cinematic'?'Cinematic Wedding Film — '+(cinematicMode==='edited'?t.edited:t.nonEdited):name;
+   lines.push({label:id==='drone'?label:label+' × '+qty+' '+(unit==='day'?t.unitDay:unit==='event'?t.unitEvent:t.unitReel),amount});
   }));
   if(editing==='yes'){const base=rates[editingQuality==='standard'?'editingStandard':'editingPremium'];const extra=pendrive==='withPendrive'?rates.pendriveExtra:0;const amount=base+extra;total+=amount;lines.push({label:t.editing+' — '+(editingQuality==='standard'?t.standard:t.premium)+' · '+(pendrive==='withPendrive'?t.withPendrive:t.withoutPendrive)+' × 1 '+t.unitEvent,amount});}
   if(albumEnabled){const amount=rates[albumTier==='standard'?'albumStandard':'albumPremium'];total+=amount;lines.push({label:t.album+' — '+(albumTier==='standard'?t.standard:t.premium)+' × 1 '+t.unitEvent,amount});}
