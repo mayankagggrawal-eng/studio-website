@@ -768,3 +768,27 @@
  .npd-build-dialog .npd-build-drone-hint{text-align:left}
  .npd-build-dialog .npd-build-drone-row>.npd-build-qty{grid-column:2;grid-row:2;justify-self:end}
 }
+
+
+/* Compact day-wise drone selector */
+.npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr);gap:10px}
+.npd-build-dialog .npd-build-drone-days{display:flex;flex-wrap:wrap;align-items:center;gap:9px 12px;min-width:0}
+.npd-build-dialog .npd-build-drone-day-list{display:flex;flex-wrap:wrap;gap:8px}
+.npd-build-dialog .npd-build-drone-day{display:flex;align-items:center;gap:9px;padding:7px 9px;border:1px solid rgba(217,184,117,.25);border-radius:8px;background:rgba(217,184,117,.055)}
+.npd-build-dialog .npd-build-drone-day>strong{color:#d9b875;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.08em;white-space:nowrap}
+.npd-build-dialog .npd-build-drone-day-controls{gap:5px}
+.npd-build-dialog .npd-build-drone-day-controls button{width:27px;height:27px;min-height:27px}
+.npd-build-dialog .npd-build-drone-day-controls output{min-width:14px;font-size:12px}
+.npd-build-dialog .npd-build-drone-remove-day{margin-left:2px;border-color:rgba(232,209,156,.25)!important;color:#d4c3a3!important}
+.npd-build-dialog .npd-build-drone-add-day{min-height:34px;padding:7px 12px;border:1px dashed rgba(217,184,117,.55);border-radius:7px;background:rgba(217,184,117,.07);color:#e8d19c;font:700 9px/1 Inter,Arial,sans-serif;letter-spacing:.07em;cursor:pointer}
+.npd-build-dialog .npd-build-drone-add-day:hover{background:rgba(217,184,117,.15);border-color:#e8d19c}
+.npd-build-dialog .npd-build-drone-add-day:disabled{opacity:.45;cursor:not-allowed}
+.npd-build-dialog .npd-build-drone-hint{color:#bfae8c;font:500 9px/1.4 Inter,Arial,sans-serif}
+@media(max-width:650px){
+ .npd-build-dialog .npd-build-drone-days{align-items:flex-start;gap:8px}
+ .npd-build-dialog .npd-build-drone-day-list{gap:6px}
+ .npd-build-dialog .npd-build-drone-day{gap:6px;padding:6px 7px}
+ .npd-build-dialog .npd-build-drone-day>strong{font-size:8px}
+ .npd-build-dialog .npd-build-drone-day-controls button{width:26px;height:26px;min-height:26px}
+ .npd-build-dialog .npd-build-drone-add-day{min-height:33px}
+}
