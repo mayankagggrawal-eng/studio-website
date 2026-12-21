@@ -1054,3 +1054,10 @@
 @media(min-width:761px){
  #main-content.npd-packages .pkg-hero .pkg-mobile-copy{display:none}
 }
+
+
+/* Restore the original side-by-side package card flow after moving Build Your Package to position one. */
+@media(min-width:761px){
+  #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(4),
+  #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:span 2}
+}
