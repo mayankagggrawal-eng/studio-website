@@ -943,8 +943,8 @@
 
 /* Elegant gold-firework celebration when the final package quote is revealed. */
 .npd-build-dialog .npd-build-celebration{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none;contain:layout paint}
-.npd-build-firework{position:absolute;width:1px;height:1px;animation:npd-firework-flash 900ms ease-out var(--burst-delay) both}
-.npd-build-firework i{position:absolute;left:0;top:0;width:3px;height:11px;border-radius:50%;background:linear-gradient(to bottom,#fff8dc,#d9b875 65%,rgba(217,184,117,0));box-shadow:0 0 7px rgba(255,226,157,.85);transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1)) scaleY(.15);opacity:0;animation:npd-firework-spark 1050ms cubic-bezier(.12,.7,.2,1) var(--burst-delay) both}
+.npd-build-firework{position:absolute;width:1px;height:1px;animation:npd-firework-flash 1900ms ease-out var(--burst-delay) both}
+.npd-build-firework i{position:absolute;left:0;top:0;width:3px;height:11px;border-radius:50%;background:linear-gradient(to bottom,#fff8dc,#d9b875 65%,rgba(217,184,117,0));box-shadow:0 0 7px rgba(255,226,157,.85);transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1)) scaleY(.15);opacity:0;animation:npd-firework-spark 2300ms cubic-bezier(.12,.7,.2,1) var(--burst-delay) both}
 .npd-build-confetti{position:absolute;top:-16px;width:5px;height:10px;border-radius:1px;background:linear-gradient(145deg,#fff0bd,#b18b42);opacity:0;animation:npd-confetti-fall var(--fall-duration) ease-in var(--fall-delay) both}
 .npd-build-confetti:nth-of-type(3n){width:3px;height:7px;background:#fff7df}
 .npd-build-confetti:nth-of-type(3n+1){border-radius:50%;width:5px;height:5px}
