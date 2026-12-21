@@ -578,3 +578,56 @@
 /* Compact, accessible variant selector for cinematic editing choices. */
 .npd-build-dialog .npd-build-cinematic-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .npd-build-dialog .npd-build-cinematic-options .npd-build-tier{min-height:38px;padding:9px 13px;font-size:11px;letter-spacing:.035em}
+
+
+/* Build Package — clear editing quality hierarchy with compact pendrive add-on. */
+.npd-build-dialog .npd-build-quality-tiers:not([hidden]){
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ padding:0;
+ border:0;
+ background:transparent;
+}
+.npd-build-dialog .npd-build-quality-tier{
+ min-height:54px;
+ font-size:14px;
+ letter-spacing:.075em;
+}
+.npd-build-dialog .npd-build-pendrive-options{
+ grid-column:1/-1;
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:9px 0 0;
+ border-top:1px solid rgba(217,184,117,.16);
+}
+.npd-build-dialog .npd-build-pendrive-label{
+ margin-right:4px;
+ color:#bba982;
+ font:600 10px/1.3 Inter,Arial,sans-serif;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+}
+.npd-build-dialog .npd-build-pendrive-tier{
+ min-height:32px;
+ padding:7px 11px;
+ border-radius:6px;
+ font-size:10px;
+ letter-spacing:.025em;
+}
+.npd-build-dialog .npd-build-album-note{
+ margin:0;
+ color:#bfae8c;
+ font:500 10px/1.45 Inter,Arial,sans-serif;
+ letter-spacing:.035em;
+}
+@media(max-width:619px){
+ .npd-build-dialog .npd-build-quality-tiers:not([hidden]){gap:8px}
+ .npd-build-dialog .npd-build-quality-tier{min-height:48px;font-size:13px}
+ .npd-build-dialog .npd-build-pendrive-options{gap:6px;padding-top:8px}
+ .npd-build-dialog .npd-build-pendrive-tier{min-height:30px;padding:6px 9px;font-size:9px}
+ .npd-build-dialog .npd-build-album-note{font-size:9px}
+}
