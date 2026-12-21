@@ -23,6 +23,9 @@
 .npd-build-qty output{min-width:18px;text-align:center;color:#fff;font:600 14px Inter,Arial,sans-serif}
 .npd-build-footer{position:sticky;bottom:-28px;margin:20px calc(clamp(16px,3vw,28px)*-1) calc(clamp(16px,3vw,28px)*-1);padding:16px clamp(16px,3vw,28px) max(16px,env(safe-area-inset-bottom));border-top:1px solid rgba(217,184,117,.28);background:rgba(12,11,9,.97);backdrop-filter:blur(12px)}
 .npd-build-final{width:100%;min-height:50px;border:1px solid #e0c477;border-radius:9px;background:linear-gradient(110deg,#b18b42,#ead39a);color:#17120a;font:700 13px Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.npd-build-final:disabled{opacity:.42;filter:grayscale(.55);cursor:not-allowed;box-shadow:none}
+.npd-build-selection-hint{margin:0 0 9px;color:#d9c18d;text-align:center;font:500 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.01em}
+.npd-build-selection-hint[hidden]{display:none}
 .npd-build-total{display:none;margin:0 0 12px;padding:13px;border:1px solid rgba(217,184,117,.42);border-radius:9px;text-align:center;color:#f2dfb5;font:600 24px "Cormorant Garamond",serif}
 .npd-build-total.is-visible{display:block}
 .npd-build-total small{display:block;margin-bottom:3px;color:#b9ad98;font:600 10px Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
