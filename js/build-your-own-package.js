@@ -226,6 +226,7 @@ function openBuilder(){
   });
   quote.append(enquiryButton);
   summary.hidden=true;finalButton.hidden=true;quote.hidden=false;
+  playPackageCelebration();
  });
  updateAlbum();
  setEditing(false);
