@@ -979,3 +979,5 @@
 /* LED Screen day planner: reuse the isolated drone planner card system. */
 .npd-build-dialog .npd-build-led-day-row>.npd-build-name{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .npd-build-dialog .npd-build-led-days{align-self:start}
+
+.npd-build-dialog .npd-build-led-days[hidden]{display:none!important}
