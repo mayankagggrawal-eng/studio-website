@@ -11,7 +11,7 @@ const groups=[
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited';
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-two-contact-numbers';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-dependent-options';document.head.append(style);
 function openBuilder(){
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
@@ -49,7 +49,7 @@ function openBuilder(){
    const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Decrease '+name);minus.disabled=true;
    const output=document.createElement('output');output.value='0';output.textContent='0';output.setAttribute('aria-label',name+' quantity');
    const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Increase '+name);
-   const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;renderSummary();};
+   const update=()=>{output.value=output.textContent=String(quantities[id]);minus.disabled=quantities[id]===0;syncDependentChoices();renderSummary();};
    plus.addEventListener('click',()=>{quantities[id]++;update();});
    minus.addEventListener('click',()=>{quantities[id]=Math.max(0,quantities[id]-1);update();});
    const unitLabel=document.createElement('span');unitLabel.className='npd-build-unit';unitLabel.textContent=unit==='day'?t.unitDay.toUpperCase():unit==='event'?t.unitEvent.toUpperCase():t.unitReel.toUpperCase();controls.append(minus,output,plus,unitLabel);if(ledSize)row.append(label,ledSize,controls);else row.append(label,controls);section.append(row);
@@ -63,7 +63,7 @@ function openBuilder(){
  const switchText=document.createElement('span');switchText.className='npd-build-switch-state';switchText.textContent=t.no;
  const switchInput=document.createElement('input');switchInput.type='checkbox';switchInput.className='npd-build-switch-input';switchInput.setAttribute('role','switch');switchInput.setAttribute('aria-label',t.editing);switchInput.checked=false;
  const switchTrack=document.createElement('span');switchTrack.className='npd-build-switch-track';switchTrack.setAttribute('aria-hidden','true');
- switchWrap.append(switchText,switchInput,switchTrack);editChoices.append(switchWrap);
+ switchWrap.append(switchText,switchInput,switchTrack);editChoices.append(switchWrap);\n const editingHint=document.createElement('p');editingHint.className='npd-build-dependency-hint';editingHint.hidden=true;editingHint.textContent=hi?'वीडियो एडिटिंग चालू करने के लिए पहले Video Stand — Standard या Professional चुनें।':mr?'व्हिडिओ एडिटिंग सुरू करण्यासाठी आधी Video Stand — Standard किंवा Professional निवडा.':'Please select Video Stand — Standard or Professional first to enable Video Editing.';editSection.append(editingHint);
  const tiers=document.createElement('div');tiers.className='npd-build-edit-tiers npd-build-quality-tiers';tiers.hidden=true;
  const qualityButtons=[['standard',t.standard],['premium',t.professional]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier npd-build-quality-tier';b.textContent=label;b.dataset.tier=value;b.setAttribute('aria-pressed',String(value===editingQuality));b.addEventListener('click',()=>{editingQuality=value;qualityButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===editingQuality)));renderSummary();});return b;});
  qualityButtons.forEach(b=>tiers.append(b));
@@ -71,7 +71,7 @@ function openBuilder(){
  const pendriveLabel=document.createElement('span');pendriveLabel.className='npd-build-pendrive-label';pendriveLabel.textContent='Pendrive';
  const pendriveButtons=[['withPendrive',t.withPendrive],['withoutPendrive',t.withoutPendrive]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier npd-build-pendrive-tier';b.textContent=label;b.dataset.tier=value;b.setAttribute('aria-pressed',String(value===pendrive));b.addEventListener('click',()=>{pendrive=value;pendriveButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===pendrive)));renderSummary();});return b;});
  pendriveButtons.forEach(b=>pendriveWrap.append(b));tiers.append(pendriveWrap);
- function setEditing(enabled){editing=enabled?'yes':'no';switchInput.checked=enabled;switchText.textContent=enabled?t.yes:t.no;switchWrap.classList.toggle('is-on',enabled);tiers.hidden=!enabled;renderSummary();}
+ function setEditing(enabled){if(enabled&&!hasVideography()){editingHint.hidden=false;switchInput.checked=false;return;}editingHint.hidden=true;editing=enabled?'yes':'no';switchInput.checked=enabled;switchText.textContent=enabled?t.yes:t.no;switchWrap.classList.toggle('is-on',enabled);tiers.hidden=!enabled;renderSummary();}
  switchInput.addEventListener('change',()=>setEditing(switchInput.checked));
  editSection.append(editChoices,tiers);dialog.append(editSection);
  /* Album has its own ON/OFF switch, quantity and Standard/Premium tier. */
@@ -82,14 +82,14 @@ function openBuilder(){
  const albumSwitch=document.createElement('label');albumSwitch.className='npd-build-switch-wrap';
  const albumState=document.createElement('span');albumState.className='npd-build-switch-state';albumState.textContent=t.no;
  const albumInput=document.createElement('input');albumInput.type='checkbox';albumInput.className='npd-build-switch-input';albumInput.setAttribute('role','switch');albumInput.setAttribute('aria-label',t.album);
- const albumTrack=document.createElement('span');albumTrack.className='npd-build-switch-track';albumTrack.setAttribute('aria-hidden','true');albumSwitch.append(albumState,albumInput,albumTrack);albumControls.append(albumSwitch);
+ const albumTrack=document.createElement('span');albumTrack.className='npd-build-switch-track';albumTrack.setAttribute('aria-hidden','true');albumSwitch.append(albumState,albumInput,albumTrack);albumControls.append(albumSwitch);\n const albumHint=document.createElement('p');albumHint.className='npd-build-dependency-hint';albumHint.hidden=true;albumHint.textContent=hi?'एल्बम चालू करने के लिए पहले Photo Stand या Candid में Standard या Professional चुनें।':mr?'अल्बम सुरू करण्यासाठी आधी Photo Stand किंवा Candid मधील Standard किंवा Professional निवडा.':'Please select Photo Stand or Candid — Standard or Professional first to enable the Album.';albumSection.append(albumHint);
  
  const albumTiers=document.createElement('div');albumTiers.className='npd-build-edit-tiers';albumTiers.hidden=true;
  const albumTierButtons=[['standard',t.standard],['premium',t.premium]].map(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='npd-build-tier';b.textContent=label;b.dataset.tier=value;b.setAttribute('aria-pressed',String(value===albumTier));b.addEventListener('click',()=>{albumTier=value;albumTierButtons.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tier===albumTier)));renderSummary();});return b;});
  albumTierButtons.forEach(b=>albumTiers.append(b));
  function updateAlbum(){albumState.textContent=albumEnabled?t.yes:t.no;albumSwitch.classList.toggle('is-on',albumEnabled);albumTiers.hidden=!albumEnabled;renderSummary();}
- albumInput.addEventListener('change',()=>{albumEnabled=albumInput.checked;updateAlbum();});
- const albumNote=document.createElement('p');albumNote.className='npd-build-album-note';albumNote.textContent='30 Sheets · 399 + 1 Photos';albumSection.append(albumControls,albumTiers,albumNote);dialog.append(albumSection);
+ albumInput.addEventListener('change',()=>{if(albumInput.checked&&!hasPhotography()){albumInput.checked=false;albumHint.hidden=false;return;}albumHint.hidden=true;albumEnabled=albumInput.checked;updateAlbum();});
+ function hasVideography(){return (quantities.videoStd||0)>0||(quantities.videoPro||0)>0;}\n function hasPhotography(){return (quantities.photoStd||0)>0||(quantities.photoPro||0)>0||(quantities.candidStd||0)>0||(quantities.candidPro||0)>0;}\n function syncDependentChoices(){if(editing==='yes'&&!hasVideography()){editing='no';switchInput.checked=false;switchText.textContent=t.no;switchWrap.classList.remove('is-on');tiers.hidden=true;editingHint.hidden=false;}if(albumEnabled&&!hasPhotography()){albumEnabled=false;albumInput.checked=false;albumState.textContent=t.no;albumSwitch.classList.remove('is-on');albumTiers.hidden=true;albumHint.hidden=false;}}\n const albumNote=document.createElement('p');albumNote.className='npd-build-album-note';albumNote.textContent='30 Sheets · 399 + 1 Photos';albumSection.append(albumControls,albumTiers,albumNote);dialog.append(albumSection);
  const summary=document.createElement('section');summary.className='npd-build-summary';const summaryTitle=document.createElement('h3');summaryTitle.textContent=t.selected;const summaryList=document.createElement('div');summaryList.className='npd-build-summary-list';summary.append(summaryTitle,summaryList);dialog.append(summary);
  const quote=document.createElement('section');quote.className='npd-build-quote';quote.hidden=true;dialog.append(quote);
  const footer=document.createElement('div');footer.className='npd-build-footer';const finalButton=document.createElement('button');finalButton.type='button';finalButton.className='npd-build-final';finalButton.textContent=hi?'अपना फाइनल पैकेज और कीमत देखें':mr?'माझे अंतिम पॅकेज आणि किंमत पहा':'VIEW MY FINAL PACKAGE & PRICE';footer.append(finalButton);dialog.append(footer);
