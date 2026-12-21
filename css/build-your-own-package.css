@@ -1198,3 +1198,10 @@
 #main-content.npd-packages .npd-build-visual:after,
 #main-content.npd-packages .npd-build-visual-orbit,
 #main-content.npd-packages .npd-orbit-dot{display:none!important;content:none!important;box-shadow:none!important}
+
+
+/* Center the final Luxury + Signature Elite pair on wide package grids only. */
+@media(min-width:1051px){
+ #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:2 / span 2}
+ #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(6){grid-column:4 / span 2}
+}
