@@ -23,6 +23,9 @@
 .npd-build-qty output{min-width:18px;text-align:center;color:#fff;font:600 14px Inter,Arial,sans-serif}
 .npd-build-footer{position:sticky;bottom:-28px;margin:20px calc(clamp(16px,3vw,28px)*-1) calc(clamp(16px,3vw,28px)*-1);padding:16px clamp(16px,3vw,28px) max(16px,env(safe-area-inset-bottom));border-top:1px solid rgba(217,184,117,.28);background:rgba(12,11,9,.97);backdrop-filter:blur(12px)}
 .npd-build-final{width:100%;min-height:50px;border:1px solid #e0c477;border-radius:9px;background:linear-gradient(110deg,#b18b42,#ead39a);color:#17120a;font:700 13px Inter,Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.npd-build-final:disabled{opacity:.42;filter:grayscale(.55);cursor:not-allowed;box-shadow:none}
+.npd-build-selection-hint{margin:0 0 9px;color:#d9c18d;text-align:center;font:500 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.01em}
+.npd-build-selection-hint[hidden]{display:none}
 .npd-build-total{display:none;margin:0 0 12px;padding:13px;border:1px solid rgba(217,184,117,.42);border-radius:9px;text-align:center;color:#f2dfb5;font:600 24px "Cormorant Garamond",serif}
 .npd-build-total.is-visible{display:block}
 .npd-build-total small{display:block;margin-bottom:3px;color:#b9ad98;font:600 10px Inter,Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
@@ -35,9 +38,7 @@
 @media(max-width:520px){.npd-build-dialog{padding:15px}.npd-build-row{gap:8px}.npd-build-name{font-size:12px}.npd-build-meta{font-size:11px}.npd-build-qty{gap:6px}.npd-build-qty button{width:31px;height:33px}.npd-build-footer{bottom:-15px;margin:17px -15px -15px;padding:13px 15px max(13px,env(safe-area-inset-bottom))}.npd-build-contact{grid-template-columns:1fr}.npd-build-art{height:160px}}
 
 /* Align the custom package card with the five catalogue cards at every breakpoint. */
-#main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:5/span 2;min-width:0;display:flex;flex-direction:column;padding:22px 27px 25px}
-#main-content.npd-packages .pkg-grid>.pkg-card:nth-child(4){grid-column:1/span 2}
-#main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:3/span 2;width:auto;justify-self:stretch}
+ #main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:1/span 2;min-width:0;display:flex;flex-direction:column;padding:22px 27px 25px}
 #main-content.npd-packages .npd-build-card .npd-build-art{width:100%;height:auto;aspect-ratio:16/9;min-height:0;max-height:220px;margin:0 0 18px;border-radius:6px}
 #main-content.npd-packages .npd-build-card .npd-build-open{margin-top:auto;width:100%;min-height:54px}
 @media(max-width:1050px){
@@ -572,4 +573,635 @@
  max-height:min(82dvh,680px);
  margin:auto;
  overflow-y:auto;
+}
+
+
+/* Compact, accessible variant selector for cinematic editing choices. */
+.npd-build-dialog .npd-build-cinematic-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.npd-build-dialog .npd-build-cinematic-options .npd-build-tier{min-height:38px;padding:9px 13px;font-size:11px;letter-spacing:.035em}
+
+
+/* Build Package — clear editing quality hierarchy with compact pendrive add-on. */
+.npd-build-dialog .npd-build-quality-tiers:not([hidden]){
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ padding:0;
+ border:0;
+ background:transparent;
+}
+.npd-build-dialog .npd-build-quality-tier{
+ min-height:54px;
+ font-size:14px;
+ letter-spacing:.075em;
+}
+.npd-build-dialog .npd-build-pendrive-options{
+ grid-column:1/-1;
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ flex-wrap:wrap;
+ gap:7px;
+ padding:9px 0 0;
+ border-top:1px solid rgba(217,184,117,.16);
+}
+.npd-build-dialog .npd-build-pendrive-label{
+ margin-right:4px;
+ color:#bba982;
+ font:600 10px/1.3 Inter,Arial,sans-serif;
+ letter-spacing:.08em;
+ text-transform:uppercase;
+}
+.npd-build-dialog .npd-build-pendrive-tier{
+ min-height:32px;
+ padding:7px 11px;
+ border-radius:6px;
+ font-size:10px;
+ letter-spacing:.025em;
+}
+.npd-build-dialog .npd-build-album-note{
+ margin:0;
+ color:#bfae8c;
+ font:500 10px/1.45 Inter,Arial,sans-serif;
+ letter-spacing:.035em;
+}
+@media(max-width:619px){
+ .npd-build-dialog .npd-build-quality-tiers:not([hidden]){gap:8px}
+ .npd-build-dialog .npd-build-quality-tier{min-height:48px;font-size:13px}
+ .npd-build-dialog .npd-build-pendrive-options{gap:6px;padding-top:8px}
+ .npd-build-dialog .npd-build-pendrive-tier{min-height:30px;padding:6px 9px;font-size:9px}
+ .npd-build-dialog .npd-build-album-note{font-size:9px}
+}
+
+.npd-build-dialog .npd-build-album-note{grid-column:1/-1}
+
+
+/* Promotional package price card — premium hierarchy and responsive layout. */
+.npd-build-dialog .npd-build-price-card{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:9px;
+ margin-top:22px;
+ padding:clamp(20px,3.6vw,34px) clamp(15px,3vw,28px);
+ border:1px solid rgba(232,209,156,.72);
+ border-radius:13px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(205,166,86,.2),transparent 62%),linear-gradient(145deg,rgba(48,37,20,.98),rgba(13,12,10,.99) 72%);
+ box-shadow:0 16px 42px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.07);
+ text-align:center;
+}
+.npd-build-dialog .npd-build-price-intro{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:5px}
+.npd-build-dialog .npd-build-congrats{color:#f0d99f;font:700 11px/1.3 Inter,Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.npd-build-dialog .npd-build-price-title{color:#f5ead4;font:600 clamp(20px,3vw,27px)/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.035em}
+.npd-build-dialog .npd-build-regular-wrap{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;color:#b9aa8e;font:600 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.12em}
+.npd-build-dialog .npd-build-regular-price{color:#c8bda7;font:500 17px/1.2 Inter,Arial,sans-serif;text-decoration-thickness:1.5px;text-decoration-color:#d9b875}
+.npd-build-dialog .npd-build-offer-label{margin-top:5px;color:#d9b875;font:700 10px/1.3 Inter,Arial,sans-serif;letter-spacing:.2em}
+.npd-build-dialog .npd-build-offer-price{color:#fff0c5;font:600 clamp(38px,7vw,58px)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.015em;text-shadow:0 3px 24px rgba(217,184,117,.18)}
+.npd-build-dialog .npd-build-offer-message{max-width:590px;margin:8px auto 0;color:#e3d5ba;font:400 12px/1.75 Inter,Arial,sans-serif}
+@media(max-width:520px){
+ .npd-build-dialog .npd-build-price-card{gap:8px;margin-top:16px;padding:22px 14px}
+ .npd-build-dialog .npd-build-congrats{font-size:9px;letter-spacing:.17em}
+ .npd-build-dialog .npd-build-price-title{font-size:22px}
+ .npd-build-dialog .npd-build-regular-wrap{gap:7px;font-size:9px}
+ .npd-build-dialog .npd-build-regular-price{font-size:15px}
+ .npd-build-dialog .npd-build-offer-label{font-size:9px}
+ .npd-build-dialog .npd-build-offer-price{font-size:43px}
+ .npd-build-dialog .npd-build-offer-message{font-size:11px;line-height:1.65}
+}
+
+
+/* Side-by-side price offer and personal studio negotiation card. */
+.npd-build-dialog .npd-build-offer-layout{
+ display:grid;
+ grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);
+ gap:14px;
+ align-items:stretch;
+ margin-top:20px;
+}
+.npd-build-dialog .npd-build-offer-layout .npd-build-price-card{width:100%;min-width:0;margin:0}
+.npd-build-dialog .npd-build-contact-card{
+ display:flex;
+ flex-direction:column;
+ align-items:flex-start;
+ justify-content:center;
+ min-width:0;
+ padding:clamp(20px,2.8vw,30px);
+ border:1px solid rgba(217,184,117,.43);
+ border-radius:13px;
+ background:radial-gradient(ellipse at 100% 0%,rgba(181,139,61,.15),transparent 58%),linear-gradient(150deg,rgba(31,27,19,.98),rgba(12,12,11,.99) 78%);
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 12px 30px rgba(0,0,0,.2);
+}
+.npd-build-dialog .npd-build-contact-eyebrow{color:#d9b875;font:700 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.18em}
+.npd-build-dialog .npd-build-contact-card h4{margin:9px 0 8px;color:#f4e4c2;font:600 clamp(23px,2.6vw,31px)/1.12 "Cormorant Garamond",Georgia,serif}
+.npd-build-dialog .npd-build-contact-card p{margin:0;color:#d5c8b0;font:400 12px/1.8 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-contact-hint{display:block;margin:13px 0 14px;color:#e8d19c;font:600 10px/1.6 Inter,Arial,sans-serif}
+.npd-build-dialog .npd-build-contact-actions{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.npd-build-dialog .npd-build-contact-actions a{
+ display:inline-flex;align-items:center;justify-content:center;flex:1 1 125px;min-height:42px;padding:10px 12px;
+ border:1px solid rgba(232,209,156,.52);border-radius:7px;text-decoration:none;text-align:center;
+ font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.07em;transition:transform .2s,background .2s,border-color .2s;
+}
+.npd-build-dialog .npd-build-contact-call{background:rgba(217,184,117,.1);color:#f0dba9}
+.npd-build-dialog .npd-build-contact-whatsapp{background:linear-gradient(110deg,#a9823c,#e8d19c 58%,#c5a45e);color:#17120a;border-color:#e8d19c!important}
+.npd-build-dialog .npd-build-contact-actions a:hover{transform:translateY(-2px);border-color:#f4dfb5;background-color:rgba(217,184,117,.2)}
+@media(max-width:720px){
+ .npd-build-dialog .npd-build-offer-layout{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:16px}
+ .npd-build-dialog .npd-build-contact-card{padding:20px 17px}
+ .npd-build-dialog .npd-build-contact-card h4{font-size:26px}
+ .npd-build-dialog .npd-build-contact-card p{font-size:11px;line-height:1.75}
+ .npd-build-dialog .npd-build-contact-actions a{min-height:44px}
+}
+
+
+/* Expandable two-number contact choices for call and WhatsApp actions. */
+.npd-build-dialog .npd-build-contact-actions{align-items:stretch}
+.npd-build-dialog .npd-build-contact-choice{position:relative;display:flex;flex:1 1 150px;flex-direction:column;gap:7px;min-width:0}
+.npd-build-dialog .npd-build-contact-trigger{width:100%;min-height:44px;padding:10px 12px;border-radius:7px;cursor:pointer;font:700 9px/1.3 Inter,Arial,sans-serif;letter-spacing:.07em;text-align:center}
+.npd-build-dialog .npd-build-contact-trigger[aria-expanded="true"]{box-shadow:0 0 0 2px rgba(232,209,156,.2)}
+.npd-build-dialog .npd-build-contact-numbers{display:grid;gap:6px;padding:8px;border:1px solid rgba(217,184,117,.32);border-radius:8px;background:rgba(5,5,4,.72)}
+.npd-build-dialog .npd-build-contact-numbers[hidden]{display:none}
+.npd-build-dialog .npd-build-contact-numbers a{display:flex;align-items:center;justify-content:center;min-height:38px;padding:8px 10px;border:1px solid rgba(217,184,117,.2);border-radius:6px;background:rgba(217,184,117,.07);color:#f1dfb9;text-decoration:none;font:600 12px/1.3 Inter,Arial,sans-serif;letter-spacing:.035em}
+.npd-build-dialog .npd-build-contact-numbers a:hover,.npd-build-dialog .npd-build-contact-numbers a:focus-visible{border-color:#e8d19c;background:rgba(217,184,117,.16);color:#fff0c5;outline:none}
+@media(max-width:720px){.npd-build-dialog .npd-build-contact-choice{flex-basis:100%}.npd-build-dialog .npd-build-contact-numbers a{min-height:42px;font-size:13px}}
+
+
+/* Small inline guidance shown when a dependent option needs its base service. */
+.npd-build-dialog .npd-build-dependency-hint{
+ grid-column:1/-1;
+ width:fit-content;
+ max-width:100%;
+ margin:2px 0 0;
+ padding:8px 11px;
+ border:1px solid rgba(217,184,117,.28);
+ border-left:2px solid #d9b875;
+ border-radius:0 7px 7px 0;
+ background:rgba(217,184,117,.075);
+ color:#e8d8b8;
+ font:500 11px/1.55 Inter,Arial,sans-serif;
+}
+.npd-build-dialog .npd-build-dependency-hint[hidden]{display:none}
+@media(max-width:619px){
+ .npd-build-dialog .npd-build-dependency-hint{font-size:10px;padding:8px 9px}
+}
+
+
+/* Drone Coverage — rebuilt as an isolated, responsive day planner. */
+.npd-build-dialog .npd-build-drone-row{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+ align-items:start;
+ gap:22px;
+ padding:20px 0;
+}
+.npd-build-dialog .npd-build-drone-row>.npd-build-name{
+ align-self:start;
+ min-width:0;
+ padding:15px 16px;
+ border:1px solid rgba(217,184,117,.22);
+ border-radius:12px;
+ background:linear-gradient(145deg,rgba(217,184,117,.09),rgba(12,11,9,.35));
+ color:#f3e5c7;
+ font:600 15px/1.5 Inter,Arial,sans-serif;
+}
+.npd-build-dialog .npd-build-drone-days{
+ display:grid;
+ grid-template-columns:minmax(0,1fr);
+ gap:13px;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ margin:0;
+ padding:14px;
+ border:1px solid rgba(217,184,117,.3);
+ border-radius:13px;
+ background:linear-gradient(145deg,rgba(217,184,117,.075),rgba(8,8,7,.62));
+ box-shadow:inset 0 1px rgba(255,255,255,.035),0 10px 26px rgba(0,0,0,.16);
+}
+.npd-build-dialog .npd-build-drone-day-list{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:10px;
+ width:100%;
+ min-width:0;
+}
+.npd-build-dialog .npd-build-drone-day{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:auto auto;
+ align-items:center;
+ gap:10px 8px;
+ min-width:0;
+ width:100%;
+ min-height:92px;
+ padding:12px;
+ box-sizing:border-box;
+ border:1px solid rgba(217,184,117,.36);
+ border-radius:10px;
+ background:linear-gradient(150deg,rgba(43,34,19,.96),rgba(14,13,11,.98));
+ box-shadow:inset 0 1px rgba(255,255,255,.045),0 5px 14px rgba(0,0,0,.18);
+}
+.npd-build-dialog .npd-build-drone-day>strong{
+ grid-column:1;
+ grid-row:1;
+ min-width:0;
+ color:#e8d19c;
+ font:700 10px/1.3 Inter,Arial,sans-serif;
+ letter-spacing:.1em;
+ white-space:nowrap;
+}
+.npd-build-dialog .npd-build-drone-day-controls{
+ grid-column:1/-1;
+ grid-row:2;
+ display:flex;
+ align-items:center;
+ justify-content:flex-start;
+ gap:7px;
+ min-width:0;
+ white-space:nowrap;
+}
+.npd-build-dialog .npd-build-drone-day-controls button{
+ display:grid;
+ place-items:center;
+ flex:0 0 30px;
+ width:30px;
+ height:30px;
+ min-height:30px;
+ padding:0;
+ border-radius:8px;
+ font-size:18px;
+}
+.npd-build-dialog .npd-build-drone-day-controls output{
+ display:grid;
+ place-items:center;
+ min-width:22px;
+ color:#fff4d8;
+ font:700 14px/1 Inter,Arial,sans-serif;
+}
+.npd-build-dialog .npd-build-drone-remove-day{
+ grid-column:2;
+ grid-row:1;
+ justify-self:end;
+ display:grid;
+ place-items:center;
+ flex:0 0 26px!important;
+ width:26px!important;
+ height:26px!important;
+ min-height:26px!important;
+ margin:0;
+ border-color:rgba(232,209,156,.25)!important;
+ color:#cdbb94!important;
+ font-size:17px!important;
+}
+.npd-build-dialog .npd-build-drone-add-day{
+ justify-self:start;
+ min-height:40px;
+ padding:10px 15px;
+ border:1px solid rgba(217,184,117,.62);
+ border-radius:8px;
+ background:linear-gradient(120deg,rgba(177,139,66,.2),rgba(217,184,117,.08));
+ color:#f0dba9;
+ font:700 10px/1.2 Inter,Arial,sans-serif;
+ letter-spacing:.09em;
+ cursor:pointer;
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.npd-build-dialog .npd-build-drone-add-day:hover:not(:disabled){
+ transform:translateY(-1px);
+ border-color:#f0dba9;
+ background:rgba(217,184,117,.17);
+}
+.npd-build-dialog .npd-build-drone-add-day:disabled{opacity:.42;cursor:not-allowed}
+.npd-build-dialog .npd-build-drone-hint{
+ display:block;
+ width:100%;
+ max-width:100%;
+ min-width:0;
+ margin:0;
+ color:#bfae8c;
+ font:500 10px/1.55 Inter,Arial,sans-serif;
+ overflow-wrap:anywhere;
+}
+@media(max-width:760px){
+ .npd-build-dialog .npd-build-drone-row{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 0}
+ .npd-build-dialog .npd-build-drone-row>.npd-build-name{padding:12px 14px}
+ .npd-build-dialog .npd-build-drone-days{width:100%;padding:12px;gap:11px}
+}
+@media(max-width:420px){
+ .npd-build-dialog .npd-build-drone-day-list{grid-template-columns:minmax(0,1fr);gap:9px}
+ .npd-build-dialog .npd-build-drone-day{grid-template-columns:minmax(0,1fr) auto;min-height:82px;padding:11px 12px}
+ .npd-build-dialog .npd-build-drone-day-controls{gap:8px}
+}
+
+
+/* Builder header actions and Reset All button. */
+.npd-build-header-actions{
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:10px;
+ flex:0 0 auto;
+}
+.npd-build-dialog .npd-build-reset{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:7px;
+ min-height:38px;
+ padding:9px 15px;
+ border:1px solid rgba(217,184,117,.62);
+ border-radius:8px;
+ background:linear-gradient(135deg,rgba(217,184,117,.16),rgba(35,27,15,.92));
+ color:#e8d19c;
+ font:700 11px/1.2 Inter,Arial,sans-serif;
+ letter-spacing:.07em;
+ text-transform:uppercase;
+ white-space:nowrap;
+ cursor:pointer;
+ box-shadow:inset 0 1px rgba(255,255,255,.05),0 4px 12px rgba(0,0,0,.2);
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.npd-build-dialog .npd-build-reset:hover{
+ border-color:#f0d99f;
+ background:linear-gradient(135deg,rgba(217,184,117,.28),rgba(53,40,20,.98));
+ box-shadow:0 6px 16px rgba(0,0,0,.3);
+ transform:translateY(-1px);
+}
+.npd-build-dialog .npd-build-reset:focus-visible{
+ outline:2px solid #f2dfb5;
+ outline-offset:3px;
+}
+.npd-build-dialog .npd-build-reset:active{transform:translateY(0) scale(.98)}
+@media(max-width:520px){
+ .npd-build-header-actions{gap:7px}
+ .npd-build-dialog .npd-build-reset{min-height:35px;padding:8px 10px;font-size:9px;letter-spacing:.04em}
+}
+@media(max-width:360px){
+ .npd-build-head{gap:9px}
+ .npd-build-header-actions{gap:5px}
+ .npd-build-dialog .npd-build-reset{padding:7px 8px;font-size:8px}
+ .npd-build-close{flex-basis:34px;width:34px;height:34px}
+}
+
+
+/* Elegant gold-firework celebration when the final package quote is revealed. */
+.npd-build-dialog .npd-build-celebration{position:fixed;inset:0;z-index:30;overflow:hidden;pointer-events:none;contain:layout paint}
+.npd-build-firework{position:absolute;width:1px;height:1px;animation:npd-firework-flash 1900ms ease-out var(--burst-delay) both}
+.npd-build-firework i{position:absolute;left:0;top:0;width:3px;height:11px;border-radius:50%;background:linear-gradient(to bottom,#fff8dc,#d9b875 65%,rgba(217,184,117,0));box-shadow:0 0 7px rgba(255,226,157,.85);transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1)) scaleY(.15);opacity:0;animation:npd-firework-spark 2300ms cubic-bezier(.12,.7,.2,1) var(--burst-delay) both}
+.npd-build-confetti{position:absolute;top:-16px;width:5px;height:10px;border-radius:1px;background:linear-gradient(145deg,#fff0bd,#b18b42);opacity:0;animation:npd-confetti-fall var(--fall-duration) ease-in var(--fall-delay) both}
+.npd-build-confetti:nth-of-type(3n){width:3px;height:7px;background:#fff7df}
+.npd-build-confetti:nth-of-type(3n+1){border-radius:50%;width:5px;height:5px}
+@keyframes npd-firework-spark{0%{opacity:0;transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1)) scaleY(.12)}18%{opacity:1}72%{opacity:.9}100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1.55)) scaleY(.65)}}
+@keyframes npd-firework-flash{0%,100%{opacity:0}15%{opacity:1}45%{opacity:.85}}
+@keyframes npd-confetti-fall{0%{opacity:0;transform:translate3d(0,-5vh,0) rotate(0)}12%{opacity:.9}85%{opacity:.8}100%{opacity:0;transform:translate3d(24px,105vh,0) rotate(var(--fall-rotate))}}
+@media(prefers-reduced-motion:reduce){.npd-build-dialog .npd-build-celebration{display:none}}
+
+
+/* High-value custom package discount badge. */
+.npd-build-dialog .npd-build-discount-badge{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:34px;
+ padding:7px 18px;
+ border:1px solid rgba(255,232,173,.9);
+ border-radius:999px;
+ background:linear-gradient(135deg,#fff0bd 0%,#d9b875 48%,#a87932 100%);
+ color:#211708;
+ font:800 12px/1 Inter,Arial,sans-serif;
+ letter-spacing:.18em;
+ text-shadow:0 1px rgba(255,255,255,.35);
+ box-shadow:0 5px 22px rgba(217,184,117,.25),inset 0 1px rgba(255,255,255,.7);
+}
+@media(max-width:520px){.npd-build-dialog .npd-build-discount-badge{min-height:31px;padding:6px 15px;font-size:11px}}
+
+
+/* LED Screen day planner: reuse the isolated drone planner card system. */
+.npd-build-dialog .npd-build-led-day-row>.npd-build-name{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.npd-build-dialog .npd-build-led-days{align-self:start}
+
+.npd-build-dialog .npd-build-led-days[hidden]{display:none!important}
+
+
+/* Focused attention treatment for the existing Build Your Package card. */
+#main-content.npd-packages .npd-build-card{
+ border-color:rgba(232,209,156,.82);
+ box-shadow:inset 0 1px rgba(255,255,255,.05),0 20px 54px rgba(0,0,0,.28),0 0 0 1px rgba(217,184,117,.08);
+}
+#main-content.npd-packages .npd-build-card:after{
+ content:"";
+ position:absolute;
+ z-index:0;
+ inset:-45% auto -45% -38%;
+ width:28%;
+ pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,244,210,.16),transparent);
+ transform:translateX(-180%) rotate(16deg);
+ animation:npdBuildCardShine 1.35s ease-out .45s 1 both;
+}
+#main-content.npd-packages .npd-build-card>*{position:relative;z-index:1}
+#main-content.npd-packages .npd-build-card .npd-build-badge{
+ border-color:rgba(242,223,181,.72);
+ background:linear-gradient(110deg,rgba(177,139,66,.22),rgba(232,209,156,.12));
+ color:#f0dba9;
+ letter-spacing:.16em;
+}
+#main-content.npd-packages .npd-build-card .npd-build-promise{
+ margin:0 0 7px;
+ color:#e8d19c;
+ font:600 clamp(15px,1.6vw,18px)/1.4 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:.025em;
+}
+#main-content.npd-packages .npd-build-card .npd-build-open{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ border-color:#f0dba9;
+ background:linear-gradient(110deg,#b18b42,#ead39a 52%,#c5a45e);
+ color:#17120a;
+ font-weight:800;
+ letter-spacing:.075em;
+ box-shadow:inset 0 1px rgba(255,255,255,.42),0 8px 24px rgba(177,139,66,.2);
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+#main-content.npd-packages .npd-build-card .npd-build-open span{font-size:19px;line-height:1;transition:transform .2s ease}
+#main-content.npd-packages .npd-build-card .npd-build-open:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:inset 0 1px rgba(255,255,255,.5),0 12px 30px rgba(177,139,66,.28)}
+#main-content.npd-packages .npd-build-card .npd-build-open:hover span{transform:translateX(4px)}
+#main-content.npd-packages .npd-build-card .npd-build-open:focus-visible{outline:2px solid #fff0c2;outline-offset:4px}
+@keyframes npdBuildCardShine{0%{transform:translateX(-180%) rotate(16deg);opacity:0}18%{opacity:1}100%{transform:translateX(650%) rotate(16deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+ #main-content.npd-packages .npd-build-card:after{animation:none;display:none}
+ #main-content.npd-packages .npd-build-card .npd-build-open,
+ #main-content.npd-packages .npd-build-card .npd-build-open span{transition:none}
+}
+
+
+/* Complete visual redesign: custom package becomes a distinct interactive experience card. */
+#main-content.npd-packages .pkg-grid>.npd-build-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,.88fr) minmax(0,1.12fr);grid-template-rows:auto 1fr;gap:18px 30px;align-items:center;padding:24px 30px 28px;border:1px solid rgba(232,209,156,.8);border-radius:14px;background:radial-gradient(ellipse at 16% 55%,rgba(174,132,54,.19),transparent 48%),linear-gradient(115deg,#17130d 0%,#0b0b0a 54%,#17130d 100%);box-shadow:0 22px 60px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.08);}
+#main-content.npd-packages .npd-build-card>.npd-build-badge{grid-column:1/-1;justify-self:start;position:static;margin:0;padding:7px 12px;border:1px solid rgba(232,209,156,.52);border-radius:999px;background:rgba(217,184,117,.1);color:#f0dba9;font-size:9px;letter-spacing:.16em;}
+#main-content.npd-packages .npd-build-visual{position:relative;min-height:300px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;border:1px solid rgba(217,184,117,.36);border-radius:10px;background:radial-gradient(ellipse at 50% 48%,rgba(205,164,83,.2),transparent 55%),linear-gradient(145deg,#242016,#090908 72%);color:#f1dfb9;isolation:isolate;}
+#main-content.npd-packages .npd-build-visual:before,#main-content.npd-packages .npd-build-visual:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(217,184,117,.19);border-radius:50%;width:245px;height:245px;right:-65px;top:12px;box-shadow:0 0 0 18px rgba(217,184,117,.025),0 0 0 38px rgba(217,184,117,.02)}
+#main-content.npd-packages .npd-build-visual:after{width:155px;height:155px;right:-20px;top:57px;border-color:rgba(232,209,156,.28)}
+#main-content.npd-packages .npd-build-visual-top{display:flex;justify-content:space-between;align-items:center;color:#c9b17e;font:700 9px Inter,Arial,sans-serif;letter-spacing:.2em}
+#main-content.npd-packages .npd-build-visual-top b{font-size:22px;color:#f3d994}
+#main-content.npd-packages .npd-build-visual-title{margin:22px 0 0;font:500 clamp(32px,4vw,52px)/.98 "Cormorant Garamond",Georgia,serif;letter-spacing:.025em;text-shadow:0 5px 25px #000}
+#main-content.npd-packages .npd-build-visual-title span{display:block;color:#e8c77e;font-style:italic}
+#main-content.npd-packages .npd-build-visual-orbit{position:absolute;right:35px;top:82px;width:130px;height:130px;border:1px solid rgba(232,209,156,.48);border-radius:50%;display:grid;place-items:center;color:#f5dfa9}
+#main-content.npd-packages .npd-build-visual-orbit>span{font-size:48px;line-height:1;filter:drop-shadow(0 0 12px rgba(232,209,156,.55))}
+#main-content.npd-packages .npd-build-visual-orbit small{position:absolute;bottom:-19px;white-space:nowrap;color:#c8b17f;font:700 8px Inter,Arial,sans-serif;letter-spacing:.16em}
+#main-content.npd-packages .npd-orbit-dot{position:absolute;top:11px;right:20px;width:8px;height:8px;border-radius:50%;background:#f2d58d;box-shadow:0 0 16px #e7c16b}
+#main-content.npd-packages .npd-build-visual-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:32px}
+#main-content.npd-packages .npd-build-visual-steps span{padding:9px 7px;border-top:1px solid rgba(217,184,117,.42);background:linear-gradient(180deg,rgba(217,184,117,.07),transparent);color:#e8d9b9;font:700 8px/1.45 Inter,Arial,sans-serif;letter-spacing:.08em;text-align:center;white-space:nowrap}
+#main-content.npd-packages .npd-build-visual-steps b{display:block;margin-bottom:3px;color:#d9b875;font-size:10px}
+#main-content.npd-packages .npd-build-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+#main-content.npd-packages .npd-build-content h3{margin:0 0 8px;color:#f4e5c4;font:600 clamp(30px,3.4vw,42px)/1.08 "Cormorant Garamond",Georgia,serif}
+#main-content.npd-packages .npd-build-content .npd-build-promise{margin:0 0 10px;color:#e8c77e;font:600 clamp(16px,1.8vw,20px)/1.4 "Cormorant Garamond",Georgia,serif}
+#main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){margin:0 0 12px;color:#d0c5b1;font-size:13px;line-height:1.75}
+#main-content.npd-packages .npd-build-content .pkg-highlights{width:100%;margin:0 0 15px;padding:0;list-style:none}
+#main-content.npd-packages .npd-build-content .pkg-highlights li{position:relative;padding:7px 0 7px 22px;border-bottom:1px solid rgba(217,184,117,.12);color:#e6dcc9;font-size:12px;line-height:1.5}
+#main-content.npd-packages .npd-build-content .pkg-highlights li:before{content:"✓";position:absolute;left:0;color:#e8c77e;font-weight:800}
+#main-content.npd-packages .npd-build-content .npd-build-open{width:100%;min-height:56px;margin:2px 0 0;border:1px solid #f0dba9;border-radius:7px;background:linear-gradient(105deg,#a77d35,#f1d99b 48%,#b48b46);color:#17120a;font-size:13px;font-weight:900;letter-spacing:.11em;box-shadow:0 8px 28px rgba(190,148,65,.22),inset 0 1px rgba(255,255,255,.6);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+#main-content.npd-packages .npd-build-content .npd-build-open:hover{transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 14px 34px rgba(190,148,65,.32),inset 0 1px rgba(255,255,255,.7)}
+#main-content.npd-packages .npd-build-microcopy{margin:10px auto 0;color:#b9a77f;font:700 8px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-align:center}
+@media(max-width:760px){#main-content.npd-packages .pkg-grid>.npd-build-card{grid-template-columns:1fr;gap:14px;padding:15px 14px 18px}#main-content.npd-packages .npd-build-visual{min-height:245px;padding:18px}#main-content.npd-packages .npd-build-visual-title{font-size:39px;margin-top:18px}#main-content.npd-packages .npd-build-visual-orbit{right:23px;top:67px;width:100px;height:100px}#main-content.npd-packages .npd-build-visual-orbit>span{font-size:38px}#main-content.npd-packages .npd-build-visual-steps span{font-size:7px;padding:8px 3px;letter-spacing:.035em}#main-content.npd-packages .npd-build-content h3{font-size:32px}#main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){font-size:13px}}
+@media(prefers-reduced-motion:reduce){#main-content.npd-packages .npd-build-content .npd-build-open{transition:none}}
+
+
+/* Immersive editorial layout — complete visual direction change for Build Your Package. */
+#main-content.npd-packages .pkg-grid>.npd-build-card{
+ position:relative;isolation:isolate;grid-column:1/-1;display:grid;
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:minmax(390px,auto);
+ gap:0;align-items:stretch;overflow:hidden;padding:0;border:1px solid rgba(224,195,132,.72);
+ border-radius:3px;background:#090908;
+ box-shadow:0 24px 70px rgba(0,0,0,.42),0 0 36px rgba(194,151,76,.09);
+}
+#main-content.npd-packages .npd-build-card>.npd-build-badge{
+ position:absolute;z-index:4;top:22px;right:24px;grid-column:auto;justify-self:auto;
+ margin:0;padding:9px 14px;border:1px solid rgba(246,224,180,.68);border-radius:0;
+ background:rgba(10,9,7,.78);backdrop-filter:blur(10px);color:#f4dfb1;
+ font:700 9px/1.2 Inter,Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase;
+}
+#main-content.npd-packages .npd-build-visual{
+ position:relative;min-width:0;min-height:390px;overflow:hidden;display:flex;
+ flex-direction:column;justify-content:space-between;padding:35px 38px;
+ border:0;border-radius:0;background:
+ linear-gradient(90deg,rgba(4,4,3,.74) 0%,rgba(5,5,4,.38) 54%,rgba(5,5,4,.1) 100%),
+ linear-gradient(0deg,rgba(5,5,4,.78),transparent 42%),
+ url("../assets/catalogue/packages/Premium.webp") center 42%/cover no-repeat;
+ color:#fff1d1;isolation:isolate;
+}
+#main-content.npd-packages .npd-build-visual:before{
+ content:"";position:absolute;inset:16px;border:1px solid rgba(255,238,199,.36);
+ pointer-events:none;z-index:-0;
+}
+#main-content.npd-packages .npd-build-visual:after{content:none}
+#main-content.npd-packages .npd-build-visual-top{position:relative;z-index:1;display:flex;align-items:center;gap:12px;color:#f2dba9;font:700 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+#main-content.npd-packages .npd-build-visual-top b{font-size:24px;color:#f8e4b8}
+#main-content.npd-packages .npd-build-visual-title{
+ position:relative;z-index:1;max-width:540px;margin:auto 0 25px;
+ color:#fff8e9;font:500 clamp(42px,6vw,76px)/.88 "Cormorant Garamond",Georgia,serif;
+ letter-spacing:-.025em;text-shadow:0 4px 30px rgba(0,0,0,.65)
+}
+#main-content.npd-packages .npd-build-visual-title span{display:block;margin-top:9px;color:#f0d18d;font-style:italic}
+#main-content.npd-packages .npd-build-visual-orbit{
+ position:absolute;z-index:1;right:42px;top:105px;width:116px;height:116px;
+ display:grid;place-items:center;border:1px solid rgba(255,235,190,.7);border-radius:50%;
+ background:rgba(9,8,6,.23);color:#fff0c9;box-shadow:0 0 0 12px rgba(255,238,199,.08),0 0 35px rgba(0,0,0,.2)
+}
+#main-content.npd-packages .npd-build-visual-orbit>span{font-size:44px;line-height:1;filter:drop-shadow(0 0 10px rgba(255,231,171,.7))}
+#main-content.npd-packages .npd-build-visual-orbit small{position:absolute;bottom:-23px;white-space:nowrap;color:#fff0c9;font:700 8px/1.2 Inter,Arial,sans-serif;letter-spacing:.16em}
+#main-content.npd-packages .npd-orbit-dot{position:absolute;top:8px;right:17px;width:7px;height:7px;border-radius:50%;background:#ffe6a8;box-shadow:0 0 14px #ffe6a8}
+#main-content.npd-packages .npd-build-visual-steps{
+ position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:0;margin:0;border-top:1px solid rgba(255,235,190,.42)
+}
+#main-content.npd-packages .npd-build-visual-steps span{
+ padding:13px 8px 0 0;border:0;background:none;color:#fff0d2;
+ font:700 8px/1.4 Inter,Arial,sans-serif;letter-spacing:.09em;text-align:left;white-space:normal
+}
+#main-content.npd-packages .npd-build-visual-steps b{display:inline-block;margin:0 7px 0 0;color:#f3d18c;font-size:10px}
+#main-content.npd-packages .npd-build-content{
+ min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ padding:58px clamp(24px,4vw,54px) 42px;background:
+ radial-gradient(ellipse at 100% 0%,rgba(194,151,76,.16),transparent 48%),
+ linear-gradient(145deg,#17130d 0%,#0a0a09 68%,#11100d 100%);
+}
+#main-content.npd-packages .npd-build-content:before{
+ content:"CUSTOM-BUILT FOR YOUR CELEBRATION";display:block;margin:0 0 17px;
+ color:#c9a967;font:700 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.2em
+}
+#main-content.npd-packages .npd-build-content h3{
+ margin:0 0 9px;color:#fff3d9;font:600 clamp(34px,3.8vw,49px)/1.02 "Cormorant Garamond",Georgia,serif
+}
+#main-content.npd-packages .npd-build-content .npd-build-promise{
+ margin:0 0 16px;color:#e8c77e;font:600 clamp(17px,1.9vw,21px)/1.35 "Cormorant Garamond",Georgia,serif
+}
+#main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){
+ margin:0 0 17px;color:#d2c8b6;font-size:13px;line-height:1.8;max-width:520px
+}
+#main-content.npd-packages .npd-build-content .pkg-highlights{width:100%;margin:0 0 22px;padding:0;list-style:none}
+#main-content.npd-packages .npd-build-content .pkg-highlights li{
+ position:relative;padding:9px 0 9px 25px;border-bottom:1px solid rgba(217,184,117,.15);
+ color:#eee4d2;font-size:12px;line-height:1.5
+}
+#main-content.npd-packages .npd-build-content .pkg-highlights li:before{
+ content:"✦";position:absolute;left:0;top:9px;color:#e8c77e;font-size:12px
+}
+#main-content.npd-packages .npd-build-content .npd-build-open{
+ width:100%;min-height:59px;margin:0;border:1px solid #f5dfae;border-radius:2px;
+ background:linear-gradient(105deg,#9c7130 0%,#f0d99d 48%,#b48b46 100%);
+ color:#17120a;font-size:12px;font-weight:900;letter-spacing:.16em;
+ box-shadow:0 12px 32px rgba(190,148,65,.2),inset 0 1px rgba(255,255,255,.7);
+ transition:transform .22s ease,box-shadow .22s ease,filter .22s ease
+}
+#main-content.npd-packages .npd-build-content .npd-build-open:hover{
+ transform:translateY(-3px);filter:brightness(1.08);box-shadow:0 17px 38px rgba(190,148,65,.34),inset 0 1px rgba(255,255,255,.8)
+}
+#main-content.npd-packages .npd-build-content .npd-build-open span{margin-left:8px;font-size:19px}
+#main-content.npd-packages .npd-build-microcopy{
+ align-self:center;margin:12px 0 0;color:#b9a77f;
+ font:700 8px/1.5 Inter,Arial,sans-serif;letter-spacing:.13em;text-align:center
+}
+@media(max-width:760px){
+ #main-content.npd-packages .pkg-grid>.npd-build-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:0}
+ #main-content.npd-packages .npd-build-card>.npd-build-badge{top:17px;right:17px;max-width:calc(100% - 34px);font-size:8px}
+ #main-content.npd-packages .npd-build-visual{min-height:310px;padding:27px 25px 22px;background-position:center 38%}
+ #main-content.npd-packages .npd-build-visual:before{inset:11px}
+ #main-content.npd-packages .npd-build-visual-title{font-size:clamp(43px,10vw,58px);margin:85px 0 22px}
+ #main-content.npd-packages .npd-build-visual-orbit{right:28px;top:91px;width:82px;height:82px}
+ #main-content.npd-packages .npd-build-visual-orbit>span{font-size:32px}
+ #main-content.npd-packages .npd-build-visual-steps span{font-size:7px;padding:10px 4px 0 0;letter-spacing:.025em}
+ #main-content.npd-packages .npd-build-visual-steps b{display:block;margin:0 0 4px}
+ #main-content.npd-packages .npd-build-content{padding:31px 23px 26px}
+ #main-content.npd-packages .npd-build-content:before{font-size:8px;margin-bottom:12px}
+ #main-content.npd-packages .npd-build-content h3{font-size:35px}
+ #main-content.npd-packages .npd-build-content>p:not(.npd-build-promise){font-size:12px}
+}
+@media(max-width:380px){
+ #main-content.npd-packages .npd-build-visual{min-height:285px;padding:23px 19px 19px}
+ #main-content.npd-packages .npd-build-visual-title{font-size:40px}
+ #main-content.npd-packages .npd-build-visual-orbit{right:22px;width:70px;height:70px}
+ #main-content.npd-packages .npd-build-content{padding:27px 18px 23px}
+ #main-content.npd-packages .npd-build-content h3{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){
+ #main-content.npd-packages .npd-build-content .npd-build-open{transition:none}
+}
+
+
+/* Remove both circular overlays from the Build Your Package photo. */
+#main-content.npd-packages .npd-build-visual-orbit{display:none!important}
+
+/* Remove any remaining circular decoration from the Build Your Package image panel. */
+#main-content.npd-packages .npd-build-visual:before,
+#main-content.npd-packages .npd-build-visual:after,
+#main-content.npd-packages .npd-build-visual-orbit,
+#main-content.npd-packages .npd-orbit-dot{display:none!important;content:none!important;box-shadow:none!important}
+
+
+/* Center the final Luxury + Signature Elite pair on wide package grids only. */
+@media(min-width:1051px){
+ #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:2 / span 2}
+ #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(6){grid-column:4 / span 2}
 }

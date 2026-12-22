@@ -888,3 +888,78 @@ body.npd-gallery-experience .npd-gallery-collection-heading{
 @media(prefers-reduced-motion:reduce){
   body.npd-gallery-experience .category-btn{transition:none}
 }
+
+
+/* Premium paired hero actions: gallery exploration + custom package builder. */
+.npd-hero-actions{
+  display:flex;align-items:center;flex-wrap:wrap;gap:13px;
+  margin-top:24px;
+}
+.npd-hero-actions .hero-btn{margin-top:0}
+.npd-hero-actions .npd-package-cta{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;
+  gap:11px;min-height:54px;padding:0 23px;overflow:hidden;
+  border:1px solid rgba(255,231,176,.92);border-radius:3px;
+  background:linear-gradient(112deg,#8c6428 0%,#d6b36d 27%,#f6e5b6 51%,#c39a50 76%,#8c6428 100%);
+  background-size:210% 100%;color:#171108;text-decoration:none;
+  font:900 11px/1.2 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 10px 28px rgba(190,148,65,.25),inset 0 1px rgba(255,255,255,.72);
+  transition:transform .24s ease,box-shadow .24s ease,background-position .45s ease,filter .24s ease;
+}
+.npd-hero-actions .npd-package-cta:before{
+  content:"";position:absolute;z-index:-1;top:-70%;left:-45%;width:34%;height:240%;
+  transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);
+  transition:left .65s cubic-bezier(.2,.7,.2,1);
+}
+.npd-hero-actions .npd-package-cta:hover{
+  transform:translateY(-3px);background-position:100% 0;filter:brightness(1.07);
+  box-shadow:0 16px 38px rgba(190,148,65,.38),0 0 0 3px rgba(235,207,148,.12),inset 0 1px rgba(255,255,255,.8);
+}
+.npd-hero-actions .npd-package-cta:hover:before{left:125%}
+.npd-hero-actions .npd-package-cta:active{transform:translateY(-1px) scale(.99)}
+.npd-hero-actions .npd-package-cta:focus-visible{outline:2px solid #fff0c2;outline-offset:5px}
+.npd-package-cta-icon{
+  display:grid;place-items:center;width:27px;height:27px;flex:0 0 27px;
+  border:1px solid rgba(48,32,8,.35);border-radius:50%;
+  background:rgba(255,248,226,.32);font-size:14px;line-height:1;
+}
+.npd-package-cta-copy{display:grid;gap:3px;text-align:left}
+.npd-package-cta-copy small{font:700 8px/1.2 Arial,sans-serif;letter-spacing:.14em;opacity:.78}
+.npd-package-cta-arrow{font-size:20px;line-height:1;transition:transform .22s ease}
+.npd-hero-actions .npd-package-cta:hover .npd-package-cta-arrow{transform:translateX(4px)}
+@media(max-width:520px){
+  .npd-hero-actions{gap:10px;width:100%}
+  .npd-hero-actions .hero-btn,.npd-hero-actions .npd-package-cta{
+    flex:1 1 calc(50% - 6px);min-width:0;padding:0 12px;min-height:52px;
+    font-size:9px;letter-spacing:.055em;text-align:center;
+  }
+  .npd-hero-actions .npd-package-cta{gap:7px}
+  .npd-package-cta-icon{width:23px;height:23px;flex-basis:23px;font-size:12px}
+  .npd-package-cta-copy small{font-size:7px;letter-spacing:.08em}
+  .npd-package-cta-arrow{font-size:17px}
+}
+@media(max-width:350px){
+  .npd-hero-actions{flex-direction:column;align-items:stretch}
+  .npd-hero-actions .hero-btn,.npd-hero-actions .npd-package-cta{width:100%;flex-basis:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .npd-hero-actions .npd-package-cta,.npd-hero-actions .npd-package-cta:before,
+  .npd-package-cta-arrow{transition:none}
+}
+
+
+/* Keep both hero actions aligned as a balanced pair, including narrow phones. */
+@media(max-width:520px){
+  .npd-hero-actions{display:flex;flex-direction:row;align-items:stretch;flex-wrap:nowrap;gap:12px;width:100%}
+  .npd-hero-actions .npd-package-cta{flex:1 1 0;min-width:0;width:0;padding:0 10px;gap:8px;white-space:normal}
+  .npd-package-cta-copy{min-width:0;font-size:9px;line-height:1.25}
+  .npd-package-cta-copy small{font-size:7px;letter-spacing:.055em;white-space:normal}
+}
+@media(max-width:350px){
+  .npd-hero-actions{flex-direction:row;align-items:stretch;gap:8px}
+  .npd-hero-actions .npd-package-cta{flex:1 1 0;width:0;padding:0 7px;gap:6px;min-height:50px}
+  .npd-package-cta-icon{width:20px;height:20px;flex-basis:20px;font-size:11px}
+  .npd-package-cta-copy{font-size:8px}
+  .npd-package-cta-copy small{font-size:6px;letter-spacing:.02em}
+  .npd-package-cta-arrow{font-size:15px}
+}
