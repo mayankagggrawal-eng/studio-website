@@ -201,5 +201,18 @@ window.galleryData = [
   image: "../../assets/services/pre-wedding/Portraits/A (12).webp"
 },
 
+  // Newly uploaded gallery photos — 23 December 2026
+{
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (9).webp"
+},
+{
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (10).webp"
+},
+{
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (11).webp"
+}
 
 ];
