@@ -108,6 +108,19 @@ window.galleryData = [
 
 
   // ==========================
+  {
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (9).webp"
+},
+{
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (10).webp"
+},
+{
+  category: "mehendi",
+  image: "../../assets/services/pre-wedding/mehendi/A (11).webp"
+},
+
   // Engagement
   // ==========================
 
