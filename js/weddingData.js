@@ -352,10 +352,96 @@ window.galleryData = [
   image: "../../assets/services/wedding/Wedding Ceremony/A (25).webp"
 },
 
+  // Newly uploaded gallery photos — 23 December 2026
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (21).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (22).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (23).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (24).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (25).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (26).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (27).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (28).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (29).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (30).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (31).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (32).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (33).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (34).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (35).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (36).webp"
+},
+{
+  category: "Bride Portraits",
+  image: "../../assets/services/wedding/bride/A (37).webp"
+},
 
-
-
-
+{
+  category: "Wedding Ceremony",
+  image: "../../assets/services/wedding/Wedding Ceremony/A (26).webp"
+},
+{
+  category: "Wedding Ceremony",
+  image: "../../assets/services/wedding/Wedding Ceremony/A (27).webp"
+},
+{
+  category: "Wedding Ceremony",
+  image: "../../assets/services/wedding/Wedding Ceremony/A (28).webp"
+},
+{
+  category: "Wedding Ceremony",
+  image: "../../assets/services/wedding/Wedding Ceremony/A (29).webp"
+},
+{
+  category: "Wedding Ceremony",
+  image: "../../assets/services/wedding/Wedding Ceremony/A (30).webp"
+}
 
 ];
 
