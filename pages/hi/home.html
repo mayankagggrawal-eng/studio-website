@@ -25,6 +25,15 @@
 <link rel="preload" as="image" href="../../assets/services/wedding/cover.webp" fetchpriority="high">
   <link rel="preload" as="image" href="../../assets/hero/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="../../css/style.css?v=20261219-signature-booking-cta">
+  <style>
+    @media (min-width: 769px) {
+      .stats .stat-box:nth-child(2) h3 { display: flex; justify-content: center; align-items: baseline; gap: .16em; white-space: nowrap; }
+      .stats .stat-box:nth-child(2) .stat-unit { font-size: .56em; line-height: 1; }
+    }
+    @media (max-width: 768px) {
+      .stats .stat-box:nth-child(2) .stat-unit { display: block; }
+    }
+  </style>
 <link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/" />
 <link rel="alternate" hreflang="hi" href="https://studio-website-d42.pages.dev/hi/" />
 <link rel="alternate" hreflang="mr" href="https://studio-website-d42.pages.dev/mr/" />
@@ -487,7 +496,7 @@
 
     <div class="stat-box">
 
-        <h3>10 लाख+</h3>
+        <h3>10 <span class="stat-unit">लाख+</span></h3>
         <p>कैप्चर की गईं तस्वीरें</p>
 
     </div>
