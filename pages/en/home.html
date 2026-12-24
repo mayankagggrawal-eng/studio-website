@@ -26,6 +26,15 @@
   <link rel="preload" as="image" href="../../assets/services/wedding/cover.webp" fetchpriority="high">
   <link rel="preload" as="image" href="../../assets/hero/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="../../css/style.css?v=20261219-signature-booking-cta">
+  <style>
+    @media (min-width: 769px) {
+      .stats .stat-box:nth-child(2) h3 { display: flex; justify-content: center; align-items: baseline; gap: .16em; white-space: nowrap; }
+      .stats .stat-box:nth-child(2) .stat-unit { font-size: .56em; line-height: 1; }
+    }
+    @media (max-width: 768px) {
+      .stats .stat-box:nth-child(2) .stat-unit { display: block; }
+    }
+  </style>
 
   <!-- hreflang (multi-language SEO) -->
   <link rel="alternate" hreflang="en" href="https://studio-website-d42.pages.dev/en/">
@@ -519,7 +528,7 @@
   </div>
   
   <div class="stat-box">
-    <h3>10 Lakh+</h3>
+    <h3>10 <span class="stat-unit">Lakh+</span></h3>
     <p>Photos Captured</p>
   </div>
   <div class="stat-box">
