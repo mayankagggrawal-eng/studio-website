@@ -1378,7 +1378,7 @@
 .npd-build-dialog .npd-build-contact-card:before{
   content:""!important;
   position:absolute!important;
-  z-index:-1!important;
+  z-index:0!important;
   inset:11px!important;
   width:auto!important;
   height:auto!important;
@@ -1395,7 +1395,7 @@
 .npd-build-dialog .npd-build-contact-card:after{
   content:"✦"!important;
   position:absolute!important;
-  z-index:-1!important;
+  z-index:0!important;
   top:32px!important;
   right:38px!important;
   display:grid!important;
