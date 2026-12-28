@@ -7524,3 +7524,60 @@ body.language-page .language-box button:active {
     font-size: 30px;
   }
 }
+
+
+/* SITE-WIDE READABILITY SYSTEM — restrained, editorial, mobile-first.
+   Keep display headings expressive; raise supporting copy and utility text. */
+html body #main-content :is(p,li,dd,dt,blockquote),
+html body #main-content .service__content,
+html body #main-content .card p,
+html body #main-content .owner-info p,
+html body #main-content .testimonials p,
+html body #main-content .faq-item p{
+  font-size:16px!important;
+  line-height:1.75!important;
+}
+html body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
+  font-size:12px!important;
+  line-height:1.55!important;
+}
+html body #main-content :is(button,.btn,a.button,input,select,textarea){
+  font-size:15px;
+}
+html body #main-content :is(label,.form-note,.helper-text,.privacy-note){
+  font-size:13px!important;
+  line-height:1.6!important;
+}
+html[lang="hi"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
+  font-size:17px!important;
+  line-height:1.9!important;
+}
+html[lang="mr"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
+  font-size:17px!important;
+  line-height:1.9!important;
+}
+html[lang="hi"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note),
+html[lang="mr"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
+  font-size:13px!important;
+  line-height:1.65!important;
+}
+@media(max-width:700px){
+  html body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
+    font-size:16px!important;
+    line-height:1.8!important;
+  }
+  html[lang="hi"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p),
+  html[lang="mr"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
+    font-size:17px!important;
+    line-height:1.9!important;
+  }
+  html body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
+    font-size:12px!important;
+    line-height:1.6!important;
+  }
+  html[lang="hi"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note),
+  html[lang="mr"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
+    font-size:13px!important;
+  }
+  html body #main-content :is(button,.btn,a.button){font-size:15px!important}
+}

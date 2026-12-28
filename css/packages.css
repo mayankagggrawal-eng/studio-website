@@ -1241,3 +1241,20 @@
   transform:translateY(-1px) scale(.99);
   box-shadow:0 10px 28px rgba(190,148,65,.25),inset 0 1px rgba(255,255,255,.72);
 }
+
+
+/* Readability pass: package details, inclusions, terms and FAQ copy. */
+html body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){
+ font-size:16px!important;line-height:1.8!important;
+}
+html[lang="hi"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p),
+html[lang="mr"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){
+ font-size:17px!important;line-height:1.9!important;
+}
+html body #main-content.npd-packages :is(.pkg-brand small,.pkg-breadcrumb,.pkg-eyebrow,.pkg-price small,.pkg-note,.pkg-compare-tray,.pkg-trust-stats span){font-size:12px!important;line-height:1.55!important}
+@media(max-width:700px){
+ html body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){font-size:16px!important;line-height:1.85!important}
+ html[lang="hi"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p),
+ html[lang="mr"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){font-size:17px!important;line-height:1.95!important}
+ html body #main-content.npd-packages :is(.pkg-brand small,.pkg-breadcrumb,.pkg-eyebrow,.pkg-price small,.pkg-note){font-size:12px!important}
+}

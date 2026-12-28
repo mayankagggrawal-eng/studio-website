@@ -963,3 +963,16 @@ body.npd-gallery-experience .npd-gallery-collection-heading{
   .npd-package-cta-copy small{font-size:6px;letter-spacing:.02em}
   .npd-package-cta-arrow{font-size:15px}
 }
+
+
+/* Gallery page supporting copy and controls: comfortable phone reading. */
+html body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p){font-size:16px!important;line-height:1.8!important}
+html[lang="hi"] body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p),
+html[lang="mr"] body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p){font-size:17px!important;line-height:1.9!important}
+html body.npd-gallery-experience :is(.hero-tag,.npd-gallery-kicker,.npd-gallery-collection-kicker,.category-btn){font-size:13px!important;line-height:1.5!important}
+@media(max-width:700px){
+ html body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p){font-size:16px!important;line-height:1.85!important}
+ html[lang="hi"] body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p),
+ html[lang="mr"] body.npd-gallery-experience :is(.hero-content>p,.npd-gallery-category-intro,.npd-gallery-category-note,.npd-gallery-collection-heading p){font-size:17px!important;line-height:1.95!important}
+ html body.npd-gallery-experience :is(.hero-tag,.npd-gallery-kicker,.npd-gallery-collection-kicker,.category-btn){font-size:13px!important}
+}

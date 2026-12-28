@@ -75,3 +75,16 @@
   #booking.npd-booking-premium .npd-booking-intro{display:none!important}
   #booking.npd-booking-premium .npd-booking-shell{gap:0}
 }
+
+
+/* Booking experience: readable labels, explanatory text and controls. */
+html body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p){font-size:15px!important;line-height:1.8!important}
+html[lang="hi"] body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p),
+html[lang="mr"] body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p){font-size:16px!important;line-height:1.9!important}
+html body #booking.npd-booking-premium :is(.npd-booking-kicker,.npd-booking-step,.npd-booking-trust span,.npd-booking-privacy,.npd-booking-enquiry-top,.npd-booking-enquiry-foot){font-size:12px!important;line-height:1.55!important}
+@media(max-width:700px){
+ html body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p){font-size:15px!important;line-height:1.85!important}
+ html[lang="hi"] body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p),
+ html[lang="mr"] body #booking.npd-booking-premium :is(.npd-booking-lead,.npd-booking-note,.npd-booking-panel-head p,.npd-booking-enquiry-intro p,.npd-booking-enquiry-option p){font-size:16px!important;line-height:1.95!important}
+ html body #booking.npd-booking-premium :is(.npd-booking-kicker,.npd-booking-step,.npd-booking-trust span,.npd-booking-privacy,.npd-booking-enquiry-top,.npd-booking-enquiry-foot){font-size:12px!important}
+}
