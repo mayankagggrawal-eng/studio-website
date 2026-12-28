@@ -49,3 +49,19 @@ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12
 .npd-ai-response-list li::marker{color:#d4af37}
 .npd-ai-msg.assistant .npd-ai-response-heading:first-child{margin-top:0}
 .npd-ai-msg.assistant .npd-ai-response-paragraph:last-of-type{margin-bottom:0}
+
+
+/* Premium concierge header: refined identity, hierarchy and restrained motion. */
+.npd-ai-head{position:relative;min-height:88px;padding:15px 16px;background:radial-gradient(ellipse at 8% 0%,rgba(212,175,55,.19),transparent 58%),linear-gradient(115deg,#19160f 0%,#101010 68%);border-bottom:1px solid rgba(212,175,55,.28)}
+.npd-ai-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);pointer-events:none}
+.npd-ai-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.npd-ai-brand-mark{position:relative;display:grid;place-items:center;flex:0 0 43px;width:43px;height:43px;border:1px solid rgba(226,195,104,.62);border-radius:14px;background:linear-gradient(145deg,rgba(212,175,55,.22),rgba(212,175,55,.045));color:#f4d987;font-size:23px;text-shadow:0 0 15px rgba(244,217,135,.5);box-shadow:inset 0 0 18px rgba(212,175,55,.08),0 4px 18px rgba(0,0,0,.22)}
+.npd-ai-brand-mark::before{content:"";position:absolute;inset:4px;border:1px solid rgba(212,175,55,.16);border-radius:10px}
+.npd-ai-brand-copy{display:flex;flex-direction:column;min-width:0;gap:2px}
+.npd-ai-brand-eyebrow{color:#c5a95c!important;font-size:9px!important;font-weight:700;letter-spacing:1.45px;text-transform:uppercase;line-height:1.35!important}
+.npd-ai-brand-copy strong{color:#fff1c5;font-family:inherit;font-size:18px!important;font-weight:700;letter-spacing:.15px;line-height:1.2}
+.npd-ai-brand-sub{color:#aaa69a;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.npd-ai-close{flex:0 0 34px;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.npd-ai-close:hover{border-color:rgba(212,175,55,.7);background:rgba(212,175,55,.1);color:#f4d987}
+@media(max-width:600px){.npd-ai-head{min-height:84px;padding:13px 14px}.npd-ai-brand{gap:10px}.npd-ai-brand-mark{flex-basis:40px;width:40px;height:40px;border-radius:13px}.npd-ai-brand-copy strong{font-size:17px!important}.npd-ai-brand-eyebrow{font-size:8px!important;letter-spacing:1.2px}.npd-ai-brand-sub{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.npd-ai-close{transition:none}}
