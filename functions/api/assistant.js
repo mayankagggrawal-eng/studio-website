@@ -1,7 +1,8 @@
-const MODEL="@cf/zai-org/glm-4.7-flash";
 import { FACTS, SITE_GUIDE } from "./assistant/knowledge.js";
 import { classifyLanguage } from "./assistant/language.js";
 import { classifyIntents } from "./assistant/intents.js";
+
+const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(origin&&new URL(origin).host!==url.host)return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin||url.origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
 export async function onRequestPost({request,env}){
