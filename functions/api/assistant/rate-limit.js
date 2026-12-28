@@ -27,6 +27,36 @@ function consumeLocal(key, limit, ttl, now) {
   current.count += 1;
   return true;
 }
+export async function detectRepeatedMessage(request, env, message) {
+  const normalized = String(message || "").toLowerCase().replace(/\\s+/g, " ").trim();
+  if (normalized.length < 8) return { repeated: false };
+  const ip = request.headers.get("CF-Connecting-IP") || "local-development";
+  const fingerprint = await digest(ip + "|" + normalized);
+  const now = Date.now();
+  const window = Math.floor(now / 60000);
+  const key = `assistant:duplicate:${window}:${fingerprint}`;
+  const kv = env.ASSISTANT_RATE_LIMIT;
+  let count;
+  if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
+    try {
+      count = Number(await kv.get(key) || 0);
+      if (count >= 4) return { repeated: true, retryAfter: Math.max(1, (window + 1) * 60 - Math.floor(now / 1000)) };
+      await kv.put(key, String(count + 1), { expirationTtl: 65 });
+    } catch (error) {
+      console.error("Assistant duplicate-check KV unavailable; using isolate fallback:", error?.name);
+      count = localBuckets.get(key);
+      if (!count || count.expiresAt <= now) localBuckets.set(key, { count: 1, expiresAt: now + 65000 });
+      else if (count.count >= 4) return { repeated: true, retryAfter: 60 - Math.floor((now % 60000) / 1000) };
+      else count.count += 1;
+    }
+  } else {
+    const current = localBuckets.get(key);
+    if (!current || current.expiresAt <= now) localBuckets.set(key, { count: 1, expiresAt: now + 65000 });
+    else if (current.count >= 4) return { repeated: true, retryAfter: 60 - Math.floor((now % 60000) / 1000) };
+    else current.count += 1;
+  }
+  return { repeated: false };
+}
 export async function enforceAssistantRateLimit(request, env, kind = "text") {
   const ip = request.headers.get("CF-Connecting-IP") || "local-development";
   const ipHash = await digest(ip);
