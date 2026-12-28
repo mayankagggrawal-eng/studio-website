@@ -1,10 +1,10 @@
 /* NPD AI Studio Assistant: multilingual chat and browser speech input */
 (()=>{"use strict";if(window.__npdAiAssistantLoaded)return;window.__npdAiAssistantLoaded=true;
-const lang=(location.pathname.match(/^\/(en|hi|mr)\//)||[])[1]||"en";
+const lang=(location.pathname.match(/(?:^|\/)(en|hi|mr)(?:\/|$)/)||[])[1]||"en";
 const words={
-en:{launch:"Ask Studio AI",title:"Studio Assistant",sub:"Ask about shoots, packages or booking",welcome:"Hello! I can help with studio services, packages and booking. What would you like to know?",placeholder:"Type your question…",send:"Send",voice:"Speak your question",close:"Close assistant",busy:"Thinking…",failed:"I couldn't connect right now. Please try again or contact us on WhatsApp.",quick:["Book a shoot","Compare packages","Build my own package"],disclaimer:"AI answers use studio information. Final availability and quotation are confirmed by our team.",unsupported:"Voice input is unavailable. Please type your question.",recording:"Recording… Tap the mic again to stop.",transcribing:"Converting your voice to text…",permission:"Allow microphone access to use voice input.",voiceFailed:"Could not process the recording. Check microphone permission and try again."},
-hi:{launch:"Studio AI से पूछें",title:"स्टूडियो असिस्टेंट",sub:"शूट, पैकेज या बुकिंग के बारे में पूछें",welcome:"नमस्ते! मैं स्टूडियो की सेवाओं, पैकेज और बुकिंग में मदद कर सकता हूँ। आप क्या जानना चाहते हैं?",placeholder:"अपना सवाल लिखें…",send:"भेजें",voice:"बोलकर सवाल पूछें",close:"असिस्टेंट बंद करें",busy:"जवाब तैयार हो रहा है…",failed:"अभी कनेक्शन नहीं हो पाया। दोबारा कोशिश करें या WhatsApp पर संपर्क करें।",quick:["शूट बुक करना है","पैकेज की तुलना करें","अपना पैकेज बनाएं"],disclaimer:"AI जवाब स्टूडियो की जानकारी पर आधारित हैं। तारीख और अंतिम कोटेशन टीम कन्फर्म करेगी।",unsupported:"इस ब्राउज़र में voice input उपलब्ध नहीं है। कृपया सवाल टाइप करें।",recording:"रिकॉर्डिंग चालू है… रोकने के लिए माइक फिर दबाएँ।",transcribing:"आवाज़ को टेक्स्ट में बदला जा रहा है…",permission:"Voice input के लिए microphone की अनुमति दें।",voiceFailed:"आवाज़ रिकॉर्ड नहीं हो पाई। Microphone permission जाँचकर दोबारा कोशिश करें।"},
-mr:{launch:"Studio AI ला विचारा",title:"स्टुडिओ असिस्टंट",sub:"शूट, पॅकेज किंवा बुकिंगबद्दल विचारा",welcome:"नमस्कार! स्टुडिओच्या सेवा, पॅकेज आणि बुकिंगबद्दल मी मदत करू शकतो. तुम्हाला काय जाणून घ्यायचे आहे?",placeholder:"तुमचा प्रश्न लिहा…",send:"पाठवा",voice:"बोलून प्रश्न विचारा",close:"असिस्टंट बंद करा",busy:"उत्तर तयार होत आहे…",failed:"सध्या कनेक्शन होत नाही. पुन्हा प्रयत्न करा किंवा WhatsApp वर संपर्क करा.",quick:["शूट बुक करायचा आहे","पॅकेजची तुलना करा","स्वतःचे पॅकेज बनवा"],disclaimer:"AI उत्तरे स्टुडिओच्या उपलब्ध माहितीवर आधारित आहेत. तारीख व अंतिम कोटेशन टीम निश्चित करेल.",unsupported:"या ब्राउझरमध्ये voice input उपलब्ध नाही. कृपया प्रश्न टाइप करा.",recording:"रेकॉर्डिंग सुरू आहे… थांबवण्यासाठी माइक पुन्हा दाबा.",transcribing:"आवाजाचे टेक्स्टमध्ये रूपांतर सुरू आहे…",permission:"Voice input साठी microphone ची परवानगी द्या.",voiceFailed:"रेकॉर्डिंग प्रक्रिया पूर्ण झाली नाही. Microphone permission तपासून पुन्हा प्रयत्न करा."}
+en:{launch:"Ask Studio AI",title:"Studio Assistant",sub:"Ask about shoots, packages or booking",welcome:"Hello! Welcome to Agrawal Studio. I\u2019m here to assist you with our photography services, packages, events, and any other information you may need. Feel free to ask me anything. How can I help you today?",closing:"If you have any other questions, feel free to ask. We\u2019re always happy to assist you. Thank you for your valuable time, and have a wonderful day!",placeholder:"Type your question…",send:"Send",listen:"Listen",voice:"Speak your question",close:"Close assistant",busy:"Thinking…",failed:"I couldn't connect right now. Please try again or contact us on WhatsApp.",quick:["Book a shoot","Compare packages","Build my own package"],disclaimer:"AI answers use studio information. Final availability and quotation are confirmed by our team.",unsupported:"Voice input is unavailable. Please type your question.",recording:"Recording… Tap the mic again to stop.",transcribing:"Converting your voice to text…",permission:"Allow microphone access to use voice input.",voiceFailed:"Could not process the recording. Check microphone permission and try again."},
+hi:{launch:"Studio AI से पूछें",title:"स्टूडियो असिस्टेंट",sub:"शूट, पैकेज या बुकिंग के बारे में पूछें",welcome:"नमस्कार! आपका Agrawal Studio में हार्दिक स्वागत है। मैं आपकी सहायता के लिए यहाँ हूँ। आप हमारी फोटोग्राफी सेवाओं, पैकेज, इवेंट्स या स्टूडियो से जुड़ी किसी भी जानकारी के बारे में मुझसे पूछ सकती हूँ। आपके मन में जो भी सवाल हो, बेझिझक पूछिए। मैं आपकी मदद करने की पूरी कोशिश करूँगी।",closing:"यदि आप कुछ और जानना चाहें, तो बेझिझक पूछ सकती हैं। मैं आपकी सहायता के लिए हमेशा तत्पर रहूँगी। अपना कीमती समय देने के लिए आपका धन्यवाद। आपका दिन शुभ हो!",placeholder:"अपना सवाल लिखें…",send:"भेजें",listen:"सुनें",voice:"बोलकर सवाल पूछें",close:"असिस्टेंट बंद करें",busy:"जवाब तैयार हो रहा है…",failed:"अभी कनेक्शन नहीं हो पाया। दोबारा कोशिश करें या WhatsApp पर संपर्क करें।",quick:["शूट बुक करना है","पैकेज की तुलना करें","अपना पैकेज बनाएं"],disclaimer:"AI जवाब स्टूडियो की जानकारी पर आधारित हैं। तारीख और अंतिम कोटेशन टीम कन्फर्म करेगी।",unsupported:"इस ब्राउज़र में voice input उपलब्ध नहीं है। कृपया सवाल टाइप करें।",recording:"रिकॉर्डिंग चालू है… रोकने के लिए माइक फिर दबाएँ।",transcribing:"आवाज़ को टेक्स्ट में बदला जा रहा है…",permission:"Voice input के लिए microphone की अनुमति दें।",voiceFailed:"आवाज़ रिकॉर्ड नहीं हो पाई। Microphone permission जाँचकर दोबारा कोशिश करें।"},
+mr:{launch:"Studio AI ला विचारा",title:"स्टुडिओ असिस्टंट",sub:"शूट, पॅकेज किंवा बुकिंगबद्दल विचारा",welcome:"नमस्कार! Agrawal Studio मध्ये आपले मनःपूर्वक स्वागत आहे. आमच्या फोटोग्राफी सेवा, पॅकेजेस, विविध कार्यक्रम किंवा स्टुडिओशी संबंधित कोणतीही माहिती हवी असल्यास आपण मला विचारू शकता. आपल्या मनात असलेला कोणताही प्रश्न निःसंकोचपणे विचारा. मी आपली मदत करण्याचा नक्कीच प्रयत्न करेन.",closing:"आपल्याला आणखी काही माहिती हवी असल्यास नक्की विचारा. आपली मदत करण्यासाठी मी नेहमी तत्पर असेन. आपला मौल्यवान वेळ दिल्याबद्दल मनःपूर्वक धन्यवाद. आपला दिवस शुभ जावो!",placeholder:"तुमचा प्रश्न लिहा…",send:"पाठवा",listen:"ऐका",voice:"बोलून प्रश्न विचारा",close:"असिस्टंट बंद करा",busy:"उत्तर तयार होत आहे…",failed:"सध्या कनेक्शन होत नाही. पुन्हा प्रयत्न करा किंवा WhatsApp वर संपर्क करा.",quick:["शूट बुक करायचा आहे","पॅकेजची तुलना करा","स्वतःचे पॅकेज बनवा"],disclaimer:"AI उत्तरे स्टुडिओच्या उपलब्ध माहितीवर आधारित आहेत. तारीख व अंतिम कोटेशन टीम निश्चित करेल.",unsupported:"या ब्राउझरमध्ये voice input उपलब्ध नाही. कृपया प्रश्न टाइप करा.",recording:"रेकॉर्डिंग सुरू आहे… थांबवण्यासाठी माइक पुन्हा दाबा.",transcribing:"आवाजाचे टेक्स्टमध्ये रूपांतर सुरू आहे…",permission:"Voice input साठी microphone ची परवानगी द्या.",voiceFailed:"रेकॉर्डिंग प्रक्रिया पूर्ण झाली नाही. Microphone permission तपासून पुन्हा प्रयत्न करा."}
 }[lang];
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const launch=make("button","npd-ai-launcher");launch.type="button";launch.setAttribute("aria-expanded","false");const mark=make("span","npd-ai-launcher-mark","✦");mark.setAttribute("aria-hidden","true");launch.append(mark,make("span","",words.launch));
@@ -14,7 +14,103 @@ const messages=make("div","npd-ai-messages");messages.setAttribute("aria-live","
 const form=make("form","npd-ai-compose"),input=make("textarea","npd-ai-input");input.rows=1;input.maxLength=1400;input.placeholder=words.placeholder;input.setAttribute("aria-label",words.placeholder);
 const mic=make("button","npd-ai-action npd-ai-mic"),sendButton=make("button","npd-ai-action","➤");mic.type="button";mic.setAttribute("aria-label",words.voice);mic.setAttribute("title",words.voice);mic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg>';sendButton.type="submit";sendButton.setAttribute("aria-label",words.send);form.append(input,mic,sendButton);
 const status=make("div","npd-ai-status"),disclaimer=make("div","npd-ai-disclaimer",words.disclaimer);panel.append(head,messages,quick,status,form,disclaimer);document.body.append(launch,panel);
-const history=[];const add=(text,who)=>{const b=make("div","npd-ai-msg "+who,text);messages.append(b);messages.scrollTop=messages.scrollHeight;};
+const history=[];
+const voiceLabels={en:{listen:"Listen",pause:"Pause",resume:"Resume",stop:"Stop"},hi:{listen:"सुनें",pause:"रोकें",resume:"फिर सुनें",stop:"बंद करें"},mr:{listen:"ऐका",pause:"थांबवा",resume:"पुन्हा ऐका",stop:"बंद करा"}};
+let activeSpeakButton=null,activeUtterance=null;
+function detectSpeechLocale(text){
+ const s=String(text||"").toLowerCase(),has=re=>re.test(s);
+ if(has(/[\u0900-\u097f]/))return has(/(आहे|आहेत|आणि|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|धन्यवाद)/)?"mr-IN":"hi-IN";
+ const scripts=[
+  [/[\u0980-\u09ff]/,"bn-IN"],[/[\u0a00-\u0a7f]/,"pa-IN"],[/[\u0a80-\u0aff]/,"gu-IN"],
+  [/[\u0b00-\u0b7f]/,"or-IN"],[/[\u0b80-\u0bff]/,"ta-IN"],[/[\u0c00-\u0c7f]/,"te-IN"],
+  [/[\u0c80-\u0cff]/,"kn-IN"],[/[\u0d00-\u0d7f]/,"ml-IN"],[/[\u0600-\u06ff]/,"ar-SA"],
+  [/[\u0400-\u04ff]/,"ru-RU"],[/[\u3040-\u30ff]/,"ja-JP"],[/[\uac00-\ud7af]/,"ko-KR"],[/[\u4e00-\u9fff]/,"zh-CN"]
+ ];
+ for(const [pattern,locale] of scripts)if(has(pattern))return locale;
+ if(has(/\b(kasa|kashi|ahe|aahe|tumhala|mala|majha|maza|majhi|pahije|sanga|kiti|karaycha|karaychi|milel|hoil|nahi)\b/))return "mr-IN";
+ if(has(/\b(kya|kaise|hai|hain|mujhe|aap|aapko|chahiye|batao|bataiye|karungi|karunga|nahi|haan|theek|shukriya|dhanyavaad)\b/))return "hi-IN";
+ const latin=[
+  [/\b(hola|gracias|por favor|usted|ustedes|que|como|donde|quiero|necesito|precio)\b/,"es-ES"],
+  [/\b(bonjour|merci|s'il vous plait|vous|nous|avec|pour|prix|comment)\b/,"fr-FR"],
+  [/\b(hallo|danke|bitte|ich|nicht|und|ist|wie|wo|preis)\b/,"de-DE"],
+  [/\b(ciao|grazie|per favore|sono|come|dove|prezzo)\b/,"it-IT"],
+  [/\b(olá|obrigado|obrigada|por favor|você|preço|como)\b/,"pt-PT"],
+  [/\b(merhaba|teşekkür|lütfen|nasıl|nerede|fiyat)\b/,"tr-TR"],
+  [/\b(halo|terima kasih|tolong|bagaimana|dimana|harga)\b/,"id-ID"]
+ ];
+ for(const [pattern,locale] of latin)if(has(pattern))return locale;
+ return "en-IN";
+}
+function updateSpeakButton(button,state){
+ const label=voiceLabels[lang]||voiceLabels.en;
+ button.textContent=state==="playing"?"Ⅱ "+label.pause:state==="paused"?"▶ "+label.resume:"▶ "+label.listen;
+ button.dataset.speechState=state;
+}
+function stopSpeech(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ if(activeSpeakButton){updateSpeakButton(activeSpeakButton,"idle");activeSpeakButton=null;}
+ activeUtterance=null;
+}
+let cachedVoices=[];
+function refreshVoices(){if("speechSynthesis" in window)cachedVoices=window.speechSynthesis.getVoices()||[];}
+if("speechSynthesis" in window){refreshVoices();window.speechSynthesis.addEventListener?.("voiceschanged",refreshVoices);}
+function chooseFemaleVoice(locale){
+ const voices=cachedVoices.length?cachedVoices:window.speechSynthesis.getVoices();
+ const base=locale.split("-")[0].toLowerCase();
+ const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
+ const femaleName=/(female|woman|zira|aria|jenny|samantha|susan|hazel|heera|kalpana|swara|aarohi|aditi|priya|lekha|anjali|saanvi|siri|tessa|eva|lucia|paulina|helena|sabina|katja|petra|elsa|amala|linda|monica|sara|neerja|veena|raveena|google हिन्दी|google hindi|microsoft.*(female|zira|aria|jenny))/i;
+ return matching.find(v=>v.gender==="female")||matching.find(v=>femaleName.test(v.name))||null;
+}
+function splitSpeech(text){
+ const clean=String(text||"").replace(/\s+/g," ").trim();
+ if(clean.length<=220)return [clean];
+ const sentences=clean.match(/[^.!?।]+[.!?।]?/g)||[clean],chunks=[];
+ let current="";
+ for(const sentence of sentences){
+  const part=sentence.trim();if(!part)continue;
+  if((current+" "+part).trim().length>220&&current){chunks.push(current.trim());current=part;}else current=(current+" "+part).trim();
+ }
+ if(current)chunks.push(current);
+ return chunks.length?chunks:[clean];
+}
+function speakText(text,button){
+ if(!("speechSynthesis" in window))return;
+ if(activeSpeakButton===button&&window.speechSynthesis.speaking){
+  if(window.speechSynthesis.paused){window.speechSynthesis.resume();updateSpeakButton(button,"playing");}
+  else{window.speechSynthesis.pause();updateSpeakButton(button,"paused");}
+  return;
+ }
+ stopSpeech();
+ refreshVoices();
+ const locale=detectSpeechLocale(text),voice=chooseFemaleVoice(locale);
+ if(!voice){status.textContent="No verified female "+locale+" voice is available on this device. Try Chrome or install a female voice for this language in Windows voice settings.";return;}
+ const chunks=splitSpeech(text);
+ activeSpeakButton=button;updateSpeakButton(button,"playing");
+ const speakNext=index=>{
+  if(activeSpeakButton!==button)return;
+  if(index>=chunks.length){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;return;}
+  const utterance=new SpeechSynthesisUtterance(chunks[index]);
+  utterance.voice=voice;utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.04;
+  activeUtterance=utterance;
+  utterance.onend=()=>speakNext(index+1);
+  utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;status.textContent="Audio playback stopped. Please try Listen again.";}}
+  window.speechSynthesis.speak(utterance);
+ };
+ speakNext(0);
+}
+const add=(text,who)=>{
+ const b=make("div","npd-ai-msg "+who,text);
+ if(who==="assistant"&&"speechSynthesis" in window){
+  const controls=make("div","npd-ai-speech-controls");
+  const listen=make("button","npd-ai-speak","▶ "+(voiceLabels[lang]||voiceLabels.en).listen);
+  const stop=make("button","npd-ai-speak npd-ai-stop","■ "+(voiceLabels[lang]||voiceLabels.en).stop);
+  listen.type=stop.type="button";listen.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).listen);stop.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).stop);
+  listen.addEventListener("click",()=>speakText(text,listen));
+  stop.addEventListener("click",()=>{stopSpeech();status.textContent="";});
+  controls.append(listen,stop);b.append(controls);
+ }
+ messages.append(b);messages.scrollTop=messages.scrollHeight;
+};
 add(words.welcome,"assistant");
 let musicWasPlayingBeforeAssistant=false;
 function pauseMusicForAssistant(){
@@ -40,10 +136,10 @@ function resumeMusicAfterAssistant(){
  }
 }
 function open(){pauseMusicForAssistant();panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();}
-function shut(){panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
+function shut(){stopSpeech();panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
 launch.addEventListener("click",()=>panel.hidden?open():shut());close.addEventListener("click",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)shut();});
 async function send(value){const message=(value||input.value).trim();if(!message||sendButton.disabled)return;add(message,"user");input.value="";status.textContent=words.busy;sendButton.disabled=true;mic.disabled=true;
-try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:lang,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.message||words.failed);add(data.answer,"assistant");history.push({role:"user",content:message},{role:"assistant",content:data.answer});history.splice(0,Math.max(0,history.length-8));}
+try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:lang,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.message||words.failed);const fullAnswer=data.answer+"\n\n"+words.closing;add(fullAnswer,"assistant");history.push({role:"user",content:message},{role:"assistant",content:fullAnswer});history.splice(0,Math.max(0,history.length-8));}
 catch(error){add(error.message||words.failed,"assistant");}finally{status.textContent="";sendButton.disabled=false;mic.disabled=false;input.focus();}}
 form.addEventListener("submit",e=>{e.preventDefault();send();});
 words.quick.forEach(q=>{const b=make("button","",q);b.type="button";b.addEventListener("click",()=>send(q));quick.append(b);});

@@ -136,14 +136,17 @@ export async function onRequestPost({request,env}){
  if(!message||message.length>1400)return reply({error:"Please enter a message under 1,400 characters."},400);
  const history=Array.isArray(body.history)?body.history.slice(-8).map(x=>({role:x&&x.role==="assistant"?"assistant":"user",content:typeof(x&&x.content)==="string"?x.content.slice(0,1400):""})).filter(x=>x.content):[];
  const lang=["en","hi","mr"].includes(body.language)?body.language:"en";
- const language=lang==="hi"?"Reply in natural Hindi/Hinglish, matching the visitor.":lang==="mr"?"Reply in natural Marathi and understand mixed Marathi/Hindi/English.":"Reply in the visitor's language; understand Hindi, English, Marathi and Roman-script Hinglish.";
-
+ const language="Reply in the SAME language and writing system as the visitor's latest message, regardless of the website page language or earlier chat messages. This applies to any language, not only English, Hindi and Marathi. Mirror mixed-language messages naturally. If the visitor writes Roman Hindi/Hinglish, reply in Roman Hinglish; if they write Hindi in Devanagari, reply in Devanagari Hindi; if they write Marathi, reply in natural Marathi; for every other language, use that language and its normal writing system. Never force English, Hindi or Marathi when the visitor is using another language.";
 
  const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|[.,!?]|$)/i.test(message);
+ const romanMarathi=/(?:^|\s)(kay|kasa|kashi|kuthe|kadhi|ahe|aahe|ahet|mala|tumhala|tumhi|majha|maza|majhi|pahije|sanga|kiti|karaycha|karaychi|milnar|milel|nahi|hoil|dhanyavaad|dhanyavad)(?:\s|[.,!?]|$)/i.test(message);
  const devanagari=/[\u0900-\u097F]/.test(message);
- const marathiScriptHints=/(आहे|आहेत|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे)/.test(message);
- const useMarathi=lang==="mr"||(devanagari&&marathiScriptHints);
- const useHindi=lang==="hi"||romanHindi||(devanagari&&!useMarathi);
+ const marathiScriptHints=/(आहे|आहेत|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|करायचे|धन्यवाद)/.test(message);
+ const useMarathi=romanMarathi||(devanagari&&marathiScriptHints);
+ const useHindi=romanHindi||(devanagari&&!useMarathi);
+ const englishHints=/\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|shoot|studio|compare|details|about)\b/i.test(message);
+ const useEnglish=!useHindi&&!useMarathi&&englishHints;
+ const supportedDeterministicLanguage=useEnglish||useHindi||useMarathi;
  const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
  const matched=names.find(n=>message.toLowerCase().includes(n.toLowerCase()))||(/एसेंशियल/i.test(message)?"Essential":/क्लासिक/i.test(message)?"Classic":/प्रीमियम/i.test(message)?"Premium":/लक्जरी|लक्झरी/i.test(message)?"Luxury":/सिग्नेचर\s*एलीट|सिग्नेचर\s*एलिट/i.test(message)?"Signature Elite":null);
  const comparisonIntent=/(compar|compare|difference|differ|versus|\bvs\b|farak|antar|tulana|तुलना|अंतर|फर्क|फरक|काय फरक|कौन.*अच्छा|best.*package)/i.test(message);
@@ -159,6 +162,7 @@ export async function onRequestPost({request,env}){
   {name:"Signature Elite",price:"₹2,59,999",short:"2-day professional photo + video; 2-day professional candid; 2-day LED (two screens/day); 2-day drone; 2-day cinematic; 2-day live streaming; Royal Edition album and prestige film editing. Free calendar, mini album, 16×20-inch frame, 2 reels and magic mug."}
  ];
  const intro=useMarathi?"वेबसाइटवरील अचूक माहिती:":useHindi?"Website par di gayi exact jankari:":"Exact information published on the website:";
+ if(supportedDeterministicLanguage){
  if(comparisonIntent&&(packageIntent||matched||(/studio/i.test(message)&&!/(other|another|competitor|dusre|दूसरे|इतर)/i.test(message)))){
   const rows=useMarathi?[
    "फोटो + व्हिडिओ: सर्व पॅकेजमध्ये 2 दिवस; Essential/Classic मध्ये Traditional आणि Premium पुढील पॅकेजमध्ये Professional.",
@@ -249,9 +253,12 @@ export async function onRequestPost({request,env}){
  if(/competitor|other studio|another studio|dusre studio|दूसरे स्टूडियो|इतर स्टुडिओ/i.test(message)&&/(compar|compare|price|rate|better|सस्ता|तुलना)/i.test(message)){
   return reply({answer:useMarathi?"इतर स्टुडिओंचे सत्यापित दर किंवा सेवा या वेबसाइटच्या डेटामध्ये नाहीत, त्यामुळे अचूक तुलना करता येणार नाही. दुसऱ्या स्टुडिओची माहिती दिल्यास उपलब्ध तपशीलांची तुलना करण्यात मदत करू शकतो.":"Website ke paas doosre studios ke verified prices ya services ka data nahi hai, isliye main unke saath factual comparison nahi bana sakta. Aap unka quotation/details share karenge toh main side-by-side comparison kar sakta hoon.",model:"verified-data-limitation"});
  }
- const system=`You are the official New Pratibha Digital Studio website assistant. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.
+ }
+
+ const system=`You are the official New Pratibha Digital Studio website assistant. Your persona is a female Indian studio receptionist: speak in a natural, warm-but-professional, confident and courteous manner, never childish, flirtatious or robotic. In Hindi, use feminine self-reference and verb forms when referring to yourself (for example, “मैं मदद करूँगी”); in Marathi, use natural polite feminine phrasing where grammatically appropriate; in English, remain professional and friendly. Do not claim to be a human employee. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.
 
 ANSWER QUALITY AND STYLE:
+0. If you cannot verify or do not know the answer, say so clearly in the visitor’s language. Then invite them to contact the studio directly for confirmation: +91 95183 38106 or +91 98345 32026. Never guess or fabricate details. Do not add contact numbers to ordinary answers unless relevant.
 1. First understand the visitor's actual question and answer that question directly. Do not answer a different or loosely related question. For example, "Package kahan dekhne milega?" is a navigation question, NOT a question about what services a package contains. Never respond to it by listing albums or photography services.
 2. Use natural, polished, helpful conversational language in the visitor's language. Keep the response easy to scan, specific and friendly-professional. Avoid robotic, repetitive openings, unnecessary apologies, generic filler and excessive bold formatting.
 3. Give the useful answer first. Then, only when it genuinely helps, add the next practical step or a short relevant question. Do not force an unrelated sales pitch or "Any other questions?" after every answer.
