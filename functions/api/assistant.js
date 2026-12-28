@@ -89,7 +89,7 @@ export async function onRequestPost({request,env}){
   return reply({answer,model:"verified-package-data"});
  }
 
- if(priceIntent&&/(drone|cinematic|instagram reel|\breel\b|\bled\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
+ if(priceIntent&&/(drone|cinematic|instagram reel|\breel\b|\bled\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!estimateBuildYourOwn(message)&&!/add.?on|extra service/i.test(message)){
    const introRate=useHindi?"इस सेवा के लिए वेबसाइट पर दो अलग-अलग दरें दी गई हैं:":useMarathi?"या सेवेसाठी वेबसाइटवर दोन वेगवेगळे दर दिले आहेत:":"The website publishes two different pricing contexts for this service:";
    const label=useHindi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कैलकुलेटर",standard:"स्टैंडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिन",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकार का शुल्क अलग से तय होगा।",album:"एल्बम का आकार, फॉर्मेट, कॉपी और शीट की संख्या अलग से तय की जाती है।"}:useMarathi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कॅल्क्युलेटर",standard:"स्टँडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिवस",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकाराचे शुल्क स्वतंत्रपणे निश्चित केले जाते.",album:"अल्बमचा आकार, फॉरमॅट, प्रती आणि शीटची संख्या स्वतंत्रपणे ठरवली जाते."}:{addon:"Add-on",calculator:"Build Your Own calculator",standard:"Standard",professional:"Professional",premium:"Premium",day:"per day",reel:"per reel",event:"per event",custom:"Custom sizes are quoted separately.",album:"Album size, format, copies and sheet count are agreed separately."};
    let detail="";
