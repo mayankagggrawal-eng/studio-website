@@ -28,12 +28,14 @@ export function estimateBuildYourOwn(message){
  const text=String(message||"").trim();
  if(!/(build your own|custom package|customi[sz]|apna package|khud.*package|calculator|अपना पैकेज|कस्टम पैकेज|स्वतः.*पॅकेज|मेरा पैकेज|मुझे.*package)/i.test(text))return null;
  const items=[],missing=[];
+ const segments=text.split(/\\s+(?:and|plus|और|तथा)\\s+|[,;]+/i).map(part=>part.trim()).filter(Boolean);
  for(const [service,pattern] of Object.entries(SERVICE_PATTERNS)){
-  if(!pattern.test(text))continue;
-  const tiers=RATES[service],tier=Object.keys(tiers).find(key=>TIER_PATTERNS[key]?.test(text));
+  const segment=segments.find(part=>pattern.test(part));
+  if(!segment)continue;
+  const tiers=RATES[service],tier=Object.keys(tiers).find(key=>TIER_PATTERNS[key]?.test(segment));
   const selectedTier=tier||(Object.keys(tiers).length===1?Object.keys(tiers)[0]:null);
   if(!selectedTier){missing.push({service,field:"tier",question:service+" quality (Standard or Professional/Premium)"});continue;}
-  const rate=tiers[selectedTier],quantity=quantityFor(text,rate.unit);
+  const rate=tiers[selectedTier],quantity=quantityFor(segment,rate.unit);
   if(!quantity){missing.push({service,field:"quantity",question:service+" quantity in "+rate.unit+"(s)"});continue;}
   items.push({service,tier:selectedTier,quantity,unit:rate.unit,unitRate:rate.rate,amount:rate.rate*quantity,note:rate.note||null});
  }
