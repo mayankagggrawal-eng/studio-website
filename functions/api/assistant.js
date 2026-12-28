@@ -110,21 +110,21 @@ export async function onRequestPost({request,env}){
   return reply({answer,model:"verified-package-data"});
  }
 
- if(priceIntent&&/(drone|cinematic|instagram reel|\\breel\\b|\\bled\\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
+ if(priceIntent&&/(drone|cinematic|instagram reel|\breel\b|\bled\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
    const introRate=useHindi?"इस सेवा के लिए वेबसाइट पर दो अलग-अलग दरें दी गई हैं:":useMarathi?"या सेवेसाठी वेबसाइटवर दोन वेगवेगळे दर दिले आहेत:":"The website publishes two different pricing contexts for this service:";
    const label=useHindi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कैलकुलेटर",standard:"स्टैंडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिन",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकार का शुल्क अलग से तय होगा।",album:"एल्बम का आकार, फॉर्मेट, कॉपी और शीट की संख्या अलग से तय की जाती है।"}:useMarathi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कॅल्क्युलेटर",standard:"स्टँडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिवस",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकाराचे शुल्क स्वतंत्रपणे निश्चित केले जाते.",album:"अल्बमचा आकार, फॉरमॅट, प्रती आणि शीटची संख्या स्वतंत्रपणे ठरवली जाते."}:{addon:"Add-on",calculator:"Build Your Own calculator",standard:"Standard",professional:"Professional",premium:"Premium",day:"per day",reel:"per reel",event:"per event",custom:"Custom sizes are quoted separately.",album:"Album size, format, copies and sheet count are agreed separately."};
    let detail="";
    if(/drone/i.test(message))detail=label.addon+": ₹12,000 "+label.day+". "+label.calculator+": ₹8,000 "+label.day+".";
    else if(/cinematic/i.test(message))detail=label.addon+" Cinematic Wedding Film: ₹18,000 "+label.day+". "+label.calculator+": ₹12,000 "+label.day+".";
-   else if(/instagram|\\breel\\b/i.test(message))detail=label.addon+": "+label.standard+" ₹5,000 / "+label.reel+", "+label.premium+" ₹10,000 / "+label.reel+". "+label.calculator+": "+label.standard+" ₹6,000 / "+label.reel+", "+label.premium+" ₹8,000 / "+label.reel+".";
-   else if(/\\bled\\b/i.test(message))detail=label.addon+": ₹15,000 "+label.day+". "+label.calculator+" (8×12 ft): ₹15,000 "+label.day+". "+label.custom;
+   else if(/instagram|\breel\b/i.test(message))detail=label.addon+": "+label.standard+" ₹5,000 / "+label.reel+", "+label.premium+" ₹10,000 / "+label.reel+". "+label.calculator+": "+label.standard+" ₹6,000 / "+label.reel+", "+label.premium+" ₹8,000 / "+label.reel+".";
+   else if(/\bled\b/i.test(message))detail=label.addon+": ₹15,000 "+label.day+". "+label.calculator+" (8×12 ft): ₹15,000 "+label.day+". "+label.custom;
    else if(/photography only/i.test(message))detail=label.addon+" Photography Only: ₹6,000 "+label.day+". "+label.calculator+": "+label.standard+" ₹6,000 "+label.day+", "+label.professional+" ₹9,000 "+label.day+".";
    else if(/videography only/i.test(message))detail=label.addon+" Videography Only: ₹7,000 "+label.day+". "+label.calculator+": "+label.standard+" ₹7,000 "+label.day+", "+label.professional+" ₹10,000 "+label.day+".";
    else if(/live streaming/i.test(message))detail=label.addon+": ₹10,000 "+label.day+". "+label.calculator+": ₹6,000 "+label.day+".";
    else if(/video editing/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+".";
    else if(/album/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+". "+label.album;
    const clarify=useHindi?"आप अतिरिक्त सेवा की दर पूछ रहे हैं या Build Your Own कैलकुलेटर की?":useMarathi?"तुम्हाला अतिरिक्त सेवेचा दर हवा आहे की Build Your Own कॅल्क्युलेटरचा?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate.";
-   return reply({answer:introRate+"\\n"+detail+"\\n"+clarify,model:"verified-price-context"});
+   return reply({answer:introRate+"\n"+detail+"\n"+clarify,model:"verified-price-context"});
   }
   const estimate=estimateBuildYourOwn(message);
  if(estimate){
@@ -146,10 +146,10 @@ export async function onRequestPost({request,env}){
  }
  if(/add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन/i.test(message)){
    const answer=useHindi
-    ?"वेबसाइट पर प्रकाशित अतिरिक्त सेवाओं की दरें:\\n- Cinematic Wedding Film: ₹18,000 प्रति दिन\\n- Drone: ₹12,000 प्रति दिन\\n- Instagram Reel: स्टैंडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\\n- LED Screen: ₹15,000 प्रति दिन\\n- Photography Only: ₹6,000 प्रति दिन\\n- Videography Only: ₹7,000 प्रति दिन\\n- Live Streaming: ₹10,000 प्रति दिन\\nध्यान दें: Build Your Own कैलकुलेटर की दरें इन अतिरिक्त सेवा दरों से अलग हैं।"
+    ?"वेबसाइट पर प्रकाशित अतिरिक्त सेवाओं की दरें:\n- Cinematic Wedding Film: ₹18,000 प्रति दिन\n- Drone: ₹12,000 प्रति दिन\n- Instagram Reel: स्टैंडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\n- LED Screen: ₹15,000 प्रति दिन\n- Photography Only: ₹6,000 प्रति दिन\n- Videography Only: ₹7,000 प्रति दिन\n- Live Streaming: ₹10,000 प्रति दिन\nध्यान दें: Build Your Own कैलकुलेटर की दरें इन अतिरिक्त सेवा दरों से अलग हैं।"
     :useMarathi
-    ?"वेबसाइटवर प्रकाशित अतिरिक्त सेवांचे दर:\\n- Cinematic Wedding Film: ₹18,000 प्रति दिवस\\n- Drone: ₹12,000 प्रति दिवस\\n- Instagram Reel: स्टँडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\\n- LED Screen: ₹15,000 प्रति दिवस\\n- Photography Only: ₹6,000 प्रति दिवस\\n- Videography Only: ₹7,000 प्रति दिवस\\n- Live Streaming: ₹10,000 प्रति दिवस\\nलक्षात ठेवा: Build Your Own कॅल्क्युलेटरचे दर या अतिरिक्त सेवा दरांपेक्षा वेगळे आहेत."
-    :"Published add-on rates:\\n- Cinematic Wedding Film: ₹18,000/day\\n- Drone: ₹12,000/day\\n- Instagram Reel: Standard ₹5,000 / Premium ₹10,000 per reel\\n- LED Screen: ₹15,000/day\\n- Photography Only: ₹6,000/day\\n- Videography Only: ₹7,000/day\\n- Live Streaming: ₹10,000/day\\nNote: Build Your Own calculator rates are different from these add-on rates.";
+    ?"वेबसाइटवर प्रकाशित अतिरिक्त सेवांचे दर:\n- Cinematic Wedding Film: ₹18,000 प्रति दिवस\n- Drone: ₹12,000 प्रति दिवस\n- Instagram Reel: स्टँडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\n- LED Screen: ₹15,000 प्रति दिवस\n- Photography Only: ₹6,000 प्रति दिवस\n- Videography Only: ₹7,000 प्रति दिवस\n- Live Streaming: ₹10,000 प्रति दिवस\nलक्षात ठेवा: Build Your Own कॅल्क्युलेटरचे दर या अतिरिक्त सेवा दरांपेक्षा वेगळे आहेत."
+    :"Published add-on rates:\n- Cinematic Wedding Film: ₹18,000/day\n- Drone: ₹12,000/day\n- Instagram Reel: Standard ₹5,000 / Premium ₹10,000 per reel\n- LED Screen: ₹15,000/day\n- Photography Only: ₹6,000/day\n- Videography Only: ₹7,000/day\n- Live Streaming: ₹10,000/day\nNote: Build Your Own calculator rates are different from these add-on rates.";
    return reply({answer,model:"verified-package-data"});
   }
   if(matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
@@ -175,7 +175,7 @@ export async function onRequestPost({request,env}){
    const finalScope=useHindi?"अंतिम सेवाएँ और कवरेज लिखित कोटेशन में तय होंगे।":useMarathi?"अंतिम सेवा आणि कव्हरेज लेखी कोटेशनमध्ये निश्चित केले जातील.":"Final services and coverage will be confirmed in the written quotation.";
    const noFit=useHindi?"आपके बजट में मांगी गई सभी सेवाओं को शामिल करने वाला कोई निश्चित पैकेज उपलब्ध नहीं है। इन सेवाओं के लिए कम से कम "+packageRecommendation.minimumRequired+" पैकेज चाहिए। आप बजट बढ़ा सकते हैं या Build Your Own Package से चुनी हुई सेवाओं का अनुमान बनवा सकते हैं।":useMarathi?"तुमच्या बजेटमध्ये मागितलेल्या सर्व सेवा समाविष्ट करणारे निश्चित पॅकेज उपलब्ध नाही. या सेवांसाठी किमान "+packageRecommendation.minimumRequired+" पॅकेज आवश्यक आहे. तुम्ही बजेट वाढवू शकता किंवा Build Your Own Package मधून निवडलेल्या सेवांचा अंदाज घेऊ शकता.":"No fixed package within your stated budget covers all requested services. The minimum matching package is "+packageRecommendation.minimumRequired+". You can increase the budget or use Build Your Own Package to estimate selected services.";
    const answer=selected
-    ?heading+"\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n"+(requested.length?requestedLabel+requested.join(", ")+".\\n":"")+(packageRecommendation.budget===null?provisional:withinBudget)+" "+finalScope
+    ?heading+"\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\n"+(requested.length?requestedLabel+requested.join(", ")+".\n":"")+(packageRecommendation.budget===null?provisional:withinBudget)+" "+finalScope
     :noFit;
    return reply({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
   }
