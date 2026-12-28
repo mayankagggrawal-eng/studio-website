@@ -1258,3 +1258,12 @@ html body #main-content.npd-packages :is(.pkg-brand small,.pkg-breadcrumb,.pkg-e
  html[lang="mr"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){font-size:17px!important;line-height:1.95!important}
  html body #main-content.npd-packages :is(.pkg-brand small,.pkg-breadcrumb,.pkg-eyebrow,.pkg-price small,.pkg-note){font-size:12px!important}
 }
+
+
+
+/* Mobile package copy rebalance; display headings and card layout remain unchanged. */
+@media(max-width:700px){
+ html body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){font-size:15px!important;line-height:1.7!important}
+ html[lang="hi"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p),
+ html[lang="mr"] body #main-content.npd-packages :is(.pkg-hero p,.pkg-intro p,.pkg-section-heading p,.pkg-card>p,.pkg-highlights li,.pkg-card details,.pkg-terms p,.pkg-faq-list p,.pkg-bottom p,.pkg-trust p){font-size:16px!important;line-height:1.8!important}
+}
