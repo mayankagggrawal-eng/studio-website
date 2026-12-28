@@ -33,11 +33,12 @@
         button.setAttribute("aria-label", `${labels().open} ${item.category || labels().dialog} ${labels().photo} ${index + 1}`);
 
         const img = document.createElement("img");
-        img.src = item.image;
         img.alt = `${item.category || labels().dialog} ${labels().photo}`;
         img.loading = "lazy";
         img.decoding = "async";
         img.draggable = false;
+        // Apply loading hints before src so the browser can use them on the first request.
+        img.src = item.image;
         img.onerror = function () {
             this.onerror = null;
             this.style.visibility = "hidden";
