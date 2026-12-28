@@ -5,7 +5,7 @@ import { buildConversationContext } from "./assistant/context.js";
 import { estimateBuildYourOwn } from "./assistant/calculator.js";
 import { recommendFixedPackage } from "./assistant/recommendation.js";
 import { sanitizeAndValidateAnswer, safeFallback } from "./assistant/validation.js";
-import { enforceAssistantRateLimit } from "./assistant/rate-limit.js";
+import { enforceAssistantRateLimit, detectRepeatedMessage } from "./assistant/rate-limit.js";
 
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -41,6 +41,7 @@ export async function onRequestPost({request,env}){
  if(JSON.stringify(body).length>16000)return reply({error:"Request too large."},413);
  const message=typeof body.message==="string"?body.message.trim():"";
  if(!message||message.length>1400)return reply({error:"Please enter a message under 1,400 characters."},400);
+ try{const duplicate=await detectRepeatedMessage(request,env,message);if(duplicate.repeated)return new Response(JSON.stringify({error:"REPEATED_MESSAGE",message:"You have sent the same question several times. Please wait briefly before sending it again."}),{status:429,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","retry-after":String(duplicate.retryAfter||60),"x-content-type-options":"nosniff"}});}catch(error){console.error("NPD assistant duplicate-check failed:",error?.name);}
  const conversation=buildConversationContext(body.history,message);
  const history=conversation.history;
  const lang=["en","hi","mr"].includes(body.language)?body.language:"en";
