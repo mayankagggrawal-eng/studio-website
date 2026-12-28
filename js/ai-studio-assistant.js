@@ -166,8 +166,8 @@ function resumeMusicAfterAssistant(){
   else audio.play().catch(()=>{});
  }
 }
-function open(){pauseMusicForAssistant();document.body.classList.add("npd-ai-open");panel.hidden=false;launch.setAttribute("aria-expanded","true");requestAnimationFrame(()=>{messages.scrollTop=messages.scrollHeight;input.focus();});}
-function shut(){stopSpeech();panel.hidden=true;document.body.classList.remove("npd-ai-open");launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
+function open(){pauseMusicForAssistant();document.body.classList.add("npd-ai-open","npd-immersive-open");panel.hidden=false;launch.setAttribute("aria-expanded","true");requestAnimationFrame(()=>{messages.scrollTop=messages.scrollHeight;input.focus();});}
+function shut(){stopSpeech();panel.hidden=true;document.body.classList.remove("npd-ai-open","npd-immersive-open");launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
 launch.addEventListener("click",()=>panel.hidden?open():shut());close.addEventListener("click",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)shut();});
 async function send(value){const message=(value||input.value).trim();if(!message||sendButton.disabled)return;add(message,"user");input.value="";status.textContent=words.busy;sendButton.disabled=true;mic.disabled=true;
 const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),25000);
