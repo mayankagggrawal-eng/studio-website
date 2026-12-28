@@ -27,6 +27,7 @@ export function sanitizeAndValidateAnswer(value,reference,language="en"){
  return {ok:true,answer:clean};
 }
 export function safeFallback(language="en"){
+ if(language==="hi-latn")return "Is jankari ki abhi pushti nahi ho pa rahi hai. Kripya studio team se +91 95183 38106 ya +91 98345 32026 par sampark karein.";
  if(language==="hi")return "इस जानकारी की अभी पुष्टि नहीं हो पा रही है। कृपया स्टूडियो टीम से +91 95183 38106 या +91 98345 32026 पर संपर्क करें।";
  if(language==="mr")return "या माहितीची सध्या खात्री देता येत नाही. कृपया स्टुडिओ टीमशी +91 95183 38106 किंवा +91 98345 32026 वर संपर्क साधा.";
  return "I can’t verify that detail right now. Please contact the studio team at +91 95183 38106 or +91 98345 32026 for confirmation.";
