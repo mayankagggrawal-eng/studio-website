@@ -16,10 +16,14 @@ const groups=[
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[],ledDayCounts=[];
+let builderMusicLockActive=false,musicWasPlayingBeforeBuilder=false;
+function lockMusicForBuilder(){if(builderMusicLockActive)return;builderMusicLockActive=true;const audio=window.studioAudio;musicWasPlayingBeforeBuilder=!!audio&&!audio.paused;window.npdMusicLocked=true;document.body.classList.add('npd-immersive-open');if(audio)audio.pause();}
+function unlockMusicAfterBuilder(){if(!builderMusicLockActive)return;builderMusicLockActive=false;window.npdMusicLocked=false;document.body.classList.remove('npd-immersive-open');const shouldResume=musicWasPlayingBeforeBuilder;musicWasPlayingBeforeBuilder=false;let preference=null;try{preference=sessionStorage.getItem('studioMusicState');}catch(error){}const audio=window.studioAudio;if(shouldResume&&preference==='on'&&audio&&audio.paused){if(typeof window.studioResumeMusic==='function')window.studioResumeMusic();else audio.play().catch(()=>{});}}
 const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261228-budget-consultation2';document.head.append(style);
 function openBuilder(){
+ lockMusicForBuilder();
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];ledDayCounts=[];if(dialog)dialog.remove();
- dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
+ dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';dialog.addEventListener('close',unlockMusicAfterBuilder);
  const head=document.createElement('div');head.className='npd-build-head';
  const copy=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');
  h.textContent=t.title;p.textContent=t.intro;copy.append(h,p);

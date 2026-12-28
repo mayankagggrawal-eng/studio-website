@@ -627,7 +627,7 @@
 
     async function playMusic() {
 
-        if (window.npdAiAssistantOpen) {
+        if (window.npdAiAssistantOpen || window.npdMusicLocked) {
             updateMusicButton();
             return;
         }
@@ -700,7 +700,7 @@
 
 
         // Keep music locked OFF until the AI assistant is closed.
-        if (window.npdAiAssistantOpen) {
+        if (window.npdAiAssistantOpen || window.npdMusicLocked) {
             event.preventDefault();
             updateMusicButton();
             return;
@@ -814,7 +814,7 @@
 
     window.studioResumeMusic = async function () {
 
-        if (window.npdAiAssistantOpen || readStorage(STORAGE_KEY) !== "on") {
+        if (window.npdAiAssistantOpen || window.npdMusicLocked || readStorage(STORAGE_KEY) !== "on") {
 
             updateMusicButton();
 
@@ -1080,7 +1080,7 @@
 
     function resumeOnUserGesture(event) {
 
-        if (window.npdAiAssistantOpen || readStorage(STORAGE_KEY) !== "on") {
+        if (window.npdAiAssistantOpen || window.npdMusicLocked || readStorage(STORAGE_KEY) !== "on") {
             return;
         }
 
