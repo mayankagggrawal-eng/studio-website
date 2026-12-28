@@ -33,3 +33,7 @@ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12
 .npd-ai-speak{display:block;margin-top:8px;padding:5px 9px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.08);color:#e8d69e;font:inherit;font-size:11px;cursor:pointer}
 .npd-ai-speak:hover{background:rgba(212,175,55,.18)}
 .npd-ai-speak:focus-visible{outline:2px solid #f3d77b;outline-offset:2px}
+
+.npd-ai-speech-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.npd-ai-speech-controls .npd-ai-speak{display:inline-block;margin-top:8px}
+.npd-ai-speech-controls .npd-ai-stop{opacity:.82}
