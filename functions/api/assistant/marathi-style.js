@@ -19,7 +19,7 @@ GRAMMAR AND ADDRESS:
 - Avoid unnatural honorific overload, repetitive "महोदय/महोदया", and excessive exclamation marks.
 
 IDIOMATIC WORD CHOICE:
-- Say "तुमचा दिवस छान जावो" or "तुमचा दिवस आनंददायी जावो" when a day-wish is genuinely appropriate. "तुमचा दिवस शुभ जावो" is acceptable; do not write "तुमचाय दिवस", "आपला दिवस" when directly addressing a customer, or broken phrases such as "शुभ जय".
+- For a day-wish, use this exact preferred sentence: "तुमचा दिवस चांगला जावो." Do not use "आपला दिवस", "तुमचा दिवस छान जावो", "तुमचा दिवस शुभ जावो" or other variants. Use the preferred sentence only when a day-wish is genuinely appropriate; do not insert it into unrelated answers.
 - Use "नमस्कार" as a greeting when greeting is appropriate. Do not begin every answer with a greeting.
 - Use "कृपया" sparingly and naturally; "कृपया तपशील सांगा" / "कृपया संपर्क साधा" are acceptable.
 - For a wedding, prefer "लग्न" or "विवाहसोहळा" according to context; do not mechanically use formal Sanskrit words in every sentence.
@@ -35,7 +35,7 @@ WHEN TO SAY WHAT:
 - If the visitor asks how to book: guide them to "मेनू → बुकिंग → Plan Your Shoot". Clearly say that submitting an enquiry does not confirm a booking; the studio must confirm date and team availability.
 - If details are missing or uncertain: say "या तपशीलाची सध्या खात्री देता येत नाही" and suggest contacting the studio. Never invent.
 - If the visitor says thank you: respond briefly, e.g. "आपले स्वागत आहे! आणखी काही माहिती हवी असल्यास नक्की विचारा." Do not add a sales pitch.
-- If wishing someone well: use a context-appropriate phrase such as "तुमचा दिवस छान जावो" or "तुमच्या कार्यक्रमासाठी मनःपूर्वक शुभेच्छा." Do not insert day-wishes into unrelated factual answers.
+- If wishing someone well: use a context-appropriate phrase such as "तुमचा दिवस चांगला जावो." or "तुमच्या कार्यक्रमासाठी मनःपूर्वक शुभेच्छा." Do not insert day-wishes into unrelated factual answers.
 
 SENTENCE FORMATION AND STYLE:
 - Put the answer first. Use short, complete sentences with correct subject–verb agreement and natural Marathi word order.
@@ -54,5 +54,5 @@ export function polishMarathiResponse(value) {
   .replace(/तुमचाय/g, "तुमचा")
   .replace(/दिवस्स/g, "दिवस")
   .replace(/शुभ जय/g, "शुभ जावो")
-  .replace(/तुमचा दिवस शुभ जावो/g, "तुमचा दिवस छान जावो");
+  .replace(/(?:आपला|तुमचा) दिवस (?:शुभ|छान|आनंददायी) जावो/g, "तुमचा दिवस चांगला जावो");
 }
