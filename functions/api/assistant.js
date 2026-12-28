@@ -2,6 +2,7 @@ import { FACTS, SITE_GUIDE } from "./assistant/knowledge.js";
 import { classifyLanguage } from "./assistant/language.js";
 import { classifyIntents } from "./assistant/intents.js";
 import { buildConversationContext } from "./assistant/context.js";
+import { estimateBuildYourOwn } from "./assistant/calculator.js";
 
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -98,6 +99,19 @@ export async function onRequestPost({request,env}){
   else if(/video editing/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event.";
   else if(/album/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event. Album size, format, copies and sheet count are agreed separately.";
   return reply({answer:introRate+"\\n"+detail+"\\n"+(useHindi?"Aap Add-on rate pooch rahe hain ya Build Your Own calculator ka rate?":useMarathi?"तुम्हाला Add-on दर हवा आहे की Build Your Own calculator चा दर?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate."),model:"verified-price-context"});
+ }
+ const estimate=estimateBuildYourOwn(message);
+ if(estimate){
+  const serviceNames={photography:"Photography",videography:"Videography",candid:"Candid",cinematic:"Cinematic Film",drone:"Drone",led:"LED Screen (8×12 ft)",liveStreaming:"Live Streaming",reel:"Instagram Reel",videoEditing:"Video Editing",album:"Album"};
+  const tierNames={standard:"Standard",professional:"Professional",premium:"Premium"};
+  const rows=estimate.items.map(item=>serviceNames[item.service]+" ("+tierNames[item.tier]+") — "+item.quantity+" "+(item.unit==="day"?"day(s)":item.unit==="reel"?"reel(s)":"event(s)")+" × ₹"+item.unitRate.toLocaleString("en-IN")+" = ₹"+item.amount.toLocaleString("en-IN"));
+  const missing=estimate.missing.map(item=>item.service+": "+(item.field==="tier"?(useHindi?"Standard ya Professional/Premium quality batayein.":useMarathi?"Standard किंवा Professional/Premium गुणवत्ता सांगा.":"Please specify Standard or Professional/Premium quality."):(useHindi?"kitne din/reels/events chahiye?":useMarathi?"किती दिवस/reels/events हवेत?":"How many days/reels/events do you need?")));
+  const title=useHindi?"## Aapka Build Your Own Estimate":useMarathi?"## तुमचा Build Your Own अंदाज":"## Your Build Your Own Estimate";
+  const totalLabel=useHindi?"**Ab tak ka subtotal:**":useMarathi?"**आतापर्यंतची उपएकूण रक्कम:**":"**Current subtotal:**";
+  const next=useHindi?"**Estimate complete karne ke liye:**":useMarathi?"**अंदाज पूर्ण करण्यासाठी:**":"**To complete the estimate:**";
+  const disclaimer=useHindi?"Yeh website ke published Build Your Own calculator rates par based estimate hai. Custom LED size, travel/stay, taxes aur separately agreed services included nahi hain. Final quotation studio confirm karega.":useMarathi?"हा वेबसाइटवरील प्रकाशित Build Your Own calculator दरांवर आधारित अंदाज आहे. Custom LED size, travel/stay, taxes आणि स्वतंत्रपणे ठरवलेल्या सेवा यात समाविष्ट नाहीत. अंतिम कोटेशन स्टुडिओ निश्चित करेल.":"This estimate uses the published Build Your Own calculator rates. Custom LED sizes, travel/stay, taxes and separately agreed services are not included. The studio must confirm the final quotation.";
+  const answer=[title,rows.length?rows.join("\\n"):(useHindi?"Abhi koi service quantity confirm nahi hui.":useMarathi?"अजून कोणत्याही सेवेचे प्रमाण निश्चित झालेले नाही.":"No service quantity has been confirmed yet."),estimate.total?totalLabel+" ₹"+estimate.total.toLocaleString("en-IN"):"",missing.length?next+"\\n"+missing.map(x=>"- "+x).join("\\n"):"",disclaimer].filter(Boolean).join("\\n\\n");
+  return reply({answer,model:"verified-build-your-own-calculator",estimate:{items:estimate.items,missing:estimate.missing,total:estimate.total,complete:estimate.complete}});
  }
  if(builderIntent&&priceIntent){
   const lines=["Photography Standard ₹6,000/day; Professional ₹9,000/day","Videography Standard ₹7,000/day; Professional ₹10,000/day","Candid Standard ₹7,000/day; Professional ₹10,000/day","Cinematic Film ₹12,000/day; Drone ₹8,000/day; LED (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day","Instagram Reel Standard ₹6,000/reel; Premium ₹8,000/reel","Video Editing Standard ₹10,000/event; Premium ₹15,000/event","Album Standard ₹10,000/event; Premium ₹15,000/event"];
