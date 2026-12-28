@@ -36,9 +36,13 @@ export async function enforceAssistantRateLimit(request, env, kind = "text") {
   for (const rule of limits) {
     const window = Math.floor(now / (rule.seconds * 1000));
     const key = `assistant:rl:${kind}:${rule.name}:${window}:${ipHash}`;
-    const allowed = kv && typeof kv.get === "function" && typeof kv.put === "function"
-      ? await consumeKV(kv, key, rule.limit, rule.seconds)
-      : consumeLocal(key, rule.limit, rule.seconds, now);
+    let allowed;
+    if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
+      try { allowed = await consumeKV(kv, key, rule.limit, rule.seconds); }
+      catch (error) { console.error("Assistant rate-limit KV unavailable; using isolate fallback:", error?.name); allowed = consumeLocal(key, rule.limit, rule.seconds, now); }
+    } else {
+      allowed = consumeLocal(key, rule.limit, rule.seconds, now);
+    }
     if (!allowed) return { allowed: false, retryAfter: Math.max(1, (window + 1) * rule.seconds - Math.floor(now / 1000)) };
   }
   // Keep the local fallback map bounded against unbounded unique keys.
