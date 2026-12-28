@@ -21,6 +21,6 @@ export function recommendFixedPackage(message){
  if(!asksRecommendation&&budget===null)return null;
  const minimum=features.length?Math.max(...features.map(feature=>feature==="candid"||feature==="led"?1:feature==="drone"||feature==="cinematic"?2:3)):0;
  const candidates=PACKAGES.filter((pkg,index)=>index>=minimum&&(budget===null||pkg.price<=budget));
- const selected=candidates[0]||null;
+ const selected=candidates.at(-1)||null;
  return {budget,features,selected:selected?{name:selected.name,price:selected.price}:null,minimumRequired:PACKAGES[minimum].name,featuresText:features.map(key=>FEATURE_LABELS[key])};
 }
