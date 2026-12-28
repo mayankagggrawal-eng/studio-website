@@ -19,7 +19,7 @@ const voiceLabels={en:{listen:"Listen",pause:"Pause",resume:"Resume",stop:"Stop"
 let activeSpeakButton=null,activeUtterance=null;
 function detectSpeechLocale(text){
  const s=String(text||"").toLowerCase(),has=re=>re.test(s);
- if(has(/[\u0900-\u097f]/))return has(/(आहे|आहेत|आणि|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|धन्यवाद)/)?"mr-IN":"hi-IN";
+ if(has(/[\u0900-\u097f]/))return has(/(आहे|आहेत|आणि|मला|तुम्हाला|तुम्ही|माझा|माझी|माझे|पाहिजे|सांगा|किती|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|करायचे|धन्यवाद|होईल|नाही)/)?"mr-IN":"hi-IN";
  const scripts=[
   [/[\u0980-\u09ff]/,"bn-IN"],[/[\u0a00-\u0a7f]/,"pa-IN"],[/[\u0a80-\u0aff]/,"gu-IN"],
   [/[\u0b00-\u0b7f]/,"or-IN"],[/[\u0b80-\u0bff]/,"ta-IN"],[/[\u0c00-\u0c7f]/,"te-IN"],
