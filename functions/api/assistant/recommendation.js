@@ -18,9 +18,9 @@ export function recommendFixedPackage(message){
  const text=String(message||"");
  const budget=parseBudget(text),features=Object.entries(FEATURE_PATTERNS).filter(([,pattern])=>pattern.test(text)).map(([key])=>key);
  const asksRecommendation=/(best package|which package|recommend.*package|suggest.*package|kaunsa.*package|kaun.*package|कौन सा पैकेज|कोणते पॅकेज)/i.test(text);
- if(!asksRecommendation&&budget===null)return null;
+ if(budget===null&&features.length===0)return null;\n if(!asksRecommendation&&budget===null&&features.length===0)return null;
  const minimum=features.length?Math.max(...features.map(feature=>feature==="candid"||feature==="led"?1:feature==="drone"||feature==="cinematic"?2:3)):0;
  const candidates=PACKAGES.filter((pkg,index)=>index>=minimum&&(budget===null||pkg.price<=budget));
- const selected=candidates.at(-1)||null;
+ const selected=budget===null?PACKAGES[minimum]:(candidates.at(-1)||null);
  return {budget,features,selected:selected?{name:selected.name,price:selected.price}:null,minimumRequired:PACKAGES[minimum].name,featuresText:features.map(key=>FEATURE_LABELS[key])};
 }
