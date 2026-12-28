@@ -28,7 +28,7 @@ function consumeLocal(key, limit, ttl, now) {
   return true;
 }
 export async function detectRepeatedMessage(request, env, message) {
-  const normalized = String(message || "").toLowerCase().replace(/\\s+/g, " ").trim();
+  const normalized = String(message || "").toLowerCase().replace(/\s+/g, " ").trim();
   if (normalized.length < 8) return { repeated: false };
   const ip = request.headers.get("CF-Connecting-IP") || "local-development";
   const fingerprint = await digest(ip + "|" + normalized);
