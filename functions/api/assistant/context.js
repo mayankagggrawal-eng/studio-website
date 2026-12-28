@@ -3,9 +3,15 @@ const MAX_HISTORY_MESSAGES=8;
 const MAX_MESSAGE_CHARS=900;
 const FOLLOW_UP=/^(and|also|what about|how about|that|this|same|it|there|then|aur|or|iska|uska|yeh|woh|iske|uske|kitna|phir|तो|और|इसका|उसका|ये|वो|कितना|कितने|काय|आणि|त्याचे|याचे|ते|मग)\b/i;
 const PACKAGE_NAMES=["Signature Elite","Essential","Classic","Premium","Luxury"];
-function cleanText(value){return typeof value==="string"?value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g," ").trim().slice(0,MAX_MESSAGE_CHARS):"";}
+function cleanText(value){
+ if(typeof value!=="string")return "";
+ // Strip control and bidirectional override characters that can disguise text.
+ return value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u202A-\u202E\u2066-\u2069\uFEFF]/g," ").trim().slice(0,MAX_MESSAGE_CHARS);
+}
 export function buildConversationContext(rawHistory,currentMessage){
- const history=Array.isArray(rawHistory)?rawHistory.slice(-MAX_HISTORY_MESSAGES).map(item=>({role:item&&item.role==="assistant"?"assistant":"user",content:cleanText(item&&item.content)})).filter(item=>item.content):[];
+ // Browser-supplied history is untrusted and can be forged. Keep only prior
+ // customer messages; never accept client-supplied assistant turns as authority.
+ const history=Array.isArray(rawHistory)?rawHistory.slice(-MAX_HISTORY_MESSAGES).filter(item=>item&&item.role==="user").map(item=>({role:"user",content:cleanText(item.content)})).filter(item=>item.content):[];
  const priorUsers=history.filter(item=>item.role==="user").slice(-4).map(item=>item.content);
  const combined=priorUsers.join(" ");
  const packageNames=PACKAGE_NAMES.filter(name=>combined.toLowerCase().includes(name.toLowerCase()));
