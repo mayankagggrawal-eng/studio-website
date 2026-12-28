@@ -1,9 +1,9 @@
 // Request-scoped conversation context. No persistent storage or cross-visitor memory.
 const MAX_HISTORY_MESSAGES=8;
 const MAX_MESSAGE_CHARS=900;
-const FOLLOW_UP=/^(and|also|what about|how about|that|this|same|it|there|then|aur|or|iska|uska|yeh|woh|iske|uske|kitna|phir|तो|और|इसका|उसका|ये|वो|कितना|कितने|काय|आणि|त्याचे|याचे|ते|मग)\\b/i;
+const FOLLOW_UP=/^(and|also|what about|how about|that|this|same|it|there|then|aur|or|iska|uska|yeh|woh|iske|uske|kitna|phir|तो|और|इसका|उसका|ये|वो|कितना|कितने|काय|आणि|त्याचे|याचे|ते|मग)\b/i;
 const PACKAGE_NAMES=["Signature Elite","Essential","Classic","Premium","Luxury"];
-function cleanText(value){return typeof value==="string"?value.replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g," ").trim().slice(0,MAX_MESSAGE_CHARS):"";}
+function cleanText(value){return typeof value==="string"?value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g," ").trim().slice(0,MAX_MESSAGE_CHARS):"";}
 export function buildConversationContext(rawHistory,currentMessage){
  const history=Array.isArray(rawHistory)?rawHistory.slice(-MAX_HISTORY_MESSAGES).map(item=>({role:item&&item.role==="assistant"?"assistant":"user",content:cleanText(item&&item.content)})).filter(item=>item.content):[];
  const priorUsers=history.filter(item=>item.role==="user").slice(-4).map(item=>item.content);
@@ -11,12 +11,12 @@ export function buildConversationContext(rawHistory,currentMessage){
  const packageNames=PACKAGE_NAMES.filter(name=>combined.toLowerCase().includes(name.toLowerCase()));
  const signals=[];
  if(packageNames.length)signals.push("Previously discussed package(s): "+packageNames.join(", "));
- const budget=combined.match(/(?:₹|rs\\.?\\s*|inr\\s*)([\\d,]+(?:\\.\\d+)?\\s*(?:k|l|lakh|lac)?)/i);
+ const budget=combined.match(/(?:₹|rs\.?\s*|inr\s*)([\d,]+(?:\.\d+)?\s*(?:k|l|lakh|lac)?)/i);
  if(budget)signals.push("Customer-mentioned budget/amount (not a confirmed quote): "+budget[0]);
- const dates=combined.match(/\\b(?:\\d{1,2}[/-]\\d{1,2}(?:[/-]\\d{2,4})?|\\d{1,2}\\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\s+\\d{2,4})\\b/i);
+ const dates=combined.match(/\b(?:\d{1,2}[/-]\d{1,2}(?:[/-]\d{2,4})?|\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\s+\d{2,4})\b/i);
  if(dates)signals.push("Customer-mentioned date (availability not verified): "+dates[0]);
  const latestPrior=priorUsers.at(-1)||"";
  if(FOLLOW_UP.test(currentMessage)&&latestPrior)signals.push("Likely follow-up to the customer previous question: "+latestPrior.slice(0,220));
- const summary=signals.length?signals.join("\\n"):"No extracted customer facts. Use recent history to resolve references; ask if ambiguous.";
+ const summary=signals.length?signals.join("\n"):"No extracted customer facts. Use recent history to resolve references; ask if ambiguous.";
  return {history,summary};
 }
