@@ -239,13 +239,13 @@ function openBuilder(){
   const offerLayout=document.createElement('div');offerLayout.className='npd-build-offer-layout';
   const contactCard=document.createElement('aside');contactCard.className='npd-build-contact-card';
   const contactEyebrow=document.createElement('span');contactEyebrow.className='npd-build-contact-eyebrow';
-  contactEyebrow.textContent=hi?'रुकिए! कीमत आपके बजट से ज़्यादा है?':mr?'थांबा! किंमत तुमच्या बजेटपेक्षा जास्त आहे?':'PRICE ABOVE YOUR BUDGET?';
+  contactEyebrow.textContent=hi?'रुकिए! कीमत ज़्यादा लग रही है?':mr?'थांबा! किंमत जास्त वाटतेय?':'WAIT! PRICE TOO HIGH?';
   const contactTitle=document.createElement('h4');
-  contactTitle.textContent=hi?'अपना बजट बताइए':mr?'तुमचे बजेट सांगा':'TELL US YOUR BUDGET';
+  contactTitle.textContent=hi?'आपका बजट कितना है?':mr?'तुमचे बजेट किती आहे?':\"WHAT'S YOUR BUDGET?\";
   const contactCopy=document.createElement('p');
-  contactCopy.textContent=hi?'आपको चुनी हुई सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम सेवाओं में बदलाव करके आपके लिए बेहतर विकल्प देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे आवश्यक नाही. तुमचे बजेट सांगा. सेवांमध्ये बदल करून तुमच्यासाठी योग्य पर्याय पाहू.':'You do not have to take every service you selected. Tell us your budget. We’ll review the services with you and see whether a better-fit option is possible.';
+  contactCopy.textContent=hi?'आपको ये सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम कुछ सेवाएँ कम या बदलकर आपके लिए दूसरा पैकेज देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे गरजेचे नाही. तुमचे बजेट सांगा. काही सेवा कमी किंवा बदलून तुमच्यासाठी दुसरे पॅकेज पाहू.':'You do not have to take every selected service. Tell us your budget. We can check whether removing or changing some services would make a better-fit package.';
   const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';
-  contactHint.textContent=hi?'अभी वेबसाइट बंद न करें — पहले हमसे बात करके देखिए।':mr?'आत्ता वेबसाइट बंद करू नका — आधी आमच्याशी बोलून पाहा.':'Before you leave, have a quick conversation with our studio.';
+  contactHint.textContent=hi?'जाने से पहले हमसे बात कर लें — आपके बजट में क्या हो सकता है, हम बता देंगे।':mr?'जाण्यापूर्वी आमच्याशी बोला — तुमच्या बजेटमध्ये काय शक्य आहे ते आम्ही सांगू.':'Talk to us before you leave. We’ll explain what may be possible within your budget.';
   const contactActions=document.createElement('div');contactActions.className='npd-build-contact-actions';
   const messageText=[hi?'नमस्ते, मैंने वेबसाइट पर ये सेवाएँ चुनी हैं:':mr?'नमस्कार, मी वेबसाइटवर या सेवा निवडल्या आहेत:':'Hello, I selected these services on your website:',...lines.map(line=>line.label),'',hi?'वेबसाइट पर दिखाई गई कीमत: ₹'+offerPrice.toLocaleString('en-IN'):mr?'वेबसाइटवर दाखवलेली किंमत: ₹'+offerPrice.toLocaleString('en-IN'):'Displayed package estimate: ₹'+offerPrice.toLocaleString('en-IN'),hi?'मेरा बजट अलग है। क्या सेवाओं में बदलाव करके मेरे बजट के अनुसार कोई विकल्प संभव है? कृपया बताइए।':mr?'माझे बजेट वेगळे आहे. सेवांमध्ये बदल करून माझ्या बजेटनुसार पर्याय शक्य आहे का? कृपया कळवा.':'My budget is different. Could you please check whether adjusting the services can make a suitable option possible?'].join('\n');
   function addContactChooser(kind,titleText,numbers){
@@ -256,8 +256,8 @@ function openBuilder(){
    trigger.addEventListener('click',()=>{const opening=options.hidden;contactActions.querySelectorAll('.npd-build-contact-numbers').forEach(panel=>{panel.hidden=true;});contactActions.querySelectorAll('.npd-build-contact-trigger').forEach(button=>button.setAttribute('aria-expanded','false'));options.hidden=!opening;trigger.setAttribute('aria-expanded',String(opening));});
    group.append(trigger,options);contactActions.append(group);
   }
-  addContactChooser('call',hi?'पैकेज पर कॉल से चर्चा करें':mr?'पॅकेजबद्दल कॉलवर चर्चा करा':'DISCUSS BY CALL',[['+91 98345 32026','919834532026'],['+91 95183 38106','919518338106']]);
-  addContactChooser('message',hi?'WhatsApp पर चर्चा करें':mr?'WhatsApp वर चर्चा करा':'DISCUSS ON WHATSAPP',[['+91 98345 32026','919834532026'],['+91 95183 38106','919518338106']]);
+  addContactChooser('call',hi?'कॉल करें':mr?'कॉल करा':'CALL US',[['+91 98345 32026','919834532026'],['+91 95183 38106','919518338106']]);
+  addContactChooser('message',hi?'WhatsApp पर बात करें':mr?'WhatsApp वर बोला':'WHATSAPP US',[['+91 98345 32026','919834532026'],['+91 95183 38106','919518338106']]);
   contactCard.append(contactEyebrow,contactTitle,contactCopy,contactHint,contactActions);
   offerLayout.append(totalRow,contactCard);
   quote.replaceChildren(quoteHead,list,offerLayout);
