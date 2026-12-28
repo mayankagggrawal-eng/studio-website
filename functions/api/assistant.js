@@ -170,7 +170,44 @@ export async function onRequestPost({request,env}){
     :"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The date, team availability and final services are confirmed in writing.";
    return reply({answer,model:"verified-package-data"});
   }
-  const packageRecommendation=recommendFixedPackage(message);
+  
+  if(/raw photo|raw video|raw file|original photo|unedited photo|रॉ फोटो|रॉ वीडियो|मूळ फोटो|मूळ व्हिडिओ/i.test(message)){
+   const answer=useMarathi
+    ?"Raw फोटोची लिंक 2 महिन्यांनंतर कालबाह्य होते आणि साठवलेले Raw फोटो हटवले जातात. Raw व्हिडिओ लिंकद्वारे शेअर केले जात नाहीत. कृपया आवश्यक फोटो वेळेत डाउनलोड करून सुरक्षित ठेवा."
+    :useHindi?(hindiDevanagari
+     ?"Raw फोटो का लिंक 2 महीने बाद समाप्त हो जाता है और स्टोर किए गए Raw फोटो हटा दिए जाते हैं। Raw वीडियो लिंक के माध्यम से साझा नहीं किए जाते। जरूरी फोटो समय रहते डाउनलोड करके सुरक्षित रखें।"
+     :"Raw photos ka link 2 mahine baad expire ho jata hai aur stored Raw photos delete kar diye jaate hain. Raw videos link ke through share nahi kiye jaate. Zaroori photos time par download karke safe rakhein.")
+    :"Raw-photo links expire after 2 months, and stored raw photos are deleted. Raw video is not shared through a link. Please download and securely save the required photos in time.";
+   return reply({answer,model:"verified-delivery-policy"});
+  }
+  if(/album.*(design|print|approval)|design.*approval|एल्बम.*(डिजाइन|प्रिंट)|अल्बम.*(डिझाइन|प्रिंट)/i.test(message)){
+   const answer=useMarathi
+    ?"प्रिंट करण्यापूर्वी अल्बमचे डिझाइन तुमच्या मंजुरीसाठी शेअर केले जाते. प्रिंट झाल्यानंतर केलेले बदल अतिरिक्त शुल्कासह असतात. अल्बमचा आकार, फॉरमॅट, प्रती आणि शीटची संख्या स्वतंत्रपणे निश्चित केली जाते."
+    :useHindi?(hindiDevanagari
+     ?"प्रिंट करने से पहले एल्बम का डिज़ाइन आपकी मंज़ूरी के लिए साझा किया जाता है। प्रिंट होने के बाद बदलाव कराने पर अतिरिक्त शुल्क लगता है। एल्बम का आकार, फॉर्मेट, कॉपी और शीट की संख्या अलग से तय की जाती है।"
+     :"Print se pehle album design aapki approval ke liye share kiya jata hai. Print hone ke baad changes karwane par extra charges lagte hain. Album ka size, format, copies aur sheets ki sankhya alag se decide hoti hai.")
+    :"The album design is shared for your approval before printing. Changes requested after printing incur extra charges. Album size, format, copies and sheet count are agreed separately.";
+   return reply({answer,model:"verified-delivery-policy"});
+  }
+  if(/refund|refundable|advance.*(back|return)|paise.*wapas|रिफंड|पैसे वापस|परतावा/i.test(message)){
+   const answer=useMarathi
+    ?"कोटेशन अंतिम होण्यापूर्वी आणि संसाधनांचे बुकिंग होण्यापूर्वी अॅडव्हान्सची संपूर्ण रक्कम परत केली जाते. त्यानंतर, प्रत्यक्ष झालेले आणि कागदपत्रांनी सिद्ध होणारे परत न मिळणारे बुकिंग खर्च वजा केले जाऊ शकतात. तुमच्या बुकिंगची स्थिती स्टुडिओकडून लेखी तपासून घ्या."
+    :useHindi?(hindiDevanagari
+     ?"कोटेशन अंतिम होने और संसाधनों की बुकिंग होने से पहले एडवांस की पूरी राशि वापस की जाती है। इसके बाद केवल वास्तविक, दस्तावेज़ों से प्रमाणित और वापस न मिलने वाले बुकिंग खर्च काटे जा सकते हैं। अपनी बुकिंग की स्थिति स्टूडियो से लिखित रूप में जाँच लें।"
+     :"Quotation final hone aur resources book hone se pehle advance ki poori amount refund hoti hai. Uske baad sirf actual, documented aur non-refundable booking costs deduct kiye ja sakte hain. Apni booking ki exact status studio se written mein confirm karein.")
+    :"Before the quotation is finalized and resources are booked, the advance is refunded in full. Afterwards, only actual documented non-recoverable booking costs may be deducted. Confirm your booking-specific status with the studio in writing.";
+   return reply({answer,model:"verified-booking-policy"});
+  }
+  if(/date change|change.*date|reschedule|तारीख बदल|तारीख बदलणे|दिनांक बदल/i.test(message)){
+   const answer=useMarathi
+    ?"तारीख बदलण्यासाठी अतिरिक्त शुल्क नाही, मात्र स्टुडिओ आणि आवश्यक टीम त्या नवीन तारखेला उपलब्ध असणे आवश्यक आहे. नवीन तारीख स्टुडिओकडून लेखी निश्चित करून घ्या."
+    :useHindi?(hindiDevanagari
+     ?"तारीख बदलने का कोई शुल्क नहीं है, लेकिन नई तारीख पर स्टूडियो और आवश्यक टीम की उपलब्धता ज़रूरी है। नई तारीख की लिखित पुष्टि स्टूडियो से लें।"
+     :"Date change karne ka extra charge nahi hai, lekin nayi date par studio aur required team available honi chahiye. Nayi date ki written confirmation studio se lein.")
+    :"Date changes are free only if the studio and required team are available on the new date. Obtain written confirmation of the revised date from the studio.";
+   return reply({answer,model:"verified-booking-policy"});
+  }
+const packageRecommendation=recommendFixedPackage(message);
   if(packageRecommendation){
    const selected=packageRecommendation.selected;
    const featureNames=useHindi?{candid:"कैंडिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कवरेज",cinematic:"सिनेमैटिक कवरेज",liveStreaming:"लाइव स्ट्रीमिंग"}:useMarathi?{candid:"कॅन्डिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कव्हरेज",cinematic:"सिनेमॅटिक कव्हरेज",liveStreaming:"लाईव्ह स्ट्रीमिंग"}:{candid:"Candid photography",led:"LED screen",drone:"Drone coverage",cinematic:"Cinematic coverage",liveStreaming:"Live streaming"};
