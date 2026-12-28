@@ -1544,3 +1544,36 @@
 @media(prefers-reduced-motion:reduce){
  .npd-build-dialog .npd-build-contact-card,.npd-build-dialog .npd-build-contact-trigger{animation:none!important;transition:none!important}
 }
+
+/* Compact animated attention accent — replaces the oversized circular medallion. */
+.npd-build-dialog .npd-build-contact-card:after{
+  content:"✦"!important;
+  top:25px!important;
+  right:28px!important;
+  width:30px!important;
+  height:30px!important;
+  display:grid!important;
+  place-items:center!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  box-shadow:none!important;
+  color:#f0d69c!important;
+  font:400 27px/1 Georgia,serif!important;
+  opacity:1!important;
+  transform-origin:center!important;
+  animation:npdBudgetSparkle 2.8s ease-in-out infinite!important;
+}
+@keyframes npdBudgetSparkle{
+  0%,100%{transform:scale(.88) rotate(-8deg);text-shadow:0 0 4px rgba(240,214,156,.25);opacity:.72}
+  50%{transform:scale(1.12) rotate(8deg);text-shadow:0 0 8px rgba(240,214,156,.75),0 0 18px rgba(240,214,156,.35);opacity:1}
+}
+@media(max-width:520px){
+  .npd-build-dialog .npd-build-contact-card:after{
+    top:17px!important;right:16px!important;width:24px!important;height:24px!important;
+    font-size:23px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .npd-build-dialog .npd-build-contact-card:after{animation:none!important}
+}
