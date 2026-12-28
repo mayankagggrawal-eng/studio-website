@@ -98,7 +98,7 @@ export async function onRequestPost({request,env}){
   else if(/live streaming/i.test(message))detail="Add-on: ₹10,000/day. Build Your Own calculator: ₹6,000/day.";
   else if(/video editing/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event.";
   else if(/album/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event. Album size, format, copies and sheet count are agreed separately.";
-  return reply({answer:introRate+"\\n"+detail+"\\n"+(useHindi?"Aap Add-on rate pooch rahe hain ya Build Your Own calculator ka rate?":useMarathi?"तुम्हाला Add-on दर हवा आहे की Build Your Own calculator चा दर?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate."),model:"verified-price-context"});
+  return reply({answer:introRate+"\n"+detail+"\n"+(useHindi?"Aap Add-on rate pooch rahe hain ya Build Your Own calculator ka rate?":useMarathi?"तुम्हाला Add-on दर हवा आहे की Build Your Own calculator चा दर?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate."),model:"verified-price-context"});
  }
  const estimate=estimateBuildYourOwn(message);
  if(estimate){
@@ -110,7 +110,7 @@ export async function onRequestPost({request,env}){
   const totalLabel=useHindi?"**Ab tak ka subtotal:**":useMarathi?"**आतापर्यंतची उपएकूण रक्कम:**":"**Current subtotal:**";
   const next=useHindi?"**Estimate complete karne ke liye:**":useMarathi?"**अंदाज पूर्ण करण्यासाठी:**":"**To complete the estimate:**";
   const disclaimer=useHindi?"Yeh website ke published Build Your Own calculator rates par based estimate hai. Custom LED size, travel/stay, taxes aur separately agreed services included nahi hain. Final quotation studio confirm karega.":useMarathi?"हा वेबसाइटवरील प्रकाशित Build Your Own calculator दरांवर आधारित अंदाज आहे. Custom LED size, travel/stay, taxes आणि स्वतंत्रपणे ठरवलेल्या सेवा यात समाविष्ट नाहीत. अंतिम कोटेशन स्टुडिओ निश्चित करेल.":"This estimate uses the published Build Your Own calculator rates. Custom LED sizes, travel/stay, taxes and separately agreed services are not included. The studio must confirm the final quotation.";
-  const answer=[title,rows.length?rows.join("\\n"):(useHindi?"Abhi koi service quantity confirm nahi hui.":useMarathi?"अजून कोणत्याही सेवेचे प्रमाण निश्चित झालेले नाही.":"No service quantity has been confirmed yet."),estimate.total?totalLabel+" ₹"+estimate.total.toLocaleString("en-IN"):"",missing.length?next+"\\n"+missing.map(x=>"- "+x).join("\\n"):"",disclaimer].filter(Boolean).join("\\n\\n");
+  const answer=[title,rows.length?rows.join("\n"):(useHindi?"Abhi koi service quantity confirm nahi hui.":useMarathi?"अजून कोणत्याही सेवेचे प्रमाण निश्चित झालेले नाही.":"No service quantity has been confirmed yet."),estimate.total?totalLabel+" ₹"+estimate.total.toLocaleString("en-IN"):"",missing.length?next+"\n"+missing.map(x=>"- "+x).join("\n"):"",disclaimer].filter(Boolean).join("\n\n");
   return reply({answer,model:"verified-build-your-own-calculator",estimate:{items:estimate.items,missing:estimate.missing,total:estimate.total,complete:estimate.complete}});
  }
  if(builderIntent&&priceIntent){
