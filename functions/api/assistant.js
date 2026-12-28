@@ -9,6 +9,23 @@ import { enforceAssistantRateLimit, detectRepeatedMessage } from "./assistant/ra
 
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
+async function readBodyWithinLimit(request,maxBytes){
+ const reader=request.body?.getReader();
+ if(!reader)return new Uint8Array();
+ const chunks=[];let total=0;
+ try{
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   total+=value.byteLength;
+   if(total>maxBytes){await reader.cancel();return null;}
+   chunks.push(value);
+  }
+ }catch(error){try{await reader.cancel();}catch{}throw error;}
+ const body=new Uint8Array(total);let offset=0;
+ for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.byteLength;}
+ return body;
+}
 export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(origin&&new URL(origin).host!==url.host)return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin||url.origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
 export async function onRequestPost({request,env}){
  const url=new URL(request.url),origin=request.headers.get("Origin");
@@ -17,9 +34,9 @@ export async function onRequestPost({request,env}){
  try{const limit=await enforceAssistantRateLimit(request,env,requestKind);if(!limit.allowed)return new Response(JSON.stringify({error:"RATE_LIMITED",message:requestKind==="voice"?"Voice requests are temporarily limited. Please wait a moment and try again.":"You have sent several messages in a short time. Please wait a moment and try again."}),{status:429,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","retry-after":String(limit.retryAfter),"x-content-type-options":"nosniff"}});}catch(error){console.error("NPD assistant rate-limit check failed:",error?.name);}
  if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED",message:"AI service abhi connect nahi hua hai. Cloudflare Pages mein Workers AI binding 'AI' add karke redeploy karna hoga."},503);
  if((request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")){
-  if(Number(request.headers.get("Content-Length")||0)>2500000)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
   try{
-   const form=await request.formData(),file=form.get("audio"),lang=["en","hi","mr"].includes(form.get("language"))?form.get("language"):"en";
+   const rawBody=await readBodyWithinLimit(request,2100000);if(!rawBody)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
+   const form=await new Response(rawBody,{headers:{"content-type":request.headers.get("Content-Type")||""}}).formData(),file=form.get("audio"),lang=["en","hi","mr"].includes(form.get("language"))?form.get("language"):"en";
    if(!(file instanceof File)||!file.size)return reply({error:"No voice recording was received."},400);
    if(file.size>2000000)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
    if(!["audio/webm","audio/ogg","audio/mp4","audio/wav","audio/mpeg"].includes((file.type||"").split(";")[0].toLowerCase()))return reply({error:"This audio format is not supported. Please try another browser."},415);
@@ -36,9 +53,9 @@ export async function onRequestPost({request,env}){
    return reply({error:"VOICE_TRANSCRIPTION_FAILED",message:"Voice transcription is temporarily unavailable. Please type your question and try again later."},503);
   }
  }
- if(Number(request.headers.get("Content-Length")||0)>12000)return reply({error:"Request too large."},413);
- let body;try{body=await request.json();}catch{return reply({error:"Invalid request."},400);}
- if(JSON.stringify(body).length>16000)return reply({error:"Request too large."},413);
+ const rawBody=await readBodyWithinLimit(request,12000);if(!rawBody)return reply({error:"Request too large."},413);
+ let body;try{body=JSON.parse(new TextDecoder().decode(rawBody));}catch{return reply({error:"Invalid request."},400);}
+ if(!body||typeof body!=="object"||Array.isArray(body))return reply({error:"Invalid request."},400);
  const message=typeof body.message==="string"?body.message.trim():"";
  if(!message||message.length>1400)return reply({error:"Please enter a message under 1,400 characters."},400);
  try{const duplicate=await detectRepeatedMessage(request,env,message);if(duplicate.repeated)return new Response(JSON.stringify({error:"REPEATED_MESSAGE",message:"You have sent the same question several times. Please wait briefly before sending it again."}),{status:429,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","retry-after":String(duplicate.retryAfter||60),"x-content-type-options":"nosniff"}});}catch(error){console.error("NPD assistant duplicate-check failed:",error?.name);}
