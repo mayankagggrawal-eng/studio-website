@@ -13,7 +13,7 @@ const ROMAN_MARATHI = new Set([
 ]);
 const MARATHI_SCRIPT_HINTS = /(आहे|आहेत|मला|तुम्हाला|तुम्ही|माझा|माझी|माझे|पाहिजे|सांगा|किती|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|कुठे|कधी|करायचे|धन्यवाद|होईल|नाही)/;
 const HINDI_SCRIPT_HINTS = /(है|हैं|मुझे|आपको|मेरा|मेरी|चाहिए|बताइए|बताओ|कितना|कितने|कहाँ|कैसे|कब|कीमत|मिलेगा|धन्यवाद|करें|करना)/;
-const ENGLISH_HINTS = /\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|shoot|studio|compare|details|about|help|info)\b/i;
+const ENGLISH_HINTS = /\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|booking|shoot|studio|compare|details|about|help|info|photography|photographer|videography|video|drone|candid|cinematic|days?|event|date|availability|available|address|contact|location|estimate|calculate|calculator|total|cost|status|confirmed|gallery|wedding|pre.?wedding)\b/i;
 
 function scoreTokens(message, vocabulary) {
  const tokens = String(message || "").toLowerCase().match(/[a-z]+/g) || [];
