@@ -17,6 +17,19 @@ async function consumeKV(kv, key, limit, ttl) {
   await kv.put(key, String(current + 1), { expirationTtl: ttl + 5 });
   return true;
 }
+async function consumeDurableObject(namespace, ipHash, bucket, limit, windowSeconds) {
+  const id = namespace.idFromName(ipHash);
+  const stub = namespace.get(id);
+  const response = await stub.fetch("https://assistant-rate-limiter.internal/consume", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ bucket, limit, windowSeconds })
+  });
+  if (!response.ok) throw new Error("Durable Object rate-limit request failed");
+  const result = await response.json();
+  if (typeof result?.allowed !== "boolean") throw new Error("Invalid Durable Object rate-limit response");
+  return result;
+}
 function consumeLocal(key, limit, ttl, now) {
   const current = localBuckets.get(key);
   if (!current || current.expiresAt <= now) {
@@ -35,6 +48,16 @@ export async function detectRepeatedMessage(request, env, message) {
   const now = Date.now();
   const window = Math.floor(now / 60000);
   const key = `assistant:duplicate:${window}:${fingerprint}`;
+  const durable = env.ASSISTANT_RATE_LIMITER;
+  if (durable && typeof durable.idFromName === "function" && typeof durable.get === "function") {
+    try {
+      const result = await consumeDurableObject(durable, await digest(ip), `duplicate:${fingerprint}`, 4, 60);
+      if (!result.allowed) return { repeated: true, retryAfter: result.retryAfter || 60 };
+      return { repeated: false };
+    } catch (error) {
+      console.error("Assistant Durable Object duplicate-check unavailable; using fallback:", error?.name);
+    }
+  }
   const kv = env.NPD_ASSISTANT_RATE_LIMIT || env.ASSISTANT_RATE_LIMIT;
   let count;
   if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
@@ -63,12 +86,28 @@ export async function enforceAssistantRateLimit(request, env, kind = "text") {
   const now = Date.now();
   const limits = LIMITS[kind] || LIMITS.text;
   const kv = env.NPD_ASSISTANT_RATE_LIMIT || env.ASSISTANT_RATE_LIMIT;
+  const durable = env.ASSISTANT_RATE_LIMITER;
+  let persistent = false;
   for (const rule of limits) {
     const window = Math.floor(now / (rule.seconds * 1000));
     const key = `assistant:rl:${kind}:${rule.name}:${window}:${ipHash}`;
     let allowed;
-    if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
-      try { allowed = await consumeKV(kv, key, rule.limit, rule.seconds); }
+    if (durable && typeof durable.idFromName === "function" && typeof durable.get === "function") {
+      try {
+        const result = await consumeDurableObject(durable, ipHash, `${kind}:${rule.name}`, rule.limit, rule.seconds);
+        allowed = result.allowed;
+        persistent = true;
+      } catch (error) {
+        console.error("Assistant Durable Object rate-limit unavailable; using fallback:", error?.name);
+        if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
+          try { allowed = await consumeKV(kv, key, rule.limit, rule.seconds); persistent = true; }
+          catch (kvError) { console.error("Assistant rate-limit KV unavailable; using isolate fallback:", kvError?.name); allowed = consumeLocal(key, rule.limit, rule.seconds, now); }
+        } else {
+          allowed = consumeLocal(key, rule.limit, rule.seconds, now);
+        }
+      }
+    } else if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
+      try { allowed = await consumeKV(kv, key, rule.limit, rule.seconds); persistent = true; }
       catch (error) { console.error("Assistant rate-limit KV unavailable; using isolate fallback:", error?.name); allowed = consumeLocal(key, rule.limit, rule.seconds, now); }
     } else {
       allowed = consumeLocal(key, rule.limit, rule.seconds, now);
@@ -91,5 +130,5 @@ export async function enforceAssistantRateLimit(request, env, kind = "text") {
       }
     }
   }
-  return { allowed: true, persistent: !!kv };
+  return { allowed: true, persistent };
 }
