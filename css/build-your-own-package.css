@@ -1624,20 +1624,3 @@
 @media(prefers-reduced-motion:reduce){
   .npd-build-dialog .npd-build-contact-card:after{animation:none!important;opacity:1!important}
 }
-
-
-/* Package builder and consultation flow: readable supporting copy in all languages. */
-html body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a){
- font-size:15px!important;line-height:1.75!important;
-}
-html[lang="hi"] body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a),
-html[lang="mr"] body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a){
- font-size:16px!important;line-height:1.9!important;
-}
-html body .npd-build-dialog :is(.npd-build-contact-eyebrow,.npd-build-unit,.npd-build-led-field){font-size:12px!important;line-height:1.55!important}
-@media(max-width:700px){
- html body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a){font-size:15px!important;line-height:1.8!important}
- html[lang="hi"] body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a),
- html[lang="mr"] body .npd-build-dialog :is(.npd-build-meta,.npd-build-selection-hint,.npd-build-error,.npd-build-summary-list>p,.npd-build-summary-item,.npd-build-led-info,.npd-build-contact-card p,.npd-build-contact-hint,.npd-build-contact-numbers a){font-size:16px!important;line-height:1.9!important}
- html body .npd-build-dialog :is(.npd-build-contact-eyebrow,.npd-build-unit,.npd-build-led-field){font-size:12px!important}
-}
