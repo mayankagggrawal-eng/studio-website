@@ -3,6 +3,7 @@ import { classifyLanguage } from "./assistant/language.js";
 import { classifyIntents } from "./assistant/intents.js";
 import { buildConversationContext } from "./assistant/context.js";
 import { estimateBuildYourOwn } from "./assistant/calculator.js";
+import { recommendFixedPackage } from "./assistant/recommendation.js";
 
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -130,6 +131,18 @@ export async function onRequestPost({request,env}){
  }
  if(/payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स/i.test(message)){
   return reply({answer:useMarathi?"पेमेंट अटी: बुकिंगच्या वेळी 50%, कार्यक्रमाच्या दिवशी 40% आणि अंतिम डिलिव्हरीवेळी 10%. कोटेशन 15 दिवस वैध असते. तारीख आणि टीमची उपलब्धता स्टुडिओकडून लेखी निश्चित केली जाते.":useHindi?"Payment terms: booking confirm karte waqt 50%, event ke din 40%, aur final delivery par 10%. Quotation 15 din valid rehta hai. Date aur team availability studio written mein confirm karta hai.":"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The studio confirms date and team availability in writing.",model:"verified-package-data"});
+ }
+ const packageRecommendation=recommendFixedPackage(message);
+ if(packageRecommendation){
+  const selected=packageRecommendation.selected;
+  const requested=packageRecommendation.featuresText;
+  const answer=selected
+   ?(useHindi?"## Aapke liye package recommendation\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n":useMarathi?"## तुमच्यासाठी पॅकेज शिफारस\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n":"## Package recommendation\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n")+
+    (requested.length?(useHindi?"Aapne ye services maangi hain: ":"Aapne ye services maangi hain: ")+requested.join(", ")+".\\n":"")+
+    (packageRecommendation.budget===null?(useHindi?"Yeh provisional suggestion hai; budget aur event details confirm karne par recommendation badal sakti hai.":useMarathi?"ही प्राथमिक शिफारस आहे; बजेट आणि कार्यक्रमाचे तपशील मिळाल्यावर ती बदलू शकते.":"This is a provisional suggestion; the recommendation may change once your budget and event details are confirmed."):(useHindi?"Aapke bataye budget ke andar yeh sabse feature-rich fixed package hai jo requested coverage ko include karta hai.":useMarathi?"तुम्ही सांगितलेल्या बजेटमध्ये आवश्यक कव्हरेज समाविष्ट करणारे हे सर्वाधिक सुविधा असलेले निश्चित पॅकेज आहे.":"Within your stated budget, this is the most feature-rich fixed package that covers the requested services."))+
+    (useHindi?" Final scope written quotation mein confirm hoga.":useMarathi?" अंतिम सेवा लेखी कोटेशनमध्ये निश्चित होतील.":" Final scope is confirmed in the written quotation.")
+   :(useHindi?"Aapke budget mein requested services cover karne wala fixed package available nahi dikh raha. In services ke liye kam se kam "+packageRecommendation.minimumRequired+" package chahiye. Budget badhayein ya Build Your Own Package se selected services ka estimate banayein.":useMarathi?"तुमच्या बजेटमध्ये मागितलेल्या सेवा समाविष्ट करणारे निश्चित पॅकेज उपलब्ध नाही. या सेवांसाठी किमान "+packageRecommendation.minimumRequired+" पॅकेज आवश्यक आहे. बजेट वाढवा किंवा Build Your Own Package मधून अंदाज तयार करा.":"No fixed package within your stated budget covers all the requested services. The minimum matching package is "+packageRecommendation.minimumRequired+". Increase the budget or use Build Your Own Package to estimate selected services.");
+  return reply({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
  }
  if(/best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज/i.test(message)){
   return reply({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
