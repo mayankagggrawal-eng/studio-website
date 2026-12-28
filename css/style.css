@@ -7524,3 +7524,6 @@ body.language-page .language-box button:active {
     font-size: 30px;
   }
 }
+
+/* Hide the persistent music control while a full-screen AI or package workspace is open. */
+body.npd-immersive-open #musicToggle{display:none!important;visibility:hidden!important;pointer-events:none!important}
