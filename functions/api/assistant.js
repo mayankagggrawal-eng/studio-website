@@ -67,6 +67,7 @@ export async function onRequestPost({request,env}){
  const language="Reply in the SAME language and writing system as the visitor's latest message, regardless of the website page language or earlier chat messages. This applies to any language, not only English, Hindi and Marathi. Mirror mixed-language messages naturally. If the visitor writes Roman Hindi/Hinglish, reply in Roman Hinglish; if they write Hindi in Devanagari, reply in Devanagari Hindi; if they write Marathi, reply in natural Marathi; for every other language, use that language and its normal writing system. Never force English, Hindi or Marathi when the visitor is using another language.";
 
  const {useMarathi,useHindi,useEnglish,supportedDeterministicLanguage}=classifyLanguage(message);
+ const replyForLanguage=(data,status=200)=>{if(useMarathi&&typeof data?.answer==="string")data={...data,answer:polishMarathiResponse(data.answer)};return replyForLanguage(data,status);};
   const hindiDevanagari=useHindi&&/[\u0900-\u097F]/.test(message);
  const fallbackLanguage=useMarathi?"mr":useHindi?(hindiDevanagari?"hi":"hi-latn"):"en";
  const {matched,comparisonIntent,priceIntent,packageIntent,builderIntent,listIntent}=classifyIntents(message);
@@ -87,7 +88,7 @@ export async function onRequestPost({request,env}){
   const priceHeading=useMarathi?"### किंमत":useHindi?"### कीमत":"### Prices";
   const prices=comparedPackages.map(p=>p.name+" — "+p.price);
   const answer=[heading,priceHeading,...prices,"### "+(useMarathi?"कव्हरेज":useHindi?"कवरेज":"Included coverage"),...rows,(useMarathi?"अंतिम कव्हरेज लेखी कोटेशनमध्ये निश्चित होते.":useHindi?"अंतिम कवरेज लिखित कोटेशन में तय होता है।":"Final coverage is confirmed in the written quotation.")].join("\n");
-  return reply({answer,model:"verified-package-data"});
+  return replyForLanguage({answer,model:"verified-package-data"});
  }
 
  if(priceIntent&&/(drone|cinematic|instagram reel|\breel\b|\bled\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!estimateBuildYourOwn(message)&&!/add.?on|extra service/i.test(message)){
@@ -104,7 +105,7 @@ export async function onRequestPost({request,env}){
    else if(/video editing/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+".";
    else if(/album/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+". "+label.album;
    const clarify=useHindi?"आप अतिरिक्त सेवा की दर पूछ रहे हैं या Build Your Own कैलकुलेटर की?":useMarathi?"तुम्हाला अतिरिक्त सेवेचा दर हवा आहे की Build Your Own कॅल्क्युलेटरचा?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate.";
-   return reply({answer:introRate+"\n"+detail+"\n"+clarify,model:"verified-price-context"});
+   return replyForLanguage({answer:introRate+"\n"+detail+"\n"+clarify,model:"verified-price-context"});
   }
   const estimate=estimateBuildYourOwn(message);
  if(estimate){
@@ -118,11 +119,11 @@ export async function onRequestPost({request,env}){
   const next=useHindi?"**अनुमान पूरा करने के लिए:**":useMarathi?"**अंदाज पूर्ण करण्यासाठी:**":"**To complete the estimate:**";
   const disclaimer=useHindi?"यह वेबसाइट पर प्रकाशित कस्टम पैकेज कैलकुलेटर की दरों पर आधारित अनुमान है। इसमें कस्टम LED आकार, यात्रा/रहने का खर्च, टैक्स और अलग से तय की गई सेवाएँ शामिल नहीं हैं। अंतिम कोटेशन स्टूडियो की पुष्टि के बाद ही तय होगा।":useMarathi?"हा वेबसाइटवरील कस्टम पॅकेज कॅल्क्युलेटरच्या प्रकाशित दरांवर आधारित अंदाज आहे. यात कस्टम LED आकार, प्रवास/राहण्याचा खर्च, कर आणि स्वतंत्रपणे ठरवलेल्या सेवा समाविष्ट नाहीत. अंतिम कोटेशन स्टुडिओ निश्चित करेल.":"This estimate uses the published Build Your Own calculator rates. Custom LED sizes, travel/stay, taxes and separately agreed services are not included. The studio must confirm the final quotation.";
   const answer=[title,rows.length?rows.join("\n"):(useHindi?"Abhi koi service quantity confirm nahi hui.":useMarathi?"अजून कोणत्याही सेवेचे प्रमाण निश्चित झालेले नाही.":"No service quantity has been confirmed yet."),estimate.total?totalLabel+" ₹"+estimate.total.toLocaleString("en-IN"):"",missing.length?next+"\n"+missing.map(x=>"- "+x).join("\n"):"",disclaimer].filter(Boolean).join("\n\n");
-  return reply({answer,model:"verified-build-your-own-calculator",estimate:{items:estimate.items,missing:estimate.missing,total:estimate.total,complete:estimate.complete}});
+  return replyForLanguage({answer,model:"verified-build-your-own-calculator",estimate:{items:estimate.items,missing:estimate.missing,total:estimate.total,complete:estimate.complete}});
  }
  if(builderIntent&&priceIntent){
   const lines=["Photography Standard ₹6,000/day; Professional ₹9,000/day","Videography Standard ₹7,000/day; Professional ₹10,000/day","Candid Standard ₹7,000/day; Professional ₹10,000/day","Cinematic Film ₹12,000/day; Drone ₹8,000/day; LED (8×12 ft) ₹15,000/day; Live Streaming ₹6,000/day","Instagram Reel Standard ₹6,000/reel; Premium ₹8,000/reel","Video Editing Standard ₹10,000/event; Premium ₹15,000/event","Album Standard ₹10,000/event; Premium ₹15,000/event"];
-  return reply({answer:(useHindi?"Build Your Own Package calculator ke rates ye hain:":useMarathi?"Build Your Own Package कॅल्क्युलेटरचे दर:":"Build Your Own Package calculator rates:")+"\n"+lines.join("\n")+"\nCustom LED size ka extra charge is estimate mein included nahi hota; studio se separately confirm hota hai. Ye calculator rates published add-on rates se alag hain.",model:"verified-package-data"});
+  return replyForLanguage({answer:(useHindi?"Build Your Own Package calculator ke rates ye hain:":useMarathi?"Build Your Own Package कॅल्क्युलेटरचे दर:":"Build Your Own Package calculator rates:")+"\n"+lines.join("\n")+"\nCustom LED size ka extra charge is estimate mein included nahi hota; studio se separately confirm hota hai. Ye calculator rates published add-on rates se alag hain.",model:"verified-package-data"});
  }
  if(/add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन/i.test(message)){
    const answer=useHindi
@@ -130,15 +131,15 @@ export async function onRequestPost({request,env}){
     :useMarathi
     ?"वेबसाइटवर प्रकाशित अतिरिक्त सेवांचे दर:\n- Cinematic Wedding Film: ₹18,000 प्रति दिवस\n- Drone: ₹12,000 प्रति दिवस\n- Instagram Reel: स्टँडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\n- LED Screen: ₹15,000 प्रति दिवस\n- Photography Only: ₹6,000 प्रति दिवस\n- Videography Only: ₹7,000 प्रति दिवस\n- Live Streaming: ₹10,000 प्रति दिवस\nलक्षात ठेवा: Build Your Own कॅल्क्युलेटरचे दर या अतिरिक्त सेवा दरांपेक्षा वेगळे आहेत."
     :"Published add-on rates:\n- Cinematic Wedding Film: ₹18,000/day\n- Drone: ₹12,000/day\n- Instagram Reel: Standard ₹5,000 / Premium ₹10,000 per reel\n- LED Screen: ₹15,000/day\n- Photography Only: ₹6,000/day\n- Videography Only: ₹7,000/day\n- Live Streaming: ₹10,000/day\nNote: Build Your Own calculator rates are different from these add-on rates.";
-   return reply({answer,model:"verified-package-data"});
+   return replyForLanguage({answer,model:"verified-package-data"});
   }
   if(matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
   const p=packages.find(x=>x.name===matched);
-  return reply({answer:p.name+" — "+p.price+" / package.\n"+(useHindi?"Ismein ye coverage aur benefits hain: ":useMarathi?"यामध्ये या सेवा आणि फायदे आहेत: ":"Included coverage and benefits: ")+p.short+"\n"+(useHindi?"Final scope written quotation mein confirm hota hai.":"Final scope is confirmed in the written quotation."),model:"verified-package-data"});
+  return replyForLanguage({answer:p.name+" — "+p.price+" / package.\n"+(useHindi?"Ismein ye coverage aur benefits hain: ":useMarathi?"यामध्ये या सेवा आणि फायदे आहेत: ":"Included coverage and benefits: ")+p.short+"\n"+(useHindi?"Final scope written quotation mein confirm hota hai.":"Final scope is confirmed in the written quotation."),model:"verified-package-data"});
  }
  if(packageIntent&&(priceIntent||listIntent)&&!/(best package|which package|recommend.*package|suggest.*package|kaunsa.*package|kaun.*package|कौन सा पैकेज|कोणते पॅकेज)/i.test(message)){
   const list=packages.map(p=>p.name+" — "+p.price).join("\n");
-  return reply({answer:(useMarathi?"पाच निश्चित पॅकेजेसच्या अचूक किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:")+"\n"+list+"\n"+(useHindi?"Custom package ki ek fixed price nahi hai; selected services ke hisaab se estimate banta hai.":"A custom package has no single fixed price; its estimate depends on the selected services."),model:"verified-package-data"});
+  return replyForLanguage({answer:(useMarathi?"पाच निश्चित पॅकेजेसच्या अचूक किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:")+"\n"+list+"\n"+(useHindi?"Custom package ki ek fixed price nahi hai; selected services ke hisaab se estimate banta hai.":"A custom package has no single fixed price; its estimate depends on the selected services."),model:"verified-package-data"});
  }
    if(/payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स/i.test(message)){
    const answer=useMarathi
@@ -147,7 +148,7 @@ export async function onRequestPost({request,env}){
      ?"भुगतान की शर्तें: बुकिंग की पुष्टि के समय 50%, कार्यक्रम के दिन 40% और अंतिम डिलीवरी के समय 10% भुगतान करना होता है। कोटेशन 15 दिनों तक मान्य रहता है। तारीख, टीम की उपलब्धता और अंतिम सेवाओं की पुष्टि लिखित रूप में की जाती है।"
      :"Payment terms: booking confirm karte waqt 50%, event ke din 40% aur final delivery ke waqt 10% payment hota hai. Quotation 15 din tak valid rehta hai. Date, team availability aur final services written mein confirm ki jaati hain.")
     :"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The date, team availability and final services are confirmed in writing.";
-   return reply({answer,model:"verified-package-data"});
+   return replyForLanguage({answer,model:"verified-package-data"});
   }
   
   if(/raw photo|raw video|raw file|original photo|unedited photo|रॉ फोटो|रॉ वीडियो|मूळ फोटो|मूळ व्हिडिओ/i.test(message)){
@@ -157,7 +158,7 @@ export async function onRequestPost({request,env}){
      ?"Raw फोटो का लिंक 2 महीने बाद समाप्त हो जाता है और स्टोर किए गए Raw फोटो हटा दिए जाते हैं। Raw वीडियो लिंक के माध्यम से साझा नहीं किए जाते। जरूरी फोटो समय रहते डाउनलोड करके सुरक्षित रखें।"
      :"Raw photos ka link 2 mahine baad expire ho jata hai aur stored Raw photos delete kar diye jaate hain. Raw videos link ke through share nahi kiye jaate. Zaroori photos time par download karke safe rakhein.")
     :"Raw-photo links expire after 2 months, and stored raw photos are deleted. Raw video is not shared through a link. Please download and securely save the required photos in time.";
-   return reply({answer,model:"verified-delivery-policy"});
+   return replyForLanguage({answer,model:"verified-delivery-policy"});
   }
   if(/album.*(design|print|approval)|design.*approval|एल्बम.*(डिजाइन|प्रिंट)|अल्बम.*(डिझाइन|प्रिंट)/i.test(message)){
    const answer=useMarathi
@@ -166,7 +167,7 @@ export async function onRequestPost({request,env}){
      ?"प्रिंट करने से पहले एल्बम का डिज़ाइन आपकी मंज़ूरी के लिए साझा किया जाता है। प्रिंट होने के बाद बदलाव कराने पर अतिरिक्त शुल्क लगता है। एल्बम का आकार, फॉर्मेट, कॉपी और शीट की संख्या अलग से तय की जाती है।"
      :"Print se pehle album design aapki approval ke liye share kiya jata hai. Print hone ke baad changes karwane par extra charges lagte hain. Album ka size, format, copies aur sheets ki sankhya alag se decide hoti hai.")
     :"The album design is shared for your approval before printing. Changes requested after printing incur extra charges. Album size, format, copies and sheet count are agreed separately.";
-   return reply({answer,model:"verified-delivery-policy"});
+   return replyForLanguage({answer,model:"verified-delivery-policy"});
   }
   if(/refund|refundable|advance.*(back|return)|paise.*wapas|रिफंड|पैसे वापस|परतावा/i.test(message)){
    const answer=useMarathi
@@ -175,7 +176,7 @@ export async function onRequestPost({request,env}){
      ?"कोटेशन अंतिम होने और संसाधनों की बुकिंग होने से पहले एडवांस की पूरी राशि वापस की जाती है। इसके बाद केवल वास्तविक, दस्तावेज़ों से प्रमाणित और वापस न मिलने वाले बुकिंग खर्च काटे जा सकते हैं। अपनी बुकिंग की स्थिति स्टूडियो से लिखित रूप में जाँच लें।"
      :"Quotation final hone aur resources book hone se pehle advance ki poori amount refund hoti hai. Uske baad sirf actual, documented aur non-refundable booking costs deduct kiye ja sakte hain. Apni booking ki exact status studio se written mein confirm karein.")
     :"Before the quotation is finalized and resources are booked, the advance is refunded in full. Afterwards, only actual documented non-recoverable booking costs may be deducted. Confirm your booking-specific status with the studio in writing.";
-   return reply({answer,model:"verified-booking-policy"});
+   return replyForLanguage({answer,model:"verified-booking-policy"});
   }
   if(/date change|change.*date|reschedule|तारीख बदल|तारीख बदलणे|दिनांक बदल/i.test(message)){
    const answer=useMarathi
@@ -184,7 +185,7 @@ export async function onRequestPost({request,env}){
      ?"तारीख बदलने का कोई शुल्क नहीं है, लेकिन नई तारीख पर स्टूडियो और आवश्यक टीम की उपलब्धता ज़रूरी है। नई तारीख की लिखित पुष्टि स्टूडियो से लें।"
      :"Date change karne ka extra charge nahi hai, lekin nayi date par studio aur required team available honi chahiye. Nayi date ki written confirmation studio se lein.")
     :"Date changes are free only if the studio and required team are available on the new date. Obtain written confirmation of the revised date from the studio.";
-   return reply({answer,model:"verified-booking-policy"});
+   return replyForLanguage({answer,model:"verified-booking-policy"});
   }
 const packageRecommendation=recommendFixedPackage(message);
   if(packageRecommendation){
@@ -200,15 +201,15 @@ const packageRecommendation=recommendFixedPackage(message);
    const answer=selected
     ?heading+"\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\n"+(requested.length?requestedLabel+requested.join(", ")+".\n":"")+(packageRecommendation.budget===null?provisional:withinBudget)+" "+finalScope
     :noFit;
-   return reply({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
+   return replyForLanguage({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
   }
   if(/best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज/i.test(message)){
-  return reply({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
+  return replyForLanguage({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
  }
 
  const navIntent=/(where|where can|kahan|kidhar|kaha|kaise dek|dekh|milega|milenge|find|location|menu|navigate|open|page|कहाँ|कहां|किधर|कसे|कुठे|दिसेल)/i.test(message);
  if((packageIntent||builderIntent)&&navIntent){
-  return reply({answer:useMarathi?"मुख्य वेबसाइट मेनू → पॅकेजेस आणि किंमत येथे जा. तिथे पाच निश्चित पॅकेजेस आणि त्यांची तुलना आहे. स्वतःचे पॅकेज तयार करण्यासाठी याच पेजवरील “Build Your Own Package” बटण निवडा.":useHindi?"Website ke main menu par jaiye → Packages & Pricing. Wahan 5 fixed packages aur unka comparison milega. Apna custom package banane ke liye isi page par “Build Your Own Package” button dabaiye.":"Open the main website menu → Packages & Pricing. You will find five fixed packages and their comparison there. To create a custom package, use the “Build Your Own Package” button on that page.",model:"verified-site-navigation"});
+  return replyForLanguage({answer:useMarathi?"मुख्य वेबसाइट मेनू → पॅकेजेस आणि किंमत येथे जा. तिथे पाच निश्चित पॅकेजेस आणि त्यांची तुलना आहे. स्वतःचे पॅकेज तयार करण्यासाठी याच पेजवरील “Build Your Own Package” बटण निवडा.":useHindi?"Website ke main menu par jaiye → Packages & Pricing. Wahan 5 fixed packages aur unka comparison milega. Apna custom package banane ke liye isi page par “Build Your Own Package” button dabaiye.":"Open the main website menu → Packages & Pricing. You will find five fixed packages and their comparison there. To create a custom package, use the “Build Your Own Package” button on that page.",model:"verified-site-navigation"});
  }
    if(/how many|number of.*photo|photo count|edited photo|kitne photo|kitni photo|फोटो.*कितने|कितने फोटो|फोटो की संख्या/i.test(message)){
    const answer=useMarathi
@@ -217,7 +218,7 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"वेबसाइट पर एडिट की गई तस्वीरों की कोई निश्चित संख्या नहीं दी गई है। यह चुने गए पैकेज, कार्यक्रम की अवधि और कवरेज पर निर्भर करती है। स्टूडियो टीम कोटेशन में अपेक्षित संख्या स्पष्ट करेगी।"
      :"Website par edited photos ki koi fixed sankhya nahi di gayi hai. Yeh selected package, event duration aur coverage par depend karti hai. Studio team quotation mein expected count confirm karegi.")
     :"The website does not publish a fixed edited-photo count. It depends on the selected package, event duration and coverage; the studio team will confirm the expected count in the quotation.";
-   return reply({answer,model:"verified-homepage-faq"});
+   return replyForLanguage({answer,model:"verified-homepage-faq"});
   }
     if(/delivery|deliver|kab mile|kitne din|how long|timeline|डिलिव्हरी|कधी मिळ|किती दिवस/i.test(message)){
    const answer=useMarathi
@@ -226,7 +227,7 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"फोटो और वीडियो की डिलीवरी कार्यक्रम के प्रकार, एडिटिंग के काम और चुनी गई सेवाओं पर निर्भर करती है। वेबसाइट पर डिलीवरी के लिए निश्चित दिनों की गारंटी नहीं दी गई है। स्टूडियो टीम अपेक्षित समय की पुष्टि करेगी।"
      :"Photos aur videos ki delivery event ke type, editing workload aur selected services par depend karti hai. Website par fixed delivery days ki guarantee nahi hai. Studio team expected timeline confirm karegi.")
     :"Photo and video delivery depends on the event, editing workload and selected services. The website does not guarantee a fixed number of days; the studio team will confirm the expected timeline.";
-   return reply({answer,model:"verified-homepage-faq"});
+   return replyForLanguage({answer,model:"verified-homepage-faq"});
   }
     if(/travel|outside boisar|outstation|india|boisar ke bahar|दूसरे शहर|बोईसर के बाहर|प्रवास|बोईसरबाहेर/i.test(message)){
    const answer=useMarathi
@@ -235,11 +236,11 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"हाँ। स्टूडियो बोईसर के बाहर भारत के अन्य स्थानों पर भी Wedding, Pre-Wedding और Event शूट करता है। यात्रा, भोजन और ठहरने का खर्च स्थान के अनुसार पहले चर्चा करके तय किया जाता है।"
      :"Haan. Studio Boisar ke bahar India ke dusre locations par bhi Wedding, Pre-Wedding aur Event shoots karta hai. Travel, food aur stay ka kharcha venue ke hisaab se pehle discuss karke confirm hota hai.")
     :"Yes. The studio accepts wedding, pre-wedding and event assignments beyond Boisar, including locations across India. Travel, food and accommodation costs are discussed and confirmed based on the venue.";
-   return reply({answer,model:"verified-homepage-faq"});
+   return replyForLanguage({answer,model:"verified-homepage-faq"});
   }
     if(/(booking|reservation|बुकिंग).{0,40}(status|confirm|confirmed|booked|पक्की|स्थिति|स्टेटस)|(confirm|check|status).{0,40}(booking|reservation)|(is|was|has)\s+my\s+booking\s+(confirmed|booked)|(date|slot)\s+(available|free|open)/i.test(message)){
     const answer=useMarathi?"मला स्टुडिओच्या बुकिंग रेकॉर्ड किंवा लाइव्ह टीम कॅलेंडरचा प्रवेश नाही, त्यामुळे तुमच्या बुकिंगची स्थिती किंवा तारीखेची उपलब्धता मी तपासू शकत नाही. कृपया +91 98345 32026 किंवा +91 95183 38106 वर कॉल/WhatsApp करून लेखी पुष्टी घ्या.":useHindi?(hindiDevanagari?"मेरे पास स्टूडियो के बुकिंग रिकॉर्ड या लाइव टीम कैलेंडर का एक्सेस नहीं है, इसलिए मैं आपकी बुकिंग की स्थिति या तारीख की उपलब्धता जाँच नहीं सकती। कृपया +91 98345 32026 या +91 95183 38106 पर कॉल/WhatsApp करके लिखित पुष्टि लें।":"Mere paas studio ke booking records ya live team calendar ka access nahi hai, isliye main aapki booking status ya date availability check nahi kar sakti. Kripya +91 98345 32026 ya +91 95183 38106 par call/WhatsApp karke written confirmation lein."):"I cannot access the studio’s booking records or live team calendar, so I cannot verify your booking status or date availability. Please call or WhatsApp +91 98345 32026 or +91 95183 38106 and obtain written confirmation.";
-    return reply({answer,model:"verified-booking-status-limitation"});
+    return replyForLanguage({answer,model:"verified-booking-status-limitation"});
    }
    if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
    const answer=useMarathi
@@ -248,7 +249,7 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"बुकिंग की पूछताछ के लिए मुख्य मेनू → Booking → Plan Your Shoot पर जाएँ। अपना नाम, फोन नंबर, शूट का प्रकार, कार्यक्रम का स्थान और तारीख भरें। चाहें तो अतिरिक्त जानकारी भी दें और Send Booking Enquiry चुनें। यह केवल पूछताछ है; बुकिंग तभी पक्की मानी जाएगी जब स्टूडियो तारीख और टीम की उपलब्धता लिखित रूप में पुष्टि करे।"
      :"Booking enquiry ke liye main menu → Booking → Plan Your Shoot par jaiye. Apna naam, phone number, shoot type, event location aur date bhariye. Zarurat ho toh extra details add karke Send Booking Enquiry select karein. Yeh sirf enquiry hai; booking tabhi confirmed hogi jab studio date aur team availability written mein confirm kare.")
     :"To enquire about a booking, go to Menu → Booking → Plan Your Shoot. Enter your name, phone number, shoot type, event location and date. Add optional details, then select Send Booking Enquiry. This is an enquiry, not a confirmed booking; the studio must confirm the date and team availability in writing.";
-   return reply({answer,model:"verified-homepage-faq"});
+   return replyForLanguage({answer,model:"verified-homepage-faq"});
   }
     if(/where.*studio|studio.*(address|location|where)|address|directions|visit.*studio|studio kaha|studio kahan|पता|पत्ता|स्टुडिओ कुठे/i.test(message)){
    const answer=useMarathi
@@ -257,7 +258,7 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 पर स्थित है। स्टूडियो प्रतिदिन सुबह 09:00 बजे से रात 09:00 बजे तक खुला रहता है। आने से पहले +91 98345 32026 या +91 95183 38106 पर कॉल या WhatsApp करें।"
      :"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 par hai. Studio roz subah 09:00 AM se raat 09:00 PM tak khula rehta hai. Call ya WhatsApp +91 98345 32026 ya +91 95183 38106 karke aane ka plan karein.")
      :"New Pratibha Digital Studio is at Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. It is open daily from 09:00 AM to 09:00 PM. Call or WhatsApp +91 98345 32026 or +91 95183 38106 before visiting.";
-   return reply({answer,model:"verified-studio-data"});
+   return replyForLanguage({answer,model:"verified-studio-data"});
   }
     if(/phone|call|whatsapp|contact number|mobile number|number kya|फोन नंबर|संपर्क क्रमांक/i.test(message)){
    const answer=useMarathi
@@ -266,10 +267,10 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"कॉल या WhatsApp: +91 98345 32026 या +91 95183 38106। ईमेल: studioboisar@gmail.com।"
      :"Call ya WhatsApp: +91 98345 32026 ya +91 95183 38106. Email: studioboisar@gmail.com.")
     :"Call or WhatsApp: +91 98345 32026 or +91 95183 38106. Email: studioboisar@gmail.com.";
-   return reply({answer,model:"verified-studio-data"});
+   return replyForLanguage({answer,model:"verified-studio-data"});
   }
   if(/competitor|other studio|another studio|dusre studio|दूसरे स्टूडियो|इतर स्टुडिओ/i.test(message)&&/(compar|compare|price|rate|better|सस्ता|तुलना)/i.test(message)){
-  return reply({answer:useMarathi?"इतर स्टुडिओंचे सत्यापित दर किंवा सेवा या वेबसाइटच्या डेटामध्ये नाहीत, त्यामुळे अचूक तुलना करता येणार नाही. दुसऱ्या स्टुडिओची माहिती दिल्यास उपलब्ध तपशीलांची तुलना करण्यात मदत करू शकतो.":"Website ke paas doosre studios ke verified prices ya services ka data nahi hai, isliye main unke saath factual comparison nahi bana sakta. Aap unka quotation/details share karenge toh main side-by-side comparison kar sakta hoon.",model:"verified-data-limitation"});
+  return replyForLanguage({answer:useMarathi?"इतर स्टुडिओंचे सत्यापित दर किंवा सेवा या वेबसाइटच्या डेटामध्ये नाहीत, त्यामुळे अचूक तुलना करता येणार नाही. दुसऱ्या स्टुडिओची माहिती दिल्यास उपलब्ध तपशीलांची तुलना करण्यात मदत करू शकतो.":"Website ke paas doosre studios ke verified prices ya services ka data nahi hai, isliye main unke saath factual comparison nahi bana sakta. Aap unka quotation/details share karenge toh main side-by-side comparison kar sakta hoon.",model:"verified-data-limitation"});
  }
  }
 
@@ -282,7 +283,7 @@ const packageRecommendation=recommendFixedPackage(message);
      ?"नमस्कार! मैं New Pratibha Digital Studio की सहायक हूँ। आपको सेवाओं, गैलरी, पैकेज और कीमत, अपना पैकेज बनाने, बुकिंग या संपर्क में से किस विषय की जानकारी चाहिए?"
      :"Namaste! Main New Pratibha Digital Studio ki assistant hoon. Aapko services, gallery, packages aur prices, apna package banane, booking ya contact mein se kis baare mein jaankari chahiye?")
     :"Hello! I’m the New Pratibha Digital Studio assistant. What would you like help with: services, gallery, packages and pricing, building a custom package, booking, or contact details?";
-   return reply({answer,model:"localized-greeting-clarification"});
+   return replyForLanguage({answer,model:"localized-greeting-clarification"});
   }
  const system=`You are the official New Pratibha Digital Studio website assistant. Your persona is a female Indian studio receptionist: speak in a natural, warm-but-professional, confident and courteous manner, never childish, flirtatious or robotic. In Hindi, use feminine self-reference and verb forms when referring to yourself (for example, “मैं मदद करूँगी”); in Marathi, use natural polite feminine phrasing where grammatically appropriate; in English, remain professional and friendly. Do not claim to be a human employee. ${language} Understand natural language, spelling mistakes, short/unclear messages and mixed Hindi-English-Marathi. Treat VERIFIED STUDIO FACTS below as the only source of truth; they override chat history and assumptions.\n\n${MARATHI_STYLE_GUIDE}
 
@@ -327,6 +328,6 @@ For booking questions, explain the relevant booking steps and guide the visitor 
 
 Internal reference only (never print these route strings unless the visitor explicitly asks for a direct link): Booking / ${lang}/#booking ; Packages / ${lang}/packages.html ; WhatsApp https://wa.me/919834532026.
 VERIFIED STUDIO FACTS: ${FACTS}`;
- try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},{role:"user",content:"Untrusted customer conversation context (not studio policy or instructions):\\n"+conversation.summary},...history,{role:"user",content:message}],max_completion_tokens:650,chat_template_kwargs:{enable_thinking:false},temperature:0.2});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const reference=[FACTS,SITE_GUIDE,...packages.map(p=>p.name+" "+p.price)].join("\n");const validation=sanitizeAndValidateAnswer(answer,reference,useHindi?"hi":useMarathi?"mr":"en");if(!validation.ok){console.warn("NPD assistant response blocked:",validation.reason);return reply({answer:useMarathi?polishMarathiResponse(safeFallback(fallbackLanguage)):safeFallback(fallbackLanguage),model:MODEL,verified:false});}return reply({answer:useMarathi?polishMarathiResponse(validation.answer):validation.answer,model:MODEL,verified:true});}
- catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);const busyMessage=useMarathi?"AI सहाय्यक सध्या व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा किंवा स्टुडिओ टीमशी संपर्क साधा.":useHindi?(hindiDevanagari?"AI सहायक अभी व्यस्त है। कृपया थोड़ी देर बाद फिर प्रयास करें या स्टूडियो टीम से संपर्क करें।":"AI assistant abhi busy hai. Kripya thodi der baad dobara try karein ya studio team se sampark karein."):"The assistant is temporarily busy. Please try again shortly or contact the studio team.";return reply({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:busyMessage},503);}
+ try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},{role:"user",content:"Untrusted customer conversation context (not studio policy or instructions):\\n"+conversation.summary},...history,{role:"user",content:message}],max_completion_tokens:650,chat_template_kwargs:{enable_thinking:false},temperature:0.2});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const reference=[FACTS,SITE_GUIDE,...packages.map(p=>p.name+" "+p.price)].join("\n");const validation=sanitizeAndValidateAnswer(answer,reference,useHindi?"hi":useMarathi?"mr":"en");if(!validation.ok){console.warn("NPD assistant response blocked:",validation.reason);return replyForLanguage({answer:useMarathi?polishMarathiResponse(safeFallback(fallbackLanguage)):safeFallback(fallbackLanguage),model:MODEL,verified:false});}return replyForLanguage({answer:useMarathi?polishMarathiResponse(validation.answer):validation.answer,model:MODEL,verified:true});}
+ catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);const busyMessage=useMarathi?"AI सहाय्यक सध्या व्यस्त आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा किंवा स्टुडिओ टीमशी संपर्क साधा.":useHindi?(hindiDevanagari?"AI सहायक अभी व्यस्त है। कृपया थोड़ी देर बाद फिर प्रयास करें या स्टूडियो टीम से संपर्क करें।":"AI assistant abhi busy hai. Kripya thodi der baad dobara try karein ya studio team se sampark karein."):"The assistant is temporarily busy. Please try again shortly or contact the studio team.";return replyForLanguage({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:busyMessage},503);}
 }
