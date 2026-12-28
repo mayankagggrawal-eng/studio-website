@@ -35,7 +35,7 @@ export async function detectRepeatedMessage(request, env, message) {
   const now = Date.now();
   const window = Math.floor(now / 60000);
   const key = `assistant:duplicate:${window}:${fingerprint}`;
-  const kv = env.ASSISTANT_RATE_LIMIT;
+  const kv = env.NPD_ASSISTANT_RATE_LIMIT || env.ASSISTANT_RATE_LIMIT;
   let count;
   if (kv && typeof kv.get === "function" && typeof kv.put === "function") {
     try {
