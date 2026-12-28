@@ -30,7 +30,10 @@ export function estimateBuildYourOwn(message){
  const items=[],missing=[];
  const segments=text.split(/\s+(?:and|plus|और|तथा)\s+|[,;]+/i).map(part=>part.trim()).filter(Boolean);
  for(const [service,pattern] of Object.entries(SERVICE_PATTERNS)){
-  const matchingSegments=segments.filter(part=>pattern.test(part));
+  const matchingSegments=segments.filter(part=>
+   pattern.test(part) &&
+   !(service==="photography" && SERVICE_PATTERNS.candid.test(part))
+  );
   for(const segment of matchingSegments){
    const tiers=RATES[service],tier=Object.keys(tiers).find(key=>TIER_PATTERNS[key]?.test(segment));
    const selectedTier=tier||(Object.keys(tiers).length===1?Object.keys(tiers)[0]:null);
