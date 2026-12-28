@@ -176,19 +176,39 @@ catch(error){const message=error.name==="AbortError"?(lang==="hi"?"जवाब 
 form.addEventListener("submit",e=>{e.preventDefault();send();});
 words.quick.forEach(q=>{const b=make("button","",q);b.type="button";b.addEventListener("click",()=>send(q));quick.append(b);});
 const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-let recorder=null,recordingStream=null,recordingTimer=null;
+let recorder=null,recordingStream=null,recordingTimer=null,activeRecognition=null;
 async function transcribeRecording(blob){
  status.textContent=words.transcribing;
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),30000);
  try{
   const formData=new FormData();
-  formData.append("audio",blob,"voice-recording.webm");
+  const type=(blob.type||"audio/webm").split(";")[0].toLowerCase();
+  const extension=type==="audio/ogg"?"ogg":type==="audio/mp4"?"mp4":type==="audio/wav"?"wav":type==="audio/mpeg"?"mp3":"webm";
+  formData.append("audio",blob,"voice-recording."+extension);
   formData.append("language",lang);
-  const response=await fetch("/api/assistant",{method:"POST",body:formData});
-  const data=await response.json();
-  if(!response.ok||!data.text)throw new Error(data.message||words.voiceFailed);
-  input.value=data.text.trim();
-  send(data.text.trim());
- }catch(error){status.textContent=error.message||words.voiceFailed;}
+  const response=await fetch("/api/assistant",{method:"POST",body:formData,signal:controller.signal});
+  let data;
+  try{data=await response.json();}catch{throw new Error(words.voiceFailed);}
+  if(response.status===429){
+   const wait=Number(response.headers.get("Retry-After")||0);
+   throw new Error((data.message||words.voiceFailed)+(wait>0?" ("+wait+"s)": ""));
+  }
+  if(!response.ok||typeof data.text!=="string"||!data.text.trim())throw new Error(data.message||words.voiceFailed);
+  const transcript=data.text.trim();
+  input.value=transcript;
+  send(transcript);
+ }catch(error){
+  status.textContent=error.name==="AbortError"?words.voiceFailed:(error.message||words.voiceFailed);
+ }finally{clearTimeout(timeout);}
+}
+function cleanupRecording(expectedRecorder){
+ clearTimeout(recordingTimer);
+ if(expectedRecorder&&recorder!==expectedRecorder)return;
+ if(recordingStream){recordingStream.getTracks().forEach(track=>track.stop());recordingStream=null;}
+ mic.classList.remove("is-recording");
+ mic.disabled=false;
+ recorder=null;
 }
 async function startRecording(){
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent=words.unsupported;return;}
@@ -196,49 +216,83 @@ async function startRecording(){
   status.textContent=words.permission;
   mic.disabled=true;
   recordingStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-  const mime=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
-  recorder=mime?new MediaRecorder(recordingStream,{mimeType:mime}):new MediaRecorder(recordingStream);
-  const activeRecorder=recorder;
+  const supported=["audio/webm;codecs=opus","audio/ogg;codecs=opus","audio/mp4"].find(type=>MediaRecorder.isTypeSupported(type));
+  const activeRecorder=supported?new MediaRecorder(recordingStream,{mimeType:supported}):new MediaRecorder(recordingStream);
+  recorder=activeRecorder;
   const chunks=[];
   activeRecorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-  activeRecorder.onerror=()=>{status.textContent=words.voiceFailed;if(activeRecorder.state==="recording")activeRecorder.stop();};
+  activeRecorder.onerror=()=>{
+   status.textContent=words.voiceFailed;
+   try{if(activeRecorder.state!=="inactive")activeRecorder.stop();}catch{cleanupRecording(activeRecorder);}
+  };
   activeRecorder.onstop=()=>{
-   clearTimeout(recordingTimer);
    const blob=new Blob(chunks,{type:activeRecorder.mimeType||"audio/webm"});
-   cleanupRecording();
-   if(!blob.size){status.textContent=words.voiceFailed;return;}
-   if(blob.size>1900000){status.textContent=words.voiceFailed;return;}
+   cleanupRecording(activeRecorder);
+   if(!blob.size||blob.size>1900000){status.textContent=words.voiceFailed;return;}
    transcribeRecording(blob);
   };
-  recorder.start(250);
+  activeRecorder.start(250);
   mic.disabled=false;
   mic.classList.add("is-recording");
   status.textContent=words.recording;
-  recordingTimer=setTimeout(()=>{if(recorder&&recorder.state==="recording")recorder.stop();},20000);
+  recordingTimer=setTimeout(()=>{
+   if(recorder===activeRecorder&&activeRecorder.state==="recording"){
+    status.textContent=words.transcribing;
+    try{activeRecorder.stop();}catch{cleanupRecording(activeRecorder);status.textContent=words.voiceFailed;}
+   }
+  },20000);
  }catch(error){
   cleanupRecording();
-  status.textContent=error?.name==="NotAllowedError"||error?.name==="PermissionDeniedError"?words.permission:words.voiceFailed;
+  status.textContent=["NotAllowedError","PermissionDeniedError","SecurityError"].includes(error?.name)?words.permission:words.voiceFailed;
  }
 }
-function cleanupRecording(){
- clearTimeout(recordingTimer);
- if(recordingStream){recordingStream.getTracks().forEach(track=>track.stop());recordingStream=null;}
- mic.classList.remove("is-recording");
- mic.disabled=false;
- recorder=null;
-}
 mic.addEventListener("click",()=>{
- if(recorder&&recorder.state==="recording"){mic.disabled=true;recorder.stop();return;}
+ if(recorder&&recorder.state==="recording"){
+  mic.disabled=true;
+  try{recorder.stop();}catch{cleanupRecording(recorder);status.textContent=words.voiceFailed;}
+  return;
+ }
+ if(activeRecognition){try{activeRecognition.stop();}catch{}activeRecognition=null;mic.disabled=false;return;}
  if(Recognition){
   try{
    const rec=new Recognition();
+   activeRecognition=rec;
+   let finished=false;
    rec.lang=lang==="hi"?"hi-IN":lang==="mr"?"mr-IN":"en-IN";
-   rec.interimResults=false;rec.maxAlternatives=1;mic.disabled=true;status.textContent=words.recording;
-   rec.onresult=e=>{const transcript=e.results?.[0]?.[0]?.transcript||"";if(transcript){input.value=transcript;status.textContent="";send(transcript);}else{status.textContent=words.voiceFailed;mic.disabled=false;}};
-   rec.onerror=()=>{mic.disabled=false;status.textContent=words.voiceFailed;};
-   rec.onend=()=>{mic.disabled=false;if(status.textContent===words.recording)status.textContent="";};
+   rec.interimResults=false;rec.maxAlternatives=1;
+   mic.disabled=true;status.textContent=words.recording;
+   rec.onresult=e=>{
+    const transcript=e.results?.[0]?.[0]?.transcript?.trim()||"";
+    finished=true;
+    activeRecognition=null;
+    mic.disabled=false;
+    if(transcript){input.value=transcript;status.textContent="";send(transcript);}
+    else status.textContent=words.voiceFailed;
+   };
+   rec.onerror=e=>{
+    if(finished)return;
+    finished=true;
+    activeRecognition=null;
+    mic.disabled=false;
+    // Browser speech recognition can fail because its online service is unavailable.
+    // For those failures, use the independent MediaRecorder + Whisper route.
+    if(["network","no-speech","service-not-allowed"].includes(e?.error)&&navigator.mediaDevices?.getUserMedia&&window.MediaRecorder){
+     startRecording();
+    }else{
+     status.textContent=e?.error==="not-allowed"||e?.error==="service-not-allowed"?words.permission:words.voiceFailed;
+    }
+   };
+   rec.onend=()=>{
+    if(activeRecognition===rec)activeRecognition=null;
+    mic.disabled=false;
+    if(!finished&&status.textContent===words.recording)status.textContent="";
+   };
    rec.start();
-  }catch{mic.disabled=false;startRecording();}
+  }catch{
+   activeRecognition=null;
+   mic.disabled=false;
+   startRecording();
+  }
  }else startRecording();
 });
 })();
