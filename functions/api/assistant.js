@@ -110,21 +110,23 @@ export async function onRequestPost({request,env}){
   return reply({answer,model:"verified-package-data"});
  }
 
- if(priceIntent&&/(drone|cinematic|instagram reel|\breel\b|\bled\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
-  const introRate=useHindi?"Is service ke website par do alag pricing contexts hain:":useMarathi?"या सेवेचे वेबसाइटवर दोन वेगवेगळे दर-संदर्भ आहेत:":"The website publishes two different pricing contexts for this service:";
-  let detail="";
-  if(/drone/i.test(message))detail="Add-on: ₹12,000/day. Build Your Own calculator: ₹8,000/day.";
-  else if(/cinematic/i.test(message))detail="Add-on Cinematic Wedding Film: ₹18,000/day. Build Your Own calculator: ₹12,000/day.";
-  else if(/instagram|\breel\b/i.test(message))detail="Add-on: Standard ₹5,000/reel, Premium ₹10,000/reel. Build Your Own calculator: Standard ₹6,000/reel, Premium ₹8,000/reel.";
-  else if(/\bled\b/i.test(message))detail="Add-on: ₹15,000/day. Build Your Own calculator (8×12 ft): ₹15,000/day. Custom larger sizes are quoted separately.";
-  else if(/photography only/i.test(message))detail="Add-on Photography Only: ₹6,000/day. Build Your Own calculator: Standard ₹6,000/day, Professional ₹9,000/day.";
-  else if(/videography only/i.test(message))detail="Add-on Videography Only: ₹7,000/day. Build Your Own calculator: Standard ₹7,000/day, Professional ₹10,000/day.";
-  else if(/live streaming/i.test(message))detail="Add-on: ₹10,000/day. Build Your Own calculator: ₹6,000/day.";
-  else if(/video editing/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event.";
-  else if(/album/i.test(message))detail="Build Your Own calculator: Standard ₹10,000/event, Premium ₹15,000/event. Album size, format, copies and sheet count are agreed separately.";
-  return reply({answer:introRate+"\n"+detail+"\n"+(useHindi?"Aap Add-on rate pooch rahe hain ya Build Your Own calculator ka rate?":useMarathi?"तुम्हाला Add-on दर हवा आहे की Build Your Own calculator चा दर?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate."),model:"verified-price-context"});
- }
- const estimate=estimateBuildYourOwn(message);
+ if(priceIntent&&/(drone|cinematic|instagram reel|\\breel\\b|\\bled\\b|photography only|videography only|live streaming|video editing|album)/i.test(message)&&!builderIntent&&!/add.?on|extra service/i.test(message)){
+   const introRate=useHindi?"इस सेवा के लिए वेबसाइट पर दो अलग-अलग दरें दी गई हैं:":useMarathi?"या सेवेसाठी वेबसाइटवर दोन वेगवेगळे दर दिले आहेत:":"The website publishes two different pricing contexts for this service:";
+   const label=useHindi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कैलकुलेटर",standard:"स्टैंडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिन",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकार का शुल्क अलग से तय होगा।",album:"एल्बम का आकार, फॉर्मेट, कॉपी और शीट की संख्या अलग से तय की जाती है।"}:useMarathi?{addon:"अतिरिक्त सेवा",calculator:"Build Your Own कॅल्क्युलेटर",standard:"स्टँडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम",day:"प्रति दिवस",reel:"प्रति रील",event:"प्रति कार्यक्रम",custom:"कस्टम आकाराचे शुल्क स्वतंत्रपणे निश्चित केले जाते.",album:"अल्बमचा आकार, फॉरमॅट, प्रती आणि शीटची संख्या स्वतंत्रपणे ठरवली जाते."}:{addon:"Add-on",calculator:"Build Your Own calculator",standard:"Standard",professional:"Professional",premium:"Premium",day:"per day",reel:"per reel",event:"per event",custom:"Custom sizes are quoted separately.",album:"Album size, format, copies and sheet count are agreed separately."};
+   let detail="";
+   if(/drone/i.test(message))detail=label.addon+": ₹12,000 "+label.day+". "+label.calculator+": ₹8,000 "+label.day+".";
+   else if(/cinematic/i.test(message))detail=label.addon+" Cinematic Wedding Film: ₹18,000 "+label.day+". "+label.calculator+": ₹12,000 "+label.day+".";
+   else if(/instagram|\\breel\\b/i.test(message))detail=label.addon+": "+label.standard+" ₹5,000 / "+label.reel+", "+label.premium+" ₹10,000 / "+label.reel+". "+label.calculator+": "+label.standard+" ₹6,000 / "+label.reel+", "+label.premium+" ₹8,000 / "+label.reel+".";
+   else if(/\\bled\\b/i.test(message))detail=label.addon+": ₹15,000 "+label.day+". "+label.calculator+" (8×12 ft): ₹15,000 "+label.day+". "+label.custom;
+   else if(/photography only/i.test(message))detail=label.addon+" Photography Only: ₹6,000 "+label.day+". "+label.calculator+": "+label.standard+" ₹6,000 "+label.day+", "+label.professional+" ₹9,000 "+label.day+".";
+   else if(/videography only/i.test(message))detail=label.addon+" Videography Only: ₹7,000 "+label.day+". "+label.calculator+": "+label.standard+" ₹7,000 "+label.day+", "+label.professional+" ₹10,000 "+label.day+".";
+   else if(/live streaming/i.test(message))detail=label.addon+": ₹10,000 "+label.day+". "+label.calculator+": ₹6,000 "+label.day+".";
+   else if(/video editing/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+".";
+   else if(/album/i.test(message))detail=label.calculator+": "+label.standard+" ₹10,000 "+label.event+", "+label.premium+" ₹15,000 "+label.event+". "+label.album;
+   const clarify=useHindi?"आप अतिरिक्त सेवा की दर पूछ रहे हैं या Build Your Own कैलकुलेटर की?":useMarathi?"तुम्हाला अतिरिक्त सेवेचा दर हवा आहे की Build Your Own कॅल्क्युलेटरचा?":"Please specify whether you mean the add-on rate or the Build Your Own calculator rate.";
+   return reply({answer:introRate+"\\n"+detail+"\\n"+clarify,model:"verified-price-context"});
+  }
+  const estimate=estimateBuildYourOwn(message);
  if(estimate){
   const serviceNames=useHindi?{photography:"फोटोग्राफी",videography:"वीडियोग्राफी",candid:"कैंडिड फोटोग्राफी",cinematic:"सिनेमैटिक फिल्म",drone:"ड्रोन कवरेज",led:"LED स्क्रीन (8×12 फीट)",liveStreaming:"लाइव स्ट्रीमिंग",reel:"इंस्टाग्राम रील",videoEditing:"वीडियो एडिटिंग",album:"एल्बम"}:useMarathi?{photography:"फोटोग्राफी",videography:"व्हिडिओग्राफी",candid:"कॅन्डिड फोटोग्राफी",cinematic:"सिनेमॅटिक फिल्म",drone:"ड्रोन कव्हरेज",led:"LED स्क्रीन (8×12 फूट)",liveStreaming:"लाईव्ह स्ट्रीमिंग",reel:"इन्स्टाग्राम रील",videoEditing:"व्हिडिओ एडिटिंग",album:"अल्बम"}:{photography:"Photography",videography:"Videography",candid:"Candid Photography",cinematic:"Cinematic Film",drone:"Drone Coverage",led:"LED Screen (8×12 ft)",liveStreaming:"Live Streaming",reel:"Instagram Reel",videoEditing:"Video Editing",album:"Album"};
   const tierNames=useHindi?{standard:"स्टैंडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम"}:useMarathi?{standard:"स्टँडर्ड",professional:"प्रोफेशनल",premium:"प्रीमियम"}:{standard:"Standard",professional:"Professional",premium:"Premium"};
@@ -143,9 +145,14 @@ export async function onRequestPost({request,env}){
   return reply({answer:(useHindi?"Build Your Own Package calculator ke rates ye hain:":useMarathi?"Build Your Own Package कॅल्क्युलेटरचे दर:":"Build Your Own Package calculator rates:")+"\n"+lines.join("\n")+"\nCustom LED size ka extra charge is estimate mein included nahi hota; studio se separately confirm hota hai. Ye calculator rates published add-on rates se alag hain.",model:"verified-package-data"});
  }
  if(/add.?on|extra service|अतिरिक्त सेवा|अॅड.?ऑन/i.test(message)){
-  return reply({answer:(useHindi?"Website par listed add-on rates:":useMarathi?"वेबसाइटवरील अतिरिक्त सेवांचे दर:":"Published add-on rates:")+" Cinematic Wedding Film ₹18,000/day; Drone ₹12,000/day; Instagram Reel ₹5,000 Standard / ₹10,000 Premium per reel; LED Screen ₹15,000/day; Photography Only ₹6,000/day; Videography Only ₹7,000/day; Live Streaming ₹10,000/day. Dhyan rahe: Build Your Own calculator ke rates alag hain.",model:"verified-package-data"});
- }
- if(matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
+   const answer=useHindi
+    ?"वेबसाइट पर प्रकाशित अतिरिक्त सेवाओं की दरें:\\n- Cinematic Wedding Film: ₹18,000 प्रति दिन\\n- Drone: ₹12,000 प्रति दिन\\n- Instagram Reel: स्टैंडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\\n- LED Screen: ₹15,000 प्रति दिन\\n- Photography Only: ₹6,000 प्रति दिन\\n- Videography Only: ₹7,000 प्रति दिन\\n- Live Streaming: ₹10,000 प्रति दिन\\nध्यान दें: Build Your Own कैलकुलेटर की दरें इन अतिरिक्त सेवा दरों से अलग हैं।"
+    :useMarathi
+    ?"वेबसाइटवर प्रकाशित अतिरिक्त सेवांचे दर:\\n- Cinematic Wedding Film: ₹18,000 प्रति दिवस\\n- Drone: ₹12,000 प्रति दिवस\\n- Instagram Reel: स्टँडर्ड ₹5,000 / प्रीमियम ₹10,000 प्रति रील\\n- LED Screen: ₹15,000 प्रति दिवस\\n- Photography Only: ₹6,000 प्रति दिवस\\n- Videography Only: ₹7,000 प्रति दिवस\\n- Live Streaming: ₹10,000 प्रति दिवस\\nलक्षात ठेवा: Build Your Own कॅल्क्युलेटरचे दर या अतिरिक्त सेवा दरांपेक्षा वेगळे आहेत."
+    :"Published add-on rates:\\n- Cinematic Wedding Film: ₹18,000/day\\n- Drone: ₹12,000/day\\n- Instagram Reel: Standard ₹5,000 / Premium ₹10,000 per reel\\n- LED Screen: ₹15,000/day\\n- Photography Only: ₹6,000/day\\n- Videography Only: ₹7,000/day\\n- Live Streaming: ₹10,000/day\\nNote: Build Your Own calculator rates are different from these add-on rates.";
+   return reply({answer,model:"verified-package-data"});
+  }
+  if(matched&&(priceIntent||/(includ|kya milega|kya hai|details|benefit|फायदे|समाविष्ट|मिळतं|मिळते)/i.test(message))){
   const p=packages.find(x=>x.name===matched);
   return reply({answer:p.name+" — "+p.price+" / package.\n"+(useHindi?"Ismein ye coverage aur benefits hain: ":useMarathi?"यामध्ये या सेवा आणि फायदे आहेत: ":"Included coverage and benefits: ")+p.short+"\n"+(useHindi?"Final scope written quotation mein confirm hota hai.":"Final scope is confirmed in the written quotation."),model:"verified-package-data"});
  }
@@ -157,18 +164,22 @@ export async function onRequestPost({request,env}){
   return reply({answer:useMarathi?"पेमेंटच्या अटी: बुकिंगच्या वेळी 50%, कार्यक्रमाच्या दिवशी 40% आणि अंतिम डिलिव्हरीच्या वेळी 10% रक्कम द्यावी लागते. कोटेशन 15 दिवस वैध असते. तारीख आणि टीमची उपलब्धता स्टुडिओकडून लेखी निश्चित केली जाते.":useHindi?"भुगतान की शर्तें: बुकिंग के समय 50%, कार्यक्रम के दिन 40% और अंतिम डिलीवरी के समय 10% भुगतान करना होता है। कोटेशन 15 दिनों तक मान्य रहता है। तारीख और टीम की उपलब्धता स्टूडियो लिखित रूप में पक्का करता है।":"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The studio confirms date and team availability in writing.",model:"verified-package-data"});
  }
  const packageRecommendation=recommendFixedPackage(message);
- if(packageRecommendation){
-  const selected=packageRecommendation.selected;
-  const requested=packageRecommendation.featuresText;
-  const answer=selected
-   ?(useHindi?"## Aapke liye package recommendation\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n":useMarathi?"## तुमच्यासाठी पॅकेज शिफारस\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n":"## Package recommendation\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n")+
-    (requested.length?(useHindi?"Aapne ye services maangi hain: ":"Aapne ye services maangi hain: ")+requested.join(", ")+".\\n":"")+
-    (packageRecommendation.budget===null?(useHindi?"Yeh provisional suggestion hai; budget aur event details confirm karne par recommendation badal sakti hai.":useMarathi?"ही प्राथमिक शिफारस आहे; बजेट आणि कार्यक्रमाचे तपशील मिळाल्यावर ती बदलू शकते.":"This is a provisional suggestion; the recommendation may change once your budget and event details are confirmed."):(useHindi?"Aapke bataye budget ke andar yeh sabse feature-rich fixed package hai jo requested coverage ko include karta hai.":useMarathi?"तुम्ही सांगितलेल्या बजेटमध्ये आवश्यक कव्हरेज समाविष्ट करणारे हे सर्वाधिक सुविधा असलेले निश्चित पॅकेज आहे.":"Within your stated budget, this is the most feature-rich fixed package that covers the requested services."))+
-    (useHindi?" Final scope written quotation mein confirm hoga.":useMarathi?" अंतिम सेवा लेखी कोटेशनमध्ये निश्चित होतील.":" Final scope is confirmed in the written quotation.")
-   :(useHindi?"Aapke budget mein requested services cover karne wala fixed package available nahi dikh raha. In services ke liye kam se kam "+packageRecommendation.minimumRequired+" package chahiye. Budget badhayein ya Build Your Own Package se selected services ka estimate banayein.":useMarathi?"तुमच्या बजेटमध्ये मागितलेल्या सेवा समाविष्ट करणारे निश्चित पॅकेज उपलब्ध नाही. या सेवांसाठी किमान "+packageRecommendation.minimumRequired+" पॅकेज आवश्यक आहे. बजेट वाढवा किंवा Build Your Own Package मधून अंदाज तयार करा.":"No fixed package within your stated budget covers all the requested services. The minimum matching package is "+packageRecommendation.minimumRequired+". Increase the budget or use Build Your Own Package to estimate selected services.");
-  return reply({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
- }
- if(/best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज/i.test(message)){
+  if(packageRecommendation){
+   const selected=packageRecommendation.selected;
+   const featureNames=useHindi?{candid:"कैंडिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कवरेज",cinematic:"सिनेमैटिक कवरेज",liveStreaming:"लाइव स्ट्रीमिंग"}:useMarathi?{candid:"कॅन्डिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कव्हरेज",cinematic:"सिनेमॅटिक कव्हरेज",liveStreaming:"लाईव्ह स्ट्रीमिंग"}:{candid:"Candid photography",led:"LED screen",drone:"Drone coverage",cinematic:"Cinematic coverage",liveStreaming:"Live streaming"};
+   const requested=packageRecommendation.features.map(key=>featureNames[key]||key);
+   const heading=useHindi?"## आपके लिए पैकेज की सिफारिश":useMarathi?"## तुमच्यासाठी पॅकेजची शिफारस":"## Package recommendation";
+   const requestedLabel=useHindi?"आपने ये सेवाएँ मांगी हैं: ":useMarathi?"तुम्ही या सेवा मागितल्या आहेत: ":"You requested: ";
+   const provisional=useHindi?"यह शुरुआती सुझाव है। बजट और कार्यक्रम की पूरी जानकारी मिलने पर सिफारिश बदल सकती है।":useMarathi?"ही प्राथमिक शिफारस आहे. बजेट आणि कार्यक्रमाची संपूर्ण माहिती मिळाल्यावर शिफारस बदलू शकते.":"This is a provisional suggestion. The recommendation may change after confirming your budget and event details.";
+   const withinBudget=useHindi?"आपके बताए बजट में, मांगी गई सेवाओं को शामिल करने वाला यह सबसे अधिक सुविधाओं वाला निश्चित पैकेज है।":useMarathi?"तुम्ही सांगितलेल्या बजेटमध्ये मागितलेल्या सेवा समाविष्ट करणारे हे सर्वाधिक सुविधा असलेले निश्चित पॅकेज आहे.":"Within your stated budget, this is the most feature-rich fixed package that includes the requested services.";
+   const finalScope=useHindi?"अंतिम सेवाएँ और कवरेज लिखित कोटेशन में तय होंगे।":useMarathi?"अंतिम सेवा आणि कव्हरेज लेखी कोटेशनमध्ये निश्चित केले जातील.":"Final services and coverage will be confirmed in the written quotation.";
+   const noFit=useHindi?"आपके बजट में मांगी गई सभी सेवाओं को शामिल करने वाला कोई निश्चित पैकेज उपलब्ध नहीं है। इन सेवाओं के लिए कम से कम "+packageRecommendation.minimumRequired+" पैकेज चाहिए। आप बजट बढ़ा सकते हैं या Build Your Own Package से चुनी हुई सेवाओं का अनुमान बनवा सकते हैं।":useMarathi?"तुमच्या बजेटमध्ये मागितलेल्या सर्व सेवा समाविष्ट करणारे निश्चित पॅकेज उपलब्ध नाही. या सेवांसाठी किमान "+packageRecommendation.minimumRequired+" पॅकेज आवश्यक आहे. तुम्ही बजेट वाढवू शकता किंवा Build Your Own Package मधून निवडलेल्या सेवांचा अंदाज घेऊ शकता.":"No fixed package within your stated budget covers all requested services. The minimum matching package is "+packageRecommendation.minimumRequired+". You can increase the budget or use Build Your Own Package to estimate selected services.";
+   const answer=selected
+    ?heading+"\\n**"+selected.name+" — ₹"+selected.price.toLocaleString("en-IN")+"**\\n"+(requested.length?requestedLabel+requested.join(", ")+".\\n":"")+(packageRecommendation.budget===null?provisional:withinBudget)+" "+finalScope
+    :noFit;
+   return reply({answer,model:"verified-package-recommendation",recommendation:packageRecommendation});
+  }
+  if(/best package|which package|kaunsa.*package|kaun.*package|सबसे अच्छा|कौन सा पैकेज|कोणते पॅकेज/i.test(message)){
   return reply({answer:useHindi?"Website par Luxury ko studio recommendation ke roop mein highlight kiya gaya hai. Lekin aapke liye sahi package event ke din, required coverage aur budget par depend karega.":useMarathi?"वेबसाइटवर Luxury हे स्टुडिओचे शिफारस केलेले पॅकेज आहे. योग्य पॅकेज कार्यक्रमाचे दिवस, आवश्यक सेवा आणि बजेटवर अवलंबून आहे.":"The website highlights Luxury as the studio recommendation. The right package for you still depends on event days, required coverage and budget.",model:"verified-package-data"});
  }
 
