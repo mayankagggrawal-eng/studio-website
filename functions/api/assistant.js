@@ -79,36 +79,13 @@ export async function onRequestPost({request,env}){
  const intro=useMarathi?"वेबसाइटवरील अचूक माहिती:":useHindi?"Website par di gayi exact jankari:":"Exact information published on the website:";
  if(supportedDeterministicLanguage){
  if(comparisonIntent&&(packageIntent||matched||(/studio/i.test(message)&&!/(other|another|competitor|dusre|दूसरे|इतर)/i.test(message)))){
-  const rows=useMarathi?[
-   "फोटो + व्हिडिओ: सर्व पॅकेजमध्ये 2 दिवस; Essential/Classic मध्ये Traditional आणि Premium पुढील पॅकेजमध्ये Professional.",
-   "Candid: Essential — नाही; Classic — 1 दिवस; Premium — 1 दिवस; Luxury — 2 दिवस; Signature Elite — 2 दिवस.",
-   "LED: Essential — नाही; Classic — 1 स्क्रीन/1 दिवस; Premium — 1 स्क्रीन/2 दिवस; Luxury — 1 स्क्रीन/2 दिवस; Signature Elite — 2 स्क्रीन/2 दिवस.",
-   "Drone: Essential/Classic — नाही; Premium/Luxury — 1 दिवस; Signature Elite — 2 दिवस.",
-   "Cinematic: Essential/Classic — नाही; Premium — 1 दिवस; Luxury/Signature Elite — 2 दिवस.",
-   "Live streaming: Essential/Classic/Premium — नाही; Luxury/Signature Elite — 2 दिवस.",
-   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
-  ]:useHindi?[
-   "Photo + Video: sabhi packages mein 2 din; Essential/Classic mein Traditional aur Premium se aage Professional.",
-   "Candid: Essential — nahi; Classic — 1 din; Premium — 1 din; Luxury — 2 din; Signature Elite — 2 din.",
-   "LED: Essential — nahi; Classic — 1 screen/1 din; Premium — 1 screen/2 din; Luxury — 1 screen/2 din; Signature Elite — 2 screens/2 din.",
-   "Drone: Essential/Classic — nahi; Premium/Luxury — 1 din; Signature Elite — 2 din.",
-   "Cinematic: Essential/Classic — nahi; Premium — 1 din; Luxury/Signature Elite — 2 din.",
-   "Live Streaming: Essential/Classic/Premium — nahi; Luxury/Signature Elite — 2 din.",
-   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
-  ]:[
-   "Photo + video: 2 days in all packages; Essential/Classic are Traditional, Premium and above are Professional.",
-   "Candid: Essential — not included; Classic — 1 day; Premium — 1 day; Luxury — 2 days; Signature Elite — 2 days.",
-   "LED: Essential — not included; Classic — 1 screen/1 day; Premium — 1 screen/2 days; Luxury — 1 screen/2 days; Signature Elite — 2 screens/2 days.",
-   "Drone: Essential/Classic — not included; Premium/Luxury — 1 day; Signature Elite — 2 days.",
-   "Cinematic: Essential/Classic — not included; Premium — 1 day; Luxury/Signature Elite — 2 days.",
-   "Live streaming: Essential/Classic/Premium — not included; Luxury/Signature Elite — 2 days.",
-   "Album: Essential/Classic — Standard; Premium — Premium; Luxury — Luxury; Signature Elite — Royal Edition."
-  ];
-  const heading=useMarathi?{title:"## पॅकेज तुलना",price:"### किंमतीतील फरक",coverage:"### कव्हरेजची तुलना",gaps:"### काय समाविष्ट नाही",best:"### मुख्य फायदे",recommend:"### शिफारस"}:useHindi?{title:"## पैकेज की तुलना",price:"### कीमतों का अंतर",coverage:"### कवरेज की तुलना",gaps:"### क्या शामिल नहीं है",best:"### मुख्य लाभ",recommend:"### सुझाव"}:{title:"## Package Comparison",price:"### Price Difference",coverage:"### Coverage Comparison",gaps:"### Missing Features",best:"### Key Advantages",recommend:"### Recommendation"};
-  const prices=packages.map(p=>p.name+" — "+p.price);
-  const gaps=useMarathi?["Essential मध्ये Candid, LED, Drone, Cinematic आणि Live Streaming नाही.","Classic मध्ये Drone, Cinematic आणि Live Streaming नाही.","Premium मध्ये Live Streaming नाही."]:useHindi?["Essential mein Candid, LED, Drone, Cinematic aur Live Streaming nahi hain.","Classic mein Drone, Cinematic aur Live Streaming nahi hain.","Premium mein Live Streaming included nahi hai."]:["Essential does not include candid, LED, drone, cinematic coverage or live streaming.","Classic does not include drone, cinematic coverage or live streaming.","Premium does not include live streaming."];
-  const advantages=useMarathi?["Luxury: 2 दिवस Candid, Cinematic आणि Live Streaming; वेबसाइटवर स्टुडिओची शिफारस.","Signature Elite: 2 LED स्क्रीन/दिवस, 2 दिवस Drone आणि Royal Edition album."]:useHindi?["Luxury: 2 din Candid, 2 din Cinematic aur 2 din Live Streaming; website ise studio recommendation batati hai.","Signature Elite: 2 LED screens/day, 2 din Drone aur Royal Edition album."]:["Luxury: 2 days of candid, cinematic and live streaming; marked as the studio recommendation.","Signature Elite: 2 LED screens per day, 2 days of drone coverage and a Royal Edition album."];
-  const answer=[heading.title,heading.price,...prices,heading.coverage,...rows,heading.gaps,...gaps,heading.best,...advantages,heading.recommend,(useMarathi?"Luxury ही स्टुडिओची शिफारस आहे; मात्र योग्य पर्याय तुमचे बजेट आणि आवश्यक कव्हरेज यावर अवलंबून आहे.":useHindi?"Website Luxury ko recommend karti hai, lekin sahi package aapke budget aur required coverage par depend karta hai.":"Luxury is the studio recommendation, but the right choice depends on your budget and required coverage."),useMarathi?"अंतिम कव्हरेज लेखी कोटेशनमध्ये निश्चित होते.":useHindi?"Final coverage written quotation mein confirm hoti hai.":"Final coverage is confirmed in the written quotation."].join("\n");
+  const selectedPackages=packages.filter(p=>message.toLowerCase().includes(p.name.toLowerCase()));
+  const comparedPackages=selectedPackages.length>=2?selectedPackages:packages;
+  const rows=comparedPackages.map(p=>p.name+": "+p.short);
+  const heading=useMarathi?"## पॅकेज तुलना":useHindi?"## पैकेज की तुलना":"## Package Comparison";
+  const priceHeading=useMarathi?"### किंमत":useHindi?"### कीमत":"### Prices";
+  const prices=comparedPackages.map(p=>p.name+" — "+p.price);
+  const answer=[heading,priceHeading,...prices,"### "+(useMarathi?"कव्हरेज":useHindi?"कवरेज":"Included coverage"),...rows,(useMarathi?"अंतिम कव्हरेज लेखी कोटेशनमध्ये निश्चित होते.":useHindi?"अंतिम कवरेज लिखित कोटेशन में तय होता है।":"Final coverage is confirmed in the written quotation.")].join("\n");
   return reply({answer,model:"verified-package-data"});
  }
 
@@ -259,7 +236,11 @@ const packageRecommendation=recommendFixedPackage(message);
     :"Yes. The studio accepts wedding, pre-wedding and event assignments beyond Boisar, including locations across India. Travel, food and accommodation costs are discussed and confirmed based on the venue.";
    return reply({answer,model:"verified-homepage-faq"});
   }
-    if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
+    if(/(booking|reservation|बुकिंग).*(status|confirm|confirmed|पक्की|स्थिति|स्टेटस)|(is|was|has)\\s+my\\s+booking\\s+(confirmed|booked)|(date|slot)\\s+(available|free|open)/i.test(message)){
+    const answer=useMarathi?"मला स्टुडिओच्या बुकिंग रेकॉर्ड किंवा लाइव्ह टीम कॅलेंडरचा प्रवेश नाही, त्यामुळे तुमच्या बुकिंगची स्थिती किंवा तारीखेची उपलब्धता मी तपासू शकत नाही. कृपया +91 98345 32026 किंवा +91 95183 38106 वर कॉल/WhatsApp करून लेखी पुष्टी घ्या.":useHindi?(hindiDevanagari?"मेरे पास स्टूडियो के बुकिंग रिकॉर्ड या लाइव टीम कैलेंडर का एक्सेस नहीं है, इसलिए मैं आपकी बुकिंग की स्थिति या तारीख की उपलब्धता जाँच नहीं सकती। कृपया +91 98345 32026 या +91 95183 38106 पर कॉल/WhatsApp करके लिखित पुष्टि लें।":"Mere paas studio ke booking records ya live team calendar ka access nahi hai, isliye main aapki booking status ya date availability check nahi kar sakti. Kripya +91 98345 32026 ya +91 95183 38106 par call/WhatsApp karke written confirmation lein."):"I cannot access the studio’s booking records or live team calendar, so I cannot verify your booking status or date availability. Please call or WhatsApp +91 98345 32026 or +91 95183 38106 and obtain written confirmation.";
+    return reply({answer,model:"verified-booking-status-limitation"});
+   }
+   if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
    const answer=useMarathi
     ?"बुकिंगची चौकशी करण्यासाठी मुख्य मेनू → Booking → Plan Your Shoot येथे जा. नाव, फोन नंबर, शूटचा प्रकार, कार्यक्रमाचे ठिकाण आणि तारीख भरा. हवे असल्यास अतिरिक्त माहिती द्या आणि Send Booking Enquiry निवडा. ही फक्त चौकशी आहे; स्टुडिओकडून तारीख आणि टीमची उपलब्धता लेखी निश्चित झाल्यावरच बुकिंग निश्चित समजा."
     :useHindi?(hindiDevanagari
@@ -270,11 +251,11 @@ const packageRecommendation=recommendFixedPackage(message);
   }
     if(/where.*studio|studio.*(address|location|where)|address|directions|visit.*studio|studio kaha|studio kahan|पता|पत्ता|स्टुडिओ कुठे/i.test(message)){
    const answer=useMarathi
-    ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. स्टुडिओ दररोज सकाळी 09:00 ते रात्री 09:00 पर्यंत सुरू असतो. भेट देण्यापूर्वी कॉल किंवा WhatsApp करा."
+    ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. स्टुडिओ दररोज सकाळी 09:00 ते रात्री 09:00 पर्यंत सुरू असतो. भेट देण्यापूर्वी +91 98345 32026 किंवा +91 95183 38106 वर कॉल किंवा WhatsApp करा."
     :useHindi?(hindiDevanagari
-     ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 पर स्थित है। स्टूडियो प्रतिदिन सुबह 09:00 बजे से रात 09:00 बजे तक खुला रहता है। आने से पहले कॉल या WhatsApp कर लें।"
-     :"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 par hai. Studio roz subah 09:00 AM se raat 09:00 PM tak khula rehta hai. Aane se pehle call ya WhatsApp kar lein.")
-    :"New Pratibha Digital Studio is at Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. It is open daily from 09:00 AM to 09:00 PM. Please call or WhatsApp before visiting.";
+     ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 पर स्थित है। स्टूडियो प्रतिदिन सुबह 09:00 बजे से रात 09:00 बजे तक खुला रहता है। आने से पहले +91 98345 32026 या +91 95183 38106 पर कॉल या WhatsApp करें।"
+     :"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 par hai. Studio roz subah 09:00 AM se raat 09:00 PM tak khula rehta hai. Call ya WhatsApp +91 98345 32026 ya +91 95183 38106 karke aane ka plan karein.")
+     :"New Pratibha Digital Studio is at Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. It is open daily from 09:00 AM to 09:00 PM. Call or WhatsApp +91 98345 32026 or +91 95183 38106 before visiting.";
    return reply({answer,model:"verified-studio-data"});
   }
     if(/phone|call|whatsapp|contact number|mobile number|number kya|फोन नंबर|संपर्क क्रमांक/i.test(message)){
