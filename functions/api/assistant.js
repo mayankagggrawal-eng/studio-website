@@ -4,6 +4,7 @@ import { classifyIntents } from "./assistant/intents.js";
 import { buildConversationContext } from "./assistant/context.js";
 import { estimateBuildYourOwn } from "./assistant/calculator.js";
 import { recommendFixedPackage } from "./assistant/recommendation.js";
+import { sanitizeAndValidateAnswer, safeFallback } from "./assistant/validation.js";
 
 const MODEL="@cf/zai-org/glm-4.7-flash";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
@@ -218,6 +219,6 @@ For booking questions, explain the relevant booking steps and guide the visitor 
 
 Internal reference only (never print these route strings unless the visitor explicitly asks for a direct link): Booking / ${lang}/#booking ; Packages / ${lang}/packages.html ; WhatsApp https://wa.me/919834532026.
 VERIFIED STUDIO FACTS: ${FACTS}`;
- try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:650,chat_template_kwargs:{enable_thinking:false},temperature:0.2});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const cleanAnswer=answer.trim().replace(/https?\s*:\s*\/\s*\/[^\s<>()]+/gi,"").replace(/www\s*\.[^\s<>()]+/gi,"").replace(/\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi,"").replace(/\b(?:pages\/)?(?:en|hi|mr)\/[a-z0-9_-]+\.html(?:#[^\s]*)?/gi,"").replace(/\s*\(\s*\)\s*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();return reply({answer:cleanAnswer,model:MODEL});}
+ try{const result=await env.AI.run(MODEL,{messages:[{role:"system",content:system},...history,{role:"user",content:message}],max_completion_tokens:650,chat_template_kwargs:{enable_thinking:false},temperature:0.2});const answer=result&&(result.response||result.output_text||result.result||result.choices?.[0]?.message?.content);if(typeof answer!=="string"||!answer.trim())throw new Error("Empty AI response");const reference=[FACTS,SITE_GUIDE,...packages.map(p=>p.name+" "+p.price)].join("\n");const validation=sanitizeAndValidateAnswer(answer,reference,useHindi?"hi":useMarathi?"mr":"en");if(!validation.ok){console.warn("NPD assistant response blocked:",validation.reason);return reply({answer:safeFallback(useHindi?"hi":useMarathi?"mr":"en"),model:MODEL,verified:false});}return reply({answer:validation.answer,model:MODEL,verified:true});}
  catch(err){console.error("NPD assistant Workers AI error:",err?.name,err?.message);return reply({error:"AI_TEMPORARILY_UNAVAILABLE",diagnostic:String(err?.message||err?.name||"Unknown AI error").slice(0,180),message:"AI assistant abhi busy hai. Thodi der baad try karein ya WhatsApp par team se baat karein."},503);}
 }
