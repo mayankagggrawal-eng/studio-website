@@ -42,10 +42,13 @@ export function recommendFixedPackage(message){
  if(budget===null&&features.length===0)return null;
  let minimum=0;
  const requirements=[];
+ const segments=text.split(/\\s+(?:and|plus|और|तथा)\\s+|[,;]+/i).map(part=>part.trim()).filter(Boolean);
  for(const feature of features){
   let level=feature==="candid"?1:feature==="led"?1:feature==="drone"?2:feature==="cinematic"?2:3;
-  const days=requestedQuantity(text,"day");
-  const screens=requestedQuantity(text,"screen");
+  const pattern=FEATURE_PATTERNS[feature];
+  const segment=segments.find(part=>pattern.test(part))||text;
+  const days=requestedQuantity(segment,"day");
+  const screens=requestedQuantity(segment,"screen");
   if(feature==="drone"&&days>=2)level=4;
   if(feature==="cinematic"&&days>=2)level=3;
   if(feature==="liveStreaming")level=3;
