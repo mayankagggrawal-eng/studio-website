@@ -51,11 +51,27 @@ function stopSpeech(){
  if(activeSpeakButton){updateSpeakButton(activeSpeakButton,"idle");activeSpeakButton=null;}
  activeUtterance=null;
 }
+let cachedVoices=[];
+function refreshVoices(){if("speechSynthesis" in window)cachedVoices=window.speechSynthesis.getVoices()||[];}
+if("speechSynthesis" in window){refreshVoices();window.speechSynthesis.addEventListener?.("voiceschanged",refreshVoices);}
 function chooseFemaleVoice(locale){
- const voices=window.speechSynthesis.getVoices(),base=locale.split("-")[0].toLowerCase();
+ const voices=cachedVoices.length?cachedVoices:window.speechSynthesis.getVoices();
+ const base=locale.split("-")[0].toLowerCase();
  const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
- const femaleName=/(female|woman|zira|aria|jenny|samantha|susan|hazel|heera|kalpana|swara|aarohi|aditi|priya|lekha|anjali|saanvi|siri|tessa|eva|lucia|paulina|helena|sabina|katja|petra|elsa|amala|linda|monica|sara)/i;
+ const femaleName=/(female|woman|zira|aria|jenny|samantha|susan|hazel|heera|kalpana|swara|aarohi|aditi|priya|lekha|anjali|saanvi|siri|tessa|eva|lucia|paulina|helena|sabina|katja|petra|elsa|amala|linda|monica|sara|neerja|veena|raveena|google हिन्दी|google hindi|microsoft.*(female|zira|aria|jenny))/i;
  return matching.find(v=>v.gender==="female")||matching.find(v=>femaleName.test(v.name))||null;
+}
+function splitSpeech(text){
+ const clean=String(text||"").replace(/\s+/g," ").trim();
+ if(clean.length<=220)return [clean];
+ const sentences=clean.match(/[^.!?।]+[.!?।]?/g)||[clean],chunks=[];
+ let current="";
+ for(const sentence of sentences){
+  const part=sentence.trim();if(!part)continue;
+  if((current+" "+part).trim().length>220&&current){chunks.push(current.trim());current=part;}else current=(current+" "+part).trim();
+ }
+ if(current)chunks.push(current);
+ return chunks.length?chunks:[clean];
 }
 function speakText(text,button){
  if(!("speechSynthesis" in window))return;
@@ -65,13 +81,22 @@ function speakText(text,button){
   return;
  }
  stopSpeech();
+ refreshVoices();
  const locale=detectSpeechLocale(text),voice=chooseFemaleVoice(locale);
- if(!voice){status.textContent="A female voice for "+locale+" is not available in this browser. Add a female voice for this language in your device settings.";return;}
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.voice=voice;utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.04;
- activeSpeakButton=button;activeUtterance=utterance;updateSpeakButton(button,"playing");
- utterance.onend=utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;}};
- window.speechSynthesis.speak(utterance);
+ if(!voice){status.textContent="No verified female "+locale+" voice is available on this device. Try Chrome or install a female voice for this language in Windows voice settings.";return;}
+ const chunks=splitSpeech(text);
+ activeSpeakButton=button;updateSpeakButton(button,"playing");
+ const speakNext=index=>{
+  if(activeSpeakButton!==button)return;
+  if(index>=chunks.length){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;return;}
+  const utterance=new SpeechSynthesisUtterance(chunks[index]);
+  utterance.voice=voice;utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.04;
+  activeUtterance=utterance;
+  utterance.onend=()=>speakNext(index+1);
+  utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;status.textContent="Audio playback stopped. Please try Listen again.";}}
+  window.speechSynthesis.speak(utterance);
+ };
+ speakNext(0);
 }
 const add=(text,who)=>{
  const b=make("div","npd-ai-msg "+who,text);
