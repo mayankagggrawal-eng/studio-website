@@ -1,7 +1,7 @@
 // Request-scoped conversation context. No persistent storage or cross-visitor memory.
 const MAX_HISTORY_MESSAGES=8;
 const MAX_MESSAGE_CHARS=900;
-const FOLLOW_UP=/^(and|also|what about|how about|that|this|same|it|there|then|aur|or|iska|uska|yeh|woh|iske|uske|kitna|phir|तो|और|इसका|उसका|ये|वो|कितना|कितने|काय|आणि|त्याचे|याचे|ते|मग)\b/i;
+const FOLLOW_UP=/^(?:and|also|what about|how about|that|this|same|it|there|then|aur|or|iska|uska|yeh|woh|iske|uske|kitna|phir|तो|और|इसका|उसका|ये|वो|कितना|कितने|काय|आणि|त्याचे|याचे|ते|मग)(?=$|[\s,.!?])/i;
 const PACKAGE_NAMES=["Signature Elite","Essential","Classic","Premium","Luxury"];
 function cleanText(value){
  if(typeof value!=="string")return "";
