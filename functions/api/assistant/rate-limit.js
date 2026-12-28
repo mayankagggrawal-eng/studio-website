@@ -75,10 +75,21 @@ export async function enforceAssistantRateLimit(request, env, kind = "text") {
     }
     if (!allowed) return { allowed: false, retryAfter: Math.max(1, (window + 1) * rule.seconds - Math.floor(now / 1000)) };
   }
-  // Keep the local fallback map bounded against unbounded unique keys.
+  // Bound isolate memory without clearing every active bucket at once.
+  // This remains a best-effort fallback: isolate-local state is not globally atomic.
   if (localBuckets.size > 5000) {
-    for (const [key, value] of localBuckets) if (value.expiresAt <= now) localBuckets.delete(key);
-    if (localBuckets.size > 5000) localBuckets.clear();
+    for (const [key, value] of localBuckets) {
+      if (value.expiresAt <= now) localBuckets.delete(key);
+    }
+    if (localBuckets.size > 5000) {
+      const targetSize = 4000;
+      const iterator = localBuckets.keys();
+      while (localBuckets.size > targetSize) {
+        const oldest = iterator.next();
+        if (oldest.done) break;
+        localBuckets.delete(oldest.value);
+      }
+    }
   }
   return { allowed: true, persistent: !!kv };
 }
