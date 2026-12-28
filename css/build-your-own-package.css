@@ -1205,3 +1205,129 @@
  #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(5){grid-column:2 / span 2}
  #main-content.npd-packages .pkg-grid>.pkg-card:nth-child(6){grid-column:4 / span 2}
 }
+
+
+/* High-visibility budget consultation card shown immediately after the calculated price. */
+#main-content.npd-packages .npd-build-offer-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ gap:16px!important;
+}
+#main-content.npd-packages .npd-build-contact-card{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ gap:12px!important;
+ width:100%!important;
+ padding:clamp(20px,3vw,30px)!important;
+ overflow:hidden!important;
+ border:2px solid #d9b875!important;
+ border-radius:8px!important;
+ background:
+  radial-gradient(ellipse at 100% 0%,rgba(217,184,117,.19),transparent 44%),
+  linear-gradient(125deg,#211a0e 0%,#0b0b09 58%,#191309 100%)!important;
+ box-shadow:0 12px 36px rgba(0,0,0,.34),0 0 0 4px rgba(217,184,117,.09),inset 0 1px rgba(255,255,255,.08)!important;
+ animation:npdBudgetAttention 2.8s ease-in-out 2;
+}
+#main-content.npd-packages .npd-build-contact-card:before{
+ content:"₹  ?"!important;
+ position:absolute!important;
+ top:14px!important;
+ right:18px!important;
+ display:grid!important;
+ place-items:center!important;
+ width:48px!important;
+ height:48px!important;
+ border:1px solid rgba(239,215,162,.65)!important;
+ border-radius:50%!important;
+ color:#f1d99e!important;
+ background:rgba(217,184,117,.1)!important;
+ font:800 16px/1 Inter,Arial,sans-serif!important;
+}
+#main-content.npd-packages .npd-build-contact-eyebrow{
+ display:inline-flex!important;
+ align-self:flex-start!important;
+ max-width:calc(100% - 58px)!important;
+ padding:7px 10px!important;
+ border:1px solid rgba(241,217,158,.55)!important;
+ background:rgba(217,184,117,.12)!important;
+ color:#f4d995!important;
+ font:900 10px/1.45 Inter,Arial,sans-serif!important;
+ letter-spacing:.09em!important;
+}
+#main-content.npd-packages .npd-build-contact-card h4{
+ max-width:760px!important;
+ margin:0!important;
+ color:#fff3d9!important;
+ font:700 clamp(27px,4vw,40px)/1.08 "Cormorant Garamond",Georgia,serif!important;
+}
+#main-content.npd-packages .npd-build-contact-card>p{
+ max-width:780px!important;
+ margin:0!important;
+ color:#f0e5d2!important;
+ font:500 15px/1.7 Inter,Arial,sans-serif!important;
+}
+#main-content.npd-packages .npd-build-contact-card .npd-build-contact-hint{
+ padding:10px 12px!important;
+ border-left:3px solid #d9b875!important;
+ background:rgba(255,255,255,.055)!important;
+ color:#e9d5aa!important;
+ font-size:12px!important;
+ font-weight:700!important;
+ line-height:1.6!important;
+}
+#main-content.npd-packages .npd-build-contact-actions{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+ margin-top:2px!important;
+}
+#main-content.npd-packages .npd-build-contact-trigger{
+ min-height:54px!important;
+ padding:12px 14px!important;
+ border:1px solid #e6c982!important;
+ border-radius:4px!important;
+ background:linear-gradient(110deg,#a77d35,#f0d99b 52%,#b48b46)!important;
+ color:#17120a!important;
+ font:900 12px/1.4 Inter,Arial,sans-serif!important;
+ letter-spacing:.045em!important;
+ box-shadow:0 7px 20px rgba(190,148,65,.2)!important;
+}
+#main-content.npd-packages .npd-build-contact-trigger:hover,
+#main-content.npd-packages .npd-build-contact-trigger:focus-visible{
+ filter:brightness(1.08)!important;
+ transform:translateY(-1px)!important;
+ outline:2px solid #fff0c2!important;
+ outline-offset:3px!important;
+}
+#main-content.npd-packages .npd-build-contact-numbers{
+ display:grid!important;
+ gap:7px!important;
+ margin-top:8px!important;
+}
+#main-content.npd-packages .npd-build-contact-numbers a{
+ display:block!important;
+ padding:11px 14px!important;
+ border:1px solid rgba(230,201,130,.42)!important;
+ background:#15120c!important;
+ color:#f4e5c4!important;
+ text-align:center!important;
+ font-weight:800!important;
+}
+@keyframes npdBudgetAttention{
+ 0%,100%{box-shadow:0 12px 36px rgba(0,0,0,.34),0 0 0 4px rgba(217,184,117,.09),inset 0 1px rgba(255,255,255,.08)}
+ 50%{box-shadow:0 14px 40px rgba(0,0,0,.4),0 0 0 7px rgba(217,184,117,.18),0 0 28px rgba(217,184,117,.18),inset 0 1px rgba(255,255,255,.08)}
+}
+@media(max-width:600px){
+ #main-content.npd-packages .npd-build-contact-card{padding:20px 16px!important;gap:11px!important}
+ #main-content.npd-packages .npd-build-contact-card:before{top:13px!important;right:13px!important;width:39px!important;height:39px!important;font-size:13px!important}
+ #main-content.npd-packages .npd-build-contact-eyebrow{font-size:9px!important;letter-spacing:.045em!important}
+ #main-content.npd-packages .npd-build-contact-card h4{font-size:30px!important;max-width:calc(100% - 4px)!important}
+ #main-content.npd-packages .npd-build-contact-card>p{font-size:13px!important;line-height:1.65!important}
+ #main-content.npd-packages .npd-build-contact-actions{grid-template-columns:1fr!important}
+ #main-content.npd-packages .npd-build-contact-trigger{min-height:52px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #main-content.npd-packages .npd-build-contact-card{animation:none!important}
+ #main-content.npd-packages .npd-build-contact-trigger{transition:none!important}
+}
