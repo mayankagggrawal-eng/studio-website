@@ -3,17 +3,17 @@ const ROMAN_HINDI = new Set([
  "kya","kahan","kidhar","kaise","kitna","kitne","kitni","batao","btao","hai","hain",
  "chahiye","mujhe","mera","meri","apna","milenge","milega","milegi","mili","karna",
  "karo","mein","me","aur","ya","sasta","mehenga","farak","antar","tulna","aap",
- "aapko","aapka","aapki","kaisa","kaisi","kab","kyun","kyunki","kripya","dhanyavaad","namaste","madad"
+ "aapko","aapka","aapki","kaisa","kaisi","kab","kyun","kyunki","kripya","dhanyavaad","namaste","namaskar","madad"
 ]);
 const ROMAN_MARATHI = new Set([
  "kay","kasa","kashi","kuthe","kadhi","ahe","aahe","ahet","mala","tumhala","tumhi",
  "majha","maza","majhi","pahije","sanga","kiti","karaycha","karaychi","milnar",
  "milel","hoil","dhanyavaad","dhanyavad","aahet","tumcha","tumchi","tumche",
- "karu","kaay","nahi","barobar","kru"
+ "karu","kaay","nahi","barobar","kru","madat"
 ]);
 const MARATHI_SCRIPT_HINTS = /(आहे|आहेत|मला|तुम्हाला|तुम्ही|माझा|माझी|माझे|पाहिजे|सांगा|किती|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|कुठे|कधी|करायचे|धन्यवाद|होईल|नाही)/;
 const HINDI_SCRIPT_HINTS = /(है|हैं|मुझे|आपको|मेरा|मेरी|चाहिए|बताइए|बताओ|कितना|कितने|कहाँ|कैसे|कब|कीमत|मिलेगा|धन्यवाद|करें|करना)/;
-const ENGLISH_HINTS = /\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|shoot|studio|compare|details|about)\b/i;
+const ENGLISH_HINTS = /\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|shoot|studio|compare|details|about|help|info)\b/i;
 
 function scoreTokens(message, vocabulary) {
  const tokens = String(message || "").toLowerCase().match(/[a-z]+/g) || [];
