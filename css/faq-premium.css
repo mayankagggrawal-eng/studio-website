@@ -105,14 +105,3 @@
  .npd-faq-contact { padding:16px; }
  .npd-faq-contact a { width:100%; }
 }
-
-
-/* FAQ questions and answers: increase scanability without enlarging the visual frame. */
-html body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p){font-size:16px!important;line-height:1.8!important}
-html[lang="hi"] body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p),
-html[lang="mr"] body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p){font-size:17px!important;line-height:1.9!important}
-@media(max-width:700px){
- html body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p){font-size:16px!important;line-height:1.85!important}
- html[lang="hi"] body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p),
- html[lang="mr"] body :is(.npd-faq-heading>p,.npd-faq-question,.npd-faq-answer p,.npd-faq-contact p){font-size:17px!important;line-height:1.95!important}
-}
