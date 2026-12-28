@@ -1,12 +1,16 @@
 // Final response guardrails for model-generated answers. Deterministic replies are already sourced separately.
 const URL_PATTERN=/https?:\s*\/\s*\/[^\s<>()]+|www\s*\.[^\s<>()]+|\b(?:[a-z0-9-]+\.)+(?:com|in|net|org|io|dev|co)\b(?:\/[^\s<>()]*)?/gi;
 const INTERNAL_PATH_PATTERN=/\b(?:pages\/)?(?:en|hi|mr)\/[a-z0-9_-]+\.html(?:#[^\s]*)?/gi;
-const BOOKING_CLAIM_PATTERN=/\b(?:booking|date|slot)\s+(?:is\s+)?(?:confirmed|reserved|booked)\b|\b(?:confirmed|reserved|booked)\s+(?:your\s+)?(?:booking|date|slot)\b|\bpayment\s+(?:received|successful)\b|\bteam\s+(?:has\s+been\s+)?assigned\b|\b(enquiry|inquiry)\s+(?:has\s+been\s+)?submitted\b|बुकिंग\s+(?:कन्फर्म|पक्की)|तारीख\s+(?:बुक|कन्फर्म)/i;
+const BOOKING_CLAIM_PATTERN=/\b(?:booking|date|slot)\s+(?:is\s+)?(?:confirmed|reserved|booked)\b|\b(?:confirmed|reserved|booked)\s+(?:your\s+)?(?:booking|date|slot)\b|\bpayment\s+(?:received|successful)\b|\bteam\s+(?:has\s+been\s+)?assigned\b|\b(enquiry|inquiry)\s+(?:has\s+been\s+)?submitted\b|बुकिंग\s*(?:कन्फर्म|पक्की|हो\s*गई|हो\s*गयी)|(?:तारीख|डेट|स्लॉट)\s*(?:बुक|कन्फर्म|पक्का)|पेमेंट\s*(?:मिल\s*गया|प्राप्त)|बुकिंग\s*(?:झाली|निश्चित)|(?:तारीख|वेळ|स्लॉट)\s*(?:निश्चित|बुक)|पेमेंट\s*(?:मिळाले|प्राप्त)/i;
 function normalizeAmount(value){return String(value||"").replace(/[^0-9]/g,"");}
+const CURRENCY_BEFORE=/(?:₹|rs\.?\s*|inr\s*)([0-9][0-9,]*(?:\.\d+)?)/gi;
+const CURRENCY_AFTER=/([0-9][0-9,]*(?:\.\d+)?)\s*(?:rupees?|rs\.?|inr|रुप(?:ये|ए)?|रु\.?|रुपये)/gi;
 function trustedAmounts(reference){
  const amounts=new Set();
- const pattern=/(?:₹|rs\.?\s*|inr\s*)([0-9][0-9,]*(?:\.\d+)?)/gi;
- let match;while((match=pattern.exec(reference))!==null)amounts.add(normalizeAmount(match[1]));
+ for(const pattern of [CURRENCY_BEFORE,CURRENCY_AFTER]){
+  pattern.lastIndex=0;let match;
+  while((match=pattern.exec(reference))!==null)amounts.add(normalizeAmount(match[1]));
+ }
  return amounts;
 }
 export function sanitizeAndValidateAnswer(value,reference,language="en"){
@@ -14,8 +18,10 @@ export function sanitizeAndValidateAnswer(value,reference,language="en"){
  const original=value.trim();
  if(BOOKING_CLAIM_PATTERN.test(original))return {ok:false,reason:"unverified_booking_claim"};
  const amounts=trustedAmounts(reference);
- const currencyPattern=/(?:₹|rs\.?\s*|inr\s*)([0-9][0-9,]*(?:\.\d+)?)/gi;
- let match;while((match=currencyPattern.exec(original))!==null){if(!amounts.has(normalizeAmount(match[1])))return {ok:false,reason:"unverified_price"};}
+ for(const pattern of [CURRENCY_BEFORE,CURRENCY_AFTER]){
+  pattern.lastIndex=0;let match;
+  while((match=pattern.exec(original))!==null){if(!amounts.has(normalizeAmount(match[1])))return {ok:false,reason:"unverified_price"};}
+ }
  const clean=original.replace(URL_PATTERN,"").replace(INTERNAL_PATH_PATTERN,"").replace(/\s*\(\s*\)\s*/g," ").replace(/[ \t]{2,}/g," ").replace(/\s+([,.!?])/g,"$1").trim();
  if(!clean)return {ok:false,reason:"empty_after_sanitization"};
  return {ok:true,answer:clean};
