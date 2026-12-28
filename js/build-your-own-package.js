@@ -241,7 +241,7 @@ function openBuilder(){
   const contactEyebrow=document.createElement('span');contactEyebrow.className='npd-build-contact-eyebrow';
   contactEyebrow.textContent=hi?'रुकिए! कीमत ज़्यादा लग रही है?':mr?'थांबा! किंमत जास्त वाटतेय?':'WAIT! PRICE TOO HIGH?';
   const contactTitle=document.createElement('h4');
-  contactTitle.textContent=hi?'आपका बजट कितना है?':mr?'तुमचे बजेट किती आहे?':\"WHAT'S YOUR BUDGET?\";
+  contactTitle.textContent=hi?'आपका बजट कितना है?':mr?'तुमचे बजेट किती आहे?':'YOUR BUDGET?';
   const contactCopy=document.createElement('p');
   contactCopy.textContent=hi?'आपको ये सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम कुछ सेवाएँ कम या बदलकर आपके लिए दूसरा पैकेज देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे गरजेचे नाही. तुमचे बजेट सांगा. काही सेवा कमी किंवा बदलून तुमच्यासाठी दुसरे पॅकेज पाहू.':'You do not have to take every selected service. Tell us your budget. We can check whether removing or changing some services would make a better-fit package.';
   const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';
