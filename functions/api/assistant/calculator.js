@@ -28,7 +28,7 @@ export function estimateBuildYourOwn(message){
  const text=String(message||"").trim();
  if(!/(build your own|custom package|customi[sz]|apna package|khud.*package|calculator|अपना पैकेज|कस्टम पैकेज|स्वतः.*पॅकेज|मेरा पैकेज|मुझे.*package)/i.test(text))return null;
  const items=[],missing=[];
- const segments=text.split(/\\s+(?:and|plus|और|तथा)\\s+|[,;]+/i).map(part=>part.trim()).filter(Boolean);
+ const segments=text.split(/\s+(?:and|plus|और|तथा)\s+|[,;]+/i).map(part=>part.trim()).filter(Boolean);
  for(const [service,pattern] of Object.entries(SERVICE_PATTERNS)){
   const segment=segments.find(part=>pattern.test(part));
   if(!segment)continue;
