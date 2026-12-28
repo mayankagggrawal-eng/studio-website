@@ -39,8 +39,6 @@ function detectSpeechLocale(text){
   [/\b(halo|terima kasih|tolong|bagaimana|dimana|harga)\b/,"id-ID"]
  ];
  for(const [pattern,locale] of latin)if(has(pattern))return locale;
- if(lang==="hi")return "hi-IN";
- if(lang==="mr")return "mr-IN";
  return "en-IN";
 }
 function updateSpeakButton(button,state){
