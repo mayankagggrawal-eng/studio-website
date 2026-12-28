@@ -243,7 +243,7 @@ function openBuilder(){
   const contactTitle=document.createElement('h4');
   contactTitle.textContent=hi?'आपका बजट कितना है?':mr?'तुमचे बजेट किती आहे?':'YOUR BUDGET?';
   const contactCopy=document.createElement('p');
-  contactCopy.textContent=hi?'आपको ये सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम कुछ सेवाएँ कम या बदलकर आपके लिए दूसरा पैकेज देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे गरजेचे नाही. तुमचे बजेट सांगा. काही सेवा कमी किंवा बदलून तुमच्यासाठी दुसरे पॅकेज पाहू.':'You do not have to take every selected service. Tell us your budget. We can check whether removing or changing some services would make a better-fit package.';
+  contactCopy.textContent=hi?'आपको ये सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम कुछ सेवाएँ कम या बदलकर आपके लिए दूसरा पैकेज देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे गरजेचे नाही. तुमचे बजेट सांगा. काही सेवा कमी किंवा बदलून तुमच्यासाठी दुसरे पॅकेज पाहू.':'You do not have to take every selected service. Tell us your budget. We can adjust your selected services to better fit your budget.';
   const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';
   contactHint.textContent=hi?'जाने से पहले हमसे बात कर लें — आपके बजट में क्या हो सकता है, हम बता देंगे।':mr?'जाण्यापूर्वी आमच्याशी बोला — तुमच्या बजेटमध्ये काय शक्य आहे ते आम्ही सांगू.':'Talk to us before you leave. We’ll explain what may be possible within your budget.';
   const contactActions=document.createElement('div');contactActions.className='npd-build-contact-actions';
