@@ -19,7 +19,7 @@ GRAMMAR AND ADDRESS:
 - Avoid unnatural honorific overload, repetitive "महोदय/महोदया", and excessive exclamation marks.
 
 IDIOMATIC WORD CHOICE:
-- For a day-wish, use this exact preferred sentence: "तुमचा दिवस चांगला जावो." Do not use "आपला दिवस", "तुमचा दिवस छान जावो", "तुमचा दिवस शुभ जावो" or other variants. Use the preferred sentence only when a day-wish is genuinely appropriate; do not insert it into unrelated answers.
+- Never address the customer with "आपला दिवस" or any "आपला दिवस..." variation. If a day-wish is appropriate, the ONLY permitted wording is the exact sentence "तुमचा दिवस चांगला जावो." Do not use "तुमचा दिवस छान जावो", "तुमचा दिवस शुभ जावो" or any alternative. Do not append a day-wish to unrelated factual answers.
 - Use "नमस्कार" as a greeting when greeting is appropriate. Do not begin every answer with a greeting.
 - Use "कृपया" sparingly and naturally; "कृपया तपशील सांगा" / "कृपया संपर्क साधा" are acceptable.
 - For a wedding, prefer "लग्न" or "विवाहसोहळा" according to context; do not mechanically use formal Sanskrit words in every sentence.
@@ -54,5 +54,6 @@ export function polishMarathiResponse(value) {
   .replace(/तुमचाय/g, "तुमचा")
   .replace(/दिवस्स/g, "दिवस")
   .replace(/शुभ जय/g, "शुभ जावो")
-  .replace(/(?:आपला|तुमचा) दिवस (?:शुभ|छान|आनंददायी) जावो/g, "तुमचा दिवस चांगला जावो");
+  .replace(/आपला दिवस[^.!?।\\n]*(?:जावो|राहो|असो)?/g, "तुमचा दिवस चांगला जावो")
+  .replace(/तुमचा दिवस (?:शुभ|छान|आनंददायी) जावो/g, "तुमचा दिवस चांगला जावो");
 }
