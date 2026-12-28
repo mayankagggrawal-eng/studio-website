@@ -7383,7 +7383,7 @@ body.language-page .language-box button:active {
   .gallery-section .gallery-card .content p {
     margin: 0;
     color: rgba(255, 248, 230, 0.9);
-    font-size: clamp(9.5px, 2.65vw, 11px);
+    font-size: 10.90px;
     font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0.08px;
@@ -7405,7 +7405,7 @@ body.language-page .language-box button:active {
   }
 
   .gallery-section .gallery-card .content p {
-    font-size: 9.25px;
+    font-size: 10.90px;
   }
 }
 
@@ -7523,74 +7523,4 @@ body.language-page .language-box button:active {
   .hero .hero-content h1 {
     font-size: 30px;
   }
-}
-
-
-/* SITE-WIDE READABILITY SYSTEM — restrained, editorial, mobile-first.
-   Keep display headings expressive; raise supporting copy and utility text. */
-html body #main-content :is(p,li,dd,dt,blockquote),
-html body #main-content .service__content,
-html body #main-content .card p,
-html body #main-content .owner-info p,
-html body #main-content .testimonials p,
-html body #main-content .faq-item p{
-  font-size:16px!important;
-  line-height:1.75!important;
-}
-html body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
-  font-size:12px!important;
-  line-height:1.55!important;
-}
-html body #main-content :is(button,.btn,a.button,input,select,textarea){
-  font-size:15px;
-}
-html body #main-content :is(label,.form-note,.helper-text,.privacy-note){
-  font-size:13px!important;
-  line-height:1.6!important;
-}
-html[lang="hi"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
-  font-size:17px!important;
-  line-height:1.9!important;
-}
-html[lang="mr"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
-  font-size:17px!important;
-  line-height:1.9!important;
-}
-html[lang="hi"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note),
-html[lang="mr"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
-  font-size:13px!important;
-  line-height:1.65!important;
-}
-@media(max-width:700px){
-  html body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
-    font-size:16px!important;
-    line-height:1.8!important;
-  }
-  html[lang="hi"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p),
-  html[lang="mr"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p){
-    font-size:17px!important;
-    line-height:1.9!important;
-  }
-  html body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
-    font-size:12px!important;
-    line-height:1.6!important;
-  }
-  html[lang="hi"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note),
-  html[lang="mr"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){
-    font-size:13px!important;
-  }
-  html body #main-content :is(button,.btn,a.button){font-size:15px!important}
-}
-
-
-
-/* Mobile typography rebalance: reduce oversized supporting copy without changing headings or layout. */
-@media(max-width:700px){
- html body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p,[class*="lead"],[class*="description"],[class*="copy"],[class*="note"],[class*="subtitle"]){font-size:15px!important;line-height:1.7!important}
- html[lang="hi"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p,[class*="lead"],[class*="description"],[class*="copy"],[class*="note"],[class*="subtitle"]),
- html[lang="mr"] body #main-content :is(p,li,dd,dt,blockquote,.service__content,.card p,.owner-info p,.testimonials p,.faq-item p,[class*="lead"],[class*="description"],[class*="copy"],[class*="note"],[class*="subtitle"]){font-size:16px!important;line-height:1.8!important}
- html body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){font-size:11px!important;line-height:1.5!important}
- html[lang="hi"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note),
- html[lang="mr"] body #main-content :is(small,.eyebrow,.section-kicker,.section-label,.meta,.caption,.subtitle-note){font-size:12px!important;line-height:1.6!important}
- html body #main-content :is(button,.btn,a.button){font-size:14px!important}
 }

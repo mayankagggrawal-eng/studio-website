@@ -20,37 +20,6 @@
 @media(prefers-reduced-motion:reduce){.npd-ai-panel *{scroll-behavior:auto!important;transition:none!important}}
 
 
-/* Chat assistant text and quick actions remain comfortably readable on mobile. */
-html body :is(.npd-ai-msg,.npd-ai-input,.npd-ai-quick button){font-size:14px!important;line-height:1.7!important}
-html body :is(.npd-ai-head strong,.npd-ai-launcher){font-size:15px!important}
-html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12px!important;line-height:1.55!important}
-@media(max-width:600px){
- html body :is(.npd-ai-msg,.npd-ai-input,.npd-ai-quick button){font-size:15px!important;line-height:1.75!important}
- html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12px!important}
-}
-
-/* Compact, accessible listen control for the female Indian voice assistant. */
-.npd-ai-speak{display:block;margin-top:8px;padding:5px 9px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:rgba(212,175,55,.08);color:#e8d69e;font:inherit;font-size:11px;cursor:pointer}
-.npd-ai-speak:hover{background:rgba(212,175,55,.18)}
-.npd-ai-speak:focus-visible{outline:2px solid #f3d77b;outline-offset:2px}
-
-.npd-ai-speech-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.npd-ai-speech-controls .npd-ai-speak{display:inline-block;margin-top:8px}
-.npd-ai-speech-controls .npd-ai-stop{opacity:.82}
-
-/* Structured assistant answers: clear hierarchy without changing the chat layout. */
-.npd-ai-msg.assistant .npd-ai-response-heading{margin:2px 0 8px;color:#f1d98f;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.npd-ai-msg.assistant h2.npd-ai-response-heading{font-size:17px}
-.npd-ai-msg.assistant h3.npd-ai-response-heading{margin-top:12px;font-size:14px}
-.npd-ai-msg.assistant h1.npd-ai-response-heading{font-size:19px}
-.npd-ai-response-paragraph{margin:0 0 7px}
-.npd-ai-response-list{margin:0 0 9px;padding-left:19px}
-.npd-ai-response-list li{margin:0 0 5px;padding-left:2px}
-.npd-ai-response-list li::marker{color:#d4af37}
-.npd-ai-msg.assistant .npd-ai-response-heading:first-child{margin-top:0}
-.npd-ai-msg.assistant .npd-ai-response-paragraph:last-of-type{margin-bottom:0}
-
-
 /* Premium concierge header: refined identity, hierarchy and restrained motion. */
 .npd-ai-head{position:relative;min-height:88px;padding:15px 16px;background:radial-gradient(ellipse at 8% 0%,rgba(212,175,55,.19),transparent 58%),linear-gradient(115deg,#19160f 0%,#101010 68%);border-bottom:1px solid rgba(212,175,55,.28)}
 .npd-ai-head::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,.55),transparent);pointer-events:none}
@@ -65,12 +34,3 @@ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12
 .npd-ai-close:hover{border-color:rgba(212,175,55,.7);background:rgba(212,175,55,.1);color:#f4d987}
 @media(max-width:600px){.npd-ai-head{min-height:84px;padding:13px 14px}.npd-ai-brand{gap:10px}.npd-ai-brand-mark{flex-basis:40px;width:40px;height:40px;border-radius:13px}.npd-ai-brand-copy strong{font-size:17px!important}.npd-ai-brand-eyebrow{font-size:8px!important;letter-spacing:1.2px}.npd-ai-brand-sub{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.npd-ai-close{transition:none}}
-
-
-
-/* Mobile assistant typography: slightly more compact while keeping chat readable. */
-@media(max-width:600px){
- html body :is(.npd-ai-msg,.npd-ai-input,.npd-ai-quick button){font-size:14px!important;line-height:1.65!important}
- html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer,.npd-ai-brand-sub){font-size:11px!important;line-height:1.5!important}
- html body .npd-ai-brand-copy strong{font-size:16px!important}
-}
