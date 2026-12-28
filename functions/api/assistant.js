@@ -1,5 +1,7 @@
 const MODEL="@cf/zai-org/glm-4.7-flash";
 import { FACTS, SITE_GUIDE } from "./assistant/knowledge.js";
+import { classifyLanguage } from "./assistant/language.js";
+import { classifyIntents } from "./assistant/intents.js";
 const reply=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff"}});
 export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(origin&&new URL(origin).host!==url.host)return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin||url.origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
 export async function onRequestPost({request,env}){
@@ -35,22 +37,8 @@ export async function onRequestPost({request,env}){
  const lang=["en","hi","mr"].includes(body.language)?body.language:"en";
  const language="Reply in the SAME language and writing system as the visitor's latest message, regardless of the website page language or earlier chat messages. This applies to any language, not only English, Hindi and Marathi. Mirror mixed-language messages naturally. If the visitor writes Roman Hindi/Hinglish, reply in Roman Hinglish; if they write Hindi in Devanagari, reply in Devanagari Hindi; if they write Marathi, reply in natural Marathi; for every other language, use that language and its normal writing system. Never force English, Hindi or Marathi when the visitor is using another language.";
 
- const romanHindi=/(?:^|\s)(kya|kahan|kidhar|kaise|kitna|kitne|kitni|batao|btao|hai|hain|chahiye|mujhe|mera|meri|apna|milenge|milega|milegi|mili|karna|karo|ka|ke|ki|mein|me|aur|ya|sasta|mehenga|farak|antar|tulna)(?:\s|[.,!?]|$)/i.test(message);
- const romanMarathi=/(?:^|\s)(kay|kasa|kashi|kuthe|kadhi|ahe|aahe|ahet|mala|tumhala|tumhi|majha|maza|majhi|pahije|sanga|kiti|karaycha|karaychi|milnar|milel|nahi|hoil|dhanyavaad|dhanyavad)(?:\s|[.,!?]|$)/i.test(message);
- const devanagari=/[\u0900-\u097F]/.test(message);
- const marathiScriptHints=/(आहे|आहेत|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|करायचे|धन्यवाद)/.test(message);
- const useMarathi=romanMarathi||(devanagari&&marathiScriptHints);
- const useHindi=romanHindi||(devanagari&&!useMarathi);
- const englishHints=/\b(the|and|what|where|when|which|how|can|could|would|please|your|you|are|is|does|do|tell|show|give|price|package|hello|thanks|thank|need|want|book|shoot|studio|compare|details|about)\b/i.test(message);
- const useEnglish=!useHindi&&!useMarathi&&englishHints;
- const supportedDeterministicLanguage=useEnglish||useHindi||useMarathi;
- const names=["Signature Elite","Essential","Classic","Premium","Luxury"];
- const matched=names.find(n=>message.toLowerCase().includes(n.toLowerCase()))||(/एसेंशियल/i.test(message)?"Essential":/क्लासिक/i.test(message)?"Classic":/प्रीमियम/i.test(message)?"Premium":/लक्जरी|लक्झरी/i.test(message)?"Luxury":/सिग्नेचर\s*एलीट|सिग्नेचर\s*एलिट/i.test(message)?"Signature Elite":null);
- const comparisonIntent=/(compar|compare|difference|differ|versus|\bvs\b|farak|antar|tulana|तुलना|अंतर|फर्क|फरक|काय फरक|कौन.*अच्छा|best.*package)/i.test(message);
- const priceIntent=/(price|pricing|cost|rate|amount|kitn|keemat|daam|रुपये|किंमत|कीमत|किती|कितना|कितने|भाव|रेट|₹|rs\.?|rupees|\b\d+\s*k\b|\b\d{4,}\b)/i.test(message);
- const packageIntent=/(package|collection|पैकेज|पॅकेज)/i.test(message);
- const builderIntent=/(build your own|custom package|customi[sz]|apna package|khud.*package|calculator|अपना पैकेज|कस्टम पैकेज|स्वतः.*पॅकेज)/i.test(message);
- const listIntent=/(all|list|sabhi|saare|sare|sab|kitne package|packages? ke naam|price list|पूरी सूची|सभी पैकेज|सगळे पॅकेज)/i.test(message);
+ const {useMarathi,useHindi,useEnglish,supportedDeterministicLanguage}=classifyLanguage(message);
+ const {matched,comparisonIntent,priceIntent,packageIntent,builderIntent,listIntent}=classifyIntents(message);
  const packages=[
   {name:"Essential",price:"₹39,999",short:"2-day traditional photo + video; standard album; video editing. Free photo calendar, mini album and 8×12-inch frame."},
   {name:"Classic",price:"₹89,999",short:"2-day traditional photo + video; 1-day candid; 1-day LED (one screen); standard album; premium video editing. Free calendar, mini album, 8×12-inch HD premium fibre frame and 2 reels."},
