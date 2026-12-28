@@ -11,9 +11,9 @@ const RATES={
  album:{standard:{rate:10000,unit:"event"},premium:{rate:15000,unit:"event"}}
 };
 const SERVICE_PATTERNS={
- photography:/\bphotograph(?:y|er|ers)?\b|photo shoot|फोटोग्राफी/i,
- videography:/\bvideograph(?:y|er|ers)?\b/i,
- candid:/\bcandid\b/i,cinematic:/\bcinematic(?: film)?\b/i,drone:/\bdrone\b/i,
+ photography:/\bphotograph(?:y|er|ers)?\b|\bphotos?\b|photo shoot|फोटोग्राफी|फोटो/i,
+ videography:/\bvideograph(?:y|er|ers)?\b|video coverage|video shooting|वीडियोग्राफी/i,
+ candid:/\bcandid\b|कैंडिड/i,cinematic:/\bcinematic(?: film)?\b|सिनेमैटिक/i,drone:/\bdrone\b|ड्रोन/i,
  led:/\bled(?: screen)?\b|एलईडी/i,liveStreaming:/live streaming|लाइव स्ट्रीमिंग/i,
  reel:/\breels?\b|instagram reel|रील/i,videoEditing:/video editing|वीडियो एडिटिंग/i,
  album:/\balbum\b|एल्बम/i
