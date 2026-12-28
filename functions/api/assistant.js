@@ -125,7 +125,7 @@ export async function onRequestPost({request,env}){
   const p=packages.find(x=>x.name===matched);
   return reply({answer:p.name+" — "+p.price+" / package.\n"+(useHindi?"Ismein ye coverage aur benefits hain: ":useMarathi?"यामध्ये या सेवा आणि फायदे आहेत: ":"Included coverage and benefits: ")+p.short+"\n"+(useHindi?"Final scope written quotation mein confirm hota hai.":"Final scope is confirmed in the written quotation."),model:"verified-package-data"});
  }
- if(packageIntent&&(priceIntent||listIntent)){
+ if(packageIntent&&(priceIntent||listIntent)&&!/(best package|which package|recommend.*package|suggest.*package|kaunsa.*package|kaun.*package|कौन सा पैकेज|कोणते पॅकेज)/i.test(message)){
   const list=packages.map(p=>p.name+" — "+p.price).join("\n");
   return reply({answer:(useMarathi?"पाच निश्चित पॅकेजेसच्या अचूक किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:")+"\n"+list+"\n"+(useHindi?"Custom package ki ek fixed price nahi hai; selected services ke hisaab se estimate banta hai.":"A custom package has no single fixed price; its estimate depends on the selected services."),model:"verified-package-data"});
  }
