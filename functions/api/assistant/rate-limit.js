@@ -62,7 +62,7 @@ export async function enforceAssistantRateLimit(request, env, kind = "text") {
   const ipHash = await digest(ip);
   const now = Date.now();
   const limits = LIMITS[kind] || LIMITS.text;
-  const kv = env.ASSISTANT_RATE_LIMIT;
+  const kv = env.NPD_ASSISTANT_RATE_LIMIT || env.ASSISTANT_RATE_LIMIT;
   for (const rule of limits) {
     const window = Math.floor(now / (rule.seconds * 1000));
     const key = `assistant:rl:${kind}:${rule.name}:${window}:${ipHash}`;
