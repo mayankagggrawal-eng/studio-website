@@ -1355,3 +1355,192 @@
  .npd-build-dialog .npd-build-contact-card{animation:none!important}
  .npd-build-dialog .npd-build-contact-trigger{transition:none!important}
 }
+
+
+/* ART-DIRECTION OVERRIDE — Studio Concierge / architectural invitation treatment.
+   Scoped only to the budget-consultation card inside the package quote. */
+.npd-build-dialog .npd-build-contact-card{
+  isolation:isolate!important;
+  position:relative!important;
+  overflow:hidden!important;
+  min-height:370px!important;
+  padding:clamp(28px,4.2vw,54px)!important;
+  gap:16px!important;
+  border:1px solid rgba(225,194,128,.78)!important;
+  border-radius:5px!important;
+  background:
+    radial-gradient(ellipse at 88% 18%,rgba(204,164,83,.23),transparent 31%),
+    radial-gradient(ellipse at 8% 100%,rgba(141,101,39,.18),transparent 40%),
+    linear-gradient(125deg,#211b11 0%,#100f0c 42%,#080807 100%)!important;
+  box-shadow:inset 0 0 0 5px rgba(226,197,139,.045),inset 0 0 0 6px rgba(226,197,139,.16),0 22px 55px rgba(0,0,0,.38)!important;
+  animation:none!important;
+}
+.npd-build-dialog .npd-build-contact-card:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  inset:11px!important;
+  width:auto!important;
+  height:auto!important;
+  display:block!important;
+  border:1px solid rgba(224,194,133,.23)!important;
+  border-radius:2px!important;
+  background:
+    linear-gradient(90deg,rgba(229,198,137,.65),rgba(229,198,137,0)) 0 0/76px 1px no-repeat,
+    linear-gradient(180deg,rgba(229,198,137,.65),rgba(229,198,137,0)) 0 0/1px 76px no-repeat,
+    linear-gradient(270deg,rgba(229,198,137,.65),rgba(229,198,137,0)) 100% 100%/76px 1px no-repeat,
+    linear-gradient(0deg,rgba(229,198,137,.65),rgba(229,198,137,0)) 100% 100%/1px 76px no-repeat!important;
+  pointer-events:none!important;
+}
+.npd-build-dialog .npd-build-contact-card:after{
+  content:"✦"!important;
+  position:absolute!important;
+  z-index:-1!important;
+  top:32px!important;
+  right:38px!important;
+  display:grid!important;
+  place-items:center!important;
+  width:116px!important;
+  height:116px!important;
+  border:1px solid rgba(229,198,137,.34)!important;
+  border-radius:50%!important;
+  background:
+    radial-gradient(circle,rgba(221,188,122,.16) 0 2px,transparent 3px),
+    radial-gradient(circle,transparent 55%,rgba(221,188,122,.08) 56%,transparent 58%)!important;
+  box-shadow:0 0 0 9px rgba(221,188,122,.035),0 0 0 18px rgba(221,188,122,.025),inset 0 0 35px rgba(221,188,122,.08)!important;
+  color:#e9ce91!important;
+  font:400 44px/1 Georgia,serif!important;
+  opacity:.88!important;
+  pointer-events:none!important;
+}
+.npd-build-dialog .npd-build-contact-eyebrow{
+  position:relative!important;
+  z-index:1!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  max-width:calc(100% - 130px)!important;
+  margin:0 0 2px!important;
+  padding:10px 15px!important;
+  border:1px solid rgba(238,211,157,.72)!important;
+  border-radius:2px!important;
+  background:linear-gradient(100deg,rgba(194,151,72,.24),rgba(194,151,72,.04))!important;
+  color:#ffe6b0!important;
+  font:800 11px/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:.17em!important;
+  text-transform:uppercase!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.2)!important;
+}
+.npd-build-dialog .npd-build-contact-eyebrow:before{
+  content:""!important;
+  display:inline-block!important;
+  width:7px!important;height:7px!important;
+  flex:0 0 7px!important;
+  border-radius:50%!important;
+  background:#f2d89e!important;
+  box-shadow:0 0 0 4px rgba(242,216,158,.12),0 0 13px rgba(242,216,158,.8)!important;
+}
+.npd-build-dialog .npd-build-contact-card h4{
+  position:relative!important;
+  z-index:1!important;
+  max-width:780px!important;
+  margin:2px 0 0!important;
+  color:#fff2d5!important;
+  font:600 clamp(38px,5.4vw,62px)/.99 "Cormorant Garamond",Georgia,serif!important;
+  letter-spacing:-.025em!important;
+  text-wrap:balance!important;
+  text-shadow:0 4px 24px rgba(0,0,0,.55)!important;
+}
+.npd-build-dialog .npd-build-contact-card p{
+  position:relative!important;
+  z-index:1!important;
+  max-width:740px!important;
+  margin:0!important;
+  color:#e5dac5!important;
+  font:500 clamp(13px,1.25vw,15px)/1.85 Inter,Arial,sans-serif!important;
+}
+.npd-build-dialog .npd-build-contact-card .npd-build-contact-hint{
+  position:relative!important;
+  z-index:1!important;
+  width:min(100%,760px)!important;
+  margin:2px 0 4px!important;
+  padding:14px 17px!important;
+  border:1px solid rgba(229,198,137,.27)!important;
+  border-left:3px solid #d8b56f!important;
+  border-radius:2px!important;
+  background:linear-gradient(90deg,rgba(216,181,111,.13),rgba(216,181,111,.025))!important;
+  color:#f5dca7!important;
+  font:700 12px/1.7 Inter,Arial,sans-serif!important;
+  letter-spacing:.015em!important;
+}
+.npd-build-dialog .npd-build-contact-actions{
+  position:relative!important;
+  z-index:2!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:13px!important;
+  width:min(100%,720px)!important;
+  margin-top:5px!important;
+}
+.npd-build-dialog .npd-build-contact-choice{min-width:0!important;gap:8px!important}
+.npd-build-dialog .npd-build-contact-trigger{
+  position:relative!important;
+  min-height:62px!important;
+  padding:15px 18px!important;
+  border:1px solid rgba(234,207,155,.74)!important;
+  border-radius:3px!important;
+  background:linear-gradient(115deg,#302516,#17130d)!important;
+  color:#f7e8c9!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 9px 22px rgba(0,0,0,.26)!important;
+  font:800 12px/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:.095em!important;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+.npd-build-dialog .npd-build-contact-call .npd-build-contact-trigger:before{content:"☎";margin-right:11px;font-size:17px}
+.npd-build-dialog .npd-build-contact-whatsapp .npd-build-contact-trigger{
+  border-color:#e8d19c!important;
+  background:linear-gradient(115deg,#b38b46,#f0dba8 54%,#c7a35d)!important;
+  color:#19140b!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.5),0 9px 24px rgba(190,151,77,.2)!important;
+}
+.npd-build-dialog .npd-build-contact-whatsapp .npd-build-contact-trigger:before{content:"◉";margin-right:11px;font-size:17px}
+.npd-build-dialog .npd-build-contact-trigger:hover{
+  transform:translateY(-3px)!important;
+  box-shadow:0 14px 30px rgba(0,0,0,.36)!important;
+}
+.npd-build-dialog .npd-build-contact-trigger:focus-visible{outline:2px solid #ffe7b4!important;outline-offset:4px!important}
+.npd-build-dialog .npd-build-contact-numbers{
+  padding:9px!important;
+  border:1px solid rgba(229,198,137,.43)!important;
+  border-radius:3px!important;
+  background:rgba(5,5,4,.94)!important;
+  box-shadow:0 12px 25px rgba(0,0,0,.3)!important;
+}
+.npd-build-dialog .npd-build-contact-numbers a{
+  min-height:44px!important;
+  border:1px solid rgba(229,198,137,.2)!important;
+  border-radius:2px!important;
+  color:#f4e5c7!important;
+  font:700 13px/1.4 Inter,Arial,sans-serif!important;
+}
+.npd-build-dialog .npd-build-contact-numbers a:hover{background:rgba(217,184,117,.16)!important}
+@media(max-width:720px){
+ .npd-build-dialog .npd-build-contact-card{min-height:0!important;padding:27px 22px!important;gap:14px!important}
+ .npd-build-dialog .npd-build-contact-card:before{inset:8px!important}
+ .npd-build-dialog .npd-build-contact-card:after{top:22px!important;right:22px!important;width:66px!important;height:66px!important;font-size:28px!important}
+ .npd-build-dialog .npd-build-contact-eyebrow{max-width:calc(100% - 76px)!important;padding:8px 10px!important;font-size:9px!important;letter-spacing:.11em!important}
+ .npd-build-dialog .npd-build-contact-card h4{max-width:100%!important;font-size:clamp(34px,9vw,46px)!important;line-height:1.02!important}
+ .npd-build-dialog .npd-build-contact-card p{font-size:13px!important;line-height:1.75!important}
+ .npd-build-dialog .npd-build-contact-card .npd-build-contact-hint{padding:12px 13px!important;font-size:11px!important}
+ .npd-build-dialog .npd-build-contact-actions{grid-template-columns:1fr!important;gap:9px!important}
+ .npd-build-dialog .npd-build-contact-trigger{min-height:56px!important;font-size:12px!important}
+}
+@media(max-width:380px){
+ .npd-build-dialog .npd-build-contact-card{padding:24px 17px!important}
+ .npd-build-dialog .npd-build-contact-card:after{top:18px!important;right:17px!important;width:52px!important;height:52px!important;font-size:23px!important}
+ .npd-build-dialog .npd-build-contact-eyebrow{max-width:calc(100% - 58px)!important;font-size:8px!important;letter-spacing:.06em!important}
+ .npd-build-dialog .npd-build-contact-card h4{font-size:33px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .npd-build-dialog .npd-build-contact-card,.npd-build-dialog .npd-build-contact-trigger{animation:none!important;transition:none!important}
+}
