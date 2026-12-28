@@ -15,24 +15,68 @@ const form=make("form","npd-ai-compose"),input=make("textarea","npd-ai-input");i
 const mic=make("button","npd-ai-action npd-ai-mic"),sendButton=make("button","npd-ai-action","➤");mic.type="button";mic.setAttribute("aria-label",words.voice);mic.setAttribute("title",words.voice);mic.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="2.5" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"></path></svg>';sendButton.type="submit";sendButton.setAttribute("aria-label",words.send);form.append(input,mic,sendButton);
 const status=make("div","npd-ai-status"),disclaimer=make("div","npd-ai-disclaimer",words.disclaimer);panel.append(head,messages,quick,status,form,disclaimer);document.body.append(launch,panel);
 const history=[];
-function speakText(text){
+const voiceLabels={en:{listen:"Listen",pause:"Pause",resume:"Resume",stop:"Stop"},hi:{listen:"सुनें",pause:"रोकें",resume:"फिर सुनें",stop:"बंद करें"},mr:{listen:"ऐका",pause:"थांबवा",resume:"पुन्हा ऐका",stop:"बंद करा"}};
+let activeSpeakButton=null,activeUtterance=null;
+function detectSpeechLocale(text){
+ const s=String(text||"").toLowerCase();
+ const count=(re)=>(s.match(re)||[]).length;
+ if(count(/[ऀ-ॿ]/g)>0){
+  if(/(आहे|आणि|तुम्हाला|आपल्याला|करू|मिळेल|कृपया|धन्यवाद|नक्की|पॅकेज|शूट)/.test(s))return "mr-IN";
+  return lang==="mr"?"mr-IN":"hi-IN";
+ }
+ if(count(/[\u0B80-\u0BFF]/g)>0)return "ta-IN";
+ if(count(/[\u0C00-\u0C7F]/g)>0)return "te-IN";
+ if(count(/[\u0C80-\u0CFF]/g)>0)return "kn-IN";
+ if(count(/[\u0D00-\u0D7F]/g)>0)return "ml-IN";
+ if(count(/[\u0980-\u09FF]/g)>0)return "bn-IN";
+ if(count(/[\u0A80-\u0AFF]/g)>0)return "gu-IN";
+ if(count(/[\u0A00-\u0A7F]/g)>0)return "pa-IN";
+ if(count(/[\u0600-\u06FF]/g)>0)return "ar-SA";
+ if(count(/[\u3040-\u30FF]/g)>0)return "ja-JP";
+ if(count(/[\uAC00-\uD7AF]/g)>0)return "ko-KR";
+ if(count(/[\u4E00-\u9FFF]/g)>0)return "zh-CN";
+ if(/\b(kasa|kashi|ahe|aahe|tumhala|mala|majha|maza|karu|sanga|dhanyavaad|dhanyavad|hoil|nahi|pahije)\b/.test(s))return "mr-IN";
+ if(/\b(kya|kaise|hai|hain|mujhe|aap|aapko|chahiye|batao|bataiye|karungi|karunga|nahi|haan|theek|shukriya|dhanyavaad)\b/.test(s))return "hi-IN";
+ if(lang==="hi")return "hi-IN";
+ if(lang==="mr")return "mr-IN";
+ return "en-IN";
+}
+function updateSpeakButton(button,state){
+ const label=voiceLabels[lang]||voiceLabels.en;
+ button.textContent=state==="playing"?"Ⅱ "+label.pause:state==="paused"?"▶ "+label.resume:state==="stopped"?"■ "+label.stop:"▶ "+label.listen;
+ button.dataset.speechState=state;
+}
+function stopSpeech(){
+ if("speechSynthesis" in window)window.speechSynthesis.cancel();
+ if(activeSpeakButton){updateSpeakButton(activeSpeakButton,"idle");activeSpeakButton=null;}
+ activeUtterance=null;
+}
+function speakText(text,button){
  if(!("speechSynthesis" in window))return;
- window.speechSynthesis.cancel();
+ if(activeSpeakButton===button&&window.speechSynthesis.speaking){
+  if(window.speechSynthesis.paused){window.speechSynthesis.resume();updateSpeakButton(button,"playing");}
+  else{window.speechSynthesis.pause();updateSpeakButton(button,"paused");}
+  return;
+ }
+ stopSpeech();
+ const locale=detectSpeechLocale(text);
  const utterance=new SpeechSynthesisUtterance(text);
- const locale=lang==="hi"?"hi-IN":lang==="mr"?"mr-IN":"en-IN";
  const voices=window.speechSynthesis.getVoices();
- const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(lang+"-"));
- const female=matching.find(v=>/female|woman|zira|heera|kalpana|swara|aditi|priya|lekha/i.test(v.name));
- utterance.voice=female||matching[0]||voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith("en-in"))||null;
- utterance.lang=locale;utterance.rate=0.96;utterance.pitch=1.04;
+ const base=locale.split("-")[0].toLowerCase();
+ const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
+ const female=matching.find(v=>/female|woman|zira|heera|kalpana|swara|aditi|priya|lekha|samantha|susan|hazel/i.test(v.name));
+ utterance.voice=female||matching[0]||null;
+ utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.08;
+ activeSpeakButton=button;activeUtterance=utterance;updateSpeakButton(button,"playing");
+ utterance.onend=utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;}};
  window.speechSynthesis.speak(utterance);
 }
 const add=(text,who)=>{
  const b=make("div","npd-ai-msg "+who,text);
  if(who==="assistant"&&"speechSynthesis" in window){
-  const listen=make("button","npd-ai-speak","▶ "+words.listen);
-  listen.type="button";listen.setAttribute("aria-label",words.listen);
-  listen.addEventListener("click",()=>speakText(text));
+  const listen=make("button","npd-ai-speak","▶ "+(voiceLabels[lang]||voiceLabels.en).listen);
+  listen.type="button";listen.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).listen);
+  listen.addEventListener("click",()=>speakText(text,listen));
   b.append(listen);
  }
  messages.append(b);messages.scrollTop=messages.scrollHeight;
