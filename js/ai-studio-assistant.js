@@ -59,7 +59,10 @@ function chooseFemaleVoice(locale){
  const base=locale.split("-")[0].toLowerCase();
  const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
  const femaleName=/(female|woman|zira|aria|jenny|samantha|susan|hazel|heera|kalpana|swara|aarohi|aditi|priya|lekha|anjali|saanvi|siri|tessa|eva|lucia|paulina|helena|sabina|katja|petra|elsa|amala|linda|monica|sara|neerja|veena|raveena|google हिन्दी|google hindi|microsoft.*(female|zira|aria|jenny))/i;
- return matching.find(v=>v.gender==="female")||matching.find(v=>femaleName.test(v.name))||null;
+ const female=matching.find(v=>v.gender==="female")||matching.find(v=>femaleName.test(v.name));
+ // Browser voices differ by device. Prefer a likely female voice, but use a
+ // same-language fallback rather than making Listen completely unavailable.
+ return {voice:female||matching[0]||null,isFemale:!!female};
 }
 function splitSpeech(text){
  const clean=String(text||"").replace(/\s+/g," ").trim();
@@ -82,9 +85,10 @@ function speakText(text,button){
  }
  stopSpeech();
  refreshVoices();
- const locale=detectSpeechLocale(text),voice=chooseFemaleVoice(locale);
- if(!voice){status.textContent="No verified female "+locale+" voice is available on this device. Try Chrome or install a female voice for this language in Windows voice settings.";return;}
+ const locale=detectSpeechLocale(text),selection=chooseFemaleVoice(locale),voice=selection.voice;
+ if(!voice){status.textContent=lang==="hi"?"इस भाषा की आवाज़ इस डिवाइस पर उपलब्ध नहीं है। कृपया टेक्स्ट पढ़ें या डिवाइस की speech settings जाँचें।":lang==="mr"?"या भाषेचा आवाज या डिव्हाइसवर उपलब्ध नाही. कृपया मजकूर वाचा किंवा डिव्हाइसच्या speech settings तपासा.":"A voice for this language is unavailable on this device. Please read the text or check the device speech settings.";return;}
  const chunks=splitSpeech(text);
+ status.textContent=selection.isFemale?"":(lang==="hi"?"इस डिवाइस पर महिला आवाज़ उपलब्ध नहीं है; उपलब्ध भाषा-आवाज़ इस्तेमाल की जा रही है।":lang==="mr"?"या डिव्हाइसवर महिला आवाज उपलब्ध नाही; उपलब्ध भाषेतील आवाज वापरला जात आहे.":"A female voice is unavailable on this device; using the available voice for this language.");
  activeSpeakButton=button;updateSpeakButton(button,"playing");
  const speakNext=index=>{
   if(activeSpeakButton!==button)return;
@@ -93,7 +97,7 @@ function speakText(text,button){
   utterance.voice=voice;utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.04;
   activeUtterance=utterance;
   utterance.onend=()=>speakNext(index+1);
-  utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;status.textContent="Audio playback stopped. Please try Listen again.";}}
+  utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;status.textContent=lang==="hi"?"ऑडियो चल नहीं पाया। कृपया दोबारा सुनने की कोशिश करें।":lang==="mr"?"ऑडिओ सुरू झाले नाही. कृपया पुन्हा ऐकण्याचा प्रयत्न करा.":"Audio playback could not start. Please try Listen again.";}}
   window.speechSynthesis.speak(utterance);
  };
  speakNext(0);
