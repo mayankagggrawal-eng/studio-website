@@ -99,21 +99,21 @@ function speakText(text,button){
  speakNext(0);
 }
 function appendInlineFormatting(parent,line){
- const parts=String(line||"").split(/(\\*\\*[^*]+\\*\\*)/g);
+ const parts=String(line||"").split(/(\*\*[^*]+\*\*)/g);
  for(const part of parts){
   if(part.startsWith("**")&&part.endsWith("**")&&part.length>4){const strong=make("strong","",part.slice(2,-2));parent.append(strong);}
   else parent.append(document.createTextNode(part));
  }
 }
 function renderAssistantText(container,content){
- const lines=String(content||"").replace(/\\r/g,"").split("\\n");
+ const lines=String(content||"").replace(/\r/g,"").split("\n");
  let list=null,listType="";
  for(const raw of lines){
   const line=raw.trim();
   if(!line){list=null;listType="";continue;}
-  const heading=line.match(/^(#{1,3})\\s+(.+)$/);
-  const bullet=line.match(/^[-*]\\s+(.+)$/);
-  const numbered=line.match(/^\\d+[.)]\\s+(.+)$/);
+  const heading=line.match(/^(#{1,3})\s+(.+)$/);
+  const bullet=line.match(/^[-*]\s+(.+)$/);
+  const numbered=line.match(/^\d+[.)]\s+(.+)$/);
   if(heading){list=null;listType="";const level=heading[1].length;const el=make("h"+level,"npd-ai-response-heading");appendInlineFormatting(el,heading[2]);container.append(el);continue;}
   if(bullet||numbered){
    const type=bullet?"ul":"ol";
