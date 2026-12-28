@@ -238,6 +238,7 @@ function openBuilder(){
   totalRow.append(priceIntro,regularWrap,offerLabel,offerValue,offerMessage);
   const offerLayout=document.createElement('div');offerLayout.className='npd-build-offer-layout';
   const contactCard=document.createElement('aside');contactCard.className='npd-build-contact-card';
+  contactCard.classList.add(hi?'npd-lang-hi':mr?'npd-lang-mr':'npd-lang-en');
   const contactEyebrow=document.createElement('span');contactEyebrow.className='npd-build-contact-eyebrow';
   contactEyebrow.textContent=hi?'रुकिए! कीमत ज़्यादा लग रही है?':mr?'थांबा! किंमत जास्त वाटतेय?':'WAIT! PRICE TOO HIGH?';
   const contactTitle=document.createElement('h4');
