@@ -27,12 +27,20 @@ async function readBodyWithinLimit(request,maxBytes){
  for(const chunk of chunks){body.set(chunk,offset);offset+=chunk.byteLength;}
  return body;
 }
-function isSameOrigin(origin,requestUrl){if(!origin)return true;try{return new URL(origin).origin===new URL(requestUrl).origin;}catch{return false;}}
-export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(!isSameOrigin(origin,url.href))return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin||url.origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
+function isSameOrigin(origin,requestUrl){if(!origin)return false;try{return new URL(origin).origin===new URL(requestUrl).origin;}catch{return false;}}
+function isBrowserRequestAllowed(request,requestUrl){
+ const origin=request.headers.get("Origin");
+ if(!isSameOrigin(origin,requestUrl))return false;
+ const fetchSite=request.headers.get("Sec-Fetch-Site");
+ return !fetchSite||fetchSite==="same-origin"||fetchSite==="none";
+}
+export async function onRequestOptions({request}){const origin=request.headers.get("Origin"),url=new URL(request.url);if(!isBrowserRequestAllowed(request,url.href))return new Response(null,{status:403});return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":origin,"Access-Control-Allow-Methods":"POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Vary":"Origin"}});}
 export async function onRequestPost({request,env}){
- const url=new URL(request.url),origin=request.headers.get("Origin");
- if(!isSameOrigin(origin,url.href))return reply({error:"Origin not allowed."},403);
- const requestKind=(request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")?"voice":"text";
+ const url=new URL(request.url),contentType=(request.headers.get("Content-Type")||"").toLowerCase();
+ if(!isBrowserRequestAllowed(request,url.href))return reply({error:"Origin not allowed."},403);
+ const isVoiceRequest=contentType.startsWith("multipart/form-data;");
+ if(!isVoiceRequest&&!/^application\/json(?:\s*;|$)/i.test(contentType))return reply({error:"Unsupported content type."},415);
+ const requestKind=isVoiceRequest?"voice":"text";
  try{const limit=await enforceAssistantRateLimit(request,env,requestKind);if(!limit.allowed)return new Response(JSON.stringify({error:"RATE_LIMITED",message:requestKind==="voice"?"Voice requests are temporarily limited. Please wait a moment and try again.":"You have sent several messages in a short time. Please wait a moment and try again."}),{status:429,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","retry-after":String(limit.retryAfter),"x-content-type-options":"nosniff"}});}catch(error){console.error("NPD assistant rate-limit check failed:",error?.name);}
  if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED"},503);
  if((request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")){
