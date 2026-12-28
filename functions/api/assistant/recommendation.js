@@ -16,6 +16,8 @@ function parseBudget(text){
 }
 export function recommendFixedPackage(message){
  const text=String(message||"");
+ const packageContext=/package|collection|पैकेज|पॅकेज/i.test(text);
+ if(!packageContext)return null;
  const budget=parseBudget(text),features=Object.entries(FEATURE_PATTERNS).filter(([,pattern])=>pattern.test(text)).map(([key])=>key);
  if(budget===null&&features.length===0)return null;
  const minimum=features.length?Math.max(...features.map(feature=>feature==="candid"||feature==="led"?1:feature==="drone"||feature==="cinematic"?2:3)):0;
