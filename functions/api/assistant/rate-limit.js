@@ -1,0 +1,50 @@
+// Best-effort edge rate limiting for the public Studio Assistant endpoint.
+// Bind a Cloudflare KV namespace as ASSISTANT_RATE_LIMIT for cross-isolate persistence.
+// If KV is not bound, a per-isolate memory fallback limits bursts but is not globally reliable.
+const localBuckets = new Map();
+const LIMITS = {
+  text: [{ name: "minute", limit: 12, seconds: 60 }, { name: "hour", limit: 120, seconds: 3600 }],
+  voice: [{ name: "minute", limit: 4, seconds: 60 }, { name: "hour", limit: 20, seconds: 3600 }]
+};
+async function digest(value) {
+  const bytes = new TextEncoder().encode(value);
+  const hash = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function consumeKV(kv, key, limit, ttl) {
+  const current = Number(await kv.get(key) || 0);
+  if (current >= limit) return false;
+  await kv.put(key, String(current + 1), { expirationTtl: ttl + 5 });
+  return true;
+}
+function consumeLocal(key, limit, ttl, now) {
+  const current = localBuckets.get(key);
+  if (!current || current.expiresAt <= now) {
+    localBuckets.set(key, { count: 1, expiresAt: now + ttl * 1000 });
+    return true;
+  }
+  if (current.count >= limit) return false;
+  current.count += 1;
+  return true;
+}
+export async function enforceAssistantRateLimit(request, env, kind = "text") {
+  const ip = request.headers.get("CF-Connecting-IP") || "local-development";
+  const ipHash = await digest(ip);
+  const now = Date.now();
+  const limits = LIMITS[kind] || LIMITS.text;
+  const kv = env.ASSISTANT_RATE_LIMIT;
+  for (const rule of limits) {
+    const window = Math.floor(now / (rule.seconds * 1000));
+    const key = `assistant:rl:${kind}:${rule.name}:${window}:${ipHash}`;
+    const allowed = kv && typeof kv.get === "function" && typeof kv.put === "function"
+      ? await consumeKV(kv, key, rule.limit, rule.seconds)
+      : consumeLocal(key, rule.limit, rule.seconds, now);
+    if (!allowed) return { allowed: false, retryAfter: Math.max(1, (window + 1) * rule.seconds - Math.floor(now / 1000)) };
+  }
+  // Keep the local fallback map bounded against unbounded unique keys.
+  if (localBuckets.size > 5000) {
+    for (const [key, value] of localBuckets) if (value.expiresAt <= now) localBuckets.delete(key);
+    if (localBuckets.size > 5000) localBuckets.clear();
+  }
+  return { allowed: true, persistent: !!kv };
+}
