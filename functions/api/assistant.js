@@ -33,7 +33,7 @@ export async function onRequestPost({request,env}){
  if(!isSameOrigin(origin,url.href))return reply({error:"Origin not allowed."},403);
  const requestKind=(request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")?"voice":"text";
  try{const limit=await enforceAssistantRateLimit(request,env,requestKind);if(!limit.allowed)return new Response(JSON.stringify({error:"RATE_LIMITED",message:requestKind==="voice"?"Voice requests are temporarily limited. Please wait a moment and try again.":"You have sent several messages in a short time. Please wait a moment and try again."}),{status:429,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","retry-after":String(limit.retryAfter),"x-content-type-options":"nosniff"}});}catch(error){console.error("NPD assistant rate-limit check failed:",error?.name);}
- if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED",message:"AI service abhi connect nahi hua hai. Cloudflare Pages mein Workers AI binding 'AI' add karke redeploy karna hoga."},503);
+ if(!env.AI||typeof env.AI.run!=="function")return reply({error:"AI_NOT_CONFIGURED"},503);
  if((request.headers.get("Content-Type")||"").toLowerCase().includes("multipart/form-data")){
   try{
    const rawBody=await readBodyWithinLimit(request,2100000);if(!rawBody)return reply({error:"Voice recording is too large. Please record a shorter question."},413);
