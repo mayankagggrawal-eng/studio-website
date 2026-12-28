@@ -1624,3 +1624,58 @@
 @media(prefers-reduced-motion:reduce){
   .npd-build-dialog .npd-build-contact-card:after{animation:none!important;opacity:1!important}
 }
+
+
+/* Consultation card typography: improve Hindi/Marathi legibility at arm's length.
+   English sizing remains unchanged; headline receives a restrained increase. */
+.npd-build-dialog .npd-build-contact-card.npd-lang-hi h4,
+.npd-build-dialog .npd-build-contact-card.npd-lang-mr h4{
+  font-size:clamp(40px,5.7vw,65px)!important;
+  line-height:1.08!important;
+}
+.npd-build-dialog .npd-build-contact-card.npd-lang-hi p,
+.npd-build-dialog .npd-build-contact-card.npd-lang-mr p{
+  font-size:clamp(15px,1.45vw,17px)!important;
+  line-height:1.9!important;
+  font-weight:500!important;
+}
+.npd-build-dialog .npd-build-contact-card.npd-lang-hi .npd-build-contact-hint,
+.npd-build-dialog .npd-build-contact-card.npd-lang-mr .npd-build-contact-hint{
+  font-size:14px!important;
+  line-height:1.85!important;
+  font-weight:700!important;
+}
+.npd-build-dialog .npd-build-contact-card.npd-lang-hi .npd-build-contact-eyebrow,
+.npd-build-dialog .npd-build-contact-card.npd-lang-mr .npd-build-contact-eyebrow{
+  font-size:12px!important;
+  line-height:1.55!important;
+  letter-spacing:.025em!important;
+}
+@media(max-width:720px){
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi h4,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr h4{
+    font-size:clamp(36px,9.5vw,48px)!important;
+    line-height:1.12!important;
+  }
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi p,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr p{
+    font-size:16px!important;
+    line-height:1.9!important;
+  }
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi .npd-build-contact-hint,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr .npd-build-contact-hint{
+    font-size:14px!important;
+    line-height:1.85!important;
+  }
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi .npd-build-contact-eyebrow,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr .npd-build-contact-eyebrow{
+    font-size:11px!important;
+    line-height:1.55!important;
+  }
+}
+@media(max-width:380px){
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi p,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr p{font-size:15.5px!important}
+  .npd-build-dialog .npd-build-contact-card.npd-lang-hi .npd-build-contact-hint,
+  .npd-build-dialog .npd-build-contact-card.npd-lang-mr .npd-build-contact-hint{font-size:13.5px!important}
+}
