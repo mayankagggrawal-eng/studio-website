@@ -44,3 +44,20 @@
 #location-map .npd-location-map-wrap{min-width:0;min-height:420px;overflow:hidden;border:1px solid rgba(212,175,55,.4);border-radius:15px;background:#111;box-shadow:0 18px 45px rgba(0,0,0,.28)}
 #location-map .npd-location-map-wrap iframe{display:block;width:100%;height:100%;min-height:420px;filter:saturate(.82) contrast(1.02)}
 @media(max-width:760px){#location-map.npd-location-premium{padding:48px 17px}#location-map .npd-location-heading{margin-bottom:24px}#location-map .npd-location-description{font-size:13px}#location-map .npd-location-layout{grid-template-columns:1fr;gap:14px}#location-map .npd-location-details{padding:22px 18px}#location-map .npd-location-pin{width:42px;height:42px;margin-bottom:14px}#location-map .npd-location-details h3{font-size:26px}#location-map .npd-location-map-wrap,#location-map .npd-location-map-wrap iframe{min-height:340px;height:340px}}
+
+
+/* Contact and location information: no essential copy below readable utility size. */
+html body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p,.npd-contact-footer),
+html body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p){font-size:15px!important;line-height:1.8!important}
+html[lang="hi"] body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p,.npd-contact-footer),
+html[lang="mr"] body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p,.npd-contact-footer),
+html[lang="hi"] body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p),
+html[lang="mr"] body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p){font-size:16px!important;line-height:1.9!important}
+@media(max-width:700px){
+ html body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p),
+ html body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p){font-size:15px!important;line-height:1.85!important}
+ html[lang="hi"] body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p),
+ html[lang="mr"] body #contact.npd-contact-premium :is(.npd-contact-subtitle,.npd-contact-card p),
+ html[lang="hi"] body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p),
+ html[lang="mr"] body #location-map.npd-location-premium :is(.npd-location-description,.npd-location-details p){font-size:16px!important;line-height:1.95!important}
+}
