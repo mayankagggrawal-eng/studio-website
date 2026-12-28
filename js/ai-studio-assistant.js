@@ -18,38 +18,46 @@ const history=[];
 const voiceLabels={en:{listen:"Listen",pause:"Pause",resume:"Resume",stop:"Stop"},hi:{listen:"सुनें",pause:"रोकें",resume:"फिर सुनें",stop:"बंद करें"},mr:{listen:"ऐका",pause:"थांबवा",resume:"पुन्हा ऐका",stop:"बंद करा"}};
 let activeSpeakButton=null,activeUtterance=null;
 function detectSpeechLocale(text){
- const s=String(text||"").toLowerCase();
- const count=(re)=>(s.match(re)||[]).length;
- if(count(/[ऀ-ॿ]/g)>0){
-  if(/(आहे|आणि|तुम्हाला|आपल्याला|करू|मिळेल|कृपया|धन्यवाद|नक्की|पॅकेज|शूट)/.test(s))return "mr-IN";
-  return lang==="mr"?"mr-IN":"hi-IN";
- }
- if(count(/[\u0B80-\u0BFF]/g)>0)return "ta-IN";
- if(count(/[\u0C00-\u0C7F]/g)>0)return "te-IN";
- if(count(/[\u0C80-\u0CFF]/g)>0)return "kn-IN";
- if(count(/[\u0D00-\u0D7F]/g)>0)return "ml-IN";
- if(count(/[\u0980-\u09FF]/g)>0)return "bn-IN";
- if(count(/[\u0A80-\u0AFF]/g)>0)return "gu-IN";
- if(count(/[\u0A00-\u0A7F]/g)>0)return "pa-IN";
- if(count(/[\u0600-\u06FF]/g)>0)return "ar-SA";
- if(count(/[\u3040-\u30FF]/g)>0)return "ja-JP";
- if(count(/[\uAC00-\uD7AF]/g)>0)return "ko-KR";
- if(count(/[\u4E00-\u9FFF]/g)>0)return "zh-CN";
- if(/\b(kasa|kashi|ahe|aahe|tumhala|mala|majha|maza|karu|sanga|dhanyavaad|dhanyavad|hoil|nahi|pahije)\b/.test(s))return "mr-IN";
- if(/\b(kya|kaise|hai|hain|mujhe|aap|aapko|chahiye|batao|bataiye|karungi|karunga|nahi|haan|theek|shukriya|dhanyavaad)\b/.test(s))return "hi-IN";
+ const s=String(text||"").toLowerCase(),has=re=>re.test(s);
+ if(has(/[\u0900-\u097f]/))return has(/(आहे|आहेत|आणि|मला|तुम्हाला|पॅकेज|स्टुडिओ|किंमत|मिळेल|तुमचे|काय|कुठे|कधी|धन्यवाद)/)?"mr-IN":"hi-IN";
+ const scripts=[
+  [/[\u0980-\u09ff]/,"bn-IN"],[/[\u0a00-\u0a7f]/,"pa-IN"],[/[\u0a80-\u0aff]/,"gu-IN"],
+  [/[\u0b00-\u0b7f]/,"or-IN"],[/[\u0b80-\u0bff]/,"ta-IN"],[/[\u0c00-\u0c7f]/,"te-IN"],
+  [/[\u0c80-\u0cff]/,"kn-IN"],[/[\u0d00-\u0d7f]/,"ml-IN"],[/[\u0600-\u06ff]/,"ar-SA"],
+  [/[\u0400-\u04ff]/,"ru-RU"],[/[\u3040-\u30ff]/,"ja-JP"],[/[\uac00-\ud7af]/,"ko-KR"],[/[\u4e00-\u9fff]/,"zh-CN"]
+ ];
+ for(const [pattern,locale] of scripts)if(has(pattern))return locale;
+ if(has(/\b(kasa|kashi|ahe|aahe|tumhala|mala|majha|maza|majhi|pahije|sanga|kiti|karaycha|karaychi|milel|hoil|nahi)\b/))return "mr-IN";
+ if(has(/\b(kya|kaise|hai|hain|mujhe|aap|aapko|chahiye|batao|bataiye|karungi|karunga|nahi|haan|theek|shukriya|dhanyavaad)\b/))return "hi-IN";
+ const latin=[
+  [/\b(hola|gracias|por favor|usted|ustedes|que|como|donde|quiero|necesito|precio)\b/,"es-ES"],
+  [/\b(bonjour|merci|s'il vous plait|vous|nous|avec|pour|prix|comment)\b/,"fr-FR"],
+  [/\b(hallo|danke|bitte|ich|nicht|und|ist|wie|wo|preis)\b/,"de-DE"],
+  [/\b(ciao|grazie|per favore|sono|come|dove|prezzo)\b/,"it-IT"],
+  [/\b(olá|obrigado|obrigada|por favor|você|preço|como)\b/,"pt-PT"],
+  [/\b(merhaba|teşekkür|lütfen|nasıl|nerede|fiyat)\b/,"tr-TR"],
+  [/\b(halo|terima kasih|tolong|bagaimana|dimana|harga)\b/,"id-ID"]
+ ];
+ for(const [pattern,locale] of latin)if(has(pattern))return locale;
  if(lang==="hi")return "hi-IN";
  if(lang==="mr")return "mr-IN";
  return "en-IN";
 }
 function updateSpeakButton(button,state){
  const label=voiceLabels[lang]||voiceLabels.en;
- button.textContent=state==="playing"?"Ⅱ "+label.pause:state==="paused"?"▶ "+label.resume:state==="stopped"?"■ "+label.stop:"▶ "+label.listen;
+ button.textContent=state==="playing"?"Ⅱ "+label.pause:state==="paused"?"▶ "+label.resume:"▶ "+label.listen;
  button.dataset.speechState=state;
 }
 function stopSpeech(){
  if("speechSynthesis" in window)window.speechSynthesis.cancel();
  if(activeSpeakButton){updateSpeakButton(activeSpeakButton,"idle");activeSpeakButton=null;}
  activeUtterance=null;
+}
+function chooseFemaleVoice(locale){
+ const voices=window.speechSynthesis.getVoices(),base=locale.split("-")[0].toLowerCase();
+ const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
+ const femaleName=/(female|woman|zira|aria|jenny|samantha|susan|hazel|heera|kalpana|swara|aarohi|aditi|priya|lekha|anjali|saanvi|siri|tessa|eva|lucia|paulina|helena|sabina|katja|petra|elsa|amala|linda|monica|sara)/i;
+ return matching.find(v=>v.gender==="female")||matching.find(v=>femaleName.test(v.name))||null;
 }
 function speakText(text,button){
  if(!("speechSynthesis" in window))return;
@@ -59,14 +67,10 @@ function speakText(text,button){
   return;
  }
  stopSpeech();
- const locale=detectSpeechLocale(text);
+ const locale=detectSpeechLocale(text),voice=chooseFemaleVoice(locale);
+ if(!voice){status.textContent="A female voice for "+locale+" is not available in this browser. Add a female voice for this language in your device settings.";return;}
  const utterance=new SpeechSynthesisUtterance(text);
- const voices=window.speechSynthesis.getVoices();
- const base=locale.split("-")[0].toLowerCase();
- const matching=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(base));
- const female=matching.find(v=>/female|woman|zira|heera|kalpana|swara|aditi|priya|lekha|samantha|susan|hazel/i.test(v.name));
- utterance.voice=female||matching[0]||null;
- utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.08;
+ utterance.voice=voice;utterance.lang=locale;utterance.rate=0.94;utterance.pitch=1.04;
  activeSpeakButton=button;activeUtterance=utterance;updateSpeakButton(button,"playing");
  utterance.onend=utterance.onerror=()=>{if(activeSpeakButton===button){updateSpeakButton(button,"idle");activeSpeakButton=null;activeUtterance=null;}};
  window.speechSynthesis.speak(utterance);
@@ -74,10 +78,13 @@ function speakText(text,button){
 const add=(text,who)=>{
  const b=make("div","npd-ai-msg "+who,text);
  if(who==="assistant"&&"speechSynthesis" in window){
+  const controls=make("div","npd-ai-speech-controls");
   const listen=make("button","npd-ai-speak","▶ "+(voiceLabels[lang]||voiceLabels.en).listen);
-  listen.type="button";listen.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).listen);
+  const stop=make("button","npd-ai-speak npd-ai-stop","■ "+(voiceLabels[lang]||voiceLabels.en).stop);
+  listen.type=stop.type="button";listen.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).listen);stop.setAttribute("aria-label",(voiceLabels[lang]||voiceLabels.en).stop);
   listen.addEventListener("click",()=>speakText(text,listen));
-  b.append(listen);
+  stop.addEventListener("click",()=>{stopSpeech();status.textContent="";});
+  controls.append(listen,stop);b.append(controls);
  }
  messages.append(b);messages.scrollTop=messages.scrollHeight;
 };
@@ -106,7 +113,7 @@ function resumeMusicAfterAssistant(){
  }
 }
 function open(){pauseMusicForAssistant();panel.hidden=false;launch.setAttribute("aria-expanded","true");input.focus();}
-function shut(){panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
+function shut(){stopSpeech();panel.hidden=true;launch.setAttribute("aria-expanded","false");resumeMusicAfterAssistant();launch.focus();}
 launch.addEventListener("click",()=>panel.hidden?open():shut());close.addEventListener("click",shut);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)shut();});
 async function send(value){const message=(value||input.value).trim();if(!message||sendButton.disabled)return;add(message,"user");input.value="";status.textContent=words.busy;sendButton.disabled=true;mic.disabled=true;
 try{const response=await fetch("/api/assistant",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message,language:lang,history:history.slice(-8)})});const data=await response.json();if(!response.ok)throw new Error(data.message||words.failed);const fullAnswer=data.answer+"\n\n"+words.closing;add(fullAnswer,"assistant");history.push({role:"user",content:message},{role:"assistant",content:fullAnswer});history.splice(0,Math.max(0,history.length-8));}
