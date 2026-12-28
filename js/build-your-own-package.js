@@ -16,7 +16,7 @@ const groups=[
 {title:t.extras,items:[['reelSmall','Instagram Reel — Small','reel','Minimum 2–3 hours coverage'],['reelPremium','Instagram Premium — Big Event','reel','Full-day coverage']]}
 ];
 let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendrive',dialog=null,ledWidth='8',ledHeight='12',cinematicMode='nonEdited',ledCustom=false,droneDayCounts=[],ledDayCounts=[];
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261221-premium-discount1';document.head.append(style);
+const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261228-budget-consultation2';document.head.append(style);
 function openBuilder(){
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];ledDayCounts=[];if(dialog)dialog.remove();
  dialog=document.createElement('dialog');dialog.className='npd-build-dialog npd-build-fullpage';
@@ -238,12 +238,16 @@ function openBuilder(){
   totalRow.append(priceIntro,regularWrap,offerLabel,offerValue,offerMessage);
   const offerLayout=document.createElement('div');offerLayout.className='npd-build-offer-layout';
   const contactCard=document.createElement('aside');contactCard.className='npd-build-contact-card';
-  const contactEyebrow=document.createElement('span');contactEyebrow.className='npd-build-contact-eyebrow';contactEyebrow.textContent=undefined;
-  const contactTitle=document.createElement('h4');contactTitle.textContent=undefined;
-  const contactCopy=document.createElement('p');contactCopy.textContent=undefined;
-  const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';contactHint.textContent=undefined;
+  const contactEyebrow=document.createElement('span');contactEyebrow.className='npd-build-contact-eyebrow';
+  contactEyebrow.textContent=hi?'रुकिए! कीमत आपके बजट से ज़्यादा है?':mr?'थांबा! किंमत तुमच्या बजेटपेक्षा जास्त आहे?':'PRICE ABOVE YOUR BUDGET?';
+  const contactTitle=document.createElement('h4');
+  contactTitle.textContent=hi?'अपना बजट बताइए':mr?'तुमचे बजेट सांगा':'TELL US YOUR BUDGET';
+  const contactCopy=document.createElement('p');
+  contactCopy.textContent=hi?'आपको चुनी हुई सभी सेवाएँ लेना ज़रूरी नहीं है। अपना बजट बताइए। हम सेवाओं में बदलाव करके आपके लिए बेहतर विकल्प देखेंगे।':mr?'तुम्ही निवडलेल्या सर्व सेवा घेणे आवश्यक नाही. तुमचे बजेट सांगा. सेवांमध्ये बदल करून तुमच्यासाठी योग्य पर्याय पाहू.':'You do not have to take every service you selected. Tell us your budget. We’ll review the services with you and see whether a better-fit option is possible.';
+  const contactHint=document.createElement('span');contactHint.className='npd-build-contact-hint';
+  contactHint.textContent=hi?'अभी वेबसाइट बंद न करें — पहले हमसे बात करके देखिए।':mr?'आत्ता वेबसाइट बंद करू नका — आधी आमच्याशी बोलून पाहा.':'Before you leave, have a quick conversation with our studio.';
   const contactActions=document.createElement('div');contactActions.className='npd-build-contact-actions';
-  const messageText=[hi?'नमस्ते, मैं अपने चुने हुए पैकेज के बारे में चर्चा करना चाहता/चाहती हूँ।':mr?'नमस्कार, मला माझ्या निवडलेल्या पॅकेजबद्दल चर्चा करायची आहे.':'Hello, I would like to discuss my selected package and possible customisation.','',...lines.map(line=>line.label),'','Selected package estimate: ₹'+offerPrice.toLocaleString('en-IN'),'My budget / requirements may be different. Please guide me on suitable service adjustments and the best package option.'].join('\\n');
+  const messageText=[hi?'नमस्ते, मैंने वेबसाइट पर ये सेवाएँ चुनी हैं:':mr?'नमस्कार, मी वेबसाइटवर या सेवा निवडल्या आहेत:':'Hello, I selected these services on your website:',...lines.map(line=>line.label),'',hi?'वेबसाइट पर दिखाई गई कीमत: ₹'+offerPrice.toLocaleString('en-IN'):mr?'वेबसाइटवर दाखवलेली किंमत: ₹'+offerPrice.toLocaleString('en-IN'):'Displayed package estimate: ₹'+offerPrice.toLocaleString('en-IN'),hi?'मेरा बजट अलग है। क्या सेवाओं में बदलाव करके मेरे बजट के अनुसार कोई विकल्प संभव है? कृपया बताइए।':mr?'माझे बजेट वेगळे आहे. सेवांमध्ये बदल करून माझ्या बजेटनुसार पर्याय शक्य आहे का? कृपया कळवा.':'My budget is different. Could you please check whether adjusting the services can make a suitable option possible?'].join('\\n');
   function addContactChooser(kind,titleText,numbers){
    const group=document.createElement('div');group.className='npd-build-contact-choice';
    const trigger=document.createElement('button');trigger.type='button';trigger.className='npd-build-contact-trigger '+(kind==='call'?'npd-build-contact-call':'npd-build-contact-whatsapp');trigger.textContent=titleText;trigger.setAttribute('aria-expanded','false');
