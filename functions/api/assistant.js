@@ -66,6 +66,7 @@ export async function onRequestPost({request,env}){
  const language="Reply in the SAME language and writing system as the visitor's latest message, regardless of the website page language or earlier chat messages. This applies to any language, not only English, Hindi and Marathi. Mirror mixed-language messages naturally. If the visitor writes Roman Hindi/Hinglish, reply in Roman Hinglish; if they write Hindi in Devanagari, reply in Devanagari Hindi; if they write Marathi, reply in natural Marathi; for every other language, use that language and its normal writing system. Never force English, Hindi or Marathi when the visitor is using another language.";
 
  const {useMarathi,useHindi,useEnglish,supportedDeterministicLanguage}=classifyLanguage(message);
+  const hindiDevanagari=useHindi&&/[\u0900-\u097F]/.test(message);
  const {matched,comparisonIntent,priceIntent,packageIntent,builderIntent,listIntent}=classifyIntents(message);
  const packages=[
   {name:"Essential",price:"₹39,999",short:"2-day traditional photo + video; standard album; video editing. Free photo calendar, mini album and 8×12-inch frame."},
@@ -160,10 +161,16 @@ export async function onRequestPost({request,env}){
   const list=packages.map(p=>p.name+" — "+p.price).join("\n");
   return reply({answer:(useMarathi?"पाच निश्चित पॅकेजेसच्या अचूक किंमती:":useHindi?"Website par 5 fixed packages ki exact prices:":"Exact published prices for the 5 fixed packages:")+"\n"+list+"\n"+(useHindi?"Custom package ki ek fixed price nahi hai; selected services ke hisaab se estimate banta hai.":"A custom package has no single fixed price; its estimate depends on the selected services."),model:"verified-package-data"});
  }
- if(/payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स/i.test(message)){
-  return reply({answer:useMarathi?"पेमेंटच्या अटी: बुकिंगच्या वेळी 50%, कार्यक्रमाच्या दिवशी 40% आणि अंतिम डिलिव्हरीच्या वेळी 10% रक्कम द्यावी लागते. कोटेशन 15 दिवस वैध असते. तारीख आणि टीमची उपलब्धता स्टुडिओकडून लेखी निश्चित केली जाते.":useHindi?"भुगतान की शर्तें: बुकिंग के समय 50%, कार्यक्रम के दिन 40% और अंतिम डिलीवरी के समय 10% भुगतान करना होता है। कोटेशन 15 दिनों तक मान्य रहता है। तारीख और टीम की उपलब्धता स्टूडियो लिखित रूप में पक्का करता है।":"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The studio confirms date and team availability in writing.",model:"verified-package-data"});
- }
- const packageRecommendation=recommendFixedPackage(message);
+   if(/payment|advance|booking amount|50.?%|पेमेंट|भुगतान|किस्त|अॅडव्हान्स/i.test(message)){
+   const answer=useMarathi
+    ?"पेमेंटच्या अटी: बुकिंग निश्चित करताना 50%, कार्यक्रमाच्या दिवशी 40% आणि अंतिम डिलिव्हरीच्या वेळी 10% रक्कम द्यावी लागते. कोटेशन 15 दिवस वैध असते. तारीख, टीमची उपलब्धता आणि अंतिम सेवा लेखी निश्चित केल्या जातात."
+    :useHindi?(hindiDevanagari
+     ?"भुगतान की शर्तें: बुकिंग की पुष्टि के समय 50%, कार्यक्रम के दिन 40% और अंतिम डिलीवरी के समय 10% भुगतान करना होता है। कोटेशन 15 दिनों तक मान्य रहता है। तारीख, टीम की उपलब्धता और अंतिम सेवाओं की पुष्टि लिखित रूप में की जाती है।"
+     :"Payment terms: booking confirm karte waqt 50%, event ke din 40% aur final delivery ke waqt 10% payment hota hai. Quotation 15 din tak valid rehta hai. Date, team availability aur final services written mein confirm ki jaati hain.")
+    :"Payment terms: 50% at booking, 40% on the event day and 10% on final delivery. Quotations are valid for 15 days. The date, team availability and final services are confirmed in writing.";
+   return reply({answer,model:"verified-package-data"});
+  }
+  const packageRecommendation=recommendFixedPackage(message);
   if(packageRecommendation){
    const selected=packageRecommendation.selected;
    const featureNames=useHindi?{candid:"कैंडिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कवरेज",cinematic:"सिनेमैटिक कवरेज",liveStreaming:"लाइव स्ट्रीमिंग"}:useMarathi?{candid:"कॅन्डिड फोटोग्राफी",led:"LED स्क्रीन",drone:"ड्रोन कव्हरेज",cinematic:"सिनेमॅटिक कव्हरेज",liveStreaming:"लाईव्ह स्ट्रीमिंग"}:{candid:"Candid photography",led:"LED screen",drone:"Drone coverage",cinematic:"Cinematic coverage",liveStreaming:"Live streaming"};
@@ -187,25 +194,61 @@ export async function onRequestPost({request,env}){
  if((packageIntent||builderIntent)&&navIntent){
   return reply({answer:useMarathi?"मुख्य वेबसाइट मेनू → पॅकेजेस आणि किंमत येथे जा. तिथे पाच निश्चित पॅकेजेस आणि त्यांची तुलना आहे. स्वतःचे पॅकेज तयार करण्यासाठी याच पेजवरील “Build Your Own Package” बटण निवडा.":useHindi?"Website ke main menu par jaiye → Packages & Pricing. Wahan 5 fixed packages aur unka comparison milega. Apna custom package banane ke liye isi page par “Build Your Own Package” button dabaiye.":"Open the main website menu → Packages & Pricing. You will find five fixed packages and their comparison there. To create a custom package, use the “Build Your Own Package” button on that page.",model:"verified-site-navigation"});
  }
- if(/how many|number of.*photo|photo count|edited photo|kitne photo|kitni photo|फोटो.*कितने|कितने फोटो|फोटो की संख्या/i.test(message)){
-  return reply({answer:useMarathi?"एडिट केलेल्या फोटोंची ठराविक संख्या वेबसाइटवर दिलेली नाही. ती निवडलेल्या पॅकेज, कार्यक्रमाचा कालावधी आणि कव्हरेजवर अवलंबून असते. स्टुडिओ टीम तुमच्या कोटेशनमध्ये अपेक्षित संख्या स्पष्ट करेल.":useHindi?"Website par edited photos ki koi fixed sankhya publish nahi hai. Ye selected package, event duration aur coverage par depend karti hai. Studio team quotation ke saath expected count confirm karegi.":"The website does not publish a fixed edited-photo count. It depends on the selected package, event duration and coverage; the studio team will confirm the expected count in the quotation.",model:"verified-homepage-faq"});
- }
- if(/delivery|deliver|kab mile|kitne din|how long|timeline|डिलिव्हरी|कधी मिळ|किती दिवस/i.test(message)){
-  return reply({answer:useMarathi?"फोटो आणि व्हिडिओची डिलिव्हरी कार्यक्रम, एडिटिंगचे काम आणि निवडलेल्या सेवांवर अवलंबून असते. वेबसाइटवर ठराविक दिवसांची हमी दिलेली नाही; अपेक्षित वेळ स्टुडिओ टीम तुमच्याशी निश्चित करेल.":useHindi?"Edited photos aur videos ki delivery event, editing workload aur selected deliverables par depend karti hai. Website par fixed number of days ki guarantee nahi di gayi; expected timeline studio team confirm karegi.":"Delivery timing depends on the event, editing workload and selected deliverables. The website does not promise a fixed number of days; the studio team will confirm the expected timeline.",model:"verified-homepage-faq"});
- }
- if(/travel|outside boisar|outstation|india|boisar ke bahar|दूसरे शहर|बोईसर के बाहर|प्रवास|बोईसरबाहेर/i.test(message)){
-  return reply({answer:useMarathi?"होय. स्टुडिओ बोईसरच्या बाहेर, भारतातील इतर ठिकाणीही Wedding, Pre-Wedding आणि Event assignments करतो. प्रवास, जेवण आणि राहण्याचा खर्च ठिकाणानुसार आधी ठरवला जातो.":useHindi?"Haan. Studio Boisar ke bahar aur India ke alag-alag locations par Wedding, Pre-Wedding aur Event shoots karta hai. Travel, food aur stay ka kharcha venue ke hisaab se pehle discuss aur confirm hota hai.":"Yes. The studio accepts wedding, pre-wedding and event assignments beyond Boisar, including locations across India. Travel, food and accommodation costs are discussed and confirmed based on the venue.",model:"verified-homepage-faq"});
- }
- if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
-  return reply({answer:useMarathi?"मुख्य मेनू → Booking → Plan Your Shoot येथे जा. नाव, फोन नंबर, शूटचा प्रकार, ठिकाण आणि तारीख भरा; हवे असल्यास अतिरिक्त माहिती द्या आणि Send Booking Enquiry दाबा. ही enquiry आहे—तारीख आणि टीमची उपलब्धता स्टुडिओकडून लेखी निश्चित झाल्यावरच बुकिंग अंतिम समजा.":useHindi?"Menu → Booking → Plan Your Shoot par jaiye. Apna naam, phone number, shoot type, event location aur date bhariye; optional details add karke Send Booking Enquiry dabaiye. Ye enquiry hai—booking tabhi final samjhein jab studio date aur team availability written mein confirm kare.":"Go to Menu → Booking → Plan Your Shoot. Enter your name, phone number, shoot type, event location and date; add optional details, then select Send Booking Enquiry. This submits an enquiry, not a confirmed booking. The studio must confirm date and team availability in writing.",model:"verified-homepage-faq"});
- }
- if(/where.*studio|studio.*(address|location|where)|address|directions|visit.*studio|studio kaha|studio kahan|पता|पत्ता|स्टुडिओ कुठे/i.test(message)){
-  return reply({answer:useMarathi?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. स्टुडिओ दररोज सकाळी 09:00 ते रात्री 09:00 पर्यंत सुरू असतो. भेट देण्यापूर्वी कॉल किंवा WhatsApp करा.":useHindi?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. Studio roz 09:00 AM se 09:00 PM tak khula rehta hai. Visit karne se pehle call ya WhatsApp kar lijiye.":"New Pratibha Digital Studio is at Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. It is open daily from 09:00 AM to 09:00 PM. Please call or WhatsApp before visiting.",model:"verified-studio-data"});
- }
- if(/phone|call|whatsapp|contact number|mobile number|number kya|फोन नंबर|संपर्क क्रमांक/i.test(message)){
-  return reply({answer:useMarathi?"कॉल किंवा WhatsApp: +91 98345 32026 किंवा +91 95183 38106. ईमेल: studioboisar@gmail.com.":useHindi?"Studio se call ya WhatsApp par sampark karein: +91 98345 32026 ya +91 95183 38106. Email: studioboisar@gmail.com.":"Call or WhatsApp: +91 98345 32026 or +91 95183 38106. Email: studioboisar@gmail.com.",model:"verified-studio-data"});
- }
- if(/competitor|other studio|another studio|dusre studio|दूसरे स्टूडियो|इतर स्टुडिओ/i.test(message)&&/(compar|compare|price|rate|better|सस्ता|तुलना)/i.test(message)){
+   if(/how many|number of.*photo|photo count|edited photo|kitne photo|kitni photo|फोटो.*कितने|कितने फोटो|फोटो की संख्या/i.test(message)){
+   const answer=useMarathi
+    ?"वेबसाइटवर एडिट केलेल्या फोटोंची ठराविक संख्या दिलेली नाही. ती निवडलेले पॅकेज, कार्यक्रमाचा कालावधी आणि कव्हरेज यावर अवलंबून असते. अपेक्षित संख्या स्टुडिओ टीम कोटेशनमध्ये स्पष्ट करेल."
+    :useHindi?(hindiDevanagari
+     ?"वेबसाइट पर एडिट की गई तस्वीरों की कोई निश्चित संख्या नहीं दी गई है। यह चुने गए पैकेज, कार्यक्रम की अवधि और कवरेज पर निर्भर करती है। स्टूडियो टीम कोटेशन में अपेक्षित संख्या स्पष्ट करेगी।"
+     :"Website par edited photos ki koi fixed sankhya nahi di gayi hai. Yeh selected package, event duration aur coverage par depend karti hai. Studio team quotation mein expected count confirm karegi.")
+    :"The website does not publish a fixed edited-photo count. It depends on the selected package, event duration and coverage; the studio team will confirm the expected count in the quotation.";
+   return reply({answer,model:"verified-homepage-faq"});
+  }
+    if(/delivery|deliver|kab mile|kitne din|how long|timeline|डिलिव्हरी|कधी मिळ|किती दिवस/i.test(message)){
+   const answer=useMarathi
+    ?"फोटो आणि व्हिडिओची डिलिव्हरी कार्यक्रमाचा प्रकार, एडिटिंगचे काम आणि निवडलेल्या सेवांवर अवलंबून असते. वेबसाइटवर ठराविक दिवसांची हमी दिलेली नाही. अपेक्षित वेळ स्टुडिओ टीम तुमच्याशी निश्चित करेल."
+    :useHindi?(hindiDevanagari
+     ?"फोटो और वीडियो की डिलीवरी कार्यक्रम के प्रकार, एडिटिंग के काम और चुनी गई सेवाओं पर निर्भर करती है। वेबसाइट पर डिलीवरी के लिए निश्चित दिनों की गारंटी नहीं दी गई है। स्टूडियो टीम अपेक्षित समय की पुष्टि करेगी।"
+     :"Photos aur videos ki delivery event ke type, editing workload aur selected services par depend karti hai. Website par fixed delivery days ki guarantee nahi hai. Studio team expected timeline confirm karegi.")
+    :"Photo and video delivery depends on the event, editing workload and selected services. The website does not guarantee a fixed number of days; the studio team will confirm the expected timeline.";
+   return reply({answer,model:"verified-homepage-faq"});
+  }
+    if(/travel|outside boisar|outstation|india|boisar ke bahar|दूसरे शहर|बोईसर के बाहर|प्रवास|बोईसरबाहेर/i.test(message)){
+   const answer=useMarathi
+    ?"होय. स्टुडिओ बोईसरच्या बाहेर, भारतातील इतर ठिकाणीही Wedding, Pre-Wedding आणि Event शूट्स स्वीकारतो. प्रवास, जेवण आणि राहण्याचा खर्च ठिकाणानुसार आधी चर्चा करून निश्चित केला जातो."
+    :useHindi?(hindiDevanagari
+     ?"हाँ। स्टूडियो बोईसर के बाहर भारत के अन्य स्थानों पर भी Wedding, Pre-Wedding और Event शूट करता है। यात्रा, भोजन और ठहरने का खर्च स्थान के अनुसार पहले चर्चा करके तय किया जाता है।"
+     :"Haan. Studio Boisar ke bahar India ke dusre locations par bhi Wedding, Pre-Wedding aur Event shoots karta hai. Travel, food aur stay ka kharcha venue ke hisaab se pehle discuss karke confirm hota hai.")
+    :"Yes. The studio accepts wedding, pre-wedding and event assignments beyond Boisar, including locations across India. Travel, food and accommodation costs are discussed and confirmed based on the venue.";
+   return reply({answer,model:"verified-homepage-faq"});
+  }
+    if(/book.*(shoot|date)|reserve.*date|booking process|booking kaise|date kaise|बुकिंग कैसे|तारीख बुक/i.test(message)){
+   const answer=useMarathi
+    ?"बुकिंगची चौकशी करण्यासाठी मुख्य मेनू → Booking → Plan Your Shoot येथे जा. नाव, फोन नंबर, शूटचा प्रकार, कार्यक्रमाचे ठिकाण आणि तारीख भरा. हवे असल्यास अतिरिक्त माहिती द्या आणि Send Booking Enquiry निवडा. ही फक्त चौकशी आहे; स्टुडिओकडून तारीख आणि टीमची उपलब्धता लेखी निश्चित झाल्यावरच बुकिंग निश्चित समजा."
+    :useHindi?(hindiDevanagari
+     ?"बुकिंग की पूछताछ के लिए मुख्य मेनू → Booking → Plan Your Shoot पर जाएँ। अपना नाम, फोन नंबर, शूट का प्रकार, कार्यक्रम का स्थान और तारीख भरें। चाहें तो अतिरिक्त जानकारी भी दें और Send Booking Enquiry चुनें। यह केवल पूछताछ है; बुकिंग तभी पक्की मानी जाएगी जब स्टूडियो तारीख और टीम की उपलब्धता लिखित रूप में पुष्टि करे।"
+     :"Booking enquiry ke liye main menu → Booking → Plan Your Shoot par jaiye. Apna naam, phone number, shoot type, event location aur date bhariye. Zarurat ho toh extra details add karke Send Booking Enquiry select karein. Yeh sirf enquiry hai; booking tabhi confirmed hogi jab studio date aur team availability written mein confirm kare.")
+    :"To enquire about a booking, go to Menu → Booking → Plan Your Shoot. Enter your name, phone number, shoot type, event location and date. Add optional details, then select Send Booking Enquiry. This is an enquiry, not a confirmed booking; the studio must confirm the date and team availability in writing.";
+   return reply({answer,model:"verified-homepage-faq"});
+  }
+    if(/where.*studio|studio.*(address|location|where)|address|directions|visit.*studio|studio kaha|studio kahan|पता|पत्ता|स्टुडिओ कुठे/i.test(message)){
+   const answer=useMarathi
+    ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. स्टुडिओ दररोज सकाळी 09:00 ते रात्री 09:00 पर्यंत सुरू असतो. भेट देण्यापूर्वी कॉल किंवा WhatsApp करा."
+    :useHindi?(hindiDevanagari
+     ?"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 पर स्थित है। स्टूडियो प्रतिदिन सुबह 09:00 बजे से रात 09:00 बजे तक खुला रहता है। आने से पहले कॉल या WhatsApp कर लें।"
+     :"New Pratibha Digital Studio, Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501 par hai. Studio roz subah 09:00 AM se raat 09:00 PM tak khula rehta hai. Aane se pehle call ya WhatsApp kar lein.")
+    :"New Pratibha Digital Studio is at Ostwal Empire, Tarapur Road, Boisar, Maharashtra 401501. It is open daily from 09:00 AM to 09:00 PM. Please call or WhatsApp before visiting.";
+   return reply({answer,model:"verified-studio-data"});
+  }
+    if(/phone|call|whatsapp|contact number|mobile number|number kya|फोन नंबर|संपर्क क्रमांक/i.test(message)){
+   const answer=useMarathi
+    ?"कॉल किंवा WhatsApp: +91 98345 32026 किंवा +91 95183 38106. ईमेल: studioboisar@gmail.com."
+    :useHindi?(hindiDevanagari
+     ?"कॉल या WhatsApp: +91 98345 32026 या +91 95183 38106। ईमेल: studioboisar@gmail.com।"
+     :"Call ya WhatsApp: +91 98345 32026 ya +91 95183 38106. Email: studioboisar@gmail.com.")
+    :"Call or WhatsApp: +91 98345 32026 or +91 95183 38106. Email: studioboisar@gmail.com.";
+   return reply({answer,model:"verified-studio-data"});
+  }
+  if(/competitor|other studio|another studio|dusre studio|दूसरे स्टूडियो|इतर स्टुडिओ/i.test(message)&&/(compar|compare|price|rate|better|सस्ता|तुलना)/i.test(message)){
   return reply({answer:useMarathi?"इतर स्टुडिओंचे सत्यापित दर किंवा सेवा या वेबसाइटच्या डेटामध्ये नाहीत, त्यामुळे अचूक तुलना करता येणार नाही. दुसऱ्या स्टुडिओची माहिती दिल्यास उपलब्ध तपशीलांची तुलना करण्यात मदत करू शकतो.":"Website ke paas doosre studios ke verified prices ya services ka data nahi hai, isliye main unke saath factual comparison nahi bana sakta. Aap unka quotation/details share karenge toh main side-by-side comparison kar sakta hoon.",model:"verified-data-limitation"});
  }
  }
