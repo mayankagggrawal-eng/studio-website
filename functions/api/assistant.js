@@ -67,7 +67,7 @@ export async function onRequestPost({request,env}){
  const language="Reply in the SAME language and writing system as the visitor's latest message, regardless of the website page language or earlier chat messages. This applies to any language, not only English, Hindi and Marathi. Mirror mixed-language messages naturally. If the visitor writes Roman Hindi/Hinglish, reply in Roman Hinglish; if they write Hindi in Devanagari, reply in Devanagari Hindi; if they write Marathi, reply in natural Marathi; for every other language, use that language and its normal writing system. Never force English, Hindi or Marathi when the visitor is using another language.";
 
  const {useMarathi,useHindi,useEnglish,supportedDeterministicLanguage}=classifyLanguage(message);
- const replyForLanguage=(data,status=200)=>{if(useMarathi&&typeof data?.answer==="string")data={...data,answer:polishMarathiResponse(data.answer)};return replyForLanguage(data,status);};
+ const replyForLanguage=(data,status=200)=>{if(useMarathi&&typeof data?.answer==="string")data={...data,answer:polishMarathiResponse(data.answer)};return reply(data,status);};
   const hindiDevanagari=useHindi&&/[\u0900-\u097F]/.test(message);
  const fallbackLanguage=useMarathi?"mr":useHindi?(hindiDevanagari?"hi":"hi-latn"):"en";
  const {matched,comparisonIntent,priceIntent,packageIntent,builderIntent,listIntent}=classifyIntents(message);
