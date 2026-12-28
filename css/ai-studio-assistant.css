@@ -65,3 +65,12 @@ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12
 .npd-ai-close:hover{border-color:rgba(212,175,55,.7);background:rgba(212,175,55,.1);color:#f4d987}
 @media(max-width:600px){.npd-ai-head{min-height:84px;padding:13px 14px}.npd-ai-brand{gap:10px}.npd-ai-brand-mark{flex-basis:40px;width:40px;height:40px;border-radius:13px}.npd-ai-brand-copy strong{font-size:17px!important}.npd-ai-brand-eyebrow{font-size:8px!important;letter-spacing:1.2px}.npd-ai-brand-sub{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.npd-ai-close{transition:none}}
+
+
+
+/* Mobile assistant typography: slightly more compact while keeping chat readable. */
+@media(max-width:600px){
+ html body :is(.npd-ai-msg,.npd-ai-input,.npd-ai-quick button){font-size:14px!important;line-height:1.65!important}
+ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer,.npd-ai-brand-sub){font-size:11px!important;line-height:1.5!important}
+ html body .npd-ai-brand-copy strong{font-size:16px!important}
+}
