@@ -293,7 +293,7 @@ const packageRecommendation=recommendFixedPackage(message);
 
 
   const normalizedMessage=message.toLowerCase().replace(/[.!?।,]+$/g,"").trim();
-  if(/^(hi|hello|hey|namaste|नमस्ते|नमस्कार|हाय|हॅलो|हॅलो जी|help|help me|madad|मदद|मदद करो|मदत|मदत करा|info|details|जानकारी|माहिती)$/i.test(normalizedMessage)){
+  if(/^(hi|hello|hey|namaste|namaskar|नमस्ते|नमस्कार|हाय|हॅलो|हॅलो जी|help|help me|madad|मदद|मदद करो|मदत|मदत करा|info|details|जानकारी|माहिती)$/i.test(normalizedMessage)){
    const answer=useMarathi
     ?"नमस्कार! मी New Pratibha Digital Studio ची सहाय्यक आहे. तुम्हाला सेवा, गॅलरी, पॅकेजेस व किंमती, स्वतःचे पॅकेज, बुकिंग किंवा संपर्क यापैकी कोणत्या विषयाची माहिती हवी आहे?"
     :useHindi?(hindiDevanagari
