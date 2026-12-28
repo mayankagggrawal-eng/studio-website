@@ -2,7 +2,7 @@
 const ROMAN_HINDI = new Set([
  "kya","kahan","kidhar","kaise","kitna","kitne","kitni","batao","btao","hai","hain",
  "chahiye","mujhe","mera","meri","apna","milenge","milega","milegi","mili","karna",
- "karo","mein","me","aur","ya","sasta","mehenga","farak","antar","tulna","aap",
+ "karo","mein","aur","ya","sasta","mehenga","farak","antar","tulna","aap",
  "aapko","aapka","aapki","kaisa","kaisi","kab","kyun","kyunki","kripya","dhanyavaad","namaste","namaskar","madad"
 ]);
 const ROMAN_MARATHI = new Set([
