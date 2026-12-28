@@ -98,8 +98,35 @@ function speakText(text,button){
  };
  speakNext(0);
 }
+function appendInlineFormatting(parent,line){
+ const parts=String(line||"").split(/(\\*\\*[^*]+\\*\\*)/g);
+ for(const part of parts){
+  if(part.startsWith("**")&&part.endsWith("**")&&part.length>4){const strong=make("strong","",part.slice(2,-2));parent.append(strong);}
+  else parent.append(document.createTextNode(part));
+ }
+}
+function renderAssistantText(container,content){
+ const lines=String(content||"").replace(/\\r/g,"").split("\\n");
+ let list=null,listType="";
+ for(const raw of lines){
+  const line=raw.trim();
+  if(!line){list=null;listType="";continue;}
+  const heading=line.match(/^(#{1,3})\\s+(.+)$/);
+  const bullet=line.match(/^[-*]\\s+(.+)$/);
+  const numbered=line.match(/^\\d+[.)]\\s+(.+)$/);
+  if(heading){list=null;listType="";const level=heading[1].length;const el=make("h"+level,"npd-ai-response-heading");appendInlineFormatting(el,heading[2]);container.append(el);continue;}
+  if(bullet||numbered){
+   const type=bullet?"ul":"ol";
+   if(!list||listType!==type){list=make(type,"npd-ai-response-list");container.append(list);listType=type;}
+   const li=make("li");appendInlineFormatting(li,(bullet||numbered)[1]);list.append(li);continue;
+  }
+  list=null;listType="";
+  const p=make("p","npd-ai-response-paragraph");appendInlineFormatting(p,line);container.append(p);
+ }
+}
 const add=(text,who)=>{
- const b=make("div","npd-ai-msg "+who,text);
+ const b=make("div","npd-ai-msg "+who);
+ if(who==="assistant")renderAssistantText(b,text);else b.textContent=text;
  if(who==="assistant"&&"speechSynthesis" in window){
   const controls=make("div","npd-ai-speech-controls");
   const listen=make("button","npd-ai-speak","▶ "+(voiceLabels[lang]||voiceLabels.en).listen);
