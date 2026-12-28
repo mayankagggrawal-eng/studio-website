@@ -37,3 +37,15 @@ html body :is(.npd-ai-head small,.npd-ai-status,.npd-ai-disclaimer){font-size:12
 .npd-ai-speech-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .npd-ai-speech-controls .npd-ai-speak{display:inline-block;margin-top:8px}
 .npd-ai-speech-controls .npd-ai-stop{opacity:.82}
+
+/* Structured assistant answers: clear hierarchy without changing the chat layout. */
+.npd-ai-msg.assistant .npd-ai-response-heading{margin:2px 0 8px;color:#f1d98f;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.npd-ai-msg.assistant h2.npd-ai-response-heading{font-size:17px}
+.npd-ai-msg.assistant h3.npd-ai-response-heading{margin-top:12px;font-size:14px}
+.npd-ai-msg.assistant h1.npd-ai-response-heading{font-size:19px}
+.npd-ai-response-paragraph{margin:0 0 7px}
+.npd-ai-response-list{margin:0 0 9px;padding-left:19px}
+.npd-ai-response-list li{margin:0 0 5px;padding-left:2px}
+.npd-ai-response-list li::marker{color:#d4af37}
+.npd-ai-msg.assistant .npd-ai-response-heading:first-child{margin-top:0}
+.npd-ai-msg.assistant .npd-ai-response-paragraph:last-of-type{margin-bottom:0}
