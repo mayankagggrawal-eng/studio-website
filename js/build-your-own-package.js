@@ -19,7 +19,7 @@ let quantities={},editing='no',editingQuality='standard',pendrive='withoutPendri
 let builderMusicLockActive=false,musicWasPlayingBeforeBuilder=false;
 function lockMusicForBuilder(){if(builderMusicLockActive)return;builderMusicLockActive=true;const audio=window.studioAudio;musicWasPlayingBeforeBuilder=!!audio&&!audio.paused;window.npdMusicLocked=true;document.body.classList.add('npd-immersive-open');if(audio)audio.pause();}
 function unlockMusicAfterBuilder(){if(!builderMusicLockActive)return;builderMusicLockActive=false;window.npdMusicLocked=false;document.body.classList.remove('npd-immersive-open');const shouldResume=musicWasPlayingBeforeBuilder;musicWasPlayingBeforeBuilder=false;let preference=null;try{preference=sessionStorage.getItem('studioMusicState');}catch(error){}const audio=window.studioAudio;if(shouldResume&&preference==='on'&&audio&&audio.paused){if(typeof window.studioResumeMusic==='function')window.studioResumeMusic();else audio.play().catch(()=>{});}}
-const style=document.createElement('link');style.rel='stylesheet';style.href='../../css/build-your-own-package.css?v=20261228-budget-consultation2';document.head.append(style);
+// Builder CSS is preloaded by the packages page <head>; do not inject a second stylesheet on click.
 function openBuilder(){
  lockMusicForBuilder();
  quantities={};editing='no';editingQuality='standard';pendrive='withoutPendrive';ledWidth='8';ledHeight='12';cinematicMode='nonEdited';ledCustom=false;droneDayCounts=[];ledDayCounts=[];if(dialog)dialog.remove();
