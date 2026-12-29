@@ -169,15 +169,16 @@ function openBuilder(){
    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
    dialog.querySelector('.npd-build-celebration')?.remove();
    const overlay=document.createElement('div');overlay.className='npd-build-celebration';overlay.setAttribute('aria-hidden','true');
-   const positions=[['12%','18%',0],['38%','34%',0],['66%','20%',0],['88%','42%',0],['18%','68%',1400],['43%','82%',1400],['72%','64%',1400],['91%','84%',1400]];
+   // Balanced upper-screen composition: four staggered bursts, then four lower-offset bursts.
+   const positions=[['16%','22%',0],['39%','15%',0],['64%','23%',0],['84%','17%',0],['23%','38%',2400],['48%','31%',2400],['73%','39%',2400],['87%','29%',2400]];
    positions.forEach(([left,top,delay])=>{
     const burst=document.createElement('span');burst.className='npd-build-firework';burst.style.left=left;burst.style.top=top;burst.style.setProperty('--burst-delay',delay+'ms');
-    for(let i=0;i<16;i++){const spark=document.createElement('i');spark.style.setProperty('--angle',(i*22.5)+'deg');spark.style.setProperty('--distance',(42+(i%3)*13)+'px');burst.append(spark);}
+    for(let i=0;i<16;i++){const spark=document.createElement('i');spark.style.setProperty('--angle',(i*22.5)+'deg');spark.style.setProperty('--distance',(48+(i%3)*12)+'px');burst.append(spark);}
     overlay.append(burst);
    });
-   for(let i=0;i<36;i++){const piece=document.createElement('i');piece.className='npd-build-confetti';piece.style.left=((i*37)%100)+'%';piece.style.setProperty('--fall-delay',(i%8)*45+'ms');piece.style.setProperty('--fall-duration','3000ms');piece.style.setProperty('--fall-rotate',(180+(i%4)*180)+'deg');overlay.append(piece);}
+   for(let i=0;i<36;i++){const piece=document.createElement('i');piece.className='npd-build-confetti';piece.style.left=((i*37)%100)+'%';piece.style.setProperty('--fall-delay',(i%8)*50+'ms');piece.style.setProperty('--fall-duration','4500ms');piece.style.setProperty('--fall-rotate',(180+(i%4)*180)+'deg');overlay.append(piece);}
    dialog.append(overlay);
-   window.setTimeout(()=>overlay.remove(),3300);
+   window.setTimeout(()=>overlay.remove(),5000);
   }
   function closeQuote(){quote.hidden=true;summary.hidden=false;finalButton.hidden=false;}
   function scrollToQuote(){requestAnimationFrame(()=>{quote.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});}
